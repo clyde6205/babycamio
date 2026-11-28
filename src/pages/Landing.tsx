@@ -34,7 +34,7 @@ const Landing = () => {
         <div className="flex min-w-0 items-center gap-2">
           <Video className="h-7 w-7 shrink-0 text-[hsl(var(--brand-blue-light))]" />
           <span className="truncate text-xl font-bold tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            Baby<span className="text-[hsl(var(--brand-blue-light))]">Cam</span>.io
+            Baby<span className="text-[hsl(var(--brand-blue-light))]">Cam</span><sup className="ml-0.5 align-super text-[10px] font-semibold">™</sup>.io
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
