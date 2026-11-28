@@ -28,6 +28,18 @@ const NetworkQualityIcon = ({ quality }: { quality: NetworkQuality }) => {
 
 const VIEWER_RECORD_DURATION = 5 * 60;
 
+type CameraHealth = {
+  status: string;
+  battery_level: number | null;
+  network_quality: string | null;
+  last_heartbeat: string | null;
+};
+
+const getCameraHealth = supabase.rpc.bind(supabase) as unknown as (
+  functionName: "get_camera_health",
+  args: { _room_id: string },
+) => PromiseLike<{ data: CameraHealth[] | null; error: unknown }>;
+
 const friendlyRoomName = (roomName: string) =>
   roomName.replace(/-[a-z0-9]+$/i, "").replace(/-/g, " ") || roomName;
 
@@ -60,12 +72,7 @@ const ViewerView = () => {
   const recordingTimerRef = useRef<number | null>(null);
   const countdownRef = useRef<number | null>(null);
 
-  const [cameraHealth, setCameraHealth] = useState<{
-    status: string;
-    battery_level: number | null;
-    network_quality: string | null;
-    last_heartbeat: string | null;
-  } | null>(null);
+  const [cameraHealth, setCameraHealth] = useState<CameraHealth | null>(null);
 
   useEffect(() => {
     const loadProfile = async () => {
@@ -125,7 +132,7 @@ const ViewerView = () => {
     let cancelled = false;
 
     const loadHealth = async () => {
-      const { data } = await supabase.rpc("get_camera_health", { _room_id: resolvedRoomId });
+      const { data } = await getCameraHealth("get_camera_health", { _room_id: resolvedRoomId });
       if (!cancelled && Array.isArray(data) && data[0]) {
         setCameraHealth(data[0]);
       }
