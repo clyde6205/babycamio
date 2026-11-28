@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "17.1"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -357,36 +357,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
-      }
-      payment_webhook_events: {
-        Row: {
-          event_id: string
-          event_type: string
-          last_error: string | null
-          processed_at: string | null
-          provider: string
-          received_at: string
-          status: string
-        }
-        Insert: {
-          event_id: string
-          event_type: string
-          last_error?: string | null
-          processed_at?: string | null
-          provider: string
-          received_at?: string
-          status?: string
-        }
-        Update: {
-          event_id?: string
-          event_type?: string
-          last_error?: string | null
-          processed_at?: string | null
-          provider?: string
-          received_at?: string
-          status?: string
-        }
-        Relationships: []
       }
       payments: {
         Row: {
@@ -867,15 +837,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_camera_health: {
-        Args: { _room_id: string }
-        Returns: {
-          battery_level: number
-          last_heartbeat: string
-          network_quality: string
-          status: string
-        }[]
-      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -883,13 +844,11 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_room_owner: { Args: { _room_id: string }; Returns: boolean }
       validate_invitation: {
         Args: { _token: string }
         Returns: {
           expired: boolean
           opened_at: string
-          room_id: string
           room_name: string
           room_type: string
         }[]
