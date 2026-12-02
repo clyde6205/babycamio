@@ -38,3 +38,10 @@ verify_jwt = false
 
 [functions.revoke-share]
 verify_jwt = true
+
+# One-time migration endpoints (token-guarded). Remove after the move off Lovable Cloud.
+[functions.migration-export]
+verify_jwt = false
+
+[functions.migration-import]
+verify_jwt = false
