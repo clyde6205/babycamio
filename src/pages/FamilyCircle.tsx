@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Users, Plus, Copy, Check, Trash2, Loader2, Heart, Mail, Share2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { viewerLink } from "@/lib/share";
+import { copyText, grantLabel, revokeAccess, shareLink, viewerLink } from "@/lib/share";
 
 interface RoomOption {
   id: string;
@@ -40,7 +40,7 @@ const FamilyCircle = () => {
     const load = async () => {
       const [{ data: roomsData }, { data: sharedData }] = await Promise.all([
         supabase.from("rooms").select("*").eq("owner_id", user.id),
-        supabase.from("shared_access").select("*").eq("granted_by", user.id),
+        supabase.from("shared_access").select("*").eq("granted_by", user.id).order("created_at", { ascending: false }),
       ]);
       if (roomsData) {
         setRooms(roomsData as RoomOption[]);
@@ -59,7 +59,11 @@ const FamilyCircle = () => {
   }, [user, authLoading]);
 
   const addViewer = async () => {
-    if (!email.trim() || !selectedRoom || !user) return;
+    if (!selectedRoom || !user) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      toast({ title: "Valid email required", description: "Enter the family member's email address.", variant: "destructive" });
+      return;
+    }
     setAdding(true);
     const normalizedEmail = email.trim().toLowerCase();
     const shareToken = crypto.randomUUID();
@@ -75,45 +79,42 @@ const FamilyCircle = () => {
       toast({ title: "Failed to add", description: error?.message || "Could not create a private viewer link.", variant: "destructive" });
     } else {
       const room = rooms.find((r) => r.id === selectedRoom);
-      setViewers((prev) => [...prev, { ...created, room_name: room?.room_name || "" }]);
+      setViewers((prev) => [{ ...created, room_name: room?.room_name || "" }, ...prev]);
       setEmail("");
       toast({ title: "Private viewer link created", description: "Share the link with " + normalizedEmail + ". You can revoke it at any time." });
 
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: "BabyCam.io - Private viewer invitation",
-            text: "You've been invited to watch " + (room?.room_name || "this camera") + " on BabyCam.io. This private link can be revoked by the camera owner.",
-            url: privateLink,
-          });
-        } catch {
-          // The private link remains available from the Copy link control.
-        }
+      const cameraName = (room?.room_name || "my baby camera").replace(/-[a-z0-9]+$/, "").replace(/-/g, " ");
+      const opened = await shareLink(
+        "BabyCam.io - Private viewer invitation",
+        `You're invited to watch "${cameraName}" live on BabyCam.io. Tap the private link — no app or account needed:`,
+        privateLink,
+      );
+      if (!opened && (await copyText(privateLink))) {
+        toast({ title: "Link copied", description: `Paste it into a message to ${normalizedEmail}.` });
       }
     }
     setAdding(false);
   };
 
   const removeViewer = async (id: string) => {
-    const { error } = await supabase.from("shared_access")
-      .update({ is_active: false })
-      .eq("id", id)
-      .eq("granted_by", user?.id || "");
-    if (error) {
-      toast({ title: "Could not revoke access", description: error.message, variant: "destructive" });
-      return;
+    try {
+      const { disconnected } = await revokeAccess("share", id);
+      setViewers((prev) => prev.map((viewer) => viewer.id === id ? { ...viewer, is_active: false } : viewer));
+      toast({
+        title: "Access revoked",
+        description: disconnected > 0 ? `Their live view was closed (${disconnected} device${disconnected === 1 ? "" : "s"}).` : "Their link no longer works.",
+      });
+    } catch (error: unknown) {
+      toast({ title: "Could not revoke access", description: error instanceof Error ? error.message : "Unexpected error", variant: "destructive" });
     }
-    setViewers((prev) => prev.map((viewer) => viewer.id === id ? { ...viewer, is_active: false } : viewer));
-    toast({ title: "Access revoked" });
   };
 
   const copyViewerLink = async (viewer: SharedViewer) => {
-    try {
-      await navigator.clipboard.writeText(viewerLink(viewer.access_code));
+    if (await copyText(viewerLink(viewer.access_code))) {
       setCopiedId(viewer.id);
       window.setTimeout(() => setCopiedId(null), 2000);
-    } catch {
-      toast({ title: "Copy unavailable", description: "Clipboard access is unavailable on this device.", variant: "destructive" });
+    } else {
+      toast({ title: "Copy unavailable", description: "Copy is unavailable on this device.", variant: "destructive" });
     }
   };
 
@@ -124,7 +125,7 @@ const FamilyCircle = () => {
       <header className="flex items-center gap-3 px-4 py-3 border-b border-border">
         <button onClick={() => navigate("/dashboard")} className="touch-target"><ArrowLeft className="h-5 w-5" /></button>
         <h1 className="text-lg font-bold flex items-center gap-2"><Heart className="h-5 w-5 text-red-400" /> Family Circle</h1>
-        <span className="ml-auto text-sm text-muted-foreground">{viewers.length} members</span>
+        <span className="ml-auto text-sm text-muted-foreground">{viewers.filter((v) => v.is_active).length} active</span>
       </header>
 
       <div className="p-4 space-y-4">
@@ -176,7 +177,7 @@ const FamilyCircle = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-medium flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-muted-foreground" /> {v.shared_with_email}
+                    <Mail className="h-4 w-4 text-muted-foreground" /> {grantLabel(v.shared_with_email)}
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     Room: {v.room_name?.replace(/-[a-z0-9]+$/, "").replace(/-/g, " ")} · {v.is_active ? "Private link active" : "Access revoked"}

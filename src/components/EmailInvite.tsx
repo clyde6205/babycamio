@@ -3,7 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, MailCheck, MailX, RefreshCw, Send } from "lucide-react";
+import { Ban, Loader2, MailCheck, MailX, RefreshCw, Send } from "lucide-react";
+import { revokeAccess } from "@/lib/share";
 
 interface Invitation {
   id: string;
@@ -11,6 +12,7 @@ interface Invitation {
   status: "queued" | "sent" | "delivered" | "opened" | "failed";
   expires_at: string;
   created_at: string;
+  revoked_at?: string | null;
 }
 
 const STATUS_LABEL: Record<Invitation["status"], string> = {
@@ -22,9 +24,10 @@ const STATUS_LABEL: Record<Invitation["status"], string> = {
 };
 
 /** Server-sent email invitations with delivery status and resend. Lives inside the share panel. */
-const EmailInvite = ({ roomName }: { roomName: string }) => {
+const EmailInvite = ({ roomName, roomId: knownRoomId }: { roomName: string; roomId?: string }) => {
   const { toast } = useToast();
-  const [roomId, setRoomId] = useState<string | null>(null);
+  const [roomId, setRoomId] = useState<string | null>(knownRoomId ?? null);
+  const [revokingId, setRevokingId] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
   const [resendingId, setResendingId] = useState<string | null>(null);
@@ -32,6 +35,7 @@ const EmailInvite = ({ roomName }: { roomName: string }) => {
 
   // Resolve the room id from the room name (share panel only knows the name)
   useEffect(() => {
+    if (knownRoomId) { setRoomId(knownRoomId); return; }
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
@@ -43,13 +47,13 @@ const EmailInvite = ({ roomName }: { roomName: string }) => {
         .maybeSingle();
       if (data) setRoomId(data.id);
     })();
-  }, [roomName]);
+  }, [roomName, knownRoomId]);
 
   const load = useCallback(async () => {
     if (!roomId) return;
     const { data } = await supabase
       .from("camera_invitations")
-      .select("id, email, status, expires_at, created_at")
+      .select("*")
       .eq("room_id", roomId)
       .order("created_at", { ascending: false })
       .limit(10);
@@ -92,6 +96,22 @@ const EmailInvite = ({ roomName }: { roomName: string }) => {
     }
   };
 
+  const revoke = async (inv: Invitation) => {
+    setRevokingId(inv.id);
+    try {
+      const { disconnected } = await revokeAccess("invitation", inv.id);
+      toast({
+        title: "Invitation cancelled",
+        description: disconnected > 0 ? `The link is blocked and ${disconnected} viewer(s) were disconnected.` : "The link no longer works.",
+      });
+      await load();
+    } catch (e: unknown) {
+      toast({ title: "Couldn't cancel the invitation", description: e instanceof Error ? e.message : "Unexpected error", variant: "destructive" });
+    } finally {
+      setRevokingId(null);
+    }
+  };
+
   return (
     <div className="space-y-3 rounded-xl border bg-card p-4">
       <div className="flex items-center gap-2 text-sm font-semibold">
@@ -117,7 +137,8 @@ const EmailInvite = ({ roomName }: { roomName: string }) => {
       {invites.length > 0 && (
         <ul className="space-y-2 pt-1">
           {invites.map((inv) => {
-            const expired = new Date(inv.expires_at) < new Date();
+            const revoked = Boolean(inv.revoked_at);
+            const expired = revoked || new Date(inv.expires_at) < new Date();
             return (
               <li key={inv.id} className="flex items-center justify-between gap-2 text-xs">
                 <span className="min-w-0 truncate font-medium">{inv.email}</span>
@@ -132,7 +153,7 @@ const EmailInvite = ({ roomName }: { roomName: string }) => {
                     }
                   >
                     {(inv.status === "failed" || expired) && <MailX className="h-3.5 w-3.5" />}
-                    {expired ? "Expired" : STATUS_LABEL[inv.status]}
+                    {revoked ? "Cancelled" : expired ? "Expired" : STATUS_LABEL[inv.status] ?? inv.status}
                   </span>
                   <Button
                     variant="ghost"
@@ -144,6 +165,18 @@ const EmailInvite = ({ roomName }: { roomName: string }) => {
                     {resendingId === inv.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="mr-1 h-3.5 w-3.5" />}
                     Resend
                   </Button>
+                  {!expired && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-7 px-2 text-xs text-destructive"
+                      disabled={revokingId === inv.id}
+                      onClick={() => void revoke(inv)}
+                      aria-label={`Cancel invitation for ${inv.email}`}
+                    >
+                      {revokingId === inv.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Ban className="h-3.5 w-3.5" />}
+                    </Button>
+                  )}
                 </span>
               </li>
             );

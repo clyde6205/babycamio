@@ -184,3 +184,59 @@ export async function copyText(text: string): Promise<boolean> {
     return copied;
   }
 }
+
+// ─── Share grants ──────────────────────────────────────────────────────────
+
+/** Marker email for "anyone with this link" grants (QR / WhatsApp / copy link). */
+export const LINK_ACCESS_EMAIL = "link-access@babycam.io";
+
+/**
+ * Returns the room's active "anyone with the link" token, creating one if needed.
+ * Reusing one grant per room keeps the link stable, so a QR code that was printed
+ * or sent yesterday still works today until the owner revokes it.
+ */
+export async function getOrCreateRoomLink(roomId: string, ownerId: string): Promise<string> {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data: existing, error: readError } = await supabase
+    .from("shared_access")
+    .select("access_code")
+    .eq("room_id", roomId)
+    .eq("granted_by", ownerId)
+    .eq("shared_with_email", LINK_ACCESS_EMAIL)
+    .eq("is_active", true)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (readError) throw readError;
+  if (existing?.[0]?.access_code) return existing[0].access_code;
+
+  const token = crypto.randomUUID();
+  const { error } = await supabase.from("shared_access").insert({
+    room_id: roomId,
+    granted_by: ownerId,
+    shared_with_email: LINK_ACCESS_EMAIL,
+    access_code: token,
+    is_active: true,
+  });
+  if (error) throw error;
+  return token;
+}
+
+/**
+ * Revokes a share or email invitation and disconnects anyone watching through it.
+ * Falls back to a direct database revoke if the revoke service is unreachable,
+ * so the link is always blocked for new viewers.
+ */
+export async function revokeAccess(kind: "share" | "invitation", id: string): Promise<{ disconnected: number }> {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data, error } = await supabase.functions.invoke("revoke-share", { body: { kind, id } });
+  if (!error && data?.revoked) return { disconnected: Number(data.disconnected) || 0 };
+
+  const fallback = kind === "share"
+    ? await supabase.from("shared_access").update({ is_active: false }).eq("id", id)
+    : await supabase.from("camera_invitations").update({ expires_at: new Date().toISOString() }).eq("id", id);
+  if (fallback.error) throw fallback.error;
+  return { disconnected: 0 };
+}
+
+/** Human-readable label for a grant row. */
+export const grantLabel = (email: string) => (email === LINK_ACCESS_EMAIL ? "Anyone with the link / QR" : email);

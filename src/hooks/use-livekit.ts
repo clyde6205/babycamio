@@ -9,6 +9,7 @@ import {
   DisconnectReason,
 } from "livekit-client";
 import { supabase } from "@/integrations/supabase/client";
+import i18n from "@/i18n";
 
 export type NetworkQuality = "excellent" | "good" | "fair" | "poor" | "offline";
 export type ConnectionType = "wifi" | "cellular" | "bluetooth" | "ethernet" | "unknown" | "offline";
@@ -158,13 +159,23 @@ const getRoomOptions = (quality: NetworkQuality, isPublisher: boolean, connType:
 };
 
 // ─── Token fetcher with retry ──────────────────────────────────────
+/** Thrown when the server says this link/user is not (or no longer) allowed. Never retried. */
+export class AccessDeniedError extends Error {
+  readonly accessDenied = true;
+}
+const isAccessDenied = (err: unknown) => Boolean((err as { accessDenied?: boolean })?.accessDenied);
+
+const tokenEndpoint = () => {
+  const base = import.meta.env.VITE_SUPABASE_URL || `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co`;
+  return `${String(base).replace(/\/+$/, "")}/functions/v1/livekit-token`;
+};
+
 const fetchTokenWithRetry = async (
   roomName: string,
   participantName: string,
   isPublisher: boolean,
   maxRetries = 3
 ): Promise<{ token: string; url: string }> => {
-  const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
@@ -183,7 +194,7 @@ const fetchTokenWithRetry = async (
       const timeout = setTimeout(() => controller.abort(), 30000); // 30s timeout — generous for slow networks worldwide
 
       const response = await fetch(
-        `https://${projectId}.supabase.co/functions/v1/livekit-token`,
+        tokenEndpoint(),
         {
           method: "POST",
           headers,
@@ -195,12 +206,17 @@ const fetchTokenWithRetry = async (
 
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
-        throw new Error(body.error || `Token request failed (${response.status})`);
+        const message = body.error || `Token request failed (${response.status})`;
+        if (response.status === 401 || response.status === 403 || response.status === 404) {
+          throw new AccessDeniedError(message);
+        }
+        throw new Error(message);
       }
 
       return await response.json();
     } catch (err: any) {
       lastError = err;
+      if (isAccessDenied(err)) throw err;
       console.warn(`[LiveKit] Token fetch attempt ${attempt + 1}/${maxRetries} failed:`, err.message);
       if (attempt < maxRetries - 1) {
         await new Promise(r => setTimeout(r, 2000 * (attempt + 1))); // 2s, 4s, 6s backoff for slow networks
@@ -447,6 +463,14 @@ export const useLiveKit = ({
         setConnectionState(ConnectionState.Disconnected);
         setRoomInstance(null);
 
+        if (reason === DisconnectReason.PARTICIPANT_REMOVED || reason === DisconnectReason.ROOM_DELETED) {
+          intentionalDisconnect.current = true;
+          setError(reason === DisconnectReason.PARTICIPANT_REMOVED
+            ? i18n.t("viewerAccess.ended")
+            : "This camera is no longer available.");
+          return;
+        }
+
         if (!intentionalDisconnect.current && thisAttempt === connectAttemptRef.current) {
           setError("Connection lost — reconnecting…");
           scheduleReconnectRef.current();
@@ -494,7 +518,8 @@ export const useLiveKit = ({
       if (thisAttempt === connectAttemptRef.current && !intentionalDisconnect.current) {
         setError(err.message || "Failed to connect");
         setConnectionState(ConnectionState.Disconnected);
-        scheduleReconnectRef.current();
+        // A revoked or invalid link will not start working by retrying.
+        if (!isAccessDenied(err)) scheduleReconnectRef.current();
       }
     } finally {
       setIsConnecting(false);
@@ -619,6 +644,28 @@ export const useLiveKit = ({
     connectAttemptRef.current = 0;
     await connectToRoom();
   }, [disconnect, connectToRoom]);
+
+  // ── Viewer access re-check ──
+  // Backstop for revocation: even if the server-side kick could not reach the
+  // media server, a viewer whose link was revoked is closed within a minute.
+  useEffect(() => {
+    if (isPublisher || connectionState !== ConnectionState.Connected || !roomName) return;
+    const timer = window.setInterval(async () => {
+      try {
+        await fetchTokenWithRetry(roomName, "access-check", false, 1);
+      } catch (err) {
+        if (!isAccessDenied(err)) return; // network blips are not revocations
+        intentionalDisconnect.current = true;
+        if (autoReconnectRef.current) { clearTimeout(autoReconnectRef.current); autoReconnectRef.current = null; }
+        try { roomRef.current?.disconnect(true); } catch { /* ok */ }
+        roomRef.current = null;
+        setRoomInstance(null);
+        setConnectionState(ConnectionState.Disconnected);
+        setError(i18n.t("viewerAccess.ended"));
+      }
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [isPublisher, connectionState, roomName]);
 
   // ── Cleanup ──
   useEffect(() => {

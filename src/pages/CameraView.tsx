@@ -16,7 +16,7 @@ import { useLiveKit, type NetworkQuality } from "@/hooks/use-livekit";
 import { useMotionDetection } from "@/hooks/use-motion-detection";
 import { useCameraHeartbeat } from "@/hooks/use-camera-heartbeat";
 import { ConnectionState, Track } from "livekit-client";
-import { viewerLink } from "@/lib/share";
+import { getOrCreateRoomLink, viewerLink } from "@/lib/share";
 
 const NetworkQualityIcon = ({ quality }: { quality: NetworkQuality }) => {
   switch (quality) {
@@ -349,21 +349,17 @@ const CameraView = () => {
     if (!roomId || !userId) return null;
 
     const task = (async () => {
-      const token = crypto.randomUUID();
-      const { error } = await supabase.from("shared_access").insert({
-        room_id: roomId,
-        granted_by: userId,
-        shared_with_email: "link-access@babycam.io",
-        access_code: token,
-        is_active: true,
-      });
-      if (error) {
-        console.error("[CameraShare] Could not create private viewer link:", error.message);
-        toast({ title: "Could not create viewer link", description: error.message, variant: "destructive" });
+      try {
+        // Reuse the room's existing link so QR codes already sent keep working.
+        const token = await getOrCreateRoomLink(roomId, userId);
+        setViewerAccessToken(token);
+        return token;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Unexpected error";
+        console.error("[CameraShare] Could not create private viewer link:", message);
+        toast({ title: "Could not create viewer link", description: message, variant: "destructive" });
         return null;
       }
-      setViewerAccessToken(token);
-      return token;
     })();
 
     shareLinkPromiseRef.current = task;
@@ -449,7 +445,7 @@ const CameraView = () => {
 
   return (
     <div className="flex min-h-[100dvh] select-none flex-col bg-black text-white">
-      {viewerUrl && <ShareSheet open={showShareQR} onOpenChange={setShowShareQR} url={viewerUrl} title={friendlyName} roomName={roomName} />}
+      {viewerUrl && <ShareSheet open={showShareQR} onOpenChange={setShowShareQR} url={viewerUrl} title={friendlyName} roomName={roomName} roomId={roomId || undefined} />}
       <header className="relative z-10 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent px-4 py-3">
         <button onClick={handleDisconnect} className="touch-target flex items-center gap-2" aria-label="End camera"><ArrowLeft className="h-5 w-5" /></button>
         <div className="flex items-center gap-3">

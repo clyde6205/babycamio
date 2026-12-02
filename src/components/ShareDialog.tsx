@@ -12,9 +12,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Check, Copy, Loader2, Share2, Trash2, UserPlus } from "lucide-react";
+import { Check, Copy, Loader2, QrCode, Share2, Trash2, UserPlus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { viewerLink } from "@/lib/share";
+import ShareSheet from "@/components/ShareSheet";
+import { copyText, getOrCreateRoomLink, grantLabel, mailUrl, openExternal, revokeAccess, viewerLink } from "@/lib/share";
 
 interface SharedUser {
   id: string;
@@ -39,6 +40,9 @@ const ShareDialog = ({ roomId, roomName, userId }: ShareDialogProps) => {
   const [sharedUsers, setSharedUsers] = useState<SharedUser[]>([]);
   const [loading, setLoading] = useState(false);
   const [copiedLink, setCopiedLink] = useState<string | null>(null);
+  const [linkUrl, setLinkUrl] = useState<string | null>(null);
+  const [openingLink, setOpeningLink] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const friendlyName = roomName.replace(/-[a-z0-9]+$/i, "").replace(/-/g, " ") || roomName;
 
   const loadSharedUsers = async () => {
@@ -80,11 +84,11 @@ const ShareDialog = ({ roomId, roomName, userId }: ShareDialogProps) => {
       });
       if (error) throw error;
 
-      const mail = document.createElement("a");
-      mail.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(`Watch "${friendlyName}" live on BabyCam.io`)}&body=${encodeURIComponent(`Hi!\n\nYou've been invited to watch my baby camera "${friendlyName}" live.\n\nOpen this private link (no download or account needed):\n${privateLink}\n\nKeep this link private.\n\nSent with BabyCam.io`)}`;
-      document.body.appendChild(mail);
-      mail.click();
-      mail.remove();
+      openExternal(mailUrl(
+        to,
+        `Watch "${friendlyName}" live on BabyCam.io`,
+        `Hi!\n\nYou've been invited to watch my baby camera "${friendlyName}" live.\n\nOpen this private link (no download or account needed):\n${privateLink}\n\nKeep this link private.\n\nSent with BabyCam.io`,
+      ));
       setEmail("");
       await loadSharedUsers();
       toast({ title: t("share.accessShared"), description: `A revocable private viewer link was prepared for ${to}.` });
@@ -95,28 +99,42 @@ const ShareDialog = ({ roomId, roomName, userId }: ShareDialogProps) => {
     }
   };
 
-  const revokeAccess = async (id: string) => {
-    const { error } = await supabase
-      .from("shared_access")
-      .update({ is_active: false })
-      .eq("id", id)
-      .eq("granted_by", userId)
-      .eq("room_id", roomId);
-    if (error) {
-      toast({ title: t("common.error"), description: error.message, variant: "destructive" });
-      return;
+  const revokeViewer = async (viewer: SharedUser) => {
+    try {
+      const { disconnected } = await revokeAccess("share", viewer.id);
+      setSharedUsers((prev) => prev.map((row) => row.id === viewer.id ? { ...row, is_active: false } : row));
+      if (linkUrl && linkUrl === viewerLink(viewer.access_code)) setLinkUrl(null);
+      toast({
+        title: t("share.accessRevoked"),
+        description: disconnected > 0
+          ? t("shareHub.revokedDisconnected", { count: disconnected })
+          : t("shareHub.revokedOnly"),
+      });
+    } catch (err: unknown) {
+      toast({ title: t("common.error"), description: err instanceof Error ? err.message : "Could not revoke access", variant: "destructive" });
     }
-    setSharedUsers((prev) => prev.map((viewer) => viewer.id === id ? { ...viewer, is_active: false } : viewer));
-    toast({ title: t("share.accessRevoked"), description: "New viewing sessions using this link are blocked." });
   };
 
   const copyViewerLink = async (viewer: SharedUser) => {
-    try {
-      await navigator.clipboard.writeText(viewerLink(viewer.access_code));
+    if (await copyText(viewerLink(viewer.access_code))) {
       setCopiedLink(viewer.id);
       window.setTimeout(() => setCopiedLink(null), 2000);
-    } catch {
-      toast({ title: t("common.error"), description: "Clipboard access is unavailable on this device.", variant: "destructive" });
+    } else {
+      toast({ title: t("common.error"), description: "Copy is unavailable on this device — use Share link instead.", variant: "destructive" });
+    }
+  };
+
+  const openShareSheet = async () => {
+    setOpeningLink(true);
+    try {
+      const token = await getOrCreateRoomLink(roomId, userId);
+      setLinkUrl(viewerLink(token));
+      setSheetOpen(true);
+      void loadSharedUsers();
+    } catch (err: unknown) {
+      toast({ title: t("common.error"), description: err instanceof Error ? err.message : "Could not create a share link", variant: "destructive" });
+    } finally {
+      setOpeningLink(false);
     }
   };
 
@@ -134,6 +152,11 @@ const ShareDialog = ({ roomId, roomName, userId }: ShareDialogProps) => {
         </DialogHeader>
 
         <div className="space-y-4">
+          <Button onClick={() => void openShareSheet()} disabled={openingLink} className="h-12 w-full text-base">
+            {openingLink ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <QrCode className="mr-2 h-5 w-5" />}
+            {t("shareHub.open")}
+          </Button>
+
           <div className="space-y-2">
             <Label>{t("share.inviteViewer")}</Label>
             <div className="flex gap-2">
@@ -165,7 +188,7 @@ const ShareDialog = ({ roomId, roomName, userId }: ShareDialogProps) => {
                 {sharedUsers.map((viewer) => (
                   <div key={viewer.id} className={`flex items-center justify-between gap-2 rounded-lg border p-2.5 text-sm ${!viewer.is_active ? "opacity-50" : ""}`}>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{viewer.shared_with_email === "link-access@babycam.io" ? "Anyone with this link" : viewer.shared_with_email}</p>
+                      <p className="truncate font-medium">{grantLabel(viewer.shared_with_email)}</p>
                       <p className="text-xs text-muted-foreground">
                         {viewer.is_active ? "Private link active" : "Access revoked"}
                       </p>
@@ -174,9 +197,9 @@ const ShareDialog = ({ roomId, roomName, userId }: ShareDialogProps) => {
                       <div className="flex shrink-0 items-center gap-1">
                         <Button type="button" variant="outline" size="sm" className="h-9" onClick={() => void copyViewerLink(viewer)}>
                           {copiedLink === viewer.id ? <Check className="mr-1 h-3 w-3" /> : <Copy className="mr-1 h-3 w-3" />}
-                          Copy link
+                          {t("shareHub.copyLink")}
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-11 w-11 text-destructive" onClick={() => void revokeAccess(viewer.id)} aria-label="Revoke access">
+                        <Button variant="ghost" size="icon" className="h-11 w-11 text-destructive" onClick={() => void revokeViewer(viewer)} aria-label="Revoke access">
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
                       </div>
@@ -190,6 +213,9 @@ const ShareDialog = ({ roomId, roomName, userId }: ShareDialogProps) => {
           </div>
         </div>
       </DialogContent>
+      {linkUrl && (
+        <ShareSheet open={sheetOpen} onOpenChange={setSheetOpen} url={linkUrl} title={friendlyName} roomName={roomName} roomId={roomId} />
+      )}
     </Dialog>
   );
 };

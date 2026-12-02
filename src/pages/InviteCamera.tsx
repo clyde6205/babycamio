@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Baby, Video, AlertTriangle, Loader2 } from "lucide-react";
@@ -16,6 +17,7 @@ const displayRoomName = (roomName: string) =>
 /** Public landing page for emailed camera invitations: /invite-camera/:token */
 const InviteCamera = () => {
   const { token } = useParams<{ token: string }>();
+  const { t } = useTranslation();
   const [state, setState] = useState<State>({ kind: "loading" });
 
   useEffect(() => {
@@ -48,19 +50,19 @@ const InviteCamera = () => {
 
       {state.kind === "loading" && (
         <div className="mt-10 flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="h-5 w-5 animate-spin" /> Checking your invitation…
+          <Loader2 className="h-5 w-5 animate-spin" /> {t("invite.checking")}
         </div>
       )}
 
       {state.kind === "valid" && (
         <div className="mt-10 w-full max-w-sm space-y-6 rounded-2xl border bg-card p-8">
           <Video className="mx-auto h-12 w-12 text-primary" />
-          <h1 className="text-xl font-bold capitalize">You're invited to watch “{displayRoomName(state.roomName)}”</h1>
+          <h1 className="text-xl font-bold capitalize">{t("invite.title", { name: displayRoomName(state.roomName) })}</h1>
           <p className="text-sm leading-6 text-muted-foreground">
-            Tap below — the live view opens instantly in your browser through a private link. No app or account needed.
+            {t("invite.body")}
           </p>
           <Button asChild size="lg" className="touch-target w-full">
-            <Link to={`/viewer/${encodeURIComponent(token || "")}`}>Watch live now</Link>
+            <Link to={`/viewer/${encodeURIComponent(token || "")}`}>{t("invite.watch")}</Link>
           </Button>
         </div>
       )}
@@ -68,9 +70,9 @@ const InviteCamera = () => {
       {state.kind === "expired" && (
         <div className="mt-10 w-full max-w-sm space-y-4 rounded-2xl border bg-card p-8">
           <AlertTriangle className="mx-auto h-10 w-10 text-destructive" />
-          <h1 className="text-xl font-bold">This invitation has expired</h1>
+          <h1 className="text-xl font-bold">{t("invite.expiredTitle")}</h1>
           <p className="text-sm leading-6 text-muted-foreground">
-            Invitation links stay valid for 7 days. Ask the camera owner to send you a new invitation from their BabyCam.io app.
+            {t("invite.expiredBody")}
           </p>
         </div>
       )}
@@ -78,14 +80,14 @@ const InviteCamera = () => {
       {state.kind === "invalid" && (
         <div className="mt-10 w-full max-w-sm space-y-4 rounded-2xl border bg-card p-8">
           <AlertTriangle className="mx-auto h-10 w-10 text-destructive" />
-          <h1 className="text-xl font-bold">Invitation not found</h1>
+          <h1 className="text-xl font-bold">{t("invite.invalidTitle")}</h1>
           <p className="text-sm leading-6 text-muted-foreground">
-            This link doesn't match any invitation. Check that you copied the whole link, or ask the camera owner to resend it.
+            {t("invite.invalidBody")}
           </p>
         </div>
       )}
 
-      <p className="mt-8 text-xs text-muted-foreground">Simple, secure baby monitoring — babycam.io</p>
+      <p className="mt-8 text-xs text-muted-foreground">{t("invite.footer")}</p>
     </div>
   );
 };
