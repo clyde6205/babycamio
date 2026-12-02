@@ -32,9 +32,10 @@ STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  SELECT CASE WHEN public.is_pro(_user_id)
-    THEN 10::bigint * 1024 * 1024 * 1024   -- 10 GB Pro
-    ELSE 500::bigint * 1024 * 1024         -- 500 MB Free
+  SELECT CASE
+    WHEN public.has_role(_user_id, 'admin'::public.app_role) THEN 100::bigint * 1024 * 1024 * 1024 -- founder/admin
+    WHEN public.is_pro(_user_id) THEN 10::bigint * 1024 * 1024 * 1024   -- 10 GB Pro
+    ELSE 500::bigint * 1024 * 1024                                     -- 500 MB Free
   END;
 $$;
 
@@ -58,14 +59,14 @@ STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  SELECT GREATEST(1, COALESCE(
+  SELECT CASE WHEN public.has_role(_user_id, 'admin'::public.app_role) THEN 1000 ELSE GREATEST(1, COALESCE(
     (SELECT CASE WHEN public.is_pro(_user_id)
         THEN (s.setting_value ->> 'pro_max_cameras')::int
         ELSE (s.setting_value ->> 'free_max_cameras')::int
       END
      FROM public.app_settings s WHERE s.setting_key = 'app_config'),
     CASE WHEN public.is_pro(_user_id) THEN 10 ELSE 1 END
-  ));
+  )) END;
 $$;
 
 REVOKE ALL ON FUNCTION public.is_pro(uuid) FROM PUBLIC, anon;
