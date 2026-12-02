@@ -28,3 +28,11 @@ describe("phone share fallbacks", () => {
       .toBe("sms:+639171234567?body=BabyCam%20invite");
   });
 });
+
+describe("share grants", () => {
+  it("labels the anyone-with-the-link grant for owners", async () => {
+    const { grantLabel, LINK_ACCESS_EMAIL } = await import("@/lib/share");
+    expect(grantLabel(LINK_ACCESS_EMAIL)).toMatch(/link/i);
+    expect(grantLabel("grandma@example.com")).toBe("grandma@example.com");
+  });
+});

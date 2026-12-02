@@ -8,18 +8,28 @@ import { VitePWA } from "vite-plugin-pwa";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  const supabaseUrl = env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || "";
-  const supabasePublishableKey =
-    env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "";
-  let supabaseProjectId = env.VITE_SUPABASE_PROJECT_ID || process.env.SUPABASE_PROJECT_ID || "";
+  // Public browser config for the production BabyCam backend. These two values are
+  // designed to be public (access is enforced by Supabase RLS), and keeping them as a
+  // last-resort fallback guarantees a hosted build (Lovable, Vercel, Android) can never
+  // again ship the "BabyCam.io is not configured" screen to real users.
+  const DEFAULT_SUPABASE_URL = "https://vuomcmimoufowgwgmsbb.supabase.co";
+  const DEFAULT_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9eoBimOhrhKiknHreI9BQA__Z57c9is";
 
-  if (!supabaseProjectId && supabaseUrl) {
-    try {
-      supabaseProjectId = new URL(supabaseUrl).hostname.split(".")[0] || "";
-    } catch {
-      supabaseProjectId = "";
-    }
+  const explicitUrl = env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || "";
+  const explicitKey = env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "";
+  // URL and key must come from the same project: only use a configured pair together.
+  const useConfigured = Boolean(explicitUrl && explicitKey);
+  const supabaseUrl = useConfigured ? explicitUrl : DEFAULT_SUPABASE_URL;
+  const supabasePublishableKey = useConfigured ? explicitKey : DEFAULT_SUPABASE_PUBLISHABLE_KEY;
+  // The project id is always derived from the URL so the two can never disagree.
+  let supabaseProjectId = "";
+  try {
+    const host = new URL(supabaseUrl).hostname;
+    supabaseProjectId = host.endsWith(".supabase.co") ? host.split(".")[0] : "";
+  } catch {
+    supabaseProjectId = "";
   }
+  if (!supabaseProjectId) supabaseProjectId = env.VITE_SUPABASE_PROJECT_ID || process.env.SUPABASE_PROJECT_ID || "";
 
   return ({
   server: {

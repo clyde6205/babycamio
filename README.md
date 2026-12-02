@@ -86,6 +86,16 @@ HEALTH_CHECK_SECRET=use-a-long-random-secret
 
 Call `check-camera-health` as a scheduled POST with either the service-role bearer token or `x-health-check-secret`. PayMongo, PayPal, and M-Pesa remain disabled until their provider-specific pricing/capture/webhook configuration is completed.
 
+Revoking access (`revoke-share` function) blocks the link in the database and immediately disconnects anyone watching through it via the LiveKit server API; viewers also re-check their access every minute as a backstop.
+
+## Plan limits
+
+Camera-room limits and recording storage allowances (500 MB Free / 10 GB Pro) are enforced in the database (`enforce_camera_limit` and `enforce_recording_row` triggers plus a storage upload policy), not only in the app UI.
+
+## Languages
+
+The app ships 13 languages bundled from `public/locales/<code>/translation.json`: English, Spanish, French, Portuguese, German, Chinese, Japanese, Korean, Arabic (RTL), Hindi, Swahili, Tagalog and Russian. `src/test/i18n.test.ts` fails the build if any language is missing a key or drops an interpolation variable.
+
 ## Production build
 
 ```bash
