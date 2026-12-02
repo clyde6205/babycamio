@@ -242,21 +242,29 @@ ON CONFLICT (id) DO UPDATE SET public = false;
 
 -- Files are readable only while their sponsor_videos row is active (or by admins).
 -- Clients get short-lived signed URLs; nobody can list or fetch arbitrary files.
+-- Two policies: anon cannot execute has_role(), so the admin check must live in a
+-- policy that only applies to signed-in users.
 DROP POLICY IF EXISTS "Read sponsor video files" ON storage.objects;
 DROP POLICY IF EXISTS "Read active sponsor video files" ON storage.objects;
+DROP POLICY IF EXISTS "Admins read sponsor video files" ON storage.objects;
 CREATE POLICY "Read active sponsor video files"
 ON storage.objects
 FOR SELECT
 TO anon, authenticated
 USING (
   bucket_id = 'sponsor-videos'
-  AND (
-    EXISTS (
-      SELECT 1 FROM public.sponsor_videos v
-      WHERE v.storage_path = storage.objects.name AND v.is_active = true
-    )
-    OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
+  AND EXISTS (
+    SELECT 1 FROM public.sponsor_videos v
+    WHERE v.storage_path = storage.objects.name AND v.is_active = true
   )
+);
+CREATE POLICY "Admins read sponsor video files"
+ON storage.objects
+FOR SELECT
+TO authenticated
+USING (
+  bucket_id = 'sponsor-videos'
+  AND public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
 );
 
 -- ─── 5. Family share revocation ────────────────────────────────────────────
