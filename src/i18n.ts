@@ -117,7 +117,8 @@ i18n
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
     detection: {
-      order: ["localStorage", "navigator", "htmlTag"],
+      order: ["querystring", "localStorage", "navigator", "htmlTag"],
+      lookupQuerystring: "lng",
       caches: ["localStorage"],
       convertDetectedLanguage: (tag: string) => toSupportedLanguage(tag),
     },

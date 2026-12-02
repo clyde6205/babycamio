@@ -80,7 +80,7 @@ Everyone
 
 ## Contact Email
 ```
-support@babycam.io
+ceo@babycam.io
 ```
 
 ## Privacy Policy URL

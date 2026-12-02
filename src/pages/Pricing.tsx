@@ -195,7 +195,7 @@ const Pricing = () => {
             <div className="shrink-0 text-center sm:text-right">
               <div className="mb-2"><span className="text-3xl font-extrabold">Custom</span></div>
               <Button asChild className="touch-target w-full px-6 sm:w-auto">
-                <a href="mailto:admin@babycam.io?subject=BabyCam.io%20Business%20%26%20Daycare%20plan">Contact sales</a>
+                <a href="mailto:ceo@babycam.io?subject=BabyCam.io%20Business%20%26%20Daycare%20plan">Contact sales</a>
               </Button>
             </div>
           </div>

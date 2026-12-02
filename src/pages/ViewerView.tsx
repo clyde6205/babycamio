@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, Volume2, VolumeX, Loader2, RefreshCw, Maximize2, Minimize2,
   SignalHigh, SignalMedium, SignalLow, WifiOff, Activity, Baby, Heart, BatteryWarning,
-  Circle,
+  Circle, Camera as CameraIcon,
 } from "lucide-react";
+import { QUALITY, captureSnapshot, recorderMimeType } from "@/lib/plan-quality";
+import { downloadBlob } from "@/lib/media-upload";
 import { useLiveKit, type NetworkQuality } from "@/hooks/use-livekit";
 import { ConnectionState, RoomEvent, Track } from "livekit-client";
 import TalkbackButton from "@/components/TalkbackButton";
@@ -233,11 +235,11 @@ const ViewerView = () => {
       return;
     }
 
-    const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
-      ? "video/webm;codecs=vp9,opus"
-      : MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "video/mp4";
+    const mimeType = recorderMimeType();
+    // The camera owner's plan decides the stream resolution; record at a matching bitrate.
+    const sourceTier = videoEl.videoHeight > 720 ? "pro" : "free";
     try {
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5_000_000 });
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: QUALITY[sourceTier].recordingBitsPerSecond });
       recordedChunksRef.current = [];
       recorder.ondataavailable = (event) => { if (event.data.size > 0) recordedChunksRef.current.push(event.data); };
       recorder.onstop = () => {
@@ -265,6 +267,19 @@ const ViewerView = () => {
       toast({ title: "Recording failed", description: "Your device may not support recording.", variant: "destructive" });
     }
   }, [isRecording, stopViewerRecording, toast]);
+
+  const takeViewerSnapshot = useCallback(async () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    try {
+      const tier = videoEl.videoHeight > 720 ? "pro" : "free";
+      const blob = await captureSnapshot(videoEl, tier);
+      downloadBlob(blob, `babycam-snapshot-${new Date().toISOString().replace(/[:.]/g, "-")}.jpg`);
+      toast({ title: "Snapshot saved", description: `${videoEl.videoWidth}×${videoEl.videoHeight}` });
+    } catch (err: any) {
+      toast({ title: "Snapshot failed", description: err?.message || "Try again", variant: "destructive" });
+    }
+  }, [toast]);
 
   const handleViewerRecord = useCallback(() => {
     if (isRecording) stopViewerRecording();
@@ -420,6 +435,10 @@ const ViewerView = () => {
       {isConnected && (
         <div className="safe-bottom bg-gradient-to-t from-black/90 to-transparent px-4 pb-4 pt-6 sm:px-6">
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <button onClick={takeViewerSnapshot} className="touch-target flex flex-col items-center gap-1.5" aria-label="Snapshot">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15"><CameraIcon className="h-5 w-5" /></div>
+              <span className="text-[10px] opacity-60">Photo</span>
+            </button>
             <button onClick={handleViewerRecord} className="touch-target flex flex-col items-center gap-1.5">
               <div className={`flex h-12 w-12 items-center justify-center rounded-full ${isRecording ? "animate-pulse bg-red-600" : "bg-white/15"}`}>
                 <Circle className={`h-5 w-5 ${isRecording ? "fill-white" : ""}`} />

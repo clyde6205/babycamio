@@ -21,6 +21,7 @@ export interface AppConfig {
   free_max_cameras: number;
   pro_max_cameras: number;
   min_app_version: string;
+  support_email: string;
 }
 
 export const DEFAULT_ADS: AdsSettings = {
@@ -33,7 +34,7 @@ export const DEFAULT_ADS: AdsSettings = {
 export const DEFAULT_CONFIG: AppConfig = {
   maintenance_mode: false, maintenance_message: "BabyCam.io is getting an upgrade. Back shortly.",
   announcement: "", announcement_level: "info", signups_enabled: true,
-  free_max_cameras: 1, pro_max_cameras: 10, min_app_version: "",
+  free_max_cameras: 1, pro_max_cameras: 1000, min_app_version: "", support_email: "ceo@babycam.io",
 };
 
 export function useAppSettings() {

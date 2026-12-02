@@ -8,6 +8,25 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { RTL_LANGUAGES } from "@/i18n";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import AppGate from "@/components/AppGate";
+import { usePresence } from "@/hooks/use-presence";
+import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
+
+// Never send private link secrets (invite tokens, viewer access codes) to analytics.
+const redactAnalytics = (event: BeforeSendEvent): BeforeSendEvent | null => {
+  try {
+    const url = new URL(event.url);
+    url.search = "";
+    url.hash = "";
+    url.pathname = url.pathname
+      .replace(/^\/invite-camera\/[^/]+/, "/invite-camera/[token]")
+      .replace(/^\/invite\/[^/]+/, "/invite/[code]")
+      .replace(/^\/(viewer|camera)\/[^/]+/, "/$1/[room]");
+    return { ...event, url: url.toString() };
+  } catch {
+    return event;
+  }
+};
 
 // Lazy-load all pages for smaller initial bundle on low-end devices
 const Landing = lazy(() => import("./pages/Landing"));
@@ -67,12 +86,13 @@ const SafePage = ({ children, scope }: { children: React.ReactNode; scope: strin
 
 const App = () => {
   const { i18n } = useTranslation();
+  usePresence();
 
   useEffect(() => {
     const lang = i18n.language?.split("-")[0];
     const isRtl = RTL_LANGUAGES.includes(lang);
     document.documentElement.dir = isRtl ? "rtl" : "ltr";
-    document.documentElement.lang = lang;
+    document.documentElement.lang = i18n.language || lang;
   }, [i18n.language]);
 
   return (
@@ -118,6 +138,8 @@ const App = () => {
             </AppGate>
           </Suspense>
         </BrowserRouter>
+        <Analytics beforeSend={redactAnalytics} />
+        <SpeedInsights />
       </TooltipProvider>
     </QueryClientProvider>
   </ErrorBoundary>

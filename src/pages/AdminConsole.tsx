@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { AdsPanel, AppConfigPanel, SponsorVideosPanel } from "@/components/admin/AdminPanels";
+import CommandCenter from "@/components/admin/CommandCenter";
 
 interface RoomRow {
   id: string; room_name: string; owner_id: string; is_active: boolean; room_type: string; created_at: string;
@@ -208,8 +209,9 @@ const AdminConsole = () => {
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("admin.searchPlaceholder")} className="pl-10" />
         </div>
 
-        <Tabs defaultValue="users">
+        <Tabs defaultValue="command">
           <TabsList className="mb-4 flex h-auto flex-wrap">
+            <TabsTrigger value="command"><Activity className="h-3.5 w-3.5 mr-1" /> Command Center</TabsTrigger>
             <TabsTrigger value="users">{t("admin.users")} ({profiles.length})</TabsTrigger>
             <TabsTrigger value="ads"><Megaphone className="h-3.5 w-3.5 mr-1" /> Ads</TabsTrigger>
             <TabsTrigger value="sponsors"><Film className="h-3.5 w-3.5 mr-1" /> Sponsor Videos</TabsTrigger>
@@ -226,6 +228,8 @@ const AdminConsole = () => {
               <Gift className="h-3.5 w-3.5 mr-1" /> Referrals ({referrals.length})
             </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="command"><CommandCenter /></TabsContent>
 
           {/* GLOBAL MOTION/RECORDING SETTINGS */}
           <TabsContent value="settings">

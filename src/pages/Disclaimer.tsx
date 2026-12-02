@@ -58,7 +58,7 @@ const Disclaimer = () => {
         <p>{t("disclaimer.indemnificationText")}</p>
 
         <h2>{t("disclaimer.contact")}</h2>
-        <p>{t("disclaimer.contactText")} <strong>legal@babycam.io</strong>.</p>
+        <p>{t("disclaimer.contactText")} <strong>ceo@babycam.io</strong>.</p>
       </main>
 
       <footer className="border-t px-5 py-6 text-center text-xs text-muted-foreground">

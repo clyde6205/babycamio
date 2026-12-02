@@ -149,7 +149,9 @@ const Recordings = () => {
 
       {playingId && videoUrl && (
         <div className="bg-black mt-3">
-          <video src={videoUrl} controls autoPlay className="w-full max-h-[40vh] object-contain" />
+          {recordings.find((r) => r.id === playingId)?.mime_type?.startsWith("image/")
+            ? <img src={videoUrl} alt="Snapshot" className="w-full max-h-[60vh] object-contain" />
+            : <video src={videoUrl} controls autoPlay className="w-full max-h-[40vh] object-contain" />}
         </div>
       )}
 

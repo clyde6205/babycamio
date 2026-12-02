@@ -1,3 +1,4 @@
+import { reportProblem } from "@/lib/report-problem";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
+    reportProblem("crash", `${this.props.scope || "app"}: ${error?.message || String(error)}`, { stack: info.componentStack?.slice(0, 600) });
     console.error(
       `[ErrorBoundary${this.props.scope ? `:${this.props.scope}` : ""}]`,
       error,

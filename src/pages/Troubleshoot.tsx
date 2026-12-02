@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Loader2, Wrench } from "lucide-react";
+import { ArrowLeft, Loader2, Wrench, LifeBuoy, Send } from "lucide-react";
+import { reportProblem } from "@/lib/report-problem";
+import { useAppSettings } from "@/hooks/use-app-settings";
 
 const Troubleshoot = () => {
   const navigate = useNavigate();
@@ -15,6 +17,17 @@ const Troubleshoot = () => {
   const [answer, setAnswer] = useState("");
   const [fail, setFail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [report, setReport] = useState("");
+  const [contact, setContact] = useState("");
+  const [sent, setSent] = useState(false);
+  const { config } = useAppSettings();
+  const supportEmail = config.support_email || "ceo@babycam.io";
+
+  const sendReport = () => {
+    reportProblem("user_report", report.trim(), { contact: contact.trim() || undefined, errorText: error.slice(0, 500) || undefined });
+    setSent(true);
+    setReport("");
+  };
 
   const run = async () => {
     setLoading(true); setAnswer(""); setFail("");
@@ -31,7 +44,7 @@ const Troubleshoot = () => {
     <div className="min-h-screen bg-background">
       <header className="flex items-center gap-3 border-b border-border px-4 py-3">
         <Button variant="ghost" size="icon" onClick={() => navigate("/dashboard")} aria-label="Back"><ArrowLeft className="h-5 w-5" /></Button>
-        <h1 className="text-lg font-semibold">Fix a viewer problem</h1>
+        <h1 className="text-lg font-semibold">Help & support</h1>
       </header>
       <main className="mx-auto max-w-2xl space-y-4 p-4">
         <p className="text-sm text-muted-foreground">
@@ -55,6 +68,18 @@ const Troubleshoot = () => {
             <ReactMarkdown>{answer}</ReactMarkdown>
           </Card>
         )}
+        <Card className="space-y-3 p-4">
+          <div className="flex items-center gap-2 font-medium"><LifeBuoy className="h-4 w-4 text-primary" />Contact support</div>
+          <p className="text-sm text-muted-foreground">
+            Tell us what went wrong — it goes straight to the founder's inbox. Or email <a className="underline" href={`mailto:${supportEmail}?subject=BabyCam.io%20support`}>{supportEmail}</a>.
+          </p>
+          <Textarea rows={4} maxLength={2000} value={report} onChange={(e) => { setReport(e.target.value); setSent(false); }} placeholder="Describe the problem…" />
+          <Input maxLength={200} value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Your email or WhatsApp (optional, so we can reply)" />
+          <Button className="w-full" variant="secondary" disabled={report.trim().length < 5} onClick={sendReport}>
+            <Send className="mr-2 h-4 w-4" />Send to support
+          </Button>
+          {sent && <p className="text-sm text-green-600">Thanks — your report was sent. We'll get back to you.</p>}
+        </Card>
       </main>
     </div>
   );

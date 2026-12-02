@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/button";
 import {
   ArrowLeft, Video, VideoOff, Mic, MicOff, WifiOff, Loader2, RefreshCw,
   SignalLow, SignalMedium, SignalHigh, Volume2, Activity, Circle,
-  QrCode,
+  QrCode, Camera as CameraIcon,
 } from "lucide-react";
+import { QUALITY, tierOf, videoConstraints, captureSnapshot, recorderMimeType } from "@/lib/plan-quality";
+import { saveSnapshot, downloadBlob } from "@/lib/media-upload";
 import ShareSheet from "@/components/ShareSheet";
 import { useToast } from "@/hooks/use-toast";
 import { useLiveKit, type NetworkQuality } from "@/hooks/use-livekit";
@@ -75,6 +77,7 @@ const CameraView = () => {
   const { user: autoUser, loading: authLoading } = useAutoAuth();
   const userId = autoUser?.id || null;
   const { isPro } = useSubscription();
+  const planTier = tierOf(isPro);
   const storageLimitBytes = isPro ? 10 * 1024 * 1024 * 1024 : 500 * 1024 * 1024;
 
   useEffect(() => {
@@ -143,7 +146,7 @@ const CameraView = () => {
   }, [userId, maxDurationMin]);
 
   const { room, connectionState, networkQuality, isConnecting, error, connect, disconnect, retry, audioOnly } = useLiveKit({
-    roomName: roomName || "", participantName: displayName, isPublisher: true,
+    roomName: roomName || "", participantName: displayName, isPublisher: true, planTier,
   });
 
   const { isMotionDetected, motionLevel, enabled: motionEnabled, setEnabled: setMotionEnabled } = useMotionDetection(
@@ -225,6 +228,24 @@ const CameraView = () => {
     }
   }, [isMotionDetected, room, connectionState, motionLevel, userId, roomName]);
 
+  const takeSnapshot = useCallback(async () => {
+    if (!videoRef.current) return;
+    try {
+      const blob = await captureSnapshot(videoRef.current, planTier);
+      const { data: { session } } = await supabase.auth.getSession();
+      const currentUserId = session?.user?.id || userId;
+      if (!currentUserId) {
+        downloadBlob(blob, `babycam-snapshot-${Date.now()}.jpg`);
+        toast({ title: "Snapshot saved to this phone" });
+        return;
+      }
+      await saveSnapshot(blob, currentUserId, roomName || "");
+      toast({ title: "Snapshot saved", description: `${QUALITY[planTier].label}${isPro ? "" : " — upgrade to Pro for Ultra HD"}` });
+    } catch (err: any) {
+      toast({ title: "Snapshot failed", description: err?.message || "Try again", variant: "destructive" });
+    }
+  }, [isPro, planTier, roomName, toast, userId]);
+
   const stopRecording = useCallback(() => {
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") mediaRecorderRef.current.stop();
     mediaRecorderRef.current = null;
@@ -238,11 +259,9 @@ const CameraView = () => {
     if (isRecording || !videoRef.current) return;
     const stream = videoRef.current.srcObject as MediaStream;
     if (!stream) return;
-    const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
-      ? "video/webm;codecs=vp9,opus"
-      : MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "video/mp4";
+    const mimeType = recorderMimeType();
     try {
-      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5_000_000 });
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: QUALITY[planTier].recordingBitsPerSecond });
       recordedChunksRef.current = [];
       recorder.ondataavailable = (event) => { if (event.data.size > 0) recordedChunksRef.current.push(event.data); };
       recorder.onstop = async () => {
@@ -294,7 +313,7 @@ const CameraView = () => {
     } catch (err) {
       console.error("[Recording] Failed to start:", err);
     }
-  }, [isRecording, recordingDurationMin, recordingTimeLeft, roomName, storageLimitBytes, stopRecording, toast, userId]);
+  }, [isRecording, planTier, recordingDurationMin, recordingTimeLeft, roomName, storageLimitBytes, stopRecording, toast, userId]);
 
   useEffect(() => {
     if (isMotionDetected && motionEnabled && !isRecording && connectionState === ConnectionState.Connected) startRecording();
@@ -519,14 +538,14 @@ const CameraView = () => {
                 return;
               }
               try {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+                const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints(planTier, "environment"), audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
                 if (videoRef.current) videoRef.current.srcObject = stream;
                 setCameraActive(true);
                 connect(stream);
               } catch (mediaError: any) {
                 console.error("[CameraView] getUserMedia failed:", mediaError.message);
                 try {
-                  const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                  const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints(planTier, "environment"), audio: false }).catch(() => navigator.mediaDevices.getUserMedia({ video: true, audio: false }));
                   if (videoRef.current) videoRef.current.srcObject = stream;
                   setCameraActive(true);
                   connect(stream);
@@ -593,6 +612,10 @@ const CameraView = () => {
                 <Circle className={`h-5 w-5 ${isRecording ? "fill-current" : ""}`} />
               </div>
               <span className="text-[10px] opacity-60">{isRecording ? `REC ${formatTime(recordingTimeLeft)}` : "Record"}</span>
+            </button>
+            <button onClick={takeSnapshot} className="touch-target flex flex-col items-center gap-1.5" aria-label="Snapshot">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15"><CameraIcon className="h-5 w-5" /></div>
+              <span className="text-[10px] opacity-60">{isPro ? "Photo HD+" : "Photo"}</span>
             </button>
             <button onClick={openShare} className="touch-target flex flex-col items-center gap-1.5">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80"><QrCode className="h-5 w-5" /></div>

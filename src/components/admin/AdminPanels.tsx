@@ -101,6 +101,7 @@ export const AppConfigPanel = () => {
         </div>
       </div>
       <Row label="Max cameras — Free"><Input type="number" min={1} className="w-20" value={c.free_max_cameras} onChange={(e) => set({ free_max_cameras: parseInt(e.target.value) || 1 })} /></Row>
+      <Row label="Support email" hint="Shown to users for help and problem reports"><Input type="email" className="w-56" value={c.support_email} onChange={(e) => set({ support_email: e.target.value.trim() })} /></Row>
       <Row label="Max cameras — Pro"><Input type="number" min={1} className="w-20" value={c.pro_max_cameras} onChange={(e) => set({ pro_max_cameras: parseInt(e.target.value) || 1 })} /></Row>
       <SaveBtn onClick={save} saving={saving} />
     </Card>

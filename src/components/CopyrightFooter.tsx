@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 // ── Editable social links — update usernames/URLs here ──
 const SOCIAL_LINKS = {
-  email: "contact@babycam.io",
+  email: "ceo@babycam.io",
   facebook: { username: "BabyCam.io", url: "https://facebook.com/babycam.io" },
   instagram: { username: "@babycam.io", url: "https://instagram.com/babycam.io" },
   twitter: { username: "@babycamio", url: "https://x.com/babycamio" },

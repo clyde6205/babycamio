@@ -10,6 +10,8 @@ import {
 } from "livekit-client";
 import { supabase } from "@/integrations/supabase/client";
 import i18n from "@/i18n";
+import { QUALITY, type PlanTier } from "@/lib/plan-quality";
+import { reportProblem } from "@/lib/report-problem";
 
 export type NetworkQuality = "excellent" | "good" | "fair" | "poor" | "offline";
 export type ConnectionType = "wifi" | "cellular" | "bluetooth" | "ethernet" | "unknown" | "offline";
@@ -18,6 +20,8 @@ interface UseLiveKitOptions {
   roomName: string;
   participantName: string;
   isPublisher: boolean;
+  /** Owner's plan: Free is capped at 720p, Pro streams up to 4K. */
+  planTier?: PlanTier;
 }
 
 interface UseLiveKitReturn {
@@ -83,7 +87,7 @@ const getNetworkQuality = (): NetworkQuality => {
 };
 
 // ─── Room options adapted per quality + connection type ────────────
-const getRoomOptions = (quality: NetworkQuality, isPublisher: boolean, connType: ConnectionType): RoomOptions => {
+const getRoomOptions = (quality: NetworkQuality, isPublisher: boolean, connType: ConnectionType, planTier: PlanTier = "free"): RoomOptions => {
   const base: RoomOptions = {
     adaptiveStream: true,
     dynacast: true,
@@ -155,7 +159,19 @@ const getRoomOptions = (quality: NetworkQuality, isPublisher: boolean, connType:
     },
   };
 
-  return { ...base, ...presets[quality] || presets.poor };
+  // Pro: Ultra HD top layer (up to 4K, device permitting). Free: capped at HD 720p.
+  presets.ultra = {
+    videoCaptureDefaults: { resolution: { width: 3840, height: 2160, frameRate: 30 } },
+    publishDefaults: {
+      videoSimulcastLayers: [VideoPresets.h1080, VideoPresets.h720, VideoPresets.h360],
+      videoCodec: "vp8", dtx: true, red: true,
+      videoEncoding: { maxBitrate: QUALITY.pro.liveMaxBitrate, maxFramerate: 30 },
+    },
+  };
+  let key: string = quality;
+  if (planTier === "pro" && quality === "excellent") key = "ultra";
+  if (planTier === "free" && quality === "excellent") key = "good";
+  return { ...base, ...presets[key] || presets.poor };
 };
 
 // ─── Token fetcher with retry ──────────────────────────────────────
@@ -265,6 +281,7 @@ export const useLiveKit = ({
   roomName,
   participantName,
   isPublisher,
+  planTier = "free",
 }: UseLiveKitOptions): UseLiveKitReturn => {
   const [connectionState, setConnectionState] = useState<ConnectionState>(ConnectionState.Disconnected);
   const [networkQuality, setNetworkQuality] = useState<NetworkQuality>(getNetworkQuality);
@@ -437,7 +454,7 @@ export const useLiveKit = ({
         roomRef.current = null;
       }
 
-      const room = new Room(getRoomOptions(quality, isPublisher, connType));
+      const room = new Room(getRoomOptions(quality, isPublisher, connType, planTier));
       roomRef.current = room;
 
       // ── Room events ──
@@ -517,6 +534,7 @@ export const useLiveKit = ({
 
       if (thisAttempt === connectAttemptRef.current && !intentionalDisconnect.current) {
         setError(err.message || "Failed to connect");
+        if (!isAccessDenied(err)) reportProblem("stream", `Connect failed (${isPublisher ? "camera" : "viewer"}): ${err?.message || err}`, { quality: getNetworkQuality(), conn: getConnectionType() });
         setConnectionState(ConnectionState.Disconnected);
         // A revoked or invalid link will not start working by retrying.
         if (!isAccessDenied(err)) scheduleReconnectRef.current();
@@ -524,7 +542,7 @@ export const useLiveKit = ({
     } finally {
       setIsConnecting(false);
     }
-  }, [roomName, participantName, isPublisher, enableDevices]);
+  }, [roomName, participantName, isPublisher, planTier, enableDevices]);
 
   // ── Auto-reconnect with adaptive backoff ──
   const scheduleReconnect = useCallback(() => {

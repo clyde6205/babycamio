@@ -52,7 +52,7 @@ const Terms = () => {
         <p>{t("terms.changesToTermsText")}</p>
 
         <h2>{t("terms.contact")}</h2>
-        <p>{t("terms.contactText")} <strong>legal@babycam.io</strong>.</p>
+        <p>{t("terms.contactText")} <strong>ceo@babycam.io</strong>.</p>
       </main>
 
       <footer className="border-t px-5 py-6 text-center text-xs text-muted-foreground">

@@ -54,7 +54,7 @@ export default defineConfig(({ mode }) => {
         globPatterns: ["**/*.{css,html,ico,webmanifest}", "assets/index-*.js", "assets/vendor-react-*.js", "assets/vendor-ui-*.js", "assets/vendor-query-*.js"],
         maximumFileSizeToCacheInBytes: 1024 * 1024,
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/~oauth/, /^\/api/, /^\/functions/, /^https:\/\/.*\.supabase\.co/],
+        navigateFallbackDenylist: [new RegExp("^/(zh-Hant|ceb|ckb|haw|hil|ilo|af|am|ar|as|az|be|bg|bn|bs|ca|cs|cy|da|de|dv|el|eo|es|et|eu|fa|fi|fr|fy|ga|gd|gl|gu|ha|he|hi|hr|ht|hu|hy|id|ig|is|it|ja|jv|ka|kk|km|kn|ko|ku|ky|lb|lo|lt|lv|mg|mi|mk|ml|mn|mr|ms|mt|my|nb|ne|nl|ny|om|or|pa|pl|ps|pt|qu|ro|ru|rw|sd|si|sk|sl|sm|sn|so|sq|sr|st|su|sv|sw|ta|te|tg|th|ti|tk|tl|tr|tt|ug|uk|ur|uz|vi|xh|yi|yo|zh|zu|en)/?$"), /^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/~oauth/, /^\/api/, /^\/functions/, /^https:\/\/.*\.supabase\.co/],
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
         runtimeCaching: [
           {
