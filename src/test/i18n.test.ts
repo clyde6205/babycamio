@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { ALL_LANGUAGES, EXTRA_LANGUAGES, LANGUAGES, toSupportedLanguage } from "@/i18n";
 
-// Loaded through Vite so the test needs no Node APIs and passes the app typecheck.
 const files = import.meta.glob<Record<string, unknown>>("../../public/locales/*/translation.json", {
   eager: true,
   import: "default",
@@ -9,30 +9,41 @@ const files = import.meta.glob<Record<string, unknown>>("../../public/locales/*/
 const flat = (obj: Record<string, unknown>, prefix = ""): Record<string, string> =>
   Object.entries(obj).reduce((acc, [key, value]) => {
     const full = prefix ? `${prefix}.${key}` : key;
-    return typeof value === "object" && value !== null
+    return typeof value === "object" && value !== null && !Array.isArray(value)
       ? { ...acc, ...flat(value as Record<string, unknown>, full) }
-      : { ...acc, [full]: String(value) };
+      : { ...acc, [full]: Array.isArray(value) ? value.join("|") : String(value) };
   }, {} as Record<string, string>);
 
 const locales = Object.fromEntries(
   Object.entries(files).map(([path, data]) => [path.split("/").slice(-2, -1)[0], flat(data)]),
 );
+const english = locales.en;
 
 describe("translations", () => {
-  const languages = Object.keys(locales).sort();
-  const english = locales.en;
-
-  it("ships the 13 supported languages", () => {
-    expect(languages).toEqual(["ar", "de", "en", "es", "fr", "hi", "ja", "ko", "pt", "ru", "sw", "tl", "zh"]);
+  it("ships every curated language with every English key", () => {
+    for (const { code } of LANGUAGES) {
+      for (const key of Object.keys(english)) expect(locales[code]?.[key], `${code} missing ${key}`).toBeDefined();
+    }
   });
 
-  it.each(languages)("%s has every English key and keeps interpolation variables", (lang) => {
-    const strings = locales[lang];
-    for (const [key, value] of Object.entries(english)) {
-      expect(strings[key], `${lang} is missing ${key}`).toBeDefined();
-      for (const variable of value.match(/{{\s*\w+\s*}}/g) ?? []) {
-        expect(strings[key], `${lang}.${key} lost ${variable}`).toContain(variable.replace(/\s/g, ""));
-      }
+  it("offers more than 20 languages and only ones that ship a file", () => {
+    expect(ALL_LANGUAGES.length).toBeGreaterThan(20);
+    for (const { code } of EXTRA_LANGUAGES) expect(locales[code], code).toBeDefined();
+  });
+
+  it.each(Object.keys(locales))("%s keeps every {{placeholder}} and list length", (lang) => {
+    for (const [key, value] of Object.entries(locales[lang])) {
+      const source = english[key];
+      expect(source, `${lang} has unknown key ${key}`).toBeDefined();
+      for (const placeholder of source.match(/{{\s*\w+\s*}}/g) ?? []) expect(value, `${lang}.${key}`).toContain(placeholder);
+      expect(value.split("|").length, `${lang}.${key} list length`).toBe(source.split("|").length);
     }
+  });
+
+  it("maps browser language tags onto supported languages", () => {
+    expect(toSupportedLanguage("pt-BR")).toBe("pt");
+    expect(toSupportedLanguage("fil-PH")).toBe("tl");
+    expect(["zh-Hant", "zh"]).toContain(toSupportedLanguage("zh-TW"));
+    expect(toSupportedLanguage("xx-YY")).toBe("en");
   });
 });

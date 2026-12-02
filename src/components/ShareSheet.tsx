@@ -5,11 +5,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Check, Copy, Download, Mail, MessageCircle, MessageSquare, QrCode, Send, Share2, Facebook } from "lucide-react";
+import { AtSign, Check, Copy, Download, Facebook, Mail, MessageCircle, MessageSquare, Phone, QrCode, Send, Share2, Users } from "lucide-react";
 import EmailInvite from "@/components/EmailInvite";
 import {
-  brandedQrBlob, copyText, facebookUrl, saveFile, mailUrl, messengerUrl, openExternal,
-  shareImage, shareLink, smsUrl, telegramUrl, whatsappUrl,
+  brandedQrBlob, channelOrder, copyText, facebookUrl, lineUrl, mailUrl, messengerUrl, openExternal, saveFile,
+  shareImage, shareLink, smsUrl, telegramUrl, viberUrl, vkUrl, whatsappUrl, xUrl, type ShareChannel,
 } from "@/lib/share";
 
 interface Props {
@@ -28,7 +28,7 @@ interface Props {
 
 /** One sharing hub used everywhere: QR first, then WhatsApp, Messenger, SMS, email, Telegram, copy. */
 const ShareSheet = ({ open, onOpenChange, url, title, message, roomName, roomId }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const qrWrap = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
@@ -68,13 +68,20 @@ const ShareSheet = ({ open, onOpenChange, url, title, message, roomName, roomId 
 
   const more = async () => { if (!(await shareLink("BabyCam.io", text, url))) copy(); };
 
-  const apps = [
-    { label: "WhatsApp", icon: MessageCircle, tone: "bg-success", go: () => openExternal(whatsappUrl(full, phone)) },
-    { label: "Messenger", icon: MessageCircle, tone: "bg-primary", go: () => openExternal(messengerUrl(url)) },
-    { label: "Facebook", icon: Facebook, tone: "bg-primary", go: () => openExternal(facebookUrl(url)) },
-    { label: "SMS", icon: MessageSquare, tone: "bg-accent", go: () => openExternal(smsUrl(full, phone)) },
-    { label: "Telegram", icon: Send, tone: "bg-accent", go: () => openExternal(telegramUrl(url, text)) },
-  ];
+  const channels: Record<ShareChannel, { label: string; icon: typeof MessageCircle; tone: string; go: () => void }> = {
+    whatsapp: { label: "WhatsApp", icon: MessageCircle, tone: "bg-[#25D366]", go: () => openExternal(whatsappUrl(full, phone)) },
+    messenger: { label: "Messenger", icon: MessageCircle, tone: "bg-[#0084FF]", go: () => openExternal(messengerUrl(url)) },
+    viber: { label: "Viber", icon: Phone, tone: "bg-[#7360F2]", go: () => openExternal(viberUrl(full)) },
+    telegram: { label: "Telegram", icon: Send, tone: "bg-[#229ED9]", go: () => openExternal(telegramUrl(url, text)) },
+    line: { label: "LINE", icon: MessageSquare, tone: "bg-[#06C755]", go: () => openExternal(lineUrl(full)) },
+    sms: { label: "SMS", icon: MessageSquare, tone: "bg-accent", go: () => openExternal(smsUrl(full, phone)) },
+    facebook: { label: "Facebook", icon: Facebook, tone: "bg-[#1877F2]", go: () => openExternal(facebookUrl(url)) },
+    x: { label: "X", icon: AtSign, tone: "bg-black", go: () => openExternal(xUrl(url, text)) },
+    vk: { label: "VK", icon: Users, tone: "bg-[#0077FF]", go: () => openExternal(vkUrl(url, `BabyCam.io — ${title}`)) },
+    email: { label: t("shareHub.email"), icon: Mail, tone: "bg-muted-foreground", go: () => openExternal(mailUrl(email.trim(), `BabyCam.io — ${title}`, `${text}\n\n${url}`)) },
+  };
+  const apps = channelOrder(i18n.resolvedLanguage || i18n.language || navigator.language).map((id) => ({ id, ...channels[id] }));
+
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -102,9 +109,9 @@ const ShareSheet = ({ open, onOpenChange, url, title, message, roomName, roomId 
         <div className="space-y-2">
           <Input inputMode="tel" placeholder={t("shareHub.phonePlaceholder")} value={phone} onChange={(e) => setPhone(e.target.value)} />
           <div className="grid grid-cols-5 gap-2">
-            {apps.map(({ label, icon: Icon, tone, go }) => (
-              <button key={label} onClick={go} className="flex flex-col items-center gap-1.5 rounded-xl p-2 hover:bg-muted active:bg-muted">
-                <span className={`flex h-11 w-11 items-center justify-center rounded-full ${tone} text-primary-foreground`}><Icon className="h-5 w-5" /></span>
+            {apps.map(({ id, label, icon: Icon, tone, go }) => (
+              <button key={id} type="button" onClick={go} aria-label={label} className="flex flex-col items-center gap-1.5 rounded-xl p-2 hover:bg-muted active:bg-muted">
+                <span className={`flex h-11 w-11 items-center justify-center rounded-full ${tone} text-white`}><Icon className="h-5 w-5" /></span>
                 <span className="text-[11px] font-medium">{label}</span>
               </button>
             ))}

@@ -36,3 +36,27 @@ describe("share grants", () => {
     expect(grantLabel("grandma@example.com")).toBe("grandma@example.com");
   });
 });
+
+describe("regional share channels", () => {
+  it("puts the region's favourite messenger first", async () => {
+    const { channelOrder } = await import("@/lib/share");
+    expect(channelOrder("tl")[0]).toBe("messenger");
+    expect(channelOrder("ja")[0]).toBe("line");
+    expect(channelOrder("ru")[0]).toBe("telegram");
+    expect(channelOrder("pt-BR")[0]).toBe("whatsapp");
+  });
+
+  it("never drops a channel", async () => {
+    const { channelOrder } = await import("@/lib/share");
+    for (const lang of ["en", "tl", "ja", "ru", "bg", "fa", "en-US", "zh-Hant"]) {
+      expect(new Set(channelOrder(lang)).size).toBe(10);
+    }
+  });
+
+  it("builds LINE, Viber and X share links with the message encoded", async () => {
+    const { lineUrl, viberUrl, xUrl } = await import("@/lib/share");
+    expect(lineUrl("Hi & watch")).toBe("https://line.me/R/share?text=Hi%20%26%20watch");
+    expect(viberUrl("a b")).toBe("viber://forward?text=a%20b");
+    expect(xUrl("https://babycam.io/viewer/x", "Watch")).toContain("url=https%3A%2F%2Fbabycam.io%2Fviewer%2Fx");
+  });
+});

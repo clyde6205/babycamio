@@ -240,3 +240,44 @@ export async function revokeAccess(kind: "share" | "invitation", id: string): Pr
 
 /** Human-readable label for a grant row. */
 export const grantLabel = (email: string) => (email === LINK_ACCESS_EMAIL ? "Anyone with the link / QR" : email);
+
+// ─── Messaging channels ────────────────────────────────────────────────────
+
+export const viberUrl = (text: string) => `viber://forward?text=${encodeURIComponent(text)}`;
+export const lineUrl = (text: string) => `https://line.me/R/share?text=${encodeURIComponent(text)}`;
+export const xUrl = (url: string, text: string) =>
+  `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+export const vkUrl = (url: string, title: string) =>
+  `https://vk.com/share.php?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`;
+export const redditUrl = (url: string, title: string) =>
+  `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`;
+export const linkedinUrl = (url: string) =>
+  `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+
+export type ShareChannel =
+  | "whatsapp" | "messenger" | "viber" | "telegram" | "line" | "sms" | "facebook" | "x" | "vk" | "email";
+
+/**
+ * Most-used messaging apps first for the viewer's language/region, so grandparents in
+ * Manila, Tokyo, Moscow or Lagos see the app they actually use at the top.
+ */
+export function channelOrder(language: string): ShareChannel[] {
+  const lang = (language || "en").toLowerCase();
+  const base = lang.split("-")[0];
+  const byRegion: Record<string, ShareChannel[]> = {
+    ph: ["messenger", "viber", "whatsapp", "sms", "telegram", "facebook", "line", "x", "email", "vk"],
+    line: ["line", "whatsapp", "messenger", "sms", "facebook", "x", "telegram", "viber", "email", "vk"],
+    cis: ["telegram", "whatsapp", "viber", "vk", "sms", "messenger", "x", "facebook", "email", "line"],
+    viber: ["viber", "whatsapp", "messenger", "telegram", "sms", "facebook", "x", "email", "line", "vk"],
+    persian: ["telegram", "whatsapp", "sms", "messenger", "viber", "x", "facebook", "email", "line", "vk"],
+    us: ["sms", "messenger", "whatsapp", "facebook", "email", "x", "telegram", "viber", "line", "vk"],
+  };
+  const region =
+    ["tl", "ceb", "ilo", "hil"].includes(base) ? "ph" :
+    ["ja", "th", "zh-hant"].includes(lang) || base === "th" || base === "ja" ? "line" :
+    ["ru", "uk", "be", "kk", "ky", "uz", "tg", "az", "hy", "ka"].includes(base) ? "cis" :
+    ["bg", "sr", "mk", "el"].includes(base) ? "viber" :
+    ["fa", "ps"].includes(base) ? "persian" :
+    lang === "en-us" ? "us" : "";
+  return byRegion[region] ?? ["whatsapp", "messenger", "telegram", "sms", "viber", "facebook", "line", "x", "email", "vk"];
+}
