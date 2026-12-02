@@ -35,3 +35,6 @@ verify_jwt = true
 
 [functions.check-camera-health]
 verify_jwt = false
+
+[functions.revoke-share]
+verify_jwt = true

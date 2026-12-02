@@ -9,7 +9,9 @@ const corsHeaders = {
 };
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const TOKEN_TTL_SECONDS = 2 * 60 * 60;
+// Short-lived: a revoked viewer cannot rejoin once this expires, and the
+// revoke-share function removes them from the live room immediately.
+const TOKEN_TTL_SECONDS = 15 * 60;
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -63,6 +65,9 @@ serve(async (req) => {
     }
 
     let room: { id: string; room_name: string; owner_id: string } | null = null;
+    // Identity prefix ties a viewer connection to the grant that admitted it,
+    // so revoking that grant can find and remove the participant.
+    let grantTag: string | null = null;
 
     if (isPublisher) {
       const { data, error } = await supabase
@@ -78,7 +83,7 @@ serve(async (req) => {
       // Revoking the shared_access row immediately prevents future token issuance.
       const { data: shareGrant } = await supabase
         .from("shared_access")
-        .select("room_id")
+        .select("id, room_id")
         .eq("access_code", roomKey)
         .eq("is_active", true)
         .maybeSingle();
@@ -91,6 +96,7 @@ serve(async (req) => {
           .maybeSingle();
         if (error || !data) return json({ error: "Viewer link is invalid" }, 404);
         room = data;
+        grantTag = `g_${shareGrant.id}`;
       } else {
         // Room UUIDs remain usable by the owner and authenticated family members
         // with an active grant; anonymous users must use an invitation token.
@@ -112,14 +118,16 @@ serve(async (req) => {
           : { data: null };
         if (!isOwner && !sharedAccess?.length) return json({ error: "Viewer link is invalid or has been revoked" }, 403);
         room = data;
+        if (!isOwner && sharedAccess?.length) grantTag = `g_${sharedAccess[0].id}`;
       }
     } else if (/^[0-9a-f]{48}$/i.test(roomKey)) {
       // Email invitations use high-entropy 48-character tokens. Validate expiry
       // again here; the landing-page RPC is not an authorization boundary.
       const { data: invitation, error: invitationError } = await supabase
         .from("camera_invitations")
-        .select("room_id")
+        .select("id, room_id")
         .eq("token", roomKey)
+        .is("revoked_at", null)
         .gt("expires_at", new Date().toISOString())
         .maybeSingle();
       if (invitationError || !invitation) return json({ error: "Invitation is invalid or has expired" }, 403);
@@ -130,6 +138,7 @@ serve(async (req) => {
         .maybeSingle();
       if (error || !data) return json({ error: "Camera room not found" }, 404);
       room = data;
+      grantTag = `i_${invitation.id}`;
     } else if (userId) {
       const { data, error } = await supabase
         .from("rooms")
@@ -151,6 +160,7 @@ serve(async (req) => {
 
       if (!isOwner && !sharedAccess?.length) return json({ error: "You do not have access to this camera" }, 403);
       room = data;
+      if (!isOwner && sharedAccess?.length) grantTag = `g_${sharedAccess[0].id}`;
     } else {
       return json({ error: "Use a current viewer link from the camera owner" }, 403);
     }
@@ -167,7 +177,11 @@ serve(async (req) => {
 
     const header = base64UrlText(JSON.stringify({ alg: "HS256", typ: "JWT" }));
     const now = Math.floor(Date.now() / 1000);
-    const identity = userId ?? `viewer-${crypto.randomUUID()}`;
+    const identity = isPublisher
+      ? userId!
+      : grantTag
+        ? `${grantTag}_${crypto.randomUUID().slice(0, 8)}`
+        : userId ?? `viewer-${crypto.randomUUID()}`;
     const payload = {
       iss: apiKey,
       sub: identity,
