@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
+import { MIN_PASSWORD_LENGTH, validateNewPassword } from "@/lib/password";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,6 +38,8 @@ const Auth = ({ mode }: AuthProps) => {
       if (mode === "signup") {
         const { data: cfg } = await supabase.from("app_settings").select("setting_value").eq("setting_key", "app_config").maybeSingle();
         if ((cfg?.setting_value as any)?.signups_enabled === false) throw new Error("New sign-ups are paused right now. Please try again later.");
+        const passwordProblem = await validateNewPassword(password);
+        if (passwordProblem) throw new Error(passwordProblem);
         const { error, data } = await supabase.auth.signUp({
           email,
           password,
@@ -99,7 +102,7 @@ const Auth = ({ mode }: AuthProps) => {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password" className="text-primary-foreground/80">{t("auth.password")}</Label>
-              <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required minLength={6} className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
+              <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required minLength={mode === "signup" ? MIN_PASSWORD_LENGTH : 6} autoComplete={mode === "signup" ? "new-password" : "current-password"} className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
             </div>
 
             <Button type="submit" disabled={loading} className="w-full bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white font-semibold touch-target">

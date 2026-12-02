@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, Bot, Send, Loader2, Settings2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -46,10 +47,20 @@ const AIAssistant = () => {
     const allMessages = [...messages, userMsg];
 
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.access_token) {
+        navigate("/login");
+        throw new Error("Please sign in to use the AI assistant.");
+      }
       const resp = await fetch(CHAT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-        body: JSON.stringify({ messages: allMessages, model }),
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        // Only plain user/assistant turns are sent; the server re-validates.
+        body: JSON.stringify({ messages: allMessages.slice(-30).map(({ role, content }) => ({ role, content })), model }),
       });
       if (!resp.ok || !resp.body) {
         const err = await resp.json().catch(() => ({}));
