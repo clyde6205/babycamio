@@ -346,5 +346,37 @@
     "delete": "Löschen",
     "back": "Zurück",
     "copyright": "© {{year}} BabyCam.io™ — Alle Rechte Vorbehalten."
+  },
+  "shareHub": {
+    "open": "QR-Code, WhatsApp & mehr",
+    "title": "„{{name}}“ teilen",
+    "subtitle": "Empfänger scannen oder tippen — die Live-Ansicht öffnet sich sofort im Browser. Ohne App oder Konto.",
+    "qrToWhatsapp": "QR per WhatsApp",
+    "saveQr": "QR speichern",
+    "qrHint": "„QR per WhatsApp“ öffnet das Teilen-Menü deines Handys — wähle WhatsApp, Messenger oder einen anderen Chat.",
+    "phonePlaceholder": "Telefonnummer (optional)",
+    "emailPlaceholder": "E-Mail-Adresse",
+    "email": "E-Mail",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert",
+    "moreApps": "Weitere Apps",
+    "linkCopied": "Link kopiert",
+    "defaultMessage": "Sieh dir meine Babykamera „{{name}}“ live auf BabyCam.io an — einfach auf den Link tippen, kein Download nötig:",
+    "revokedDisconnected": "Link gesperrt und {{count}} aktive(r) Zuschauer getrennt.",
+    "revokedOnly": "Dieser Link funktioniert nicht mehr."
+  },
+  "invite": {
+    "checking": "Einladung wird geprüft…",
+    "title": "Du bist eingeladen, „{{name}}“ anzusehen",
+    "body": "Tippe unten — die Live-Ansicht öffnet sich sofort über einen privaten Link im Browser. Ohne App oder Konto.",
+    "watch": "Jetzt live ansehen",
+    "expiredTitle": "Diese Einladung ist abgelaufen oder wurde widerrufen",
+    "expiredBody": "Bitte den Kamerabesitzer, dir über die BabyCam.io-App eine neue Einladung zu senden.",
+    "invalidTitle": "Einladung nicht gefunden",
+    "invalidBody": "Dieser Link passt zu keiner Einladung. Prüfe, ob du den ganzen Link kopiert hast, oder lass ihn dir erneut senden.",
+    "footer": "Einfache, sichere Babyüberwachung — babycam.io"
+  },
+  "viewerAccess": {
+    "ended": "Der Kamerabesitzer hat deinen Zugriff auf diese Kamera beendet."
   }
 }

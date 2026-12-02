@@ -346,5 +346,37 @@
     "delete": "Futa",
     "back": "Rudi",
     "copyright": "© {{year}} BabyCam.io™ — Haki Zote Zimehifadhiwa."
+  },
+  "shareHub": {
+    "open": "Msimbo wa QR, WhatsApp na zaidi",
+    "title": "Shiriki “{{name}}”",
+    "subtitle": "Mpokeaji anachanganua au kugusa — mwonekano wa moja kwa moja unafunguka mara moja kwenye kivinjari. Hakuna programu wala akaunti.",
+    "qrToWhatsapp": "Tuma QR kwa WhatsApp",
+    "saveQr": "Hifadhi QR",
+    "qrHint": "“Tuma QR kwa WhatsApp” hufungua menyu ya kushiriki ya simu yako — chagua WhatsApp, Messenger au gumzo lolote.",
+    "phonePlaceholder": "Namba ya simu (si lazima)",
+    "emailPlaceholder": "Anwani ya barua pepe",
+    "email": "Barua pepe",
+    "copyLink": "Nakili kiungo",
+    "copied": "Imenakiliwa",
+    "moreApps": "Programu zaidi",
+    "linkCopied": "Kiungo kimenakiliwa",
+    "defaultMessage": "Tazama kamera ya mtoto wangu “{{name}}” moja kwa moja kwenye BabyCam.io — gusa kiungo, hakuna kupakua:",
+    "revokedDisconnected": "Kiungo kimezuiwa na watazamaji {{count}} wamekatwa.",
+    "revokedOnly": "Kiungo hiki hakifanyi kazi tena."
+  },
+  "invite": {
+    "checking": "Tunakagua mwaliko wako…",
+    "title": "Umealikwa kutazama “{{name}}”",
+    "body": "Gusa hapa chini — mwonekano wa moja kwa moja unafunguka mara moja kwenye kivinjari chako kupitia kiungo binafsi. Hakuna programu wala akaunti.",
+    "watch": "Tazama moja kwa moja sasa",
+    "expiredTitle": "Mwaliko huu umeisha muda au umeghairiwa",
+    "expiredBody": "Mwombe mmiliki wa kamera akutumie mwaliko mpya kutoka programu ya BabyCam.io.",
+    "invalidTitle": "Mwaliko haukupatikana",
+    "invalidBody": "Kiungo hiki hakilingani na mwaliko wowote. Hakikisha umenakili kiungo chote, au omba utumiwe tena.",
+    "footer": "Ufuatiliaji wa mtoto rahisi na salama — babycam.io"
+  },
+  "viewerAccess": {
+    "ended": "Mmiliki wa kamera amesitisha ruhusa yako ya kutazama kamera hii."
   }
 }

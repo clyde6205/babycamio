@@ -346,5 +346,37 @@
     "delete": "削除",
     "back": "戻る",
     "copyright": "© {{year}} BabyCam.io™ — All Rights Reserved."
+  },
+  "shareHub": {
+    "open": "QRコード・WhatsAppなど",
+    "title": "「{{name}}」を共有",
+    "subtitle": "受け取った人はスキャンまたはタップするだけ。ライブ映像がすぐブラウザで開きます。アプリもアカウントも不要です。",
+    "qrToWhatsapp": "QRをWhatsAppで送る",
+    "saveQr": "QRを保存",
+    "qrHint": "「QRをWhatsAppで送る」でスマホの共有メニューが開きます。WhatsApp、Messengerなどを選んでください。",
+    "phonePlaceholder": "電話番号（任意）",
+    "emailPlaceholder": "メールアドレス",
+    "email": "メール",
+    "copyLink": "リンクをコピー",
+    "copied": "コピーしました",
+    "moreApps": "その他のアプリ",
+    "linkCopied": "リンクをコピーしました",
+    "defaultMessage": "BabyCam.ioでベビーカメラ「{{name}}」をライブで見てね。リンクをタップするだけ、ダウンロード不要：",
+    "revokedDisconnected": "リンクを無効にし、視聴中の{{count}}人を切断しました。",
+    "revokedOnly": "このリンクは使えなくなりました。"
+  },
+  "invite": {
+    "checking": "招待を確認しています…",
+    "title": "「{{name}}」の視聴に招待されました",
+    "body": "下をタップすると、非公開リンクでライブ映像がすぐブラウザに表示されます。アプリもアカウントも不要です。",
+    "watch": "今すぐライブを見る",
+    "expiredTitle": "この招待は期限切れか、取り消されました",
+    "expiredBody": "カメラの持ち主に、BabyCam.ioアプリから新しい招待を送ってもらってください。",
+    "invalidTitle": "招待が見つかりません",
+    "invalidBody": "このリンクに一致する招待はありません。リンク全体をコピーしたか確認するか、再送を依頼してください。",
+    "footer": "シンプルで安全なベビーモニター — babycam.io"
+  },
+  "viewerAccess": {
+    "ended": "カメラの持ち主があなたの視聴権限を終了しました。"
   }
 }

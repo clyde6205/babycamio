@@ -346,5 +346,37 @@
     "delete": "删除",
     "back": "返回",
     "copyright": "© {{year}} BabyCam.io™ — 保留所有权利。"
+  },
+  "shareHub": {
+    "open": "二维码、WhatsApp 等",
+    "title": "分享“{{name}}”",
+    "subtitle": "对方扫码或点击即可——实时画面立即在浏览器中打开，无需应用或账号。",
+    "qrToWhatsapp": "二维码发到 WhatsApp",
+    "saveQr": "保存二维码",
+    "qrHint": "“二维码发到 WhatsApp”会打开手机的分享菜单——可选择 WhatsApp、Messenger 或其他聊天应用。",
+    "phonePlaceholder": "电话号码（可选）",
+    "emailPlaceholder": "电子邮箱地址",
+    "email": "邮件",
+    "copyLink": "复制链接",
+    "copied": "已复制",
+    "moreApps": "更多应用",
+    "linkCopied": "链接已复制",
+    "defaultMessage": "在 BabyCam.io 实时观看我的宝宝摄像头“{{name}}”——点击链接即可，无需下载：",
+    "revokedDisconnected": "链接已停用，{{count}} 位正在观看的用户已断开。",
+    "revokedOnly": "此链接已失效。"
+  },
+  "invite": {
+    "checking": "正在验证邀请…",
+    "title": "邀请您观看“{{name}}”",
+    "body": "点击下方按钮——通过私密链接在浏览器中立即打开实时画面，无需应用或账号。",
+    "watch": "立即观看直播",
+    "expiredTitle": "此邀请已过期或已被取消",
+    "expiredBody": "请让摄像头主人在 BabyCam.io 应用中重新发送邀请。",
+    "invalidTitle": "未找到邀请",
+    "invalidBody": "此链接与任何邀请都不匹配。请确认链接已完整复制，或请对方重新发送。",
+    "footer": "简单、安全的宝宝监护 — babycam.io"
+  },
+  "viewerAccess": {
+    "ended": "摄像头主人已结束您对该摄像头的访问。"
   }
 }

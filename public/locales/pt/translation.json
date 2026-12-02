@@ -346,5 +346,37 @@
     "delete": "Excluir",
     "back": "Voltar",
     "copyright": "© {{year}} BabyCam.io™ — Todos os Direitos Reservados."
+  },
+  "shareHub": {
+    "open": "QR code, WhatsApp e mais",
+    "title": "Compartilhar “{{name}}”",
+    "subtitle": "Quem recebe escaneia ou toca — a transmissão ao vivo abre na hora no navegador. Sem app nem conta.",
+    "qrToWhatsapp": "QR pelo WhatsApp",
+    "saveQr": "Salvar QR",
+    "qrHint": "“QR pelo WhatsApp” abre o menu de compartilhamento do celular — escolha WhatsApp, Messenger ou qualquer chat.",
+    "phonePlaceholder": "Telefone (opcional)",
+    "emailPlaceholder": "Endereço de e-mail",
+    "email": "E-mail",
+    "copyLink": "Copiar link",
+    "copied": "Copiado",
+    "moreApps": "Mais apps",
+    "linkCopied": "Link copiado",
+    "defaultMessage": "Assista à minha câmera de bebê “{{name}}” ao vivo no BabyCam.io — toque no link, sem baixar nada:",
+    "revokedDisconnected": "Link bloqueado e {{count}} espectador(es) desconectado(s).",
+    "revokedOnly": "Este link não funciona mais."
+  },
+  "invite": {
+    "checking": "Verificando seu convite…",
+    "title": "Você foi convidado(a) para assistir “{{name}}”",
+    "body": "Toque abaixo — a transmissão ao vivo abre na hora no seu navegador por um link privado. Sem app nem conta.",
+    "watch": "Assistir ao vivo",
+    "expiredTitle": "Este convite expirou ou foi cancelado",
+    "expiredBody": "Peça ao dono da câmera para enviar um novo convite pelo app BabyCam.io.",
+    "invalidTitle": "Convite não encontrado",
+    "invalidBody": "Este link não corresponde a nenhum convite. Confira se copiou o link inteiro ou peça para reenviar.",
+    "footer": "Monitoramento de bebê simples e seguro — babycam.io"
+  },
+  "viewerAccess": {
+    "ended": "O dono da câmera encerrou seu acesso a esta câmera."
   }
 }

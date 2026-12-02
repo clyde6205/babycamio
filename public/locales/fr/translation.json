@@ -346,5 +346,37 @@
     "delete": "Supprimer",
     "back": "Retour",
     "copyright": "© {{year}} BabyCam.io™ — Tous Droits Réservés."
+  },
+  "shareHub": {
+    "open": "QR code, WhatsApp et plus",
+    "title": "Partager « {{name}} »",
+    "subtitle": "Le destinataire scanne ou touche — la vidéo en direct s’ouvre aussitôt dans son navigateur. Sans appli ni compte.",
+    "qrToWhatsapp": "QR sur WhatsApp",
+    "saveQr": "Enregistrer le QR",
+    "qrHint": "« QR sur WhatsApp » ouvre le menu de partage de votre téléphone — choisissez WhatsApp, Messenger ou une autre messagerie.",
+    "phonePlaceholder": "Numéro de téléphone (facultatif)",
+    "emailPlaceholder": "Adresse e-mail",
+    "email": "E-mail",
+    "copyLink": "Copier le lien",
+    "copied": "Copié",
+    "moreApps": "Autres applis",
+    "linkCopied": "Lien copié",
+    "defaultMessage": "Regardez ma caméra bébé « {{name}} » en direct sur BabyCam.io — touchez le lien, aucun téléchargement :",
+    "revokedDisconnected": "Lien bloqué et {{count}} spectateur(s) déconnecté(s).",
+    "revokedOnly": "Ce lien ne fonctionne plus."
+  },
+  "invite": {
+    "checking": "Vérification de votre invitation…",
+    "title": "Vous êtes invité(e) à regarder « {{name}} »",
+    "body": "Touchez ci-dessous — la vidéo en direct s’ouvre aussitôt dans votre navigateur via un lien privé. Sans appli ni compte.",
+    "watch": "Regarder en direct",
+    "expiredTitle": "Cette invitation a expiré ou a été annulée",
+    "expiredBody": "Demandez au propriétaire de la caméra de vous renvoyer une invitation depuis l’appli BabyCam.io.",
+    "invalidTitle": "Invitation introuvable",
+    "invalidBody": "Ce lien ne correspond à aucune invitation. Vérifiez qu’il est complet ou demandez qu’on vous le renvoie.",
+    "footer": "Surveillance bébé simple et sécurisée — babycam.io"
+  },
+  "viewerAccess": {
+    "ended": "Le propriétaire de la caméra a mis fin à votre accès."
   }
 }
