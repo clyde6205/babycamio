@@ -161,6 +161,7 @@ export type Database = {
           id: string
           opened_at: string | null
           owner_id: string
+          revoked_at: string | null
           room_id: string
           sent_at: string | null
           status: string
@@ -174,6 +175,7 @@ export type Database = {
           id?: string
           opened_at?: string | null
           owner_id: string
+          revoked_at?: string | null
           room_id: string
           sent_at?: string | null
           status?: string
@@ -186,6 +188,7 @@ export type Database = {
           id?: string
           opened_at?: string | null
           owner_id?: string
+          revoked_at?: string | null
           room_id?: string
           sent_at?: string | null
           status?: string
@@ -367,6 +370,77 @@ export type Database = {
           },
         ]
       }
+      ops_alerts: {
+        Row: {
+          context: NonNullable<Json>
+          created_at: string
+          emailed_at: string | null
+          fingerprint: string | null
+          id: number
+          kind: string
+          last_seen_at: string
+          message: string
+          occurrences: number
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          context?: NonNullable<Json>
+          created_at?: string
+          emailed_at?: string | null
+          fingerprint?: string | null
+          id?: number
+          kind: string
+          last_seen_at?: string
+          message: string
+          occurrences?: number
+          user_id?: string | null
+        }
+        Update: {
+          context?: NonNullable<Json>
+          created_at?: string
+          emailed_at?: string | null
+          fingerprint?: string | null
+          id?: number
+          kind?: string
+          last_seen_at?: string
+          message?: string
+          occurrences?: number
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      payment_webhook_events: {
+        Row: {
+          event_id: string
+          event_type: string
+          last_error: string | null
+          processed_at: string | null
+          provider: string
+          received_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          event_type: string
+          last_error?: string | null
+          processed_at?: string | null
+          provider: string
+          received_at?: string
+          status?: string
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          last_error?: string | null
+          processed_at?: string | null
+          provider?: string
+          received_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount_cents: number
@@ -420,6 +494,10 @@ export type Database = {
           created_at: string
           display_name: string | null
           id: string
+          language: string | null
+          last_seen_at: string | null
+          platform: string | null
+          timezone: string | null
           updated_at: string
           user_id: string
         }
@@ -428,6 +506,10 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id?: string
+          language?: string | null
+          last_seen_at?: string | null
+          platform?: string | null
+          timezone?: string | null
           updated_at?: string
           user_id: string
         }
@@ -435,6 +517,10 @@ export type Database = {
           created_at?: string
           display_name?: string | null
           id?: string
+          language?: string | null
+          last_seen_at?: string | null
+          platform?: string | null
+          timezone?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -617,6 +703,7 @@ export type Database = {
           granted_by: string
           id: string
           is_active: boolean
+          revoked_at: string | null
           room_id: string
           shared_with_email: string
         }
@@ -627,6 +714,7 @@ export type Database = {
           granted_by: string
           id?: string
           is_active?: boolean
+          revoked_at?: string | null
           room_id: string
           shared_with_email: string
         }
@@ -636,6 +724,7 @@ export type Database = {
           granted_by?: string
           id?: string
           is_active?: boolean
+          revoked_at?: string | null
           room_id?: string
           shared_with_email?: string
         }
@@ -860,6 +949,43 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assert_founder: { Args: Record<PropertyKey, never>; Returns: undefined }
+      camera_limit: { Args: { _user_id: string }; Returns: number }
+      founder_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
+      founder_set_pro: {
+        Args: { _days: number; _user_id: string }
+        Returns: undefined
+      }
+      founder_users: {
+        Args: { _limit?: number; _search?: string }
+        Returns: {
+          confirmed: boolean
+          created_at: string
+          display_name: string
+          email: string
+          is_admin: boolean
+          language: string
+          last_seen_at: string
+          last_sign_in_at: string
+          plan: string
+          plan_ends: string
+          plan_provider: string
+          platform: string
+          recordings: number
+          rooms: number
+          timezone: string
+          user_id: string
+        }[]
+      }
+      get_camera_health: {
+        Args: { _room_id: string }
+        Returns: {
+          battery_level: number
+          last_heartbeat: string
+          network_quality: string
+          status: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -867,11 +993,44 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_pro: { Args: { _user_id: string }; Returns: boolean }
+      is_room_owner: { Args: { _room_id: string }; Returns: boolean }
+      my_storage_usage: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          quota_bytes: number
+          used_bytes: number
+        }[]
+      }
+      ops_send_alert_digest: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      ops_send_daily_report: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      ops_send_email: {
+        Args: { _subject: string; _text: string }
+        Returns: number
+      }
+      ops_support_email: { Args: Record<PropertyKey, never>; Returns: string }
+      report_problem: {
+        Args: { _context?: Json; _kind: string; _message: string }
+        Returns: undefined
+      }
+      storage_quota_bytes: { Args: { _user_id: string }; Returns: number }
+      storage_used_bytes: { Args: { _user_id: string }; Returns: number }
+      touch_presence: {
+        Args: { _language: string; _platform: string; _timezone: string }
+        Returns: undefined
+      }
       validate_invitation: {
         Args: { _token: string }
         Returns: {
           expired: boolean
           opened_at: string
+          room_id: string
           room_name: string
           room_type: string
         }[]
