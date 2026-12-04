@@ -147,16 +147,7 @@
       "Rhybuddion sylfaenol",
       "Cymorth cymunedol"
     ],
-    "proFeatures": [
-      "Ystafelloedd diderfyn",
-      "Darlledu 4K Ultra HD",
-      "Byth hysbysebion",
-      "Canfod crio gydag AI",
-      "Sain dwy ffordd",
-      "Cymorth blaenoriaeth 24/7",
-      "Sawl gwyliwr",
-      "Recordio cwmwl (yn fuan)"
-    ],
+    "proFeatures": ["Ystafelloedd diderfyn", "Darlledu 4K Ultra HD", "Byth hysbysebion", "Canfod crio gydag AI", "Sain dwy ffordd", "Cymorth blaenoriaeth 24/7", "Sawl gwyliwr"],
     "creditDebit": "Cerdyn credyd/debyd",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

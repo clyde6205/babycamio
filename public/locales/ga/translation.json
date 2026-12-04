@@ -147,16 +147,7 @@
       "Foláirimh bhunúsacha",
       "Tacaíocht phobail"
     ],
-    "proFeatures": [
-      "Seomraí gan teorainn",
-      "Craoladh 4K Ultra HD",
-      "Gan fógraí riamh",
-      "Brath goil le IS",
-      "Fuaim dhá bhealach",
-      "Tacaíocht tosaíochta 24/7",
-      "Il-lucht féachana",
-      "Taifeadadh scamall (go luath)"
-    ],
+    "proFeatures": ["Seomraí gan teorainn", "Craoladh 4K Ultra HD", "Gan fógraí riamh", "Brath goil le IS", "Fuaim dhá bhealach", "Tacaíocht tosaíochta 24/7", "Il-lucht féachana"],
     "creditDebit": "Cárta creidmheasa/dochair",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

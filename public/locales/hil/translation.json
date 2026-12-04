@@ -147,16 +147,7 @@
       "Basiko nga alerto",
       "Suporta sang komunidad"
     ],
-    "proFeatures": [
-      "Wala limit nga kwarto",
-      "4K Ultra HD nga streaming",
-      "Wala ads bisan san-o",
-      "AI nga pagkilala sang paghibi",
-      "Duha ka direksyon nga audio",
-      "Prayoridad nga suporta 24/7",
-      "Madamo nga manugtan-aw",
-      "Cloud recording (sa indi madugay)"
-    ],
+    "proFeatures": ["Wala limit nga kwarto", "4K Ultra HD nga streaming", "Wala ads bisan san-o", "AI nga pagkilala sang paghibi", "Duha ka direksyon nga audio", "Prayoridad nga suporta 24/7", "Madamo nga manugtan-aw"],
     "creditDebit": "Credit/debit card",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

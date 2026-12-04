@@ -184,16 +184,7 @@
       "Podstawowe alerty",
       "Pomoc społeczności"
     ],
-    "proFeatures": [
-      "Nielimitowane pokoje",
-      "Transmisja 4K Ultra HD",
-      "Zero reklam",
-      "Wykrywanie płaczu z AI",
-      "Dźwięk w obie strony",
-      "Priorytetowa pomoc 24/7",
-      "Wielu widzów",
-      "Nagrywanie w chmurze (wkrótce)"
-    ],
+    "proFeatures": ["Nielimitowane pokoje", "Transmisja 4K Ultra HD", "Zero reklam", "Wykrywanie płaczu z AI", "Dźwięk w obie strony", "Priorytetowa pomoc 24/7", "Wielu widzów"],
     "creditDebit": "Karta kredytowa/debetowa",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

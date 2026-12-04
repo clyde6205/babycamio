@@ -147,16 +147,7 @@
       "Grunnviðvaranir",
       "Samfélagsaðstoð"
     ],
-    "proFeatures": [
-      "Ótakmörkuð herbergi",
-      "4K Ultra HD útsending",
-      "Aldrei auglýsingar",
-      "Grátgreining með gervigreind",
-      "Tvíhliða hljóð",
-      "Forgangsaðstoð 24/7",
-      "Margir áhorfendur",
-      "Upptaka í skýi (bráðum)"
-    ],
+    "proFeatures": ["Ótakmörkuð herbergi", "4K Ultra HD útsending", "Aldrei auglýsingar", "Grátgreining með gervigreind", "Tvíhliða hljóð", "Forgangsaðstoð 24/7", "Margir áhorfendur"],
     "creditDebit": "Kredit-/debetkort",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

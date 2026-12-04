@@ -147,16 +147,7 @@
       "Bazaj avertoj",
       "Komunuma subteno"
     ],
-    "proFeatures": [
-      "Senlimaj ĉambroj",
-      "4K Ultra HD elsendo",
-      "Neniam reklamoj",
-      "AI-plorrekono",
-      "Dudirekta sono",
-      "Prioritata subteno 24/7",
-      "Pluraj spektantoj",
-      "Nuba registrado (baldaŭ)"
-    ],
+    "proFeatures": ["Senlimaj ĉambroj", "4K Ultra HD elsendo", "Neniam reklamoj", "AI-plorrekono", "Dudirekta sono", "Prioritata subteno 24/7", "Pluraj spektantoj"],
     "creditDebit": "Kredit-/debetkarto",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

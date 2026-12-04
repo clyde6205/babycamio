@@ -147,16 +147,7 @@
       "Alap riasztások",
       "Közösségi támogatás"
     ],
-    "proFeatures": [
-      "Korlátlan szoba",
-      "4K Ultra HD adás",
-      "Soha nincs reklám",
-      "MI-alapú sírásérzékelés",
-      "Kétirányú hang",
-      "Kiemelt támogatás 24/7",
-      "Több néző",
-      "Felhőalapú felvétel (hamarosan)"
-    ],
+    "proFeatures": ["Korlátlan szoba", "4K Ultra HD adás", "Soha nincs reklám", "MI-alapú sírásérzékelés", "Kétirányú hang", "Kiemelt támogatás 24/7", "Több néző"],
     "creditDebit": "Hitel-/betéti kártya",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

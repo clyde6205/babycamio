@@ -184,16 +184,7 @@
       "Avvisi di base",
       "Supporto della community"
     ],
-    "proFeatures": [
-      "Stanze illimitate",
-      "Streaming 4K Ultra HD",
-      "Mai pubblicità",
-      "Rilevamento del pianto con IA",
-      "Audio bidirezionale",
-      "Assistenza prioritaria 24/7",
-      "Accesso per più spettatori",
-      "Registrazione cloud (in arrivo)"
-    ],
+    "proFeatures": ["Stanze illimitate", "Streaming 4K Ultra HD", "Mai pubblicità", "Rilevamento del pianto con IA", "Audio bidirezionale", "Assistenza prioritaria 24/7", "Accesso per più spettatori"],
     "creditDebit": "Carta di credito/debito",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -147,16 +147,7 @@
       "Asosiy ogohlantirishlar",
       "Jamoa yordami"
     ],
-    "proFeatures": [
-      "Cheksiz xonalar",
-      "4K Ultra HD efir",
-      "Hech qachon reklama yo‘q",
-      "SI yordamida yig‘ini aniqlash",
-      "Ikki tomonlama ovoz",
-      "Ustuvor yordam 24/7",
-      "Bir nechta tomoshabin",
-      "Bulutga yozish (tez orada)"
-    ],
+    "proFeatures": ["Cheksiz xonalar", "4K Ultra HD efir", "Hech qachon reklama yo‘q", "SI yordamida yig‘ini aniqlash", "Ikki tomonlama ovoz", "Ustuvor yordam 24/7", "Bir nechta tomoshabin"],
     "creditDebit": "Kredit/debet karta",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

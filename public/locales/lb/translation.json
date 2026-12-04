@@ -147,16 +147,7 @@
       "Basis-Alarmer",
       "Communautéitssupport"
     ],
-    "proFeatures": [
-      "Onbegrenzt Zëmmer",
-      "4K Ultra HD-Iwwerdroung",
-      "Ni Reklammen",
-      "KI-Kräischerkennung",
-      "Toun an zwou Richtungen",
-      "Prioritéitssupport 24/7",
-      "Méi Zuschauer",
-      "Cloud-Opnam (geschwënn)"
-    ],
+    "proFeatures": ["Onbegrenzt Zëmmer", "4K Ultra HD-Iwwerdroung", "Ni Reklammen", "KI-Kräischerkennung", "Toun an zwou Richtungen", "Prioritéitssupport 24/7", "Méi Zuschauer"],
     "creditDebit": "Kreditt-/Debitkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

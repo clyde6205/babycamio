@@ -184,16 +184,7 @@
       "Cảnh báo cơ bản",
       "Hỗ trợ cộng đồng"
     ],
-    "proFeatures": [
-      "Không giới hạn phòng",
-      "Phát 4K Ultra HD",
-      "Không bao giờ có quảng cáo",
-      "Phát hiện tiếng khóc bằng AI",
-      "Âm thanh hai chiều",
-      "Hỗ trợ ưu tiên 24/7",
-      "Nhiều người xem",
-      "Ghi hình đám mây (sắp ra mắt)"
-    ],
+    "proFeatures": ["Không giới hạn phòng", "Phát 4K Ultra HD", "Không bao giờ có quảng cáo", "Phát hiện tiếng khóc bằng AI", "Âm thanh hai chiều", "Hỗ trợ ưu tiên 24/7", "Nhiều người xem"],
     "creditDebit": "Thẻ tín dụng/ghi nợ",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

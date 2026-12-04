@@ -147,16 +147,7 @@
       "Pagrindiniai įspėjimai",
       "Bendruomenės pagalba"
     ],
-    "proFeatures": [
-      "Neribotai kambarių",
-      "4K Ultra HD transliacija",
-      "Jokių reklamų",
-      "DI verkimo atpažinimas",
-      "Dvipusis garsas",
-      "Prioritetinė pagalba 24/7",
-      "Keli žiūrovai",
-      "Įrašai debesyje (netrukus)"
-    ],
+    "proFeatures": ["Neribotai kambarių", "4K Ultra HD transliacija", "Jokių reklamų", "DI verkimo atpažinimas", "Dvipusis garsas", "Prioritetinė pagalba 24/7", "Keli žiūrovai"],
     "creditDebit": "Kredito/debeto kortelė",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

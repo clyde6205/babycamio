@@ -147,16 +147,7 @@
       "Twissijiet bażiċi",
       "Appoġġ tal-komunità"
     ],
-    "proFeatures": [
-      "Kmamar bla limitu",
-      "Xandir 4K Ultra HD",
-      "Qatt reklami",
-      "Skoperta tal-biki bl-IA",
-      "Awdjo f'żewġ direzzjonijiet",
-      "Appoġġ prijoritarju 24/7",
-      "Diversi telespettaturi",
-      "Reġistrazzjoni fil-cloud (dalwaqt)"
-    ],
+    "proFeatures": ["Kmamar bla limitu", "Xandir 4K Ultra HD", "Qatt reklami", "Skoperta tal-biki bl-IA", "Awdjo f'żewġ direzzjonijiet", "Appoġġ prijoritarju 24/7", "Diversi telespettaturi"],
     "creditDebit": "Karta ta' kreditu/debitu",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

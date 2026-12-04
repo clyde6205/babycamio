@@ -147,16 +147,7 @@
       "Osnovna obavještenja",
       "Podrška zajednice"
     ],
-    "proFeatures": [
-      "Neograničeno soba",
-      "Emitovanje u 4K Ultra HD",
-      "Nikad reklama",
-      "AI prepoznavanje plača",
-      "Dvosmjerni zvuk",
-      "Prioritetna podrška 24/7",
-      "Više gledalaca",
-      "Snimanje u oblaku (uskoro)"
-    ],
+    "proFeatures": ["Neograničeno soba", "Emitovanje u 4K Ultra HD", "Nikad reklama", "AI prepoznavanje plača", "Dvosmjerni zvuk", "Prioritetna podrška 24/7", "Više gledalaca"],
     "creditDebit": "Kreditna/debitna kartica",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

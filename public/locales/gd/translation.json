@@ -147,16 +147,7 @@
       "Rabhaidhean bunaiteach",
       "Taic coimhearsnachd"
     ],
-    "proFeatures": [
-      "Seòmraichean gun chrìoch",
-      "Craoladh 4K Ultra HD",
-      "Gun sanasan idir",
-      "Lorg caoinidh le AI",
-      "Fuaim dà-shligheach",
-      "Taic prìomhachais 24/7",
-      "Iomadh luchd-coimhead",
-      "Clàradh sa neul (a dh'aithghearr)"
-    ],
+    "proFeatures": ["Seòmraichean gun chrìoch", "Craoladh 4K Ultra HD", "Gun sanasan idir", "Lorg caoinidh le AI", "Fuaim dà-shligheach", "Taic prìomhachais 24/7", "Iomadh luchd-coimhead"],
     "creditDebit": "Cairt-creideis/dochair",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

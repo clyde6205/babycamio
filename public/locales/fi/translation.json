@@ -147,16 +147,7 @@
       "Perushälytykset",
       "Yhteisön tuki"
     ],
-    "proFeatures": [
-      "Rajattomasti huoneita",
-      "4K Ultra HD -lähetys",
-      "Ei koskaan mainoksia",
-      "Tekoälyn itkuntunnistus",
-      "Kaksisuuntainen ääni",
-      "Ensisijainen tuki 24/7",
-      "Useita katsojia",
-      "Pilvitallennus (tulossa pian)"
-    ],
+    "proFeatures": ["Rajattomasti huoneita", "4K Ultra HD -lähetys", "Ei koskaan mainoksia", "Tekoälyn itkuntunnistus", "Kaksisuuntainen ääni", "Ensisijainen tuki 24/7", "Useita katsojia"],
     "creditDebit": "Luotto-/pankkikortti",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

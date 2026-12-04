@@ -184,16 +184,7 @@
       "Peringatan dasar",
       "Dukungan komunitas"
     ],
-    "proFeatures": [
-      "Ruangan tak terbatas",
-      "Streaming 4K Ultra HD",
-      "Tanpa iklan selamanya",
-      "Deteksi tangisan AI",
-      "Audio dua arah",
-      "Dukungan prioritas 24/7",
-      "Banyak penonton",
-      "Rekaman cloud (segera hadir)"
-    ],
+    "proFeatures": ["Ruangan tak terbatas", "Streaming 4K Ultra HD", "Tanpa iklan selamanya", "Deteksi tangisan AI", "Audio dua arah", "Dukungan prioritas 24/7", "Banyak penonton"],
     "creditDebit": "Kartu kredit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

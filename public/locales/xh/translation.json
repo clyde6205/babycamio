@@ -147,16 +147,7 @@
       "Izilumkiso ezisisiseko",
       "Inkxaso yoluntu"
     ],
-    "proFeatures": [
-      "Amagumbi angenamda",
-      "Usasazo lwe-4K Ultra HD",
-      "Akukho ntengiso nanini",
-      "Ukubona ukulila nge-AI",
-      "Isandi seendlela ezimbini",
-      "Inkxaso ephambili 24/7",
-      "Ababukeli abaninzi",
-      "Ukurekhoda efini (kungekudala)"
-    ],
+    "proFeatures": ["Amagumbi angenamda", "Usasazo lwe-4K Ultra HD", "Akukho ntengiso nanini", "Ukubona ukulila nge-AI", "Isandi seendlela ezimbini", "Inkxaso ephambili 24/7", "Ababukeli abaninzi"],
     "creditDebit": "Ikhadi letyala/ledebhithi",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

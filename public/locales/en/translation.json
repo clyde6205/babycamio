@@ -184,16 +184,7 @@
       "Basic Alerts",
       "Community Support"
     ],
-    "proFeatures": [
-      "Unlimited Rooms",
-      "4K Ultra HD Streaming",
-      "No Ads Ever",
-      "AI Cry Detection",
-      "Two-Way Audio",
-      "Priority Support 24/7",
-      "Multi-Viewer Access",
-      "Cloud Recording (Coming Soon)"
-    ],
+    "proFeatures": ["Unlimited Rooms", "4K Ultra HD Video, Recordings & Photos", "No Ads Ever", "AI Cry Detection", "Two-Way Audio", "Priority Support 24/7", "Multi-Viewer Access"],
     "creditDebit": "Credit/Debit Card",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

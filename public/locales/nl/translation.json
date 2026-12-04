@@ -184,16 +184,7 @@
       "Basismeldingen",
       "Communityondersteuning"
     ],
-    "proFeatures": [
-      "Onbeperkt ruimtes",
-      "4K Ultra HD-streaming",
-      "Nooit advertenties",
-      "AI-huildetectie",
-      "Tweerichtingsaudio",
-      "24/7 prioriteitsondersteuning",
-      "Meerdere kijkers",
-      "Cloudopname (binnenkort)"
-    ],
+    "proFeatures": ["Onbeperkt ruimtes", "4K Ultra HD-streaming", "Nooit advertenties", "AI-huildetectie", "Tweerichtingsaudio", "24/7 prioriteitsondersteuning", "Meerdere kijkers"],
     "creditDebit": "Credit-/debetkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

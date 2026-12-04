@@ -147,16 +147,7 @@
       "Alertes bàsiques",
       "Suport de la comunitat"
     ],
-    "proFeatures": [
-      "Habitacions il·limitades",
-      "Emissió 4K Ultra HD",
-      "Mai anuncis",
-      "Detecció de plor amb IA",
-      "Àudio bidireccional",
-      "Suport prioritari 24/7",
-      "Diversos espectadors",
-      "Gravació al núvol (aviat)"
-    ],
+    "proFeatures": ["Habitacions il·limitades", "Emissió 4K Ultra HD", "Mai anuncis", "Detecció de plor amb IA", "Àudio bidireccional", "Suport prioritari 24/7", "Diversos espectadors"],
     "creditDebit": "Targeta de crèdit/dèbit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

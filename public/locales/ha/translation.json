@@ -147,16 +147,7 @@
       "Faɗakarwa na asali",
       "Tallafin al'umma"
     ],
-    "proFeatures": [
-      "Ɗakuna marasa iyaka",
-      "Watsawa 4K Ultra HD",
-      "Babu talla har abada",
-      "Gano kuka ta AI",
-      "Sauti na hanyoyi biyu",
-      "Tallafi na farko 24/7",
-      "Masu kallo da yawa",
-      "Rikodi a gajimare (ba da daɗewa ba)"
-    ],
+    "proFeatures": ["Ɗakuna marasa iyaka", "Watsawa 4K Ultra HD", "Babu talla har abada", "Gano kuka ta AI", "Sauti na hanyoyi biyu", "Tallafi na farko 24/7", "Masu kallo da yawa"],
     "creditDebit": "Katin kiredit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

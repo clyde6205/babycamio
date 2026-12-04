@@ -147,16 +147,7 @@
       "Njoftime bazë",
       "Mbështetje nga komuniteti"
     ],
-    "proFeatures": [
-      "Dhoma pa kufi",
-      "Transmetim 4K Ultra HD",
-      "Kurrë reklama",
-      "Zbulim i të qarit me AI",
-      "Zë në të dy drejtimet",
-      "Mbështetje prioritare 24/7",
-      "Shumë shikues",
-      "Regjistrim në re (së shpejti)"
-    ],
+    "proFeatures": ["Dhoma pa kufi", "Transmetim 4K Ultra HD", "Kurrë reklama", "Zbulim i të qarit me AI", "Zë në të dy drejtimet", "Mbështetje prioritare 24/7", "Shumë shikues"],
     "creditDebit": "Kartë krediti/debiti",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

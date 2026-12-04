@@ -147,16 +147,7 @@
       "Basiese waarskuwings",
       "Gemeenskapsteun"
     ],
-    "proFeatures": [
-      "Onbeperkte kamers",
-      "4K Ultra HD-stroom",
-      "Nooit advertensies nie",
-      "KI-huilherkenning",
-      "Tweerigting-klank",
-      "Voorrangsteun 24/7",
-      "Veelvuldige kykers",
-      "Wolkopname (binnekort)"
-    ],
+    "proFeatures": ["Onbeperkte kamers", "4K Ultra HD-stroom", "Nooit advertensies nie", "KI-huilherkenning", "Tweerigting-klank", "Voorrangsteun 24/7", "Veelvuldige kykers"],
     "creditDebit": "Krediet-/debietkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

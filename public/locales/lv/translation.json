@@ -147,16 +147,7 @@
       "Pamata brīdinājumi",
       "Kopienas atbalsts"
     ],
-    "proFeatures": [
-      "Neierobežotas istabas",
-      "4K Ultra HD tiešraide",
-      "Nekad reklāmu",
-      "MI raudāšanas atpazīšana",
-      "Divvirzienu skaņa",
-      "Prioritārs atbalsts 24/7",
-      "Vairāki skatītāji",
-      "Ieraksti mākonī (drīzumā)"
-    ],
+    "proFeatures": ["Neierobežotas istabas", "4K Ultra HD tiešraide", "Nekad reklāmu", "MI raudāšanas atpazīšana", "Divvirzienu skaņa", "Prioritārs atbalsts 24/7", "Vairāki skatītāji"],
     "creditDebit": "Kredītkarte/debetkarte",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

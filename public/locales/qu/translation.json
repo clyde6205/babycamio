@@ -147,16 +147,7 @@
       "Qallariy willakuykuna",
       "Ayllup yanapakuynin"
     ],
-    "proFeatures": [
-      "Mana tukukuq wasikuna",
-      "4K Ultra HD willakuy",
-      "Ama hayk'aqpas willakuy",
-      "AI waqay riqsiy",
-      "Iskay ñiqi uyariy",
-      "Ñawpaq yanapakuy 24/7",
-      "Achka qhawaqkuna",
-      "Phuyupi waqaychay (pisi p'unchawmanta)"
-    ],
+    "proFeatures": ["Mana tukukuq wasikuna", "4K Ultra HD willakuy", "Ama hayk'aqpas willakuy", "AI waqay riqsiy", "Iskay ñiqi uyariy", "Ñawpaq yanapakuy 24/7", "Achka qhawaqkuna"],
     "creditDebit": "Tarjeta de crédito/débito",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -147,16 +147,7 @@
       "Grunnleggende varsler",
       "Fellesskapsstøtte"
     ],
-    "proFeatures": [
-      "Ubegrenset antall rom",
-      "4K Ultra HD-strømming",
-      "Aldri annonser",
-      "KI-gråtdeteksjon",
-      "Toveislyd",
-      "Prioritert støtte 24/7",
-      "Flere seere",
-      "Skyopptak (kommer snart)"
-    ],
+    "proFeatures": ["Ubegrenset antall rom", "4K Ultra HD-strømming", "Aldri annonser", "KI-gråtdeteksjon", "Toveislyd", "Prioritert støtte 24/7", "Flere seere"],
     "creditDebit": "Kreditt-/debetkort",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

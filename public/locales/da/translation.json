@@ -147,16 +147,7 @@
       "Basisalarmer",
       "Fællesskabssupport"
     ],
-    "proFeatures": [
-      "Ubegrænsede rum",
-      "4K Ultra HD-streaming",
-      "Aldrig annoncer",
-      "AI-gråddetektion",
-      "Tovejslyd",
-      "Prioriteret support 24/7",
-      "Flere seere",
-      "Optagelse i skyen (kommer snart)"
-    ],
+    "proFeatures": ["Ubegrænsede rum", "4K Ultra HD-streaming", "Aldrig annoncer", "AI-gråddetektion", "Tovejslyd", "Prioriteret support 24/7", "Flere seere"],
     "creditDebit": "Kredit-/betalingskort",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -147,16 +147,7 @@
       "Ditemoso tsa motheo",
       "Tshehetso ya setjhaba"
     ],
-    "proFeatures": [
-      "Dikamore tse se nang moedi",
-      "Phatlalatso ya 4K Ultra HD",
-      "Ha ho dipapatso le ka mohla",
-      "Ho lemoha ho lla ka AI",
-      "Molumo wa mahlakore a mabedi",
-      "Tshehetso ya pele 24/7",
-      "Bashebelli ba bangata",
-      "Ho rekota marung (haufinyane)"
-    ],
+    "proFeatures": ["Dikamore tse se nang moedi", "Phatlalatso ya 4K Ultra HD", "Ha ho dipapatso le ka mohla", "Ho lemoha ho lla ka AI", "Molumo wa mahlakore a mabedi", "Tshehetso ya pele 24/7", "Bashebelli ba bangata"],
     "creditDebit": "Karete ya mokitlane/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

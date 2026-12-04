@@ -120,19 +120,13 @@ const Landing = () => {
                     <Copy className="h-4 w-4" />
                   </Button>
                 </div>
-                <a
-                  href="https://play.google.com/store/apps/details?id=io.babycam.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-block"
+                <Button
+                  className="mt-2 min-h-11 bg-[hsl(var(--brand-blue))] font-semibold text-white hover:bg-[hsl(var(--brand-blue-light))]"
+                  onClick={() => navigate("/install")}
                 >
-                  <img
-                    src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-                    alt="Get it on Google Play"
-                    className="h-14"
-                    loading="lazy"
-                  />
-                </a>
+                  <Smartphone className="mr-2 h-4 w-4" />
+                  Install the app (Android & iPhone)
+                </Button>
               </div>
             </div>
           </div>
@@ -226,7 +220,7 @@ const Landing = () => {
                 <h3 className="mb-1 text-lg font-bold">Free</h3>
                 <p className="mb-4 text-3xl font-extrabold">$0 <span className="text-sm font-normal text-primary-foreground/50">forever</span></p>
                 <ul className="space-y-2 text-sm text-primary-foreground/70">
-                  {["1 camera room", "HD streaming", "Motion alerts", "Audio fallback", "Ad-supported"].map((item) => (
+                  {["1 camera room", "HD 720p streaming", "Motion alerts", "Audio fallback", "Ad-supported"].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />
                       {item}
@@ -244,7 +238,7 @@ const Landing = () => {
                 <h3 className="mb-1 text-lg font-bold">Pro</h3>
                 <p className="mb-4 text-3xl font-extrabold">$10.97<span className="text-sm font-normal text-primary-foreground/50">/month</span></p>
                 <ul className="space-y-2 text-sm text-primary-foreground/70">
-                  {["Up to 10 camera rooms", "Higher-quality streaming", "AI cry detection", "Two-way audio", "No ads", "Multi-viewer sharing"].map((item) => (
+                  {["Unlimited camera rooms", "Ultra HD (up to 4K) video", "High-resolution recordings & photos", "AI cry detection", "Two-way audio", "No ads", "Multi-viewer sharing"].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <Zap className="h-4 w-4 shrink-0 text-[hsl(var(--brand-blue-light))]" />
                       {item}

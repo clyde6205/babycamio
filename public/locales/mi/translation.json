@@ -147,16 +147,7 @@
       "Ngā whakatūpato taketake",
       "Tautoko hapori"
     ],
-    "proFeatures": [
-      "Ngā rūma mutunga kore",
-      "Pāho 4K Ultra HD",
-      "Kāore rawa he pānui",
-      "Kitenga tangi AI",
-      "Oro e rua ngā ara",
-      "Tautoko matua 24/7",
-      "He maha ngā kaimātakitaki",
-      "Hopu kapua (ākuanei)"
-    ],
+    "proFeatures": ["Ngā rūma mutunga kore", "Pāho 4K Ultra HD", "Kāore rawa he pānui", "Kitenga tangi AI", "Oro e rua ngā ara", "Tautoko matua 24/7", "He maha ngā kaimātakitaki"],
     "creditDebit": "Kāri nama/pūtea",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

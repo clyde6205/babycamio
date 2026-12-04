@@ -184,16 +184,7 @@
       "Basic Alerts",
       "Community Support"
     ],
-    "proFeatures": [
-      "Walang Limitasyong Rooms",
-      "4K Ultra HD Streaming",
-      "Walang Ads",
-      "AI Cry Detection",
-      "Two-Way Audio",
-      "Priority Support 24/7",
-      "Multi-Viewer Access",
-      "Cloud Recording (Malapit Na)"
-    ],
+    "proFeatures": ["Walang Limitasyong Rooms", "4K Ultra HD Streaming", "Walang Ads", "AI Cry Detection", "Two-Way Audio", "Priority Support 24/7", "Multi-Viewer Access"],
     "creditDebit": "Credit/Debit card",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

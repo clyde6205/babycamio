@@ -184,16 +184,7 @@
       "Temel uyarılar",
       "Topluluk desteği"
     ],
-    "proFeatures": [
-      "Sınırsız oda",
-      "4K Ultra HD yayın",
-      "Asla reklam yok",
-      "Yapay zekâ ile ağlama algılama",
-      "Çift yönlü ses",
-      "7/24 öncelikli destek",
-      "Çoklu izleyici",
-      "Bulut kaydı (yakında)"
-    ],
+    "proFeatures": ["Sınırsız oda", "4K Ultra HD yayın", "Asla reklam yok", "Yapay zekâ ile ağlama algılama", "Çift yönlü ses", "7/24 öncelikli destek", "Çoklu izleyici"],
     "creditDebit": "Kredi/banka kartı",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

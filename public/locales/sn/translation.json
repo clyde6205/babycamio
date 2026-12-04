@@ -147,16 +147,7 @@
       "Zviziviso zvekutanga",
       "Rubatsiro rwenharaunda"
     ],
-    "proFeatures": [
-      "Makamuri asingaperi",
-      "Kutepfenyura 4K Ultra HD",
-      "Hapana zvishambadzo nguva dzose",
-      "Kuziva kuchema neAI",
-      "Inzwi renzira mbiri",
-      "Rubatsiro rwekutanga 24/7",
-      "Vaoni vakawanda",
-      "Kurekodha mugore (munguva pfupi)"
-    ],
+    "proFeatures": ["Makamuri asingaperi", "Kutepfenyura 4K Ultra HD", "Hapana zvishambadzo nguva dzose", "Kuziva kuchema neAI", "Inzwi renzira mbiri", "Rubatsiro rwekutanga 24/7", "Vaoni vakawanda"],
     "creditDebit": "Kadhi rechikwereti/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

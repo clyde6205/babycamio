@@ -147,16 +147,7 @@
       "Nā hoʻolaha kumu",
       "Kākoʻo kaiāulu"
     ],
-    "proFeatures": [
-      "Nā lumi palena ʻole",
-      "Hoʻolaha 4K Ultra HD",
-      "ʻAʻohe hoʻolaha kūʻai loa",
-      "ʻIke uē AI",
-      "Leo ʻelua ʻaoʻao",
-      "Kākoʻo mua 24/7",
-      "Nā mea nānā he nui",
-      "Hoʻopaʻa ma ke ao (koke)"
-    ],
+    "proFeatures": ["Nā lumi palena ʻole", "Hoʻolaha 4K Ultra HD", "ʻAʻohe hoʻolaha kūʻai loa", "ʻIke uē AI", "Leo ʻelua ʻaoʻao", "Kākoʻo mua 24/7", "Nā mea nānā he nui"],
     "creditDebit": "Kāleka ʻaiʻē/panakō",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

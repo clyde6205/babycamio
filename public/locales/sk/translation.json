@@ -147,16 +147,7 @@
       "Základné upozornenia",
       "Podpora komunity"
     ],
-    "proFeatures": [
-      "Neobmedzene izieb",
-      "Vysielanie 4K Ultra HD",
-      "Nikdy žiadne reklamy",
-      "AI detekcia plaču",
-      "Obojsmerný zvuk",
-      "Prioritná podpora 24/7",
-      "Viac divákov",
-      "Nahrávanie do cloudu (čoskoro)"
-    ],
+    "proFeatures": ["Neobmedzene izieb", "Vysielanie 4K Ultra HD", "Nikdy žiadne reklamy", "AI detekcia plaču", "Obojsmerný zvuk", "Prioritná podpora 24/7", "Viac divákov"],
     "creditDebit": "Kreditná/debetná karta",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

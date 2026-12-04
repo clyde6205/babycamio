@@ -147,16 +147,7 @@
       "Osnovna opozorila",
       "Podpora skupnosti"
     ],
-    "proFeatures": [
-      "Neomejeno sob",
-      "Prenos 4K Ultra HD",
-      "Nikoli oglasov",
-      "Zaznavanje joka z UI",
-      "Dvosmerni zvok",
-      "Prednostna podpora 24/7",
-      "Več gledalcev",
-      "Snemanje v oblak (kmalu)"
-    ],
+    "proFeatures": ["Neomejeno sob", "Prenos 4K Ultra HD", "Nikoli oglasov", "Zaznavanje joka z UI", "Dvosmerni zvok", "Prednostna podpora 24/7", "Več gledalcev"],
     "creditDebit": "Kreditna/debetna kartica",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

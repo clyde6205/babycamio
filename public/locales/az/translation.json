@@ -147,16 +147,7 @@
       "Əsas xəbərdarlıqlar",
       "İcma dəstəyi"
     ],
-    "proFeatures": [
-      "Limitsiz otaq",
-      "4K Ultra HD yayım",
-      "Heç vaxt reklam yoxdur",
-      "Sİ ilə ağlama aşkarlanması",
-      "İkitərəfli səs",
-      "Prioritet dəstək 24/7",
-      "Çoxlu izləyici",
-      "Bulud yazısı (tezliklə)"
-    ],
+    "proFeatures": ["Limitsiz otaq", "4K Ultra HD yayım", "Heç vaxt reklam yoxdur", "Sİ ilə ağlama aşkarlanması", "İkitərəfli səs", "Prioritet dəstək 24/7", "Çoxlu izləyici"],
     "creditDebit": "Kredit/debet kartı",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -184,16 +184,7 @@
       "Basis-Alarme",
       "Community-Support"
     ],
-    "proFeatures": [
-      "Unbegrenzte Räume",
-      "4K Ultra HD Streaming",
-      "Keine Werbung",
-      "KI-Schreierkennung",
-      "Zwei-Wege-Audio",
-      "Prioritäts-Support 24/7",
-      "Multi-Zuschauer-Zugang",
-      "Cloud-Aufnahme (Bald)"
-    ],
+    "proFeatures": ["Unbegrenzte Räume", "4K Ultra HD Streaming", "Keine Werbung", "KI-Schreierkennung", "Zwei-Wege-Audio", "Prioritäts-Support 24/7", "Multi-Zuschauer-Zugang"],
     "creditDebit": "Kredit-/Debitkarte",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

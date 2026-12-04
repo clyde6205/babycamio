@@ -147,16 +147,7 @@
       "Oinarrizko alertak",
       "Komunitatearen laguntza"
     ],
-    "proFeatures": [
-      "Gela mugagabeak",
-      "4K Ultra HD emisioa",
-      "Inoiz ez iragarkirik",
-      "AA bidezko negar-detekzioa",
-      "Bi norabideko audioa",
-      "Lehentasunezko laguntza 24/7",
-      "Hainbat ikusle",
-      "Hodeiko grabaketa (laster)"
-    ],
+    "proFeatures": ["Gela mugagabeak", "4K Ultra HD emisioa", "Inoiz ez iragarkirik", "AA bidezko negar-detekzioa", "Bi norabideko audioa", "Lehentasunezko laguntza 24/7", "Hainbat ikusle"],
     "creditDebit": "Kreditu/zordunketa txartela",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -147,16 +147,7 @@
       "Grundläggande larm",
       "Communitysupport"
     ],
-    "proFeatures": [
-      "Obegränsat antal rum",
-      "4K Ultra HD-sändning",
-      "Aldrig annonser",
-      "AI-gråtdetektering",
-      "Tvåvägsljud",
-      "Prioriterad support 24/7",
-      "Flera tittare",
-      "Molninspelning (kommer snart)"
-    ],
+    "proFeatures": ["Obegränsat antal rum", "4K Ultra HD-sändning", "Aldrig annonser", "AI-gråtdetektering", "Tvåvägsljud", "Prioriterad support 24/7", "Flera tittare"],
     "creditDebit": "Kredit-/betalkort",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -147,16 +147,7 @@
       "Batayan nga alerto",
       "Suporta ti komunidad"
     ],
-    "proFeatures": [
-      "Awan patinggana a kuarto",
-      "4K Ultra HD a streaming",
-      "Awan pulos ti ads",
-      "AI a pannakabigbig ti panagsangit",
-      "Dua a direksion nga audio",
-      "Prioridad a suporta 24/7",
-      "Adu a bumuybuya",
-      "Cloud recording (madamdama)"
-    ],
+    "proFeatures": ["Awan patinggana a kuarto", "4K Ultra HD a streaming", "Awan pulos ti ads", "AI a pannakabigbig ti panagsangit", "Dua a direksion nga audio", "Prioridad a suporta 24/7", "Adu a bumuybuya"],
     "creditDebit": "Credit/debit card",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

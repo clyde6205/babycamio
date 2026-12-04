@@ -147,16 +147,7 @@
       "Akeekkachiisa bu'uuraa",
       "Deeggarsa hawaasaa"
     ],
-    "proFeatures": [
-      "Kutaalee daangaa hin qabne",
-      "Tamsaasa 4K Ultra HD",
-      "Beeksisa gonkumaa hin qabu",
-      "Boo'icha adda baasuu AI",
-      "Sagalee kallattii lamaa",
-      "Deeggarsa dursaa 24/7",
-      "Ilaaltota hedduu",
-      "Galmeessa duumessaa (dhiyootti)"
-    ],
+    "proFeatures": ["Kutaalee daangaa hin qabne", "Tamsaasa 4K Ultra HD", "Beeksisa gonkumaa hin qabu", "Boo'icha adda baasuu AI", "Sagalee kallattii lamaa", "Deeggarsa dursaa 24/7", "Ilaaltota hedduu"],
     "creditDebit": "Kaardii liqii/debiitii",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -147,16 +147,7 @@
       "Alertas básicas",
       "Soporte da comunidade"
     ],
-    "proFeatures": [
-      "Habitacións ilimitadas",
-      "Emisión 4K Ultra HD",
-      "Nunca anuncios",
-      "Detección de choro con IA",
-      "Son bidireccional",
-      "Soporte prioritario 24/7",
-      "Varios espectadores",
-      "Gravación na nube (en breve)"
-    ],
+    "proFeatures": ["Habitacións ilimitadas", "Emisión 4K Ultra HD", "Nunca anuncios", "Detección de choro con IA", "Son bidireccional", "Soporte prioritario 24/7", "Varios espectadores"],
     "creditDebit": "Tarxeta de crédito/débito",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -184,16 +184,7 @@
       "Alertes Basiques",
       "Support Communautaire"
     ],
-    "proFeatures": [
-      "Salles Illimitées",
-      "Streaming 4K Ultra HD",
-      "Sans Publicités",
-      "Détection de Pleurs IA",
-      "Audio Bidirectionnel",
-      "Support Prioritaire 24/7",
-      "Accès Multi-Spectateurs",
-      "Enregistrement Cloud (Bientôt)"
-    ],
+    "proFeatures": ["Salles Illimitées", "Streaming 4K Ultra HD", "Sans Publicités", "Détection de Pleurs IA", "Audio Bidirectionnel", "Support Prioritaire 24/7", "Accès Multi-Spectateurs"],
     "creditDebit": "Carte de Crédit/Débit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -184,16 +184,7 @@
       "Amaran asas",
       "Sokongan komuniti"
     ],
-    "proFeatures": [
-      "Bilik tanpa had",
-      "Penstriman 4K Ultra HD",
-      "Tiada iklan selamanya",
-      "Pengesanan tangisan AI",
-      "Audio dua hala",
-      "Sokongan keutamaan 24/7",
-      "Ramai penonton",
-      "Rakaman awan (akan datang)"
-    ],
+    "proFeatures": ["Bilik tanpa had", "Penstriman 4K Ultra HD", "Tiada iklan selamanya", "Pengesanan tangisan AI", "Audio dua hala", "Sokongan keutamaan 24/7", "Ramai penonton"],
     "creditDebit": "Kad kredit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

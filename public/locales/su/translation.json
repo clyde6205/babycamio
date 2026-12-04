@@ -147,16 +147,7 @@
       "Béja dasar",
       "Pangrojong komunitas"
     ],
-    "proFeatures": [
-      "Kamar teu kawates",
-      "Siaran 4K Ultra HD",
-      "Moal aya iklan",
-      "Déteksi ceurik AI",
-      "Sora dua arah",
-      "Pangrojong prioritas 24/7",
-      "Loba nu lalajo",
-      "Rékaman awan (geura)"
-    ],
+    "proFeatures": ["Kamar teu kawates", "Siaran 4K Ultra HD", "Moal aya iklan", "Déteksi ceurik AI", "Sora dua arah", "Pangrojong prioritas 24/7", "Loba nu lalajo"],
     "creditDebit": "Kartu kiridit/débit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

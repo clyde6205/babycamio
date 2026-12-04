@@ -184,16 +184,7 @@
       "Tahadhari za Msingi",
       "Msaada wa Jamii"
     ],
-    "proFeatures": [
-      "Vyumba Visivyo na Kikomo",
-      "Utiririshaji 4K Ultra HD",
-      "Bila Matangazo",
-      "Ugunduzi wa Kilio kwa AI",
-      "Sauti ya Njia Mbili",
-      "Msaada wa Kipaumbele 24/7",
-      "Ufikiaji wa Watazamaji Wengi",
-      "Rekodi ya Wingu (Inakuja Hivi Karibuni)"
-    ],
+    "proFeatures": ["Vyumba Visivyo na Kikomo", "Utiririshaji 4K Ultra HD", "Bila Matangazo", "Ugunduzi wa Kilio kwa AI", "Sauti ya Njia Mbili", "Msaada wa Kipaumbele 24/7", "Ufikiaji wa Watazamaji Wengi"],
     "creditDebit": "Kadi ya Mkopo/Debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

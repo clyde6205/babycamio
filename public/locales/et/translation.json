@@ -147,16 +147,7 @@
       "Põhiteavitused",
       "Kogukonna tugi"
     ],
-    "proFeatures": [
-      "Piiramatult tube",
-      "4K Ultra HD ülekanne",
-      "Kunagi reklaame",
-      "AI nutu tuvastamine",
-      "Kahesuunaline heli",
-      "Eelistatud tugi 24/7",
-      "Mitu vaatajat",
-      "Pilvesalvestus (varsti)"
-    ],
+    "proFeatures": ["Piiramatult tube", "4K Ultra HD ülekanne", "Kunagi reklaame", "AI nutu tuvastamine", "Kahesuunaline heli", "Eelistatud tugi 24/7", "Mitu vaatajat"],
     "creditDebit": "Krediit-/deebetkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
