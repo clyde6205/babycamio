@@ -238,6 +238,274 @@ export type Database = {
         }
         Relationships: []
       }
+      engine_issues: {
+        Row: {
+          auto_fix: string | null
+          count: number
+          detail: string | null
+          fingerprint: string
+          first_seen: string
+          id: number
+          last_seen: string
+          notified_at: string | null
+          resolved_at: string | null
+          severity: string
+          source: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto_fix?: string | null
+          count?: number
+          detail?: string | null
+          fingerprint: string
+          first_seen?: string
+          id?: number
+          last_seen?: string
+          notified_at?: string | null
+          resolved_at?: string | null
+          severity: string
+          source: string
+          status?: string
+          title: string
+        }
+        Update: {
+          auto_fix?: string | null
+          count?: number
+          detail?: string | null
+          fingerprint?: string
+          first_seen?: string
+          id?: number
+          last_seen?: string
+          notified_at?: string | null
+          resolved_at?: string | null
+          severity?: string
+          source?: string
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      engine_memory: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: number
+          kind: string
+          source: string
+          text: string
+          topic: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: number
+          kind?: string
+          source?: string
+          text: string
+          topic?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: number
+          kind?: string
+          source?: string
+          text?: string
+          topic?: string | null
+        }
+        Relationships: []
+      }
+      engine_probes: {
+        Row: {
+          checked_at: string | null
+          created_at: string
+          critical: boolean
+          error: string | null
+          expect: number[]
+          id: number
+          name: string
+          ok: boolean | null
+          request_id: number | null
+          status_code: number | null
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string | null
+          created_at?: string
+          critical?: boolean
+          error?: string | null
+          expect?: number[]
+          id?: number
+          name: string
+          ok?: boolean | null
+          request_id?: number | null
+          status_code?: number | null
+          url: string
+        }
+        Update: {
+          checked_at?: string | null
+          created_at?: string
+          critical?: boolean
+          error?: string | null
+          expect?: number[]
+          id?: number
+          name?: string
+          ok?: boolean | null
+          request_id?: number | null
+          status_code?: number | null
+          url?: string
+        }
+        Relationships: []
+      }
+      engine_proposals: {
+        Row: {
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          fingerprint: string | null
+          id: number
+          impact: string
+          kind: string
+          payload: NonNullable<Json>
+          rationale: string | null
+          result: Json | null
+          status: string
+          title: string
+          work_status: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          fingerprint?: string | null
+          id?: number
+          impact?: string
+          kind?: string
+          payload?: NonNullable<Json>
+          rationale?: string | null
+          result?: Json | null
+          status?: string
+          title: string
+          work_status?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          fingerprint?: string | null
+          id?: number
+          impact?: string
+          kind?: string
+          payload?: NonNullable<Json>
+          rationale?: string | null
+          result?: Json | null
+          status?: string
+          title?: string
+          work_status?: string | null
+        }
+        Relationships: []
+      }
+      engine_reports: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          emailed: boolean
+          id: number
+          metrics: NonNullable<Json>
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          author?: string
+          body: string
+          created_at?: string
+          emailed?: boolean
+          id?: number
+          metrics?: NonNullable<Json>
+          title: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          emailed?: boolean
+          id?: number
+          metrics?: NonNullable<Json>
+          title?: string
+        }
+        Relationships: []
+      }
+      engine_runs: {
+        Row: {
+          finished_at: string | null
+          id: number
+          job: string
+          ok: boolean | null
+          started_at: string
+          summary: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          finished_at?: string | null
+          id?: number
+          job: string
+          ok?: boolean | null
+          started_at?: string
+          summary?: NonNullable<Json>
+        }
+        Update: {
+          finished_at?: string | null
+          id?: number
+          job?: string
+          ok?: boolean | null
+          started_at?: string
+          summary?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      engine_settings: {
+        Row: {
+          api_key: string
+          api_url: string
+          autofix: boolean
+          enabled: boolean
+          id: number
+          instant_alerts: boolean
+          languages: string[]
+          site_url: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          api_key?: string
+          api_url?: string
+          autofix?: boolean
+          enabled?: boolean
+          id?: number
+          instant_alerts?: boolean
+          languages?: string[]
+          site_url?: string
+          updated_at?: string
+        }
+        Update: {
+          api_key?: string
+          api_url?: string
+          autofix?: boolean
+          enabled?: boolean
+          id?: number
+          instant_alerts?: boolean
+          languages?: string[]
+          site_url?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       external_cameras: {
         Row: {
           created_at: string
@@ -951,6 +1219,67 @@ export type Database = {
     Functions: {
       assert_founder: { Args: Record<PropertyKey, never>; Returns: undefined }
       camera_limit: { Args: { _user_id: string }; Returns: number }
+      engine_alert: { Args: { _issue_id: number }; Returns: undefined }
+      engine_check_app: { Args: Record<PropertyKey, never>; Returns: Json }
+      engine_check_probes: { Args: Record<PropertyKey, never>; Returns: Json }
+      engine_clear: {
+        Args: { _fp: string; _note?: string }
+        Returns: undefined
+      }
+      engine_daily_report: { Args: { _send?: boolean }; Returns: number }
+      engine_issue: {
+        Args: {
+          _detail: string
+          _fp: string
+          _severity: string
+          _source: string
+          _title: string
+        }
+        Returns: number
+      }
+      engine_launch_probes: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      engine_propose: {
+        Args: {
+          _by?: string
+          _fp: string
+          _impact: string
+          _kind: string
+          _payload: Json
+          _rationale: string
+          _title: string
+        }
+        Returns: number
+      }
+      engine_seo_ping: { Args: Record<PropertyKey, never>; Returns: number }
+      engine_tick: { Args: Record<PropertyKey, never>; Returns: Json }
+      founder_engine_decide: {
+        Args: { _decision: string; _proposal_id: number }
+        Returns: undefined
+      }
+      founder_engine_forget: {
+        Args: { _memory_id: number }
+        Returns: undefined
+      }
+      founder_engine_instruct: {
+        Args: { _kind?: string; _text: string }
+        Returns: number
+      }
+      founder_engine_issue: {
+        Args: { _action: string; _issue_id: number }
+        Returns: undefined
+      }
+      founder_engine_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      founder_engine_run: { Args: { _what?: string }; Returns: Json }
+      founder_engine_settings: {
+        Args: { _autofix: boolean; _enabled: boolean; _instant_alerts: boolean }
+        Returns: undefined
+      }
       founder_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
       founder_set_pro: {
         Args: { _days: number; _user_id: string }
@@ -1015,6 +1344,16 @@ export type Database = {
         Returns: number
       }
       ops_support_email: { Args: Record<PropertyKey, never>; Returns: string }
+      payment_key: { Args: { _name: string }; Returns: string }
+      payment_key_allowed: { Args: { _name: string }; Returns: boolean }
+      payment_methods_available: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      payment_set_key: {
+        Args: { _name: string; _value: string }
+        Returns: undefined
+      }
       report_problem: {
         Args: { _context?: Json; _kind: string; _message: string }
         Returns: undefined
