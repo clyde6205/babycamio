@@ -15,7 +15,9 @@
     "twoWayAudio": "Kaksisuuntainen ääni",
     "twoWayAudioDesc": "Puhu ja rauhoita vauvaa. Selkeä ääni myös edullisissa puhelimissa.",
     "smartAlerts": "Älykkäät hälytykset",
-    "smartAlertsDesc": "Itkun tunnistus ja liikehälytykset lähetetään heti kaikkiin yhdistettyihin laitteisiin."
+    "smartAlertsDesc": "Itkun tunnistus ja liikehälytykset lähetetään heti kaikkiin yhdistettyihin laitteisiin.",
+    "e2eSecure": "Salattu siirron aikana",
+    "e2eSecureDesc": "Video salataan siirron aikana. Vain ihmiset, joilla on yksityinen linkkisi tai jaettu käyttöoikeus, voivat katsoa."
   },
   "auth": {
     "createAccount": "Luo tili",
@@ -147,7 +149,15 @@
       "Perushälytykset",
       "Yhteisön tuki"
     ],
-    "proFeatures": ["Rajattomasti huoneita", "4K Ultra HD -lähetys", "Ei koskaan mainoksia", "Tekoälyn itkuntunnistus", "Kaksisuuntainen ääni", "Ensisijainen tuki 24/7", "Useita katsojia"],
+    "proFeatures": [
+      "Rajattomasti huoneita",
+      "4K Ultra HD -lähetys",
+      "Ei koskaan mainoksia",
+      "Tekoälyn itkuntunnistus",
+      "Kaksisuuntainen ääni",
+      "Ensisijainen tuki 24/7",
+      "Useita katsojia"
+    ],
     "creditDebit": "Luotto-/pankkikortti",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

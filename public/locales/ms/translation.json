@@ -12,8 +12,8 @@
     "multiNetworkDesc": "Bertukar dengan lancar antara Wi-Fi, data mudah alih dan sambungan setempat. Berfungsi pada 2G/3G/4G/5G.",
     "audioFallback": "Sandaran audio",
     "audioFallbackDesc": "Beralih secara automatik kepada audio sahaja apabila lebar jalur rendah. Tidak pernah terputus hubungan dengan bayi anda.",
-    "e2eSecure": "Selamat hujung ke hujung",
-    "e2eSecureDesc": "Bilik video disulitkan dengan akses berasaskan token. Hanya penonton yang dibenarkan boleh menyambung.",
+    "e2eSecure": "Disulitkan semasa penghantaran",
+    "e2eSecureDesc": "Video disulitkan semasa penghantaran. Hanya orang yang mempunyai pautan peribadi anda atau akses kongsi boleh menonton.",
     "twoWayAudio": "Audio dua hala",
     "twoWayAudioDesc": "Bercakap untuk menenangkan bayi anda. Bunyi jelas walaupun pada peranti murah.",
     "smartAlerts": "Amaran pintar",
@@ -184,7 +184,15 @@
       "Amaran asas",
       "Sokongan komuniti"
     ],
-    "proFeatures": ["Bilik tanpa had", "Penstriman 4K Ultra HD", "Tiada iklan selamanya", "Pengesanan tangisan AI", "Audio dua hala", "Sokongan keutamaan 24/7", "Ramai penonton"],
+    "proFeatures": [
+      "Bilik tanpa had",
+      "Penstriman 4K Ultra HD",
+      "Tiada iklan selamanya",
+      "Pengesanan tangisan AI",
+      "Audio dua hala",
+      "Sokongan keutamaan 24/7",
+      "Ramai penonton"
+    ],
     "creditDebit": "Kad kredit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -15,7 +15,9 @@
     "twoWayAudio": "Kahesuunaline heli",
     "twoWayAudioDesc": "Räägi ja rahusta beebit. Selge heli ka lihtsatel telefonidel.",
     "smartAlerts": "Nutikad teavitused",
-    "smartAlertsDesc": "Nutu tuvastamine ja liikumisteavitused jõuavad kohe kõigisse ühendatud seadmetesse."
+    "smartAlertsDesc": "Nutu tuvastamine ja liikumisteavitused jõuavad kohe kõigisse ühendatud seadmetesse.",
+    "e2eSecure": "Edastamisel krüpteeritud",
+    "e2eSecureDesc": "Video krüpteeritakse edastamisel. Vaadata saavad ainult inimesed, kellel on teie privaatne link või jagatud juurdepääs."
   },
   "auth": {
     "createAccount": "Loo konto",
@@ -147,7 +149,15 @@
       "Põhiteavitused",
       "Kogukonna tugi"
     ],
-    "proFeatures": ["Piiramatult tube", "4K Ultra HD ülekanne", "Kunagi reklaame", "AI nutu tuvastamine", "Kahesuunaline heli", "Eelistatud tugi 24/7", "Mitu vaatajat"],
+    "proFeatures": [
+      "Piiramatult tube",
+      "4K Ultra HD ülekanne",
+      "Kunagi reklaame",
+      "AI nutu tuvastamine",
+      "Kahesuunaline heli",
+      "Eelistatud tugi 24/7",
+      "Mitu vaatajat"
+    ],
     "creditDebit": "Krediit-/deebetkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

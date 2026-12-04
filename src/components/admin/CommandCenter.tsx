@@ -155,7 +155,7 @@ const CommandCenter = () => {
         <Tile icon={Share2} label="Active shares" value={m.shares_active} sub={`${m.invitations_30d} invites 30d`} />
         <Tile icon={MailWarning} label="Unconfirmed" value={m.unconfirmed} sub="signed up, email not confirmed" tone="text-orange-500" />
         <Tile icon={Rocket} label="Referrals pending" value={m.referrals_pending} />
-        <Tile icon={ShieldCheck} label="Pro sources" value={Object.keys(m.pro_by_provider).length ? Object.entries(m.pro_by_provider).map(([k, v]) => `${k}:${v}`).join(" ") : "—"} />
+        <Tile icon={ShieldCheck} label="Pro sources" value={Object.keys(m.pro_by_provider || {}).length ? Object.entries(m.pro_by_provider || {}).map(([k, v]) => `${k}:${v}`).join(" ") : "—"} />
       </div>
 
       <Card className="p-4">

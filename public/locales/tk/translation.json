@@ -15,7 +15,9 @@
     "twoWayAudio": "Iki taraplaýyn ses",
     "twoWayAudioDesc": "Gürläp, çagaňyzy köşeşdiriň. Ýönekeý telefonlarda hem arassa ses.",
     "smartAlerts": "Akylly duýduryşlar",
-    "smartAlertsDesc": "Aglamagy anyklamak we hereket duýduryşlary birikdirilen ähli enjamlara derrew iberilýär."
+    "smartAlertsDesc": "Aglamagy anyklamak we hereket duýduryşlary birikdirilen ähli enjamlara derrew iberilýär.",
+    "e2eSecure": "Iberilende şifrlenen",
+    "e2eSecureDesc": "Wideo iberilende şifrlenýär. Diňe şahsy baglanyşygyňyz ýa-da paýlaşylan rugsady bolan adamlar görüp bilýär."
   },
   "auth": {
     "createAccount": "Hasap dörediň",
@@ -147,7 +149,15 @@
       "Esasy duýduryşlar",
       "Jemgyýet goldawy"
     ],
-    "proFeatures": ["Çäksiz otaglar", "4K Ultra HD ýaýlym", "Hiç haçan mahabat ýok", "EA bilen aglamagy anyklamak", "Iki taraplaýyn ses", "Ileri tutulýan goldaw 24/7", "Birnäçe tomaşaçy"],
+    "proFeatures": [
+      "Çäksiz otaglar",
+      "4K Ultra HD ýaýlym",
+      "Hiç haçan mahabat ýok",
+      "EA bilen aglamagy anyklamak",
+      "Iki taraplaýyn ses",
+      "Ileri tutulýan goldaw 24/7",
+      "Birnäçe tomaşaçy"
+    ],
     "creditDebit": "Kredit/debet kartasy",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

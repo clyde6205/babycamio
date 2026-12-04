@@ -15,7 +15,9 @@
     "twoWayAudio": "Son de bò",
     "twoWayAudioDesc": "Pale pou kalme ti bebe a. Son klè menm sou telefòn senp.",
     "smartAlerts": "Alèt entèlijan",
-    "smartAlertsDesc": "Deteksyon kriye ak alèt mouvman voye touswit bay tout aparèy ki konekte."
+    "smartAlertsDesc": "Deteksyon kriye ak alèt mouvman voye touswit bay tout aparèy ki konekte.",
+    "e2eSecure": "Chifre pandan transmisyon",
+    "e2eSecureDesc": "Videyo a chifre pandan transmisyon. Se sèlman moun ki gen lyen prive w la oswa aksè pataje ki ka gade."
   },
   "auth": {
     "createAccount": "Kreye kont ou",
@@ -147,7 +149,15 @@
       "Alèt de baz",
       "Sipò kominote"
     ],
-    "proFeatures": ["Chanm san limit", "Difizyon 4K Ultra HD", "Jamè piblisite", "Deteksyon kriye AI", "Son de bò", "Sipò priyorite 24/7", "Plizyè telespektatè"],
+    "proFeatures": [
+      "Chanm san limit",
+      "Difizyon 4K Ultra HD",
+      "Jamè piblisite",
+      "Deteksyon kriye AI",
+      "Son de bò",
+      "Sipò priyorite 24/7",
+      "Plizyè telespektatè"
+    ],
     "creditDebit": "Kat kredi/debi",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

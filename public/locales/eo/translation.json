@@ -15,7 +15,9 @@
     "twoWayAudio": "Dudirekta sono",
     "twoWayAudioDesc": "Parolu por trankviligi la bebon. Klara sono eĉ ĉe simplaj telefonoj.",
     "smartAlerts": "Inteligentaj avertoj",
-    "smartAlertsDesc": "Plorrekono kaj movo-avertoj tuj senditaj al ĉiuj konektitaj aparatoj."
+    "smartAlertsDesc": "Plorrekono kaj movo-avertoj tuj senditaj al ĉiuj konektitaj aparatoj.",
+    "e2eSecure": "Ĉifrita dum transsendo",
+    "e2eSecureDesc": "La video estas ĉifrita dum transsendo. Nur homoj kun via privata ligilo aŭ kunhavigita aliro povas spekti."
   },
   "auth": {
     "createAccount": "Kreu vian konton",
@@ -147,7 +149,15 @@
       "Bazaj avertoj",
       "Komunuma subteno"
     ],
-    "proFeatures": ["Senlimaj ĉambroj", "4K Ultra HD elsendo", "Neniam reklamoj", "AI-plorrekono", "Dudirekta sono", "Prioritata subteno 24/7", "Pluraj spektantoj"],
+    "proFeatures": [
+      "Senlimaj ĉambroj",
+      "4K Ultra HD elsendo",
+      "Neniam reklamoj",
+      "AI-plorrekono",
+      "Dudirekta sono",
+      "Prioritata subteno 24/7",
+      "Pluraj spektantoj"
+    ],
     "creditDebit": "Kredit-/debetkarto",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

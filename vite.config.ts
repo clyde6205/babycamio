@@ -43,10 +43,10 @@ export default defineConfig(({ mode }) => {
   plugins: [
     react(),
     VitePWA({
-      registerType: "autoUpdate",
-      injectRegister: "auto",
+      // Updates install in the background and apply on the next safe moment (see src/lib/app-update.ts).
+      registerType: "prompt",
+      injectRegister: false,
       workbox: {
-        skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
         // Precache the app shell and code only; media is cached on demand for slow mobile data.

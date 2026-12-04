@@ -15,7 +15,9 @@
     "twoWayAudio": "Tweerigting-klank",
     "twoWayAudioDesc": "Praat terug om jou baba te troos. Helder klank selfs op goedkoop fone.",
     "smartAlerts": "Slim waarskuwings",
-    "smartAlertsDesc": "Huilherkenning en bewegingswaarskuwings word dadelik na alle gekoppelde toestelle gestuur."
+    "smartAlertsDesc": "Huilherkenning en bewegingswaarskuwings word dadelik na alle gekoppelde toestelle gestuur.",
+    "e2eSecure": "Geïnkripteer in transito",
+    "e2eSecureDesc": "Video word in transito geïnkripteer. Net mense met jou privaat skakel of gedeelde toegang kan kyk."
   },
   "auth": {
     "createAccount": "Skep jou rekening",
@@ -147,7 +149,15 @@
       "Basiese waarskuwings",
       "Gemeenskapsteun"
     ],
-    "proFeatures": ["Onbeperkte kamers", "4K Ultra HD-stroom", "Nooit advertensies nie", "KI-huilherkenning", "Tweerigting-klank", "Voorrangsteun 24/7", "Veelvuldige kykers"],
+    "proFeatures": [
+      "Onbeperkte kamers",
+      "4K Ultra HD-stroom",
+      "Nooit advertensies nie",
+      "KI-huilherkenning",
+      "Tweerigting-klank",
+      "Voorrangsteun 24/7",
+      "Veelvuldige kykers"
+    ],
     "creditDebit": "Krediet-/debietkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

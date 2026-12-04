@@ -15,7 +15,9 @@
     "twoWayAudio": "Ijwi ry'impande zombi",
     "twoWayAudioDesc": "Vuga kugira ngo uhumurize umwana. Ijwi risobanutse no kuri telefoni zoroshye.",
     "smartAlerts": "Imenyesha ry'ubwenge",
-    "smartAlertsDesc": "Kumenya kurira n'imenyesha ry'urujya n'uruza byoherezwa ako kanya ku bikoresho byose bihujwe."
+    "smartAlertsDesc": "Kumenya kurira n'imenyesha ry'urujya n'uruza byoherezwa ako kanya ku bikoresho byose bihujwe.",
+    "e2eSecure": "Bihishwe mu gihe byoherezwa",
+    "e2eSecureDesc": "Amashusho ahishwa mu gihe yoherezwa. Abantu bafite link yawe bwite cyangwa uburenganzira busangiwe ni bo bonyine bashobora kureba."
   },
   "auth": {
     "createAccount": "Fungura konti yawe",
@@ -147,7 +149,15 @@
       "Imenyesha ry'ibanze",
       "Ubufasha bw'umuryango"
     ],
-    "proFeatures": ["Ibyumba bitagira umupaka", "Kohereza 4K Ultra HD", "Nta matangazo na rimwe", "Kumenya kurira hakoreshejwe AI", "Ijwi ry'impande zombi", "Ubufasha bwihutirwa 24/7", "Abareba benshi"],
+    "proFeatures": [
+      "Ibyumba bitagira umupaka",
+      "Kohereza 4K Ultra HD",
+      "Nta matangazo na rimwe",
+      "Kumenya kurira hakoreshejwe AI",
+      "Ijwi ry'impande zombi",
+      "Ubufasha bwihutirwa 24/7",
+      "Abareba benshi"
+    ],
     "creditDebit": "Ikarita y'inguzanyo/ya banki",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

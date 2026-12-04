@@ -15,7 +15,9 @@
     "twoWayAudio": "Cod laba dhinac ah",
     "twoWayAudioDesc": "La hadal ilmahaaga si aad u dejiso. Cod cad xitaa taleefannada fudud.",
     "smartAlerts": "Digniino caqli leh",
-    "smartAlertsDesc": "Ogaanshaha ooyinka iyo digniinaha dhaqdhaqaaqa si degdeg ah ayaa loogu diraa dhammaan aaladaha ku xiran."
+    "smartAlertsDesc": "Ogaanshaha ooyinka iyo digniinaha dhaqdhaqaaqa si degdeg ah ayaa loogu diraa dhammaan aaladaha ku xiran.",
+    "e2eSecure": "La sireeyay inta la dirayo",
+    "e2eSecureDesc": "Fiidiyowga waa la sireeyaa inta la dirayo. Kaliya dadka haysta linkigaaga gaarka ah ama gelitaan la wadaagay ayaa daawan kara."
   },
   "auth": {
     "createAccount": "Samee akoonkaaga",
@@ -147,7 +149,15 @@
       "Digniino aasaasi ah",
       "Taageerada bulshada"
     ],
-    "proFeatures": ["Qolal aan xad lahayn", "Baahin 4K Ultra HD", "Weligeed xayeysiis ma jiro", "Ogaanshaha ooyinka AI", "Cod laba dhinac ah", "Taageero mudnaan leh 24/7", "Daawadayaal badan"],
+    "proFeatures": [
+      "Qolal aan xad lahayn",
+      "Baahin 4K Ultra HD",
+      "Weligeed xayeysiis ma jiro",
+      "Ogaanshaha ooyinka AI",
+      "Cod laba dhinac ah",
+      "Taageero mudnaan leh 24/7",
+      "Daawadayaal badan"
+    ],
     "creditDebit": "Kaarka deynta/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

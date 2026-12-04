@@ -15,7 +15,9 @@
     "twoWayAudio": "Divvirzienu skaņa",
     "twoWayAudioDesc": "Runājiet, lai nomierinātu mazuli. Skaidra skaņa pat vienkāršos telefonos.",
     "smartAlerts": "Viedie brīdinājumi",
-    "smartAlertsDesc": "Raudāšanas atpazīšana un kustību brīdinājumi uzreiz tiek nosūtīti uz visām pievienotajām ierīcēm."
+    "smartAlertsDesc": "Raudāšanas atpazīšana un kustību brīdinājumi uzreiz tiek nosūtīti uz visām pievienotajām ierīcēm.",
+    "e2eSecure": "Šifrēts pārsūtīšanas laikā",
+    "e2eSecureDesc": "Video tiek šifrēts pārsūtīšanas laikā. Skatīties var tikai cilvēki ar jūsu privāto saiti vai koplietotu piekļuvi."
   },
   "auth": {
     "createAccount": "Izveidojiet kontu",
@@ -147,7 +149,15 @@
       "Pamata brīdinājumi",
       "Kopienas atbalsts"
     ],
-    "proFeatures": ["Neierobežotas istabas", "4K Ultra HD tiešraide", "Nekad reklāmu", "MI raudāšanas atpazīšana", "Divvirzienu skaņa", "Prioritārs atbalsts 24/7", "Vairāki skatītāji"],
+    "proFeatures": [
+      "Neierobežotas istabas",
+      "4K Ultra HD tiešraide",
+      "Nekad reklāmu",
+      "MI raudāšanas atpazīšana",
+      "Divvirzienu skaņa",
+      "Prioritārs atbalsts 24/7",
+      "Vairāki skatītāji"
+    ],
     "creditDebit": "Kredītkarte/debetkarte",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

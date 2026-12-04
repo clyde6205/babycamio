@@ -15,7 +15,9 @@
     "twoWayAudio": "Sauti na hanyoyi biyu",
     "twoWayAudioDesc": "Yi magana don kwantar da jariri. Sauti mai kyau har a wayoyi masu sauƙi.",
     "smartAlerts": "Faɗakarwa masu wayo",
-    "smartAlertsDesc": "Gano kuka da faɗakarwar motsi ana aikawa nan take zuwa duk na'urorin da aka haɗa."
+    "smartAlertsDesc": "Gano kuka da faɗakarwar motsi ana aikawa nan take zuwa duk na'urorin da aka haɗa.",
+    "e2eSecure": "An ɓoye shi yayin aikawa",
+    "e2eSecureDesc": "Ana ɓoye bidiyo yayin aikawa. Mutanen da ke da hanyar haɗin ka ta sirri ko izinin da aka raba kaɗai ne za su iya kallo."
   },
   "auth": {
     "createAccount": "Ƙirƙiri asusunka",
@@ -147,7 +149,15 @@
       "Faɗakarwa na asali",
       "Tallafin al'umma"
     ],
-    "proFeatures": ["Ɗakuna marasa iyaka", "Watsawa 4K Ultra HD", "Babu talla har abada", "Gano kuka ta AI", "Sauti na hanyoyi biyu", "Tallafi na farko 24/7", "Masu kallo da yawa"],
+    "proFeatures": [
+      "Ɗakuna marasa iyaka",
+      "Watsawa 4K Ultra HD",
+      "Babu talla har abada",
+      "Gano kuka ta AI",
+      "Sauti na hanyoyi biyu",
+      "Tallafi na farko 24/7",
+      "Masu kallo da yawa"
+    ],
     "creditDebit": "Katin kiredit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

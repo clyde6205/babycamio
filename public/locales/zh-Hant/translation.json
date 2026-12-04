@@ -15,7 +15,9 @@
     "twoWayAudio": "雙向通話",
     "twoWayAudioDesc": "開口說話就能安撫寶寶，入門手機也有清晰音質。",
     "smartAlerts": "智慧警示",
-    "smartAlertsDesc": "哭聲偵測與動作警示會立即傳送到所有已連線的裝置。"
+    "smartAlertsDesc": "哭聲偵測與動作警示會立即傳送到所有已連線的裝置。",
+    "e2eSecure": "傳輸加密",
+    "e2eSecureDesc": "影片在傳輸過程中加密。只有擁有你的私人連結或共用權限的人才能觀看。"
   },
   "auth": {
     "createAccount": "建立帳號",
@@ -147,7 +149,15 @@
       "基本警示",
       "社群支援"
     ],
-    "proFeatures": ["無限房間", "4K Ultra HD 直播", "永遠無廣告", "AI 哭聲偵測", "雙向通話", "優先支援 24/7", "多位觀看者"],
+    "proFeatures": [
+      "無限房間",
+      "4K Ultra HD 直播",
+      "永遠無廣告",
+      "AI 哭聲偵測",
+      "雙向通話",
+      "優先支援 24/7",
+      "多位觀看者"
+    ],
     "creditDebit": "信用卡／金融卡",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

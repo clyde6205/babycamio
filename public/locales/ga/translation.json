@@ -15,7 +15,9 @@
     "twoWayAudio": "Fuaim dhá bhealach",
     "twoWayAudioDesc": "Labhair chun do leanbh a shuaimhniú. Fuaim ghlan fiú ar fhóin shimplí.",
     "smartAlerts": "Foláirimh chliste",
-    "smartAlertsDesc": "Brath goil agus foláirimh ghluaiseachta seolta láithreach chuig gach gléas ceangailte."
+    "smartAlertsDesc": "Brath goil agus foláirimh ghluaiseachta seolta láithreach chuig gach gléas ceangailte.",
+    "e2eSecure": "Criptithe le linn aistrithe",
+    "e2eSecureDesc": "Criptítear an físeán le linn aistrithe. Ní féidir ach le daoine a bhfuil do nasc príobháideach nó rochtain chomhroinnte acu féachaint."
   },
   "auth": {
     "createAccount": "Cruthaigh do chuntas",
@@ -147,7 +149,15 @@
       "Foláirimh bhunúsacha",
       "Tacaíocht phobail"
     ],
-    "proFeatures": ["Seomraí gan teorainn", "Craoladh 4K Ultra HD", "Gan fógraí riamh", "Brath goil le IS", "Fuaim dhá bhealach", "Tacaíocht tosaíochta 24/7", "Il-lucht féachana"],
+    "proFeatures": [
+      "Seomraí gan teorainn",
+      "Craoladh 4K Ultra HD",
+      "Gan fógraí riamh",
+      "Brath goil le IS",
+      "Fuaim dhá bhealach",
+      "Tacaíocht tosaíochta 24/7",
+      "Il-lucht féachana"
+    ],
     "creditDebit": "Cárta creidmheasa/dochair",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

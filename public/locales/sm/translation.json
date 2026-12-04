@@ -15,7 +15,9 @@
     "twoWayAudio": "Leo e lua itu",
     "twoWayAudioDesc": "Talanoa e faafilemu ai lau pepe. Leo manino e oʻo lava i telefoni faigofie.",
     "smartAlerts": "Faailo atamai",
-    "smartAlertsDesc": "O le iloaina o le tagi ma faailo o le gaioi e auina atu loa i masini uma ua fesoʻotaʻi."
+    "smartAlertsDesc": "O le iloaina o le tagi ma faailo o le gaioi e auina atu loa i masini uma ua fesoʻotaʻi.",
+    "e2eSecure": "Fa'alilolilo a'o lafo",
+    "e2eSecureDesc": "E fa'alilolilo le vitiō a'o lafo. Na'o tagata e iai lau so'otaga patino po'o le avanoa fa'asoa e mafai ona matamata."
   },
   "auth": {
     "createAccount": "Faia lau teugatupe",
@@ -147,7 +149,15 @@
       "Faailo autu",
       "Lagolago a le nuʻu"
     ],
-    "proFeatures": ["Potu e le gata", "Faasalalau 4K Ultra HD", "Leai lava ni faasalalauga", "Iloaina o le tagi AI", "Leo e lua itu", "Lagolago muamua 24/7", "Tele tagata matamata"],
+    "proFeatures": [
+      "Potu e le gata",
+      "Faasalalau 4K Ultra HD",
+      "Leai lava ni faasalalauga",
+      "Iloaina o le tagi AI",
+      "Leo e lua itu",
+      "Lagolago muamua 24/7",
+      "Tele tagata matamata"
+    ],
     "creditDebit": "Kata aitalafu/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

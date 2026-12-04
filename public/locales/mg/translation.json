@@ -15,7 +15,9 @@
     "twoWayAudio": "Feo roa lalana",
     "twoWayAudioDesc": "Mitenena hampitony ny zazakely. Feo mazava na amin'ny finday tsotra aza.",
     "smartAlerts": "Fampandrenesana manan-tsaina",
-    "smartAlertsDesc": "Ny fahitana ny fitomaniana sy ny fampitandremana hetsika dia alefa avy hatrany amin'ny fitaovana mifandray rehetra."
+    "smartAlertsDesc": "Ny fahitana ny fitomaniana sy ny fampitandremana hetsika dia alefa avy hatrany amin'ny fitaovana mifandray rehetra.",
+    "e2eSecure": "Voaaro mandritra ny fandefasana",
+    "e2eSecureDesc": "Voaaro (voahidy) ny horonan-tsary mandritra ny fandefasana. Ireo manana ny rohinao manokana na fahazoan-dalana nozaraina ihany no afaka mijery."
   },
   "auth": {
     "createAccount": "Mamorona kaonty",
@@ -147,7 +149,15 @@
       "Fampandrenesana fototra",
       "Fanohanan'ny fiarahamonina"
     ],
-    "proFeatures": ["Efitrano tsy voafetra", "Fandefasana 4K Ultra HD", "Tsy misy dokam-barotra mihitsy", "Fahitana fitomaniana amin'ny AI", "Feo roa lalana", "Fanohanana laharam-pahamehana 24/7", "Mpijery maro"],
+    "proFeatures": [
+      "Efitrano tsy voafetra",
+      "Fandefasana 4K Ultra HD",
+      "Tsy misy dokam-barotra mihitsy",
+      "Fahitana fitomaniana amin'ny AI",
+      "Feo roa lalana",
+      "Fanohanana laharam-pahamehana 24/7",
+      "Mpijery maro"
+    ],
     "creditDebit": "Karatra crédit/débit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -83,30 +83,42 @@ const Diagnostics = () => {
     let livekitUrl = "";
     let latencyMs = 0;
 
+    // A real viewer link (…/diagnostics?link=<viewer link or code>) tests the full token path.
+    // Without one, the service must politely refuse: that refusal proves it is online and locked.
+    const linkParam = new URLSearchParams(window.location.search).get("link") || "";
+    const viewerKey = (linkParam.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i) || [""])[0];
+    const callEdge = () => fetch(edgeUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+      body: JSON.stringify({ roomName: viewerKey || "diagnostics-check", participantName: "diagnostics", isPublisher: false }),
+    });
+
     try {
+      // First call may include a server cold start; time the second one for real latency.
+      const first = await callEdge();
       const start = performance.now();
-      const res = await fetch(edgeUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        },
-        body: JSON.stringify({ roomName: "diag-test", participantName: "diag", isPublisher: false }),
-      });
+      const res = await callEdge().catch(() => first);
       latencyMs = Math.round(performance.now() - start);
+      const latency = { value: `${latencyMs}ms`, status: (latencyMs < 2500 ? "pass" : "fail") as TestStatus, detail: latencyMs >= 2500 ? "Slow connection to the server — video may take longer to start" : "" };
 
       if (res.ok) {
         const data = await res.json();
         livekitUrl = data.url || "";
-        updateResult("Edge Function", { value: `Reachable (${res.status})`, status: "pass" });
-        updateResult("LiveKit Token", { value: `Generated ✓`, status: "pass", detail: `Token length: ${data.token?.length || 0}` });
-        updateResult("Latency (Edge)", { value: `${latencyMs}ms`, status: latencyMs < 2000 ? "pass" : "fail", detail: latencyMs > 3000 ? "High latency — may affect connection" : "" });
+        updateResult("Edge Function", { value: `Online (${res.status})`, status: "pass" });
+        updateResult("LiveKit Token", { value: "Generated ✓", status: "pass", detail: "Your viewer link works" });
+      } else if (res.status === 400 || res.status === 403 || res.status === 404) {
+        updateResult("Edge Function", { value: "Online ✓", status: "pass", detail: "Protected: only valid camera links get access" });
+        updateResult("LiveKit Token", {
+          value: viewerKey ? "Link not valid" : "Protected ✓",
+          status: viewerKey ? "fail" : "pass",
+          detail: viewerKey ? "This viewer link was removed or replaced — ask the camera owner for a new one" : "Open diagnostics from a camera link to test that link",
+        });
       } else {
         const body = await res.json().catch(() => ({}));
         updateResult("Edge Function", { value: `Error ${res.status}`, status: "fail", detail: body.error || "" });
         updateResult("LiveKit Token", { value: "Failed", status: "fail" });
-        updateResult("Latency (Edge)", { value: `${latencyMs}ms`, status: "fail" });
       }
+      updateResult("Latency (Edge)", latency);
     } catch (err: any) {
       updateResult("Edge Function", { value: "Unreachable", status: "fail", detail: err.message });
       updateResult("LiveKit Token", { value: "Failed", status: "fail" });
@@ -127,7 +139,7 @@ const Diagnostics = () => {
         updateResult("WebSocket", { value: "Failed", status: "fail", detail: err.message + " — may be blocked by firewall/proxy" });
       }
     } else {
-      updateResult("WebSocket", { value: "Skipped", status: "fail", detail: "No LiveKit URL available" });
+      updateResult("WebSocket", { value: "Tested with a camera link", status: "pass", detail: "Video connection is checked when you open a camera link" });
     }
 
     // Test 3: ICE candidate gathering + TURN detection

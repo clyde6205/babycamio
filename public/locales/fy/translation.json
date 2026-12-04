@@ -15,7 +15,9 @@
     "twoWayAudio": "Lûd yn twa rjochtingen",
     "twoWayAudioDesc": "Praat om jo poppe te treasten. Dúdlik lûd ek op ienfâldige telefoans.",
     "smartAlerts": "Tûke warskôgings",
-    "smartAlertsDesc": "Gûlherkenning en bewegingswarskôgings direkt op alle ferbûne apparaten."
+    "smartAlertsDesc": "Gûlherkenning en bewegingswarskôgings direkt op alle ferbûne apparaten.",
+    "e2eSecure": "Fersifere ûnderweis",
+    "e2eSecureDesc": "De fideo wurdt ûnderweis fersifere. Allinnich minsken mei dyn privee keppeling of dielde tagong kinne sjen."
   },
   "auth": {
     "createAccount": "Meitsje jo akkount oan",
@@ -147,7 +149,15 @@
       "Basiswarskôgings",
       "Mienskipsstipe"
     ],
-    "proFeatures": ["Ûnbeheinde keamers", "4K Ultra HD-útstjoering", "Nea advertinsjes", "AI-gûlherkenning", "Lûd yn twa rjochtingen", "Prioriteitsstipe 24/7", "Meardere sjoggers"],
+    "proFeatures": [
+      "Ûnbeheinde keamers",
+      "4K Ultra HD-útstjoering",
+      "Nea advertinsjes",
+      "AI-gûlherkenning",
+      "Lûd yn twa rjochtingen",
+      "Prioriteitsstipe 24/7",
+      "Meardere sjoggers"
+    ],
     "creditDebit": "Kredyt-/betelkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

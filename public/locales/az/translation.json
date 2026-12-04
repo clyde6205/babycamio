@@ -15,7 +15,9 @@
     "twoWayAudio": "İkitərəfli səs",
     "twoWayAudioDesc": "Danışıb körpənizi sakitləşdirin. Sadə telefonlarda belə aydın səs.",
     "smartAlerts": "Ağıllı xəbərdarlıqlar",
-    "smartAlertsDesc": "Ağlama aşkarlanması və hərəkət xəbərdarlıqları bütün qoşulmuş cihazlara dərhal göndərilir."
+    "smartAlertsDesc": "Ağlama aşkarlanması və hərəkət xəbərdarlıqları bütün qoşulmuş cihazlara dərhal göndərilir.",
+    "e2eSecure": "Ötürülmə zamanı şifrələnir",
+    "e2eSecureDesc": "Video ötürülmə zamanı şifrələnir. Yalnız şəxsi linkiniz və ya paylaşılmış icazəsi olan insanlar baxa bilər."
   },
   "auth": {
     "createAccount": "Hesab yaradın",
@@ -147,7 +149,15 @@
       "Əsas xəbərdarlıqlar",
       "İcma dəstəyi"
     ],
-    "proFeatures": ["Limitsiz otaq", "4K Ultra HD yayım", "Heç vaxt reklam yoxdur", "Sİ ilə ağlama aşkarlanması", "İkitərəfli səs", "Prioritet dəstək 24/7", "Çoxlu izləyici"],
+    "proFeatures": [
+      "Limitsiz otaq",
+      "4K Ultra HD yayım",
+      "Heç vaxt reklam yoxdur",
+      "Sİ ilə ağlama aşkarlanması",
+      "İkitərəfli səs",
+      "Prioritet dəstək 24/7",
+      "Çoxlu izləyici"
+    ],
     "creditDebit": "Kredit/debet kartı",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

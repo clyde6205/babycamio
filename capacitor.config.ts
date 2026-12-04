@@ -5,9 +5,11 @@ const config: CapacitorConfig = {
   appName: 'BabyCam.io',
   webDir: 'dist',
   server: {
-    // Serve the bundled app over the local HTTPS scheme. Do not commit a hosted
-    // development URL here; doing so makes every installed APK depend on that preview.
+    // The Android app loads the live site, so every update reaches users instantly
+    // without a new download from the store. The bundled copy in dist is the offline fallback.
+    url: 'https://babycam.io',
     androidScheme: 'https',
+    allowNavigation: ['babycam.io', 'www.babycam.io'],
   },
   plugins: {
     AdMob: {

@@ -12,8 +12,8 @@
     "multiNetworkDesc": "Płynnie przełącza się między Wi-Fi, danymi komórkowymi i siecią lokalną. Działa w 2G/3G/4G/5G.",
     "audioFallback": "Tryb samego dźwięku",
     "audioFallbackDesc": "Przy słabym łączu automatycznie przechodzi na sam dźwięk. Zawsze w kontakcie z dzieckiem.",
-    "e2eSecure": "Pełne szyfrowanie",
-    "e2eSecureDesc": "Szyfrowane pokoje wideo z dostępem przez token. Połączyć mogą się tylko upoważnieni widzowie.",
+    "e2eSecure": "Szyfrowane podczas przesyłania",
+    "e2eSecureDesc": "Wideo jest szyfrowane podczas przesyłania. Oglądać mogą tylko osoby z Twoim prywatnym linkiem lub udostępnionym dostępem.",
     "twoWayAudio": "Dźwięk w obie strony",
     "twoWayAudioDesc": "Mów, aby uspokoić dziecko. Krystalicznie czysty dźwięk także na tańszych urządzeniach.",
     "smartAlerts": "Inteligentne alerty",
@@ -184,7 +184,15 @@
       "Podstawowe alerty",
       "Pomoc społeczności"
     ],
-    "proFeatures": ["Nielimitowane pokoje", "Transmisja 4K Ultra HD", "Zero reklam", "Wykrywanie płaczu z AI", "Dźwięk w obie strony", "Priorytetowa pomoc 24/7", "Wielu widzów"],
+    "proFeatures": [
+      "Nielimitowane pokoje",
+      "Transmisja 4K Ultra HD",
+      "Zero reklam",
+      "Wykrywanie płaczu z AI",
+      "Dźwięk w obie strony",
+      "Priorytetowa pomoc 24/7",
+      "Wielu widzów"
+    ],
     "creditDebit": "Karta kredytowa/debetowa",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

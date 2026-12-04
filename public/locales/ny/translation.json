@@ -15,7 +15,9 @@
     "twoWayAudio": "Mawu a mbali ziwiri",
     "twoWayAudioDesc": "Lankhulani kuti mutonthoze mwana. Mawu omveka bwino ngakhale pa mafoni osavuta.",
     "smartAlerts": "Zidziwitso zanzeru",
-    "smartAlertsDesc": "Kuzindikira kulira ndi zidziwitso za kuyenda zimatumizidwa nthawi yomweyo ku zida zonse zolumikizidwa."
+    "smartAlertsDesc": "Kuzindikira kulira ndi zidziwitso za kuyenda zimatumizidwa nthawi yomweyo ku zida zonse zolumikizidwa.",
+    "e2eSecure": "Zobisidwa potumizidwa",
+    "e2eSecureDesc": "Kanema amabisidwa potumizidwa. Anthu okhawo omwe ali ndi ulalo wanu wachinsinsi kapena chilolezo chogawana ndi omwe angaonere."
   },
   "auth": {
     "createAccount": "Pangani akaunti yanu",
@@ -147,7 +149,15 @@
       "Zidziwitso zoyambira",
       "Thandizo la anthu"
     ],
-    "proFeatures": ["Zipinda zopanda malire", "Kuulutsa kwa 4K Ultra HD", "Palibe zotsatsa nthawi zonse", "Kuzindikira kulira ndi AI", "Mawu a mbali ziwiri", "Thandizo lofunika kwambiri 24/7", "Owonerera ambiri"],
+    "proFeatures": [
+      "Zipinda zopanda malire",
+      "Kuulutsa kwa 4K Ultra HD",
+      "Palibe zotsatsa nthawi zonse",
+      "Kuzindikira kulira ndi AI",
+      "Mawu a mbali ziwiri",
+      "Thandizo lofunika kwambiri 24/7",
+      "Owonerera ambiri"
+    ],
     "creditDebit": "Khadi la ngongole/debiti",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

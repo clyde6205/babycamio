@@ -15,7 +15,9 @@
     "twoWayAudio": "Sagalee kallattii lamaa",
     "twoWayAudioDesc": "Daa'ima kee tasgabbeessuuf dubbadhu. Sagalee ifa ta'e bilbilota salphaa irrattillee.",
     "smartAlerts": "Akeekkachiisa ogeessaa",
-    "smartAlertsDesc": "Boo'icha adda baasuu fi akeekkachiisni sochii meeshaalee walqabatan hundatti battaluma ergama."
+    "smartAlertsDesc": "Boo'icha adda baasuu fi akeekkachiisni sochii meeshaalee walqabatan hundatti battaluma ergama.",
+    "e2eSecure": "Yeroo ergamu icciitiin eegame",
+    "e2eSecureDesc": "Viidiyoon yeroo ergamu icciitiin eegama. Namoota liinkii dhuunfaa keessan ykn hayyama qooddame qaban qofatu ilaaluu danda'a."
   },
   "auth": {
     "createAccount": "Herrega kee uumi",
@@ -147,7 +149,15 @@
       "Akeekkachiisa bu'uuraa",
       "Deeggarsa hawaasaa"
     ],
-    "proFeatures": ["Kutaalee daangaa hin qabne", "Tamsaasa 4K Ultra HD", "Beeksisa gonkumaa hin qabu", "Boo'icha adda baasuu AI", "Sagalee kallattii lamaa", "Deeggarsa dursaa 24/7", "Ilaaltota hedduu"],
+    "proFeatures": [
+      "Kutaalee daangaa hin qabne",
+      "Tamsaasa 4K Ultra HD",
+      "Beeksisa gonkumaa hin qabu",
+      "Boo'icha adda baasuu AI",
+      "Sagalee kallattii lamaa",
+      "Deeggarsa dursaa 24/7",
+      "Ilaaltota hedduu"
+    ],
     "creditDebit": "Kaardii liqii/debiitii",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

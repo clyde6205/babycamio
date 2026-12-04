@@ -15,7 +15,9 @@
     "twoWayAudio": "Oro e rua ngā ara",
     "twoWayAudioDesc": "Kōrero kia whakamārie i tō pēpi. He oro mārama ahakoa i ngā waea māmā.",
     "smartAlerts": "Ngā whakatūpato atamai",
-    "smartAlertsDesc": "Ka tukuna tonutia te kitenga tangi me ngā whakatūpato nekehanga ki ngā pūrere katoa kua honoa."
+    "smartAlertsDesc": "Ka tukuna tonutia te kitenga tangi me ngā whakatūpato nekehanga ki ngā pūrere katoa kua honoa.",
+    "e2eSecure": "Kua whakamunatia i te wā e tukuna ana",
+    "e2eSecureDesc": "Ka whakamunatia te ataata i te wā e tukuna ana. Ko ngā tāngata anake kei a rātou tō hono tūmataiti, te urunga tiritahi rānei e taea te mātakitaki."
   },
   "auth": {
     "createAccount": "Waihanga i tō pūkete",
@@ -147,7 +149,15 @@
       "Ngā whakatūpato taketake",
       "Tautoko hapori"
     ],
-    "proFeatures": ["Ngā rūma mutunga kore", "Pāho 4K Ultra HD", "Kāore rawa he pānui", "Kitenga tangi AI", "Oro e rua ngā ara", "Tautoko matua 24/7", "He maha ngā kaimātakitaki"],
+    "proFeatures": [
+      "Ngā rūma mutunga kore",
+      "Pāho 4K Ultra HD",
+      "Kāore rawa he pānui",
+      "Kitenga tangi AI",
+      "Oro e rua ngā ara",
+      "Tautoko matua 24/7",
+      "He maha ngā kaimātakitaki"
+    ],
     "creditDebit": "Kāri nama/pūtea",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

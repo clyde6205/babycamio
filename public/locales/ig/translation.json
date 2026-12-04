@@ -15,7 +15,9 @@
     "twoWayAudio": "Ụda ụzọ abụọ",
     "twoWayAudioDesc": "Kwuo okwu iji mee ka nwa gị dajụọ. Ụda doro anya ọbụna na ekwentị dị mfe.",
     "smartAlerts": "Ọkwa nwere ọgụgụ isi",
-    "smartAlertsDesc": "Nchọpụta ákwá na ọkwa mmegharị na-aga ozugbo na ngwaọrụ niile ejikọrọ."
+    "smartAlertsDesc": "Nchọpụta ákwá na ọkwa mmegharị na-aga ozugbo na ngwaọrụ niile ejikọrọ.",
+    "e2eSecure": "Ezoro ezo mgbe a na-ezipu ya",
+    "e2eSecureDesc": "A na-ezo vidiyo mgbe a na-ezipu ya. Naanị ndị nwere njikọ nzuzo gị ma ọ bụ ohere e kesara nwere ike ikiri."
   },
   "auth": {
     "createAccount": "Mepụta akaụntụ gị",
@@ -147,7 +149,15 @@
       "Ọkwa ndabere",
       "Nkwado obodo"
     ],
-    "proFeatures": ["Ọnụ ụlọ na-enweghị njedebe", "Mgbasa 4K Ultra HD", "Enweghị mgbasa ozi ọ bụla", "Nchọpụta ákwá AI", "Ụda ụzọ abụọ", "Nkwado mbụ 24/7", "Ọtụtụ ndị na-ekiri"],
+    "proFeatures": [
+      "Ọnụ ụlọ na-enweghị njedebe",
+      "Mgbasa 4K Ultra HD",
+      "Enweghị mgbasa ozi ọ bụla",
+      "Nchọpụta ákwá AI",
+      "Ụda ụzọ abụọ",
+      "Nkwado mbụ 24/7",
+      "Ọtụtụ ndị na-ekiri"
+    ],
     "creditDebit": "Kaadị kredit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

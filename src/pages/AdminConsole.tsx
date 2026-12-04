@@ -17,6 +17,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { AdsPanel, AppConfigPanel, SponsorVideosPanel } from "@/components/admin/AdminPanels";
 import CommandCenter from "@/components/admin/CommandCenter";
+import AIEngine from "@/components/admin/AIEngine";
 
 interface RoomRow {
   id: string; room_name: string; owner_id: string; is_active: boolean; room_type: string; created_at: string;
@@ -212,6 +213,7 @@ const AdminConsole = () => {
         <Tabs defaultValue="command">
           <TabsList className="mb-4 flex h-auto flex-wrap">
             <TabsTrigger value="command"><Activity className="h-3.5 w-3.5 mr-1" /> Command Center</TabsTrigger>
+            <TabsTrigger value="engine" data-testid="engine-tab">🚂 AI Engine</TabsTrigger>
             <TabsTrigger value="users">{t("admin.users")} ({profiles.length})</TabsTrigger>
             <TabsTrigger value="ads"><Megaphone className="h-3.5 w-3.5 mr-1" /> Ads</TabsTrigger>
             <TabsTrigger value="sponsors"><Film className="h-3.5 w-3.5 mr-1" /> Sponsor Videos</TabsTrigger>
@@ -230,6 +232,7 @@ const AdminConsole = () => {
           </TabsList>
 
           <TabsContent value="command"><CommandCenter /></TabsContent>
+          <TabsContent value="engine"><AIEngine /></TabsContent>
 
           {/* GLOBAL MOTION/RECORDING SETTINGS */}
           <TabsContent value="settings">

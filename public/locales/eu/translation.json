@@ -15,7 +15,9 @@
     "twoWayAudio": "Bi norabideko audioa",
     "twoWayAudioDesc": "Hitz egin haurtxoa lasaitzeko. Soinu garbia telefono xumeetan ere.",
     "smartAlerts": "Alerta adimendunak",
-    "smartAlertsDesc": "Negar-detekzioa eta mugimendu-alertak berehala konektatutako gailu guztietara."
+    "smartAlertsDesc": "Negar-detekzioa eta mugimendu-alertak berehala konektatutako gailu guztietara.",
+    "e2eSecure": "Igorpenean zifratua",
+    "e2eSecureDesc": "Bideoa igorpenean zifratzen da. Zure esteka pribatua edo partekatutako sarbidea dutenek bakarrik ikus dezakete."
   },
   "auth": {
     "createAccount": "Sortu zure kontua",
@@ -147,7 +149,15 @@
       "Oinarrizko alertak",
       "Komunitatearen laguntza"
     ],
-    "proFeatures": ["Gela mugagabeak", "4K Ultra HD emisioa", "Inoiz ez iragarkirik", "AA bidezko negar-detekzioa", "Bi norabideko audioa", "Lehentasunezko laguntza 24/7", "Hainbat ikusle"],
+    "proFeatures": [
+      "Gela mugagabeak",
+      "4K Ultra HD emisioa",
+      "Inoiz ez iragarkirik",
+      "AA bidezko negar-detekzioa",
+      "Bi norabideko audioa",
+      "Lehentasunezko laguntza 24/7",
+      "Hainbat ikusle"
+    ],
     "creditDebit": "Kreditu/zordunketa txartela",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

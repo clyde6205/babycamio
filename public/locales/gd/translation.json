@@ -15,7 +15,9 @@
     "twoWayAudio": "Fuaim dà-shligheach",
     "twoWayAudioDesc": "Bruidhinn gus do leanabh a shocrachadh. Fuaim shoilleir fiù 's air fònaichean sìmplidh.",
     "smartAlerts": "Rabhaidhean glic",
-    "smartAlertsDesc": "Lorg caoinidh is rabhaidhean gluasaid gan cur sa bhad gu gach uidheam ceangailte."
+    "smartAlertsDesc": "Lorg caoinidh is rabhaidhean gluasaid gan cur sa bhad gu gach uidheam ceangailte.",
+    "e2eSecure": "Crioptaichte rè thar-chur",
+    "e2eSecureDesc": "Thèid a' bhidio a chrioptachadh rè thar-chur. Chan fhaod ach daoine aig a bheil an ceangal prìobhaideach agad no cothrom co-roinnte coimhead."
   },
   "auth": {
     "createAccount": "Cruthaich do chunntas",
@@ -147,7 +149,15 @@
       "Rabhaidhean bunaiteach",
       "Taic coimhearsnachd"
     ],
-    "proFeatures": ["Seòmraichean gun chrìoch", "Craoladh 4K Ultra HD", "Gun sanasan idir", "Lorg caoinidh le AI", "Fuaim dà-shligheach", "Taic prìomhachais 24/7", "Iomadh luchd-coimhead"],
+    "proFeatures": [
+      "Seòmraichean gun chrìoch",
+      "Craoladh 4K Ultra HD",
+      "Gun sanasan idir",
+      "Lorg caoinidh le AI",
+      "Fuaim dà-shligheach",
+      "Taic prìomhachais 24/7",
+      "Iomadh luchd-coimhead"
+    ],
     "creditDebit": "Cairt-creideis/dochair",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

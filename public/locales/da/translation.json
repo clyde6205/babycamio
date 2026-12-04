@@ -15,7 +15,9 @@
     "twoWayAudio": "Tovejslyd",
     "twoWayAudioDesc": "Tal for at berolige barnet. Klar lyd selv på enkle telefoner.",
     "smartAlerts": "Smarte alarmer",
-    "smartAlertsDesc": "Gråddetektion og bevægelsesalarmer sendes straks til alle tilsluttede enheder."
+    "smartAlertsDesc": "Gråddetektion og bevægelsesalarmer sendes straks til alle tilsluttede enheder.",
+    "e2eSecure": "Krypteret under overførsel",
+    "e2eSecureDesc": "Videoen krypteres under overførsel. Kun personer med dit private link eller delt adgang kan se med."
   },
   "auth": {
     "createAccount": "Opret din konto",
@@ -147,7 +149,15 @@
       "Basisalarmer",
       "Fællesskabssupport"
     ],
-    "proFeatures": ["Ubegrænsede rum", "4K Ultra HD-streaming", "Aldrig annoncer", "AI-gråddetektion", "Tovejslyd", "Prioriteret support 24/7", "Flere seere"],
+    "proFeatures": [
+      "Ubegrænsede rum",
+      "4K Ultra HD-streaming",
+      "Aldrig annoncer",
+      "AI-gråddetektion",
+      "Tovejslyd",
+      "Prioriteret support 24/7",
+      "Flere seere"
+    ],
     "creditDebit": "Kredit-/betalingskort",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

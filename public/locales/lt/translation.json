@@ -15,7 +15,9 @@
     "twoWayAudio": "Dvipusis garsas",
     "twoWayAudioDesc": "Kalbėkite ir nuraminkite kūdikį. Aiškus garsas net ir paprastuose telefonuose.",
     "smartAlerts": "Išmanūs įspėjimai",
-    "smartAlertsDesc": "Verkimo atpažinimas ir judesio įspėjimai iškart siunčiami į visus prijungtus įrenginius."
+    "smartAlertsDesc": "Verkimo atpažinimas ir judesio įspėjimai iškart siunčiami į visus prijungtus įrenginius.",
+    "e2eSecure": "Šifruojama perdavimo metu",
+    "e2eSecureDesc": "Vaizdo įrašas šifruojamas perdavimo metu. Žiūrėti gali tik žmonės, turintys jūsų privačią nuorodą ar bendrinamą prieigą."
   },
   "auth": {
     "createAccount": "Sukurkite paskyrą",
@@ -147,7 +149,15 @@
       "Pagrindiniai įspėjimai",
       "Bendruomenės pagalba"
     ],
-    "proFeatures": ["Neribotai kambarių", "4K Ultra HD transliacija", "Jokių reklamų", "DI verkimo atpažinimas", "Dvipusis garsas", "Prioritetinė pagalba 24/7", "Keli žiūrovai"],
+    "proFeatures": [
+      "Neribotai kambarių",
+      "4K Ultra HD transliacija",
+      "Jokių reklamų",
+      "DI verkimo atpažinimas",
+      "Dvipusis garsas",
+      "Prioritetinė pagalba 24/7",
+      "Keli žiūrovai"
+    ],
     "creditDebit": "Kredito/debeto kortelė",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

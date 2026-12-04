@@ -15,7 +15,9 @@
     "twoWayAudio": "Ikki tomonlama ovoz",
     "twoWayAudioDesc": "Gapirib chaqaloqni tinchlantiring. Oddiy telefonlarda ham aniq ovoz.",
     "smartAlerts": "Aqlli ogohlantirishlar",
-    "smartAlertsDesc": "Yig‘ini aniqlash va harakat ogohlantirishlari barcha ulangan qurilmalarga darhol yuboriladi."
+    "smartAlertsDesc": "Yig‘ini aniqlash va harakat ogohlantirishlari barcha ulangan qurilmalarga darhol yuboriladi.",
+    "e2eSecure": "Uzatishda shifrlangan",
+    "e2eSecureDesc": "Video uzatish vaqtida shifrlanadi. Faqat shaxsiy havolangiz yoki ulashilgan ruxsati bor odamlargina ko'ra oladi."
   },
   "auth": {
     "createAccount": "Hisob yarating",
@@ -147,7 +149,15 @@
       "Asosiy ogohlantirishlar",
       "Jamoa yordami"
     ],
-    "proFeatures": ["Cheksiz xonalar", "4K Ultra HD efir", "Hech qachon reklama yo‘q", "SI yordamida yig‘ini aniqlash", "Ikki tomonlama ovoz", "Ustuvor yordam 24/7", "Bir nechta tomoshabin"],
+    "proFeatures": [
+      "Cheksiz xonalar",
+      "4K Ultra HD efir",
+      "Hech qachon reklama yo‘q",
+      "SI yordamida yig‘ini aniqlash",
+      "Ikki tomonlama ovoz",
+      "Ustuvor yordam 24/7",
+      "Bir nechta tomoshabin"
+    ],
     "creditDebit": "Kredit/debet karta",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

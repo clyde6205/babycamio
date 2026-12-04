@@ -15,7 +15,9 @@
     "twoWayAudio": "Dvosmjerni zvuk",
     "twoWayAudioDesc": "Pričajte da umirite bebu. Jasan zvuk i na jeftinim telefonima.",
     "smartAlerts": "Pametne obavijesti",
-    "smartAlertsDesc": "Prepoznavanje plača i obavijesti o pokretu odmah na svim povezanim uređajima."
+    "smartAlertsDesc": "Prepoznavanje plača i obavijesti o pokretu odmah na svim povezanim uređajima.",
+    "e2eSecure": "Šifrirano tijekom prijenosa",
+    "e2eSecureDesc": "Video je šifriran tijekom prijenosa. Gledati mogu samo osobe s vašom privatnom poveznicom ili dijeljenim pristupom."
   },
   "auth": {
     "createAccount": "Izradite račun",
@@ -147,7 +149,15 @@
       "Osnovne obavijesti",
       "Podrška zajednice"
     ],
-    "proFeatures": ["Neograničeno soba", "Emitiranje u 4K Ultra HD", "Nikad oglasa", "AI prepoznavanje plača", "Dvosmjerni zvuk", "Prioritetna podrška 24/7", "Više gledatelja"],
+    "proFeatures": [
+      "Neograničeno soba",
+      "Emitiranje u 4K Ultra HD",
+      "Nikad oglasa",
+      "AI prepoznavanje plača",
+      "Dvosmjerni zvuk",
+      "Prioritetna podrška 24/7",
+      "Više gledatelja"
+    ],
     "creditDebit": "Kreditna/debitna kartica",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

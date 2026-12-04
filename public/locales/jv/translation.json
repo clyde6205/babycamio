@@ -15,7 +15,9 @@
     "twoWayAudio": "Swara rong arah",
     "twoWayAudioDesc": "Ngomong kanggo nentremake bayi. Swara cetha sanajan ing HP sing prasaja.",
     "smartAlerts": "Tandha pinter",
-    "smartAlertsDesc": "Deteksi tangis lan tandha obah langsung dikirim menyang kabeh piranti sing nyambung."
+    "smartAlertsDesc": "Deteksi tangis lan tandha obah langsung dikirim menyang kabeh piranti sing nyambung.",
+    "e2eSecure": "Dienkripsi nalika dikirim",
+    "e2eSecureDesc": "Video dienkripsi nalika dikirim. Mung wong sing duwe link pribadimu utawa akses bareng sing bisa nonton."
   },
   "auth": {
     "createAccount": "Gawe akun sampeyan",
@@ -147,7 +149,15 @@
       "Tandha dhasar",
       "Dhukungan komunitas"
     ],
-    "proFeatures": ["Kamar tanpa wates", "Siaran 4K Ultra HD", "Ora tau ana iklan", "Deteksi tangis AI", "Swara rong arah", "Dhukungan prioritas 24/7", "Akeh penonton"],
+    "proFeatures": [
+      "Kamar tanpa wates",
+      "Siaran 4K Ultra HD",
+      "Ora tau ana iklan",
+      "Deteksi tangis AI",
+      "Swara rong arah",
+      "Dhukungan prioritas 24/7",
+      "Akeh penonton"
+    ],
     "creditDebit": "Kertu kredit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

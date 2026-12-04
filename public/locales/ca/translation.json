@@ -15,7 +15,9 @@
     "twoWayAudio": "Àudio bidireccional",
     "twoWayAudioDesc": "Parla per calmar el nadó. So clar fins i tot en mòbils senzills.",
     "smartAlerts": "Alertes intel·ligents",
-    "smartAlertsDesc": "Detecció de plor i alertes de moviment enviades a l'instant a tots els dispositius connectats."
+    "smartAlertsDesc": "Detecció de plor i alertes de moviment enviades a l'instant a tots els dispositius connectats.",
+    "e2eSecure": "Xifrat en trànsit",
+    "e2eSecureDesc": "El vídeo es xifra en trànsit. Només hi poden mirar les persones amb el teu enllaç privat o accés compartit."
   },
   "auth": {
     "createAccount": "Crea el teu compte",
@@ -147,7 +149,15 @@
       "Alertes bàsiques",
       "Suport de la comunitat"
     ],
-    "proFeatures": ["Habitacions il·limitades", "Emissió 4K Ultra HD", "Mai anuncis", "Detecció de plor amb IA", "Àudio bidireccional", "Suport prioritari 24/7", "Diversos espectadors"],
+    "proFeatures": [
+      "Habitacions il·limitades",
+      "Emissió 4K Ultra HD",
+      "Mai anuncis",
+      "Detecció de plor amb IA",
+      "Àudio bidireccional",
+      "Suport prioritari 24/7",
+      "Diversos espectadors"
+    ],
     "creditDebit": "Targeta de crèdit/dèbit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

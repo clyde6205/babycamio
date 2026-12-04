@@ -30,7 +30,7 @@ Seamlessly switches between Wi-Fi, mobile data (2G/3G/4G/5G), and local networks
 📡 AUDIO FALLBACK
 If bandwidth drops too low for video, BabyCam.io automatically falls back to audio-only mode — so you're never disconnected.
 
-🔒 END-TO-END SECURITY
+🔒 PRIVATE & SECURE
 Encrypted video rooms with token-based access. Only the people you authorize can view your stream. Bank-grade security for your family's privacy.
 
 🔔 SMART ALERTS
@@ -107,7 +107,7 @@ https://babycam.io/privacy
 • Two-way audio communication
 • Multi-network support (Wi-Fi, 4G/5G, local)
 • AI-powered cry detection & motion alerts
-• End-to-end encrypted video rooms
+• Video encrypted in transit, private links you control
 • Secure viewer sharing with access codes
 • Built-in unit converter & spirit level tools
 • AI assistant for baby care questions

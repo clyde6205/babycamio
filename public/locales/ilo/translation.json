@@ -15,7 +15,9 @@
     "twoWayAudio": "Dua a direksion nga audio",
     "twoWayAudioDesc": "Agsao tapno maliwliwa ti ubing. Nalawag a timek uray kadagiti simple a cellphone.",
     "smartAlerts": "Nasirib nga alerto",
-    "smartAlertsDesc": "Ti pannakabigbig ti panagsangit ken alerto ti panaggaraw ket maipatulod a dagus kadagiti amin a nakonektar a device."
+    "smartAlertsDesc": "Ti pannakabigbig ti panagsangit ken alerto ti panaggaraw ket maipatulod a dagus kadagiti amin a nakonektar a device.",
+    "e2eSecure": "Naka-encrypt bayat a maipatpatulod",
+    "e2eSecureDesc": "Ti video ket naka-encrypt bayat a maipatpatulod. Dagiti tattao laeng nga addaan ti pribado a link wenno naibinglay nga access ti makabuya."
   },
   "auth": {
     "createAccount": "Agaramid ti account",
@@ -147,7 +149,15 @@
       "Batayan nga alerto",
       "Suporta ti komunidad"
     ],
-    "proFeatures": ["Awan patinggana a kuarto", "4K Ultra HD a streaming", "Awan pulos ti ads", "AI a pannakabigbig ti panagsangit", "Dua a direksion nga audio", "Prioridad a suporta 24/7", "Adu a bumuybuya"],
+    "proFeatures": [
+      "Awan patinggana a kuarto",
+      "4K Ultra HD a streaming",
+      "Awan pulos ti ads",
+      "AI a pannakabigbig ti panagsangit",
+      "Dua a direksion nga audio",
+      "Prioridad a suporta 24/7",
+      "Adu a bumuybuya"
+    ],
     "creditDebit": "Credit/debit card",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

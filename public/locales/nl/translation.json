@@ -12,8 +12,8 @@
     "multiNetworkDesc": "Schakelt naadloos tussen wifi, mobiele data en lokale verbindingen. Werkt op 2G/3G/4G/5G.",
     "audioFallback": "Terugval op audio",
     "audioFallbackDesc": "Schakelt bij weinig bandbreedte automatisch over op alleen audio. Verlies nooit het contact met je baby.",
-    "e2eSecure": "End-to-end beveiligd",
-    "e2eSecureDesc": "Versleutelde videoruimtes met toegang via tokens. Alleen bevoegde kijkers kunnen verbinden.",
+    "e2eSecure": "Versleuteld tijdens verzending",
+    "e2eSecureDesc": "De video wordt versleuteld tijdens verzending. Alleen mensen met je privélink of gedeelde toegang kunnen kijken.",
     "twoWayAudio": "Tweerichtingsaudio",
     "twoWayAudioDesc": "Praat terug om je baby te kalmeren. Kristalhelder geluid, ook op eenvoudige toestellen.",
     "smartAlerts": "Slimme meldingen",
@@ -184,7 +184,15 @@
       "Basismeldingen",
       "Communityondersteuning"
     ],
-    "proFeatures": ["Onbeperkt ruimtes", "4K Ultra HD-streaming", "Nooit advertenties", "AI-huildetectie", "Tweerichtingsaudio", "24/7 prioriteitsondersteuning", "Meerdere kijkers"],
+    "proFeatures": [
+      "Onbeperkt ruimtes",
+      "4K Ultra HD-streaming",
+      "Nooit advertenties",
+      "AI-huildetectie",
+      "Tweerichtingsaudio",
+      "24/7 prioriteitsondersteuning",
+      "Meerdere kijkers"
+    ],
     "creditDebit": "Credit-/debetkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

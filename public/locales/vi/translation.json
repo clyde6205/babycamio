@@ -12,8 +12,8 @@
     "multiNetworkDesc": "Chuyển đổi liền mạch giữa Wi-Fi, dữ liệu di động và kết nối nội bộ. Hoạt động trên 2G/3G/4G/5G.",
     "audioFallback": "Dự phòng chỉ âm thanh",
     "audioFallbackDesc": "Tự động chuyển sang chỉ âm thanh khi băng thông thấp. Không bao giờ mất liên lạc với bé.",
-    "e2eSecure": "Bảo mật đầu cuối",
-    "e2eSecureDesc": "Phòng video được mã hóa, truy cập bằng token. Chỉ người xem được cấp quyền mới kết nối được.",
+    "e2eSecure": "Mã hóa khi truyền",
+    "e2eSecureDesc": "Video được mã hóa khi truyền. Chỉ những người có liên kết riêng tư hoặc quyền truy cập được chia sẻ mới xem được.",
     "twoWayAudio": "Âm thanh hai chiều",
     "twoWayAudioDesc": "Nói chuyện để dỗ bé. Âm thanh rõ ràng ngay cả trên máy cấu hình thấp.",
     "smartAlerts": "Cảnh báo thông minh",
@@ -184,7 +184,15 @@
       "Cảnh báo cơ bản",
       "Hỗ trợ cộng đồng"
     ],
-    "proFeatures": ["Không giới hạn phòng", "Phát 4K Ultra HD", "Không bao giờ có quảng cáo", "Phát hiện tiếng khóc bằng AI", "Âm thanh hai chiều", "Hỗ trợ ưu tiên 24/7", "Nhiều người xem"],
+    "proFeatures": [
+      "Không giới hạn phòng",
+      "Phát 4K Ultra HD",
+      "Không bao giờ có quảng cáo",
+      "Phát hiện tiếng khóc bằng AI",
+      "Âm thanh hai chiều",
+      "Hỗ trợ ưu tiên 24/7",
+      "Nhiều người xem"
+    ],
     "creditDebit": "Thẻ tín dụng/ghi nợ",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

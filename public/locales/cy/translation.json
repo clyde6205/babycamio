@@ -15,7 +15,9 @@
     "twoWayAudio": "Sain dwy ffordd",
     "twoWayAudioDesc": "Siaradwch i dawelu'ch babi. Sain glir hyd yn oed ar ffonau syml.",
     "smartAlerts": "Rhybuddion clyfar",
-    "smartAlertsDesc": "Canfod crio a rhybuddion symud yn cael eu hanfon ar unwaith i bob dyfais gysylltiedig."
+    "smartAlertsDesc": "Canfod crio a rhybuddion symud yn cael eu hanfon ar unwaith i bob dyfais gysylltiedig.",
+    "e2eSecure": "Wedi'i amgryptio wrth drosglwyddo",
+    "e2eSecureDesc": "Caiff y fideo ei amgryptio wrth drosglwyddo. Dim ond pobl â'ch dolen breifat neu fynediad a rennir sy'n gallu gwylio."
   },
   "auth": {
     "createAccount": "Creu eich cyfrif",
@@ -147,7 +149,15 @@
       "Rhybuddion sylfaenol",
       "Cymorth cymunedol"
     ],
-    "proFeatures": ["Ystafelloedd diderfyn", "Darlledu 4K Ultra HD", "Byth hysbysebion", "Canfod crio gydag AI", "Sain dwy ffordd", "Cymorth blaenoriaeth 24/7", "Sawl gwyliwr"],
+    "proFeatures": [
+      "Ystafelloedd diderfyn",
+      "Darlledu 4K Ultra HD",
+      "Byth hysbysebion",
+      "Canfod crio gydag AI",
+      "Sain dwy ffordd",
+      "Cymorth blaenoriaeth 24/7",
+      "Sawl gwyliwr"
+    ],
     "creditDebit": "Cerdyn credyd/debyd",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

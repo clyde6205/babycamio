@@ -15,7 +15,9 @@
     "twoWayAudio": "Iskay ñiqi uyariy",
     "twoWayAudioDesc": "Rimay wawaykita thak kachinaykipaq. Ch'uya uyariy pisi telefonokunapipas.",
     "smartAlerts": "Yachayniyuq willakuykuna",
-    "smartAlertsDesc": "Waqay riqsiy, kuyuy willakuykunapas utqaylla tukuy tinkisqa antakunaman kachakun."
+    "smartAlertsDesc": "Waqay riqsiy, kuyuy willakuykunapas utqaylla tukuy tinkisqa antakunaman kachakun.",
+    "e2eSecure": "Apachikuspa pakasqa (cifrado)",
+    "e2eSecureDesc": "Videoqa apachikuspa pakasqa (cifrado). Sapan link nisqaykiwan otaq rakisqa yaykuywan runakunallam qawayta atinku."
   },
   "auth": {
     "createAccount": "Cuentaykita ruway",
@@ -147,7 +149,15 @@
       "Qallariy willakuykuna",
       "Ayllup yanapakuynin"
     ],
-    "proFeatures": ["Mana tukukuq wasikuna", "4K Ultra HD willakuy", "Ama hayk'aqpas willakuy", "AI waqay riqsiy", "Iskay ñiqi uyariy", "Ñawpaq yanapakuy 24/7", "Achka qhawaqkuna"],
+    "proFeatures": [
+      "Mana tukukuq wasikuna",
+      "4K Ultra HD willakuy",
+      "Ama hayk'aqpas willakuy",
+      "AI waqay riqsiy",
+      "Iskay ñiqi uyariy",
+      "Ñawpaq yanapakuy 24/7",
+      "Achka qhawaqkuna"
+    ],
     "creditDebit": "Tarjeta de crédito/débito",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

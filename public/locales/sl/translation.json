@@ -15,7 +15,9 @@
     "twoWayAudio": "Dvosmerni zvok",
     "twoWayAudioDesc": "Govorite in pomirite dojenčka. Čist zvok tudi na preprostih telefonih.",
     "smartAlerts": "Pametna opozorila",
-    "smartAlertsDesc": "Zaznavanje joka in opozorila o gibanju takoj na vseh povezanih napravah."
+    "smartAlertsDesc": "Zaznavanje joka in opozorila o gibanju takoj na vseh povezanih napravah.",
+    "e2eSecure": "Šifrirano med prenosom",
+    "e2eSecureDesc": "Video je šifriran med prenosom. Gledajo lahko samo ljudje z vašo zasebno povezavo ali deljenim dostopom."
   },
   "auth": {
     "createAccount": "Ustvarite račun",
@@ -147,7 +149,15 @@
       "Osnovna opozorila",
       "Podpora skupnosti"
     ],
-    "proFeatures": ["Neomejeno sob", "Prenos 4K Ultra HD", "Nikoli oglasov", "Zaznavanje joka z UI", "Dvosmerni zvok", "Prednostna podpora 24/7", "Več gledalcev"],
+    "proFeatures": [
+      "Neomejeno sob",
+      "Prenos 4K Ultra HD",
+      "Nikoli oglasov",
+      "Zaznavanje joka z UI",
+      "Dvosmerni zvok",
+      "Prednostna podpora 24/7",
+      "Več gledalcev"
+    ],
     "creditDebit": "Kreditna/debetna kartica",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

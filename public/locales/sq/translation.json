@@ -15,7 +15,9 @@
     "twoWayAudio": "Zë në të dy drejtimet",
     "twoWayAudioDesc": "Flisni për të qetësuar foshnjën. Zë i qartë edhe në telefona të thjeshtë.",
     "smartAlerts": "Njoftime inteligjente",
-    "smartAlertsDesc": "Zbulimi i të qarit dhe njoftimet e lëvizjes dërgohen menjëherë në të gjitha pajisjet e lidhura."
+    "smartAlertsDesc": "Zbulimi i të qarit dhe njoftimet e lëvizjes dërgohen menjëherë në të gjitha pajisjet e lidhura.",
+    "e2eSecure": "I enkriptuar gjatë transmetimit",
+    "e2eSecureDesc": "Videoja enkriptohet gjatë transmetimit. Vetëm personat me lidhjen tuaj private ose qasje të ndarë mund ta shikojnë."
   },
   "auth": {
     "createAccount": "Krijo llogarinë",
@@ -147,7 +149,15 @@
       "Njoftime bazë",
       "Mbështetje nga komuniteti"
     ],
-    "proFeatures": ["Dhoma pa kufi", "Transmetim 4K Ultra HD", "Kurrë reklama", "Zbulim i të qarit me AI", "Zë në të dy drejtimet", "Mbështetje prioritare 24/7", "Shumë shikues"],
+    "proFeatures": [
+      "Dhoma pa kufi",
+      "Transmetim 4K Ultra HD",
+      "Kurrë reklama",
+      "Zbulim i të qarit me AI",
+      "Zë në të dy drejtimet",
+      "Mbështetje prioritare 24/7",
+      "Shumë shikues"
+    ],
     "creditDebit": "Kartë krediti/debiti",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

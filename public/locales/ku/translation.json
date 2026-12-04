@@ -15,7 +15,9 @@
     "twoWayAudio": "Dengê du alî",
     "twoWayAudioDesc": "Biaxive da ku pitikê aram bikî. Dengê zelal heta li ser têlefonên hêsan jî.",
     "smartAlerts": "Hişyariyên jîr",
-    "smartAlertsDesc": "Naskirina girînê û hişyariyên tevgerê tavilê ji hemû amûrên girêdayî re têne şandin."
+    "smartAlertsDesc": "Naskirina girînê û hişyariyên tevgerê tavilê ji hemû amûrên girêdayî re têne şandin.",
+    "e2eSecure": "Di dema şandinê de şîfrekirî",
+    "e2eSecureDesc": "Vîdyo di dema şandinê de tê şîfrekirin. Tenê kesên ku girêdana te ya taybet an gihîştina parvekirî hene dikarin temaşe bikin."
   },
   "auth": {
     "createAccount": "Hesabê xwe çêke",
@@ -147,7 +149,15 @@
       "Hişyariyên bingehîn",
       "Piştgiriya civakê"
     ],
-    "proFeatures": ["Odeyên bêsînor", "Weşana 4K Ultra HD", "Tu carî reklam tune", "Naskirina girînê bi AI", "Dengê du alî", "Piştgiriya pêşîn 24/7", "Gelek temaşevan"],
+    "proFeatures": [
+      "Odeyên bêsînor",
+      "Weşana 4K Ultra HD",
+      "Tu carî reklam tune",
+      "Naskirina girînê bi AI",
+      "Dengê du alî",
+      "Piştgiriya pêşîn 24/7",
+      "Gelek temaşevan"
+    ],
     "creditDebit": "Karta krediyê/debîtê",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

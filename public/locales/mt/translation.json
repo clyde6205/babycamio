@@ -15,7 +15,9 @@
     "twoWayAudio": "Awdjo f'żewġ direzzjonijiet",
     "twoWayAudioDesc": "Kellem lit-tarbija biex tikkalmaha. Ħoss ċar anki fuq telefowns sempliċi.",
     "smartAlerts": "Twissijiet intelliġenti",
-    "smartAlertsDesc": "Skoperta tal-biki u twissijiet tal-moviment mibgħuta minnufih lill-apparati kollha konnessi."
+    "smartAlertsDesc": "Skoperta tal-biki u twissijiet tal-moviment mibgħuta minnufih lill-apparati kollha konnessi.",
+    "e2eSecure": "Kriptat waqt it-trażmissjoni",
+    "e2eSecureDesc": "Il-vidjo huwa kriptat waqt it-trażmissjoni. Jistgħu jaraw biss nies bil-link privat tiegħek jew b'aċċess kondiviż."
   },
   "auth": {
     "createAccount": "Oħloq il-kont tiegħek",
@@ -147,7 +149,15 @@
       "Twissijiet bażiċi",
       "Appoġġ tal-komunità"
     ],
-    "proFeatures": ["Kmamar bla limitu", "Xandir 4K Ultra HD", "Qatt reklami", "Skoperta tal-biki bl-IA", "Awdjo f'żewġ direzzjonijiet", "Appoġġ prijoritarju 24/7", "Diversi telespettaturi"],
+    "proFeatures": [
+      "Kmamar bla limitu",
+      "Xandir 4K Ultra HD",
+      "Qatt reklami",
+      "Skoperta tal-biki bl-IA",
+      "Awdjo f'żewġ direzzjonijiet",
+      "Appoġġ prijoritarju 24/7",
+      "Diversi telespettaturi"
+    ],
     "creditDebit": "Karta ta' kreditu/debitu",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

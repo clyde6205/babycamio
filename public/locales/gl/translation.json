@@ -15,7 +15,9 @@
     "twoWayAudio": "Son bidireccional",
     "twoWayAudioDesc": "Fala para calmar o bebé. Son claro mesmo en móbiles sinxelos.",
     "smartAlerts": "Alertas intelixentes",
-    "smartAlertsDesc": "Detección de choro e alertas de movemento ao instante en todos os dispositivos conectados."
+    "smartAlertsDesc": "Detección de choro e alertas de movemento ao instante en todos os dispositivos conectados.",
+    "e2eSecure": "Cifrado en tránsito",
+    "e2eSecureDesc": "O vídeo cífrase en tránsito. Só poden velo as persoas coa túa ligazón privada ou acceso compartido."
   },
   "auth": {
     "createAccount": "Crea a túa conta",
@@ -147,7 +149,15 @@
       "Alertas básicas",
       "Soporte da comunidade"
     ],
-    "proFeatures": ["Habitacións ilimitadas", "Emisión 4K Ultra HD", "Nunca anuncios", "Detección de choro con IA", "Son bidireccional", "Soporte prioritario 24/7", "Varios espectadores"],
+    "proFeatures": [
+      "Habitacións ilimitadas",
+      "Emisión 4K Ultra HD",
+      "Nunca anuncios",
+      "Detección de choro con IA",
+      "Son bidireccional",
+      "Soporte prioritario 24/7",
+      "Varios espectadores"
+    ],
     "creditDebit": "Tarxeta de crédito/débito",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

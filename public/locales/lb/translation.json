@@ -15,7 +15,9 @@
     "twoWayAudio": "Toun an zwou Richtungen",
     "twoWayAudioDesc": "Schwätzt fir de Puppelchen ze berouegen. Kloren Toun och op einfachen Handyen.",
     "smartAlerts": "Intelligent Alarmer",
-    "smartAlertsDesc": "Kräischerkennung a Beweegungsalarmer direkt op all verbonnenen Apparater."
+    "smartAlertsDesc": "Kräischerkennung a Beweegungsalarmer direkt op all verbonnenen Apparater.",
+    "e2eSecure": "Verschlësselt bei der Iwwerdroung",
+    "e2eSecureDesc": "De Video gëtt bei der Iwwerdroung verschlësselt. Nëmme Leit mat Ärem private Link oder gedeeltem Zougang kënne kucken."
   },
   "auth": {
     "createAccount": "Kont uleeën",
@@ -147,7 +149,15 @@
       "Basis-Alarmer",
       "Communautéitssupport"
     ],
-    "proFeatures": ["Onbegrenzt Zëmmer", "4K Ultra HD-Iwwerdroung", "Ni Reklammen", "KI-Kräischerkennung", "Toun an zwou Richtungen", "Prioritéitssupport 24/7", "Méi Zuschauer"],
+    "proFeatures": [
+      "Onbegrenzt Zëmmer",
+      "4K Ultra HD-Iwwerdroung",
+      "Ni Reklammen",
+      "KI-Kräischerkennung",
+      "Toun an zwou Richtungen",
+      "Prioritéitssupport 24/7",
+      "Méi Zuschauer"
+    ],
     "creditDebit": "Kreditt-/Debitkaart",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

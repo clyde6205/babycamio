@@ -15,7 +15,9 @@
     "twoWayAudio": "Inzwi renzira mbiri",
     "twoWayAudioDesc": "Taura kunyaradza mwana. Inzwi rakajeka kunyange pamafoni akareruka.",
     "smartAlerts": "Zviziviso zvakangwara",
-    "smartAlertsDesc": "Kuziva kuchema nezviziviso zvekufamba zvinotumirwa ipapo kumidziyo yose yakabatanidzwa."
+    "smartAlertsDesc": "Kuziva kuchema nezviziviso zvekufamba zvinotumirwa ipapo kumidziyo yose yakabatanidzwa.",
+    "e2eSecure": "Zvakavharwa pakufambiswa",
+    "e2eSecureDesc": "Vhidhiyo inovharwa painofambiswa. Vanhu vane link yako yakavanzika kana mvumo yakagovaniswa chete ndivo vanogona kuona."
   },
   "auth": {
     "createAccount": "Gadzira account yako",
@@ -147,7 +149,15 @@
       "Zviziviso zvekutanga",
       "Rubatsiro rwenharaunda"
     ],
-    "proFeatures": ["Makamuri asingaperi", "Kutepfenyura 4K Ultra HD", "Hapana zvishambadzo nguva dzose", "Kuziva kuchema neAI", "Inzwi renzira mbiri", "Rubatsiro rwekutanga 24/7", "Vaoni vakawanda"],
+    "proFeatures": [
+      "Makamuri asingaperi",
+      "Kutepfenyura 4K Ultra HD",
+      "Hapana zvishambadzo nguva dzose",
+      "Kuziva kuchema neAI",
+      "Inzwi renzira mbiri",
+      "Rubatsiro rwekutanga 24/7",
+      "Vaoni vakawanda"
+    ],
     "creditDebit": "Kadhi rechikwereti/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

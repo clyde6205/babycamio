@@ -15,7 +15,9 @@
     "twoWayAudio": "Duha ka direksyon nga audio",
     "twoWayAudioDesc": "Hambal agod maparaan ang bata. Klaro nga tingog bisan sa simple nga cellphone.",
     "smartAlerts": "Maalam nga mga alerto",
-    "smartAlertsDesc": "Ang pagkilala sang paghibi kag mga alerto sang paghulag ginapadala dayon sa tanan nga konektado nga device."
+    "smartAlertsDesc": "Ang pagkilala sang paghibi kag mga alerto sang paghulag ginapadala dayon sa tanan nga konektado nga device.",
+    "e2eSecure": "Naka-encrypt samtang ginapadala",
+    "e2eSecureDesc": "Ang video naka-encrypt samtang ginapadala. Ang mga tawo lang nga may imo pribado nga link ukon gin-share nga access ang makatan-aw."
   },
   "auth": {
     "createAccount": "Maghimo sang account",
@@ -147,7 +149,15 @@
       "Basiko nga alerto",
       "Suporta sang komunidad"
     ],
-    "proFeatures": ["Wala limit nga kwarto", "4K Ultra HD nga streaming", "Wala ads bisan san-o", "AI nga pagkilala sang paghibi", "Duha ka direksyon nga audio", "Prayoridad nga suporta 24/7", "Madamo nga manugtan-aw"],
+    "proFeatures": [
+      "Wala limit nga kwarto",
+      "4K Ultra HD nga streaming",
+      "Wala ads bisan san-o",
+      "AI nga pagkilala sang paghibi",
+      "Duha ka direksyon nga audio",
+      "Prayoridad nga suporta 24/7",
+      "Madamo nga manugtan-aw"
+    ],
     "creditDebit": "Credit/debit card",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

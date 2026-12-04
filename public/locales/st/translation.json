@@ -15,7 +15,9 @@
     "twoWayAudio": "Molumo wa mahlakore a mabedi",
     "twoWayAudioDesc": "Bua ho kgutsisa lesea. Molumo o hlakileng le difounung tse bonolo.",
     "smartAlerts": "Ditemoso tse bohlale",
-    "smartAlertsDesc": "Ho lemoha ho lla le ditemoso tsa motsamao di romelwa hang-hang disebedisweng tsohle tse hokahantsweng."
+    "smartAlertsDesc": "Ho lemoha ho lla le ditemoso tsa motsamao di romelwa hang-hang disebedisweng tsohle tse hokahantsweng.",
+    "e2eSecure": "E notletsoe ha e ntse e romelloa",
+    "e2eSecureDesc": "Video e notlelloa ha e ntse e romelloa. Ke batho ba nang le khokahano ea hau ea poraefete kapa phihlello e arolelanoang feela ba ka shebang."
   },
   "auth": {
     "createAccount": "Theha akhaonto ya hao",
@@ -147,7 +149,15 @@
       "Ditemoso tsa motheo",
       "Tshehetso ya setjhaba"
     ],
-    "proFeatures": ["Dikamore tse se nang moedi", "Phatlalatso ya 4K Ultra HD", "Ha ho dipapatso le ka mohla", "Ho lemoha ho lla ka AI", "Molumo wa mahlakore a mabedi", "Tshehetso ya pele 24/7", "Bashebelli ba bangata"],
+    "proFeatures": [
+      "Dikamore tse se nang moedi",
+      "Phatlalatso ya 4K Ultra HD",
+      "Ha ho dipapatso le ka mohla",
+      "Ho lemoha ho lla ka AI",
+      "Molumo wa mahlakore a mabedi",
+      "Tshehetso ya pele 24/7",
+      "Bashebelli ba bangata"
+    ],
     "creditDebit": "Karete ya mokitlane/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -15,7 +15,9 @@
     "twoWayAudio": "Tvåvägsljud",
     "twoWayAudioDesc": "Prata för att lugna barnet. Klart ljud även på enkla telefoner.",
     "smartAlerts": "Smarta larm",
-    "smartAlertsDesc": "Gråtdetektering och rörelselarm skickas direkt till alla anslutna enheter."
+    "smartAlertsDesc": "Gråtdetektering och rörelselarm skickas direkt till alla anslutna enheter.",
+    "e2eSecure": "Krypterat under överföring",
+    "e2eSecureDesc": "Videon krypteras under överföring. Bara personer med din privata länk eller delad åtkomst kan titta."
   },
   "auth": {
     "createAccount": "Skapa ditt konto",
@@ -147,7 +149,15 @@
       "Grundläggande larm",
       "Communitysupport"
     ],
-    "proFeatures": ["Obegränsat antal rum", "4K Ultra HD-sändning", "Aldrig annonser", "AI-gråtdetektering", "Tvåvägsljud", "Prioriterad support 24/7", "Flera tittare"],
+    "proFeatures": [
+      "Obegränsat antal rum",
+      "4K Ultra HD-sändning",
+      "Aldrig annonser",
+      "AI-gråtdetektering",
+      "Tvåvägsljud",
+      "Prioriterad support 24/7",
+      "Flera tittare"
+    ],
     "creditDebit": "Kredit-/betalkort",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

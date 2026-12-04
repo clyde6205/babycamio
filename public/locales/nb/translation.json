@@ -15,7 +15,9 @@
     "twoWayAudio": "Toveislyd",
     "twoWayAudioDesc": "Snakk for å roe barnet. Klar lyd selv på enkle telefoner.",
     "smartAlerts": "Smarte varsler",
-    "smartAlertsDesc": "Gråtdeteksjon og bevegelsesvarsler sendes straks til alle tilkoblede enheter."
+    "smartAlertsDesc": "Gråtdeteksjon og bevegelsesvarsler sendes straks til alle tilkoblede enheter.",
+    "e2eSecure": "Kryptert under overføring",
+    "e2eSecureDesc": "Videoen krypteres under overføring. Bare personer med den private lenken din eller delt tilgang kan se."
   },
   "auth": {
     "createAccount": "Opprett konto",
@@ -147,7 +149,15 @@
       "Grunnleggende varsler",
       "Fellesskapsstøtte"
     ],
-    "proFeatures": ["Ubegrenset antall rom", "4K Ultra HD-strømming", "Aldri annonser", "KI-gråtdeteksjon", "Toveislyd", "Prioritert støtte 24/7", "Flere seere"],
+    "proFeatures": [
+      "Ubegrenset antall rom",
+      "4K Ultra HD-strømming",
+      "Aldri annonser",
+      "KI-gråtdeteksjon",
+      "Toveislyd",
+      "Prioritert støtte 24/7",
+      "Flere seere"
+    ],
     "creditDebit": "Kreditt-/debetkort",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

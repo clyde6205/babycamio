@@ -15,7 +15,9 @@
     "twoWayAudio": "Leo ʻelua ʻaoʻao",
     "twoWayAudioDesc": "E kamaʻilio e hoʻomālie i kāu pēpē. Leo maopopo ma nā kelepona maʻalahi pū kekahi.",
     "smartAlerts": "Nā hoʻolaha akamai",
-    "smartAlertsDesc": "Hoʻouna koke ʻia ka ʻike uē a me nā hoʻolaha neʻe i nā mīkini a pau i hoʻopili ʻia."
+    "smartAlertsDesc": "Hoʻouna koke ʻia ka ʻike uē a me nā hoʻolaha neʻe i nā mīkini a pau i hoʻopili ʻia.",
+    "e2eSecure": "Hoʻopāʻālua ʻia i ka hele ʻana",
+    "e2eSecureDesc": "Hoʻopāʻālua ʻia ke wikiō i kona hele ʻana. ʻO ka poʻe wale nō me kāu loulou pilikino a i ʻole ke komo kaʻana like e hiki ke nānā."
   },
   "auth": {
     "createAccount": "E hana i kāu moʻokāki",
@@ -147,7 +149,15 @@
       "Nā hoʻolaha kumu",
       "Kākoʻo kaiāulu"
     ],
-    "proFeatures": ["Nā lumi palena ʻole", "Hoʻolaha 4K Ultra HD", "ʻAʻohe hoʻolaha kūʻai loa", "ʻIke uē AI", "Leo ʻelua ʻaoʻao", "Kākoʻo mua 24/7", "Nā mea nānā he nui"],
+    "proFeatures": [
+      "Nā lumi palena ʻole",
+      "Hoʻolaha 4K Ultra HD",
+      "ʻAʻohe hoʻolaha kūʻai loa",
+      "ʻIke uē AI",
+      "Leo ʻelua ʻaoʻao",
+      "Kākoʻo mua 24/7",
+      "Nā mea nānā he nui"
+    ],
     "creditDebit": "Kāleka ʻaiʻē/panakō",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

@@ -20,11 +20,12 @@ const Troubleshoot = () => {
   const [report, setReport] = useState("");
   const [contact, setContact] = useState("");
   const [sent, setSent] = useState(false);
+  const [kind, setKind] = useState<"user_report" | "suggestion">("user_report");
   const { config } = useAppSettings();
   const supportEmail = config.support_email || "ceo@babycam.io";
 
   const sendReport = () => {
-    reportProblem("user_report", report.trim(), { contact: contact.trim() || undefined, errorText: error.slice(0, 500) || undefined });
+    reportProblem(kind, report.trim(), { contact: contact.trim() || undefined, errorText: error.slice(0, 500) || undefined });
     setSent(true);
     setReport("");
   };
@@ -69,16 +70,24 @@ const Troubleshoot = () => {
           </Card>
         )}
         <Card className="space-y-3 p-4">
-          <div className="flex items-center gap-2 font-medium"><LifeBuoy className="h-4 w-4 text-primary" />Contact support</div>
+          <div className="flex items-center gap-2 font-medium"><LifeBuoy className="h-4 w-4 text-primary" />Support &amp; suggestions</div>
           <p className="text-sm text-muted-foreground">
-            Tell us what went wrong — it goes straight to the founder's inbox. Or email <a className="underline" href={`mailto:${supportEmail}?subject=BabyCam.io%20support`}>{supportEmail}</a>.
+            Problems, questions and ideas go straight to the founder's inbox. Or email <a className="font-medium underline" href={`mailto:${supportEmail}?subject=BabyCam.io%20support`}>{supportEmail}</a>.
           </p>
-          <Textarea rows={4} maxLength={2000} value={report} onChange={(e) => { setReport(e.target.value); setSent(false); }} placeholder="Describe the problem…" />
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Message type">
+            {([["user_report", "Problem / question"], ["suggestion", "Suggestion / idea"]] as const).map(([value, label]) => (
+              <button key={value} type="button" role="radio" aria-checked={kind === value} onClick={() => setKind(value)}
+                className={`h-10 rounded-lg border text-sm font-medium ${kind === value ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <Textarea rows={4} maxLength={2000} value={report} onChange={(e) => { setReport(e.target.value); setSent(false); }} placeholder={kind === "suggestion" ? "What would make BabyCam better for you?" : "Describe the problem…"} />
           <Input maxLength={200} value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Your email or WhatsApp (optional, so we can reply)" />
           <Button className="w-full" variant="secondary" disabled={report.trim().length < 5} onClick={sendReport}>
-            <Send className="mr-2 h-4 w-4" />Send to support
+            <Send className="mr-2 h-4 w-4" />{kind === "suggestion" ? "Send suggestion" : "Send to support"}
           </Button>
-          {sent && <p className="text-sm text-green-600">Thanks — your report was sent. We'll get back to you.</p>}
+          {sent && <p className="text-sm text-green-600">Thanks — your message was sent to {supportEmail}. We'll get back to you.</p>}
         </Card>
       </main>
     </div>

@@ -12,8 +12,8 @@
     "multiNetworkDesc": "Passa senza interruzioni tra Wi-Fi, dati mobili e connessioni locali. Funziona su 2G/3G/4G/5G.",
     "audioFallback": "Solo audio di riserva",
     "audioFallbackDesc": "Passa automaticamente al solo audio con poca banda. Non perdi mai il contatto con il tuo bambino.",
-    "e2eSecure": "Sicurezza end-to-end",
-    "e2eSecureDesc": "Stanze video crittografate con accesso tramite token. Solo gli spettatori autorizzati possono collegarsi.",
+    "e2eSecure": "Crittografato in transito",
+    "e2eSecureDesc": "Il video è crittografato in transito. Possono guardarlo solo le persone con il tuo link privato o l'accesso condiviso.",
     "twoWayAudio": "Audio bidirezionale",
     "twoWayAudioDesc": "Parla per calmare il tuo bambino. Audio cristallino ottimizzato anche per dispositivi economici.",
     "smartAlerts": "Avvisi intelligenti",
@@ -184,7 +184,15 @@
       "Avvisi di base",
       "Supporto della community"
     ],
-    "proFeatures": ["Stanze illimitate", "Streaming 4K Ultra HD", "Mai pubblicità", "Rilevamento del pianto con IA", "Audio bidirezionale", "Assistenza prioritaria 24/7", "Accesso per più spettatori"],
+    "proFeatures": [
+      "Stanze illimitate",
+      "Streaming 4K Ultra HD",
+      "Mai pubblicità",
+      "Rilevamento del pianto con IA",
+      "Audio bidirezionale",
+      "Assistenza prioritaria 24/7",
+      "Accesso per più spettatori"
+    ],
     "creditDebit": "Carta di credito/debito",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

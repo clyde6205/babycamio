@@ -12,8 +12,8 @@
     "multiNetworkDesc": "Trece fără întrerupere între Wi-Fi, date mobile și conexiuni locale. Funcționează pe 2G/3G/4G/5G.",
     "audioFallback": "Rezervă doar audio",
     "audioFallbackDesc": "Trece automat doar pe sunet când semnalul e slab. Nu pierzi niciodată legătura cu bebelușul.",
-    "e2eSecure": "Securitate integrală",
-    "e2eSecureDesc": "Camere video criptate cu acces pe bază de token. Doar spectatorii autorizați se pot conecta.",
+    "e2eSecure": "Criptat în timpul transmiterii",
+    "e2eSecureDesc": "Videoclipul este criptat în timpul transmiterii. Doar persoanele cu linkul tău privat sau cu acces partajat pot privi.",
     "twoWayAudio": "Audio în ambele sensuri",
     "twoWayAudioDesc": "Vorbește ca să-ți liniștești bebelușul. Sunet clar, optimizat și pentru telefoane modeste.",
     "smartAlerts": "Alerte inteligente",
@@ -184,7 +184,15 @@
       "Alerte de bază",
       "Ajutor din comunitate"
     ],
-    "proFeatures": ["Camere nelimitate", "Streaming 4K Ultra HD", "Niciodată reclame", "Detectarea plânsului cu AI", "Audio în ambele sensuri", "Asistență prioritară 24/7", "Mai mulți spectatori"],
+    "proFeatures": [
+      "Camere nelimitate",
+      "Streaming 4K Ultra HD",
+      "Niciodată reclame",
+      "Detectarea plânsului cu AI",
+      "Audio în ambele sensuri",
+      "Asistență prioritară 24/7",
+      "Mai mulți spectatori"
+    ],
     "creditDebit": "Card de credit/debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

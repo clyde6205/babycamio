@@ -15,7 +15,9 @@
     "twoWayAudio": "Obousměrný zvuk",
     "twoWayAudioDesc": "Mluvte a uklidněte miminko. Čistý zvuk i na levných telefonech.",
     "smartAlerts": "Chytrá upozornění",
-    "smartAlertsDesc": "Detekce pláče a upozornění na pohyb okamžitě na všechna připojená zařízení."
+    "smartAlertsDesc": "Detekce pláče a upozornění na pohyb okamžitě na všechna připojená zařízení.",
+    "e2eSecure": "Šifrováno při přenosu",
+    "e2eSecureDesc": "Video je šifrováno při přenosu. Sledovat mohou jen lidé s vaším soukromým odkazem nebo sdíleným přístupem."
   },
   "auth": {
     "createAccount": "Vytvořte si účet",
@@ -147,7 +149,15 @@
       "Základní upozornění",
       "Podpora komunity"
     ],
-    "proFeatures": ["Neomezeně místností", "Vysílání 4K Ultra HD", "Nikdy žádné reklamy", "AI detekce pláče", "Obousměrný zvuk", "Prioritní podpora 24/7", "Více diváků"],
+    "proFeatures": [
+      "Neomezeně místností",
+      "Vysílání 4K Ultra HD",
+      "Nikdy žádné reklamy",
+      "AI detekce pláče",
+      "Obousměrný zvuk",
+      "Prioritní podpora 24/7",
+      "Více diváků"
+    ],
     "creditDebit": "Kreditní/debetní karta",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

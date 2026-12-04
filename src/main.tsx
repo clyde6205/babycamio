@@ -4,9 +4,12 @@ import App from "./App.tsx";
 import { isSupabaseConfigured } from "./integrations/supabase/client";
 import "./index.css";
 import { initInstallCapture } from "./lib/install";
+import { initAppUpdates } from "./lib/app-update";
 
 // Capture the browser's install offer before any page mounts.
 initInstallCapture();
+// Silent automatic updates: users never need to re-download the app.
+initAppUpdates();
 
 // The PWA plugin owns service-worker registration and auto-updates. Do not
 // unregister workers here: doing so breaks installability and offline startup.

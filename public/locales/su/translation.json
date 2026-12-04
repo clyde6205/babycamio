@@ -15,7 +15,9 @@
     "twoWayAudio": "Sora dua arah",
     "twoWayAudioDesc": "Ngobrol pikeun nenangkeun orok. Sora jelas sanajan dina HP basajan.",
     "smartAlerts": "Béja pinter",
-    "smartAlertsDesc": "Déteksi ceurik jeung béja gerak langsung dikirim ka sadaya alat nu nyambung."
+    "smartAlertsDesc": "Déteksi ceurik jeung béja gerak langsung dikirim ka sadaya alat nu nyambung.",
+    "e2eSecure": "Dienkripsi nalika dikirim",
+    "e2eSecureDesc": "Video dienkripsi nalika dikirim. Ngan jalma nu boga tumbu pribadi anjeun atawa aksés babarengan nu bisa lalajo."
   },
   "auth": {
     "createAccount": "Jieun akun anjeun",
@@ -147,7 +149,15 @@
       "Béja dasar",
       "Pangrojong komunitas"
     ],
-    "proFeatures": ["Kamar teu kawates", "Siaran 4K Ultra HD", "Moal aya iklan", "Déteksi ceurik AI", "Sora dua arah", "Pangrojong prioritas 24/7", "Loba nu lalajo"],
+    "proFeatures": [
+      "Kamar teu kawates",
+      "Siaran 4K Ultra HD",
+      "Moal aya iklan",
+      "Déteksi ceurik AI",
+      "Sora dua arah",
+      "Pangrojong prioritas 24/7",
+      "Loba nu lalajo"
+    ],
     "creditDebit": "Kartu kiridit/débit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

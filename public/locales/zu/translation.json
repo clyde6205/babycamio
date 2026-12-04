@@ -15,7 +15,9 @@
     "twoWayAudio": "Umsindo wezindlela ezimbili",
     "twoWayAudioDesc": "Khuluma ukuze uthulise ingane yakho. Umsindo ocacile ngisho nasezingcingweni ezilula.",
     "smartAlerts": "Izexwayiso ezihlakaniphile",
-    "smartAlertsDesc": "Ukubona ukukhala nezexwayiso zokunyakaza kuthunyelwa ngokushesha kuwo wonke amadivayisi axhunyiwe."
+    "smartAlertsDesc": "Ukubona ukukhala nezexwayiso zokunyakaza kuthunyelwa ngokushesha kuwo wonke amadivayisi axhunyiwe.",
+    "e2eSecure": "Kubethelwe ngesikhathi kuthunyelwa",
+    "e2eSecureDesc": "Ividiyo ibethelwa ngesikhathi ithunyelwa. Abantu abanelinki yakho eyimfihlo noma ukufinyelela okwabelwe kuphela abangabuka."
   },
   "auth": {
     "createAccount": "Dala i-akhawunti yakho",
@@ -147,7 +149,15 @@
       "Izexwayiso eziyisisekelo",
       "Ukwesekwa umphakathi"
     ],
-    "proFeatures": ["Amagumbi angenamkhawulo", "Ukusakaza kwe-4K Ultra HD", "Azikho izikhangiso nanini", "Ukubona ukukhala nge-AI", "Umsindo wezindlela ezimbili", "Ukwesekwa okuphambili 24/7", "Ababukeli abaningi"],
+    "proFeatures": [
+      "Amagumbi angenamkhawulo",
+      "Ukusakaza kwe-4K Ultra HD",
+      "Azikho izikhangiso nanini",
+      "Ukubona ukukhala nge-AI",
+      "Umsindo wezindlela ezimbili",
+      "Ukwesekwa okuphambili 24/7",
+      "Ababukeli abaningi"
+    ],
     "creditDebit": "Ikhadi lesikweletu/ledebhithi",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

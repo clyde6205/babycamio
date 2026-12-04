@@ -15,7 +15,9 @@
     "twoWayAudio": "Ohùn ọ̀nà méjì",
     "twoWayAudioDesc": "Sọ̀rọ̀ láti tu ọmọ rẹ nínú. Ohùn tó ṣe kedere kódà lórí fóònù tí kò wọ́n.",
     "smartAlerts": "Ìkìlọ̀ ọlọ́gbọ́n",
-    "smartAlertsDesc": "Ìdámọ̀ ẹkún àti ìkìlọ̀ ìṣípòpadà ni a ń fi ránṣẹ́ lẹ́sẹ̀kẹsẹ̀ sí gbogbo ẹ̀rọ tí a so pọ̀."
+    "smartAlertsDesc": "Ìdámọ̀ ẹkún àti ìkìlọ̀ ìṣípòpadà ni a ń fi ránṣẹ́ lẹ́sẹ̀kẹsẹ̀ sí gbogbo ẹ̀rọ tí a so pọ̀.",
+    "e2eSecure": "Ti fi kóòdù dáàbò nígbà tí a ń fi ránṣẹ́",
+    "e2eSecureDesc": "A máa ń fi kóòdù dáàbò bo fídíò nígbà tí a ń fi ránṣẹ́. Àwọn tí wọ́n ní ìlànà àdáni rẹ tàbí ìwọlé tí a pín nìkan ló lè wò ó."
   },
   "auth": {
     "createAccount": "Ṣẹ̀dá àkáǹtì rẹ",
@@ -147,7 +149,15 @@
       "Ìkìlọ̀ ìpìlẹ̀",
       "Ìrànlọ́wọ́ àwùjọ"
     ],
-    "proFeatures": ["Yàrá láìlópin", "Ìgbéròyìnjáde 4K Ultra HD", "Kò sí ìpolówó láéláé", "Ìdámọ̀ ẹkún pẹ̀lú AI", "Ohùn ọ̀nà méjì", "Ìrànlọ́wọ́ àkọ́kọ́ 24/7", "Ọ̀pọ̀ olùwòran"],
+    "proFeatures": [
+      "Yàrá láìlópin",
+      "Ìgbéròyìnjáde 4K Ultra HD",
+      "Kò sí ìpolówó láéláé",
+      "Ìdámọ̀ ẹkún pẹ̀lú AI",
+      "Ohùn ọ̀nà méjì",
+      "Ìrànlọ́wọ́ àkọ́kọ́ 24/7",
+      "Ọ̀pọ̀ olùwòran"
+    ],
     "creditDebit": "Káàdì kírẹ́dítì/débítì",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

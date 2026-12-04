@@ -12,8 +12,8 @@
     "multiNetworkDesc": "Wi-Fi, mobil veri ve yerel bağlantılar arasında kesintisiz geçiş yapar. 2G/3G/4G/5G'de çalışır.",
     "audioFallback": "Yalnızca ses yedeği",
     "audioFallbackDesc": "Bant genişliği düşükse otomatik olarak yalnızca sese geçer. Bebeğinizle bağlantınız hiç kopmaz.",
-    "e2eSecure": "Uçtan uca güvenli",
-    "e2eSecureDesc": "Jeton tabanlı erişime sahip şifreli video odaları. Yalnızca yetkili izleyiciler bağlanabilir.",
+    "e2eSecure": "Aktarım sırasında şifreli",
+    "e2eSecureDesc": "Video aktarım sırasında şifrelenir. Yalnızca özel bağlantınıza veya paylaşılan erişime sahip kişiler izleyebilir.",
     "twoWayAudio": "Çift yönlü ses",
     "twoWayAudioDesc": "Bebeğinizi sakinleştirmek için konuşun. Uygun fiyatlı cihazlarda bile berrak ses.",
     "smartAlerts": "Akıllı uyarılar",
@@ -184,7 +184,15 @@
       "Temel uyarılar",
       "Topluluk desteği"
     ],
-    "proFeatures": ["Sınırsız oda", "4K Ultra HD yayın", "Asla reklam yok", "Yapay zekâ ile ağlama algılama", "Çift yönlü ses", "7/24 öncelikli destek", "Çoklu izleyici"],
+    "proFeatures": [
+      "Sınırsız oda",
+      "4K Ultra HD yayın",
+      "Asla reklam yok",
+      "Yapay zekâ ile ağlama algılama",
+      "Çift yönlü ses",
+      "7/24 öncelikli destek",
+      "Çoklu izleyici"
+    ],
     "creditDebit": "Kredi/banka kartı",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

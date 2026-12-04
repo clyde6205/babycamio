@@ -15,7 +15,9 @@
     "twoWayAudio": "Isandi seendlela ezimbini",
     "twoWayAudioDesc": "Thetha ukuthomalalisa usana. Isandi esicacileyo nakwiifowuni ezilula.",
     "smartAlerts": "Izilumkiso ezikrelekrele",
-    "smartAlertsDesc": "Ukubona ukulila nezilumkiso zentshukumo zithunyelwa kwangoko kuzo zonke izixhobo eziqhagamshelweyo."
+    "smartAlertsDesc": "Ukubona ukulila nezilumkiso zentshukumo zithunyelwa kwangoko kuzo zonke izixhobo eziqhagamshelweyo.",
+    "e2eSecure": "Kufihliwe xa kuthunyelwa",
+    "e2eSecureDesc": "Ividiyo iyafihlwa xa ithunyelwa. Ngabantu abanekhonkco lakho labucala okanye ufikelelo olwabelwanayo kuphela abanokubukela."
   },
   "auth": {
     "createAccount": "Yenza iakhawunti yakho",
@@ -147,7 +149,15 @@
       "Izilumkiso ezisisiseko",
       "Inkxaso yoluntu"
     ],
-    "proFeatures": ["Amagumbi angenamda", "Usasazo lwe-4K Ultra HD", "Akukho ntengiso nanini", "Ukubona ukulila nge-AI", "Isandi seendlela ezimbini", "Inkxaso ephambili 24/7", "Ababukeli abaninzi"],
+    "proFeatures": [
+      "Amagumbi angenamda",
+      "Usasazo lwe-4K Ultra HD",
+      "Akukho ntengiso nanini",
+      "Ukubona ukulila nge-AI",
+      "Isandi seendlela ezimbini",
+      "Inkxaso ephambili 24/7",
+      "Ababukeli abaninzi"
+    ],
     "creditDebit": "Ikhadi letyala/ledebhithi",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",

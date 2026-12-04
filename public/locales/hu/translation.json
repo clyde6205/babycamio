@@ -15,7 +15,9 @@
     "twoWayAudio": "Kétirányú hang",
     "twoWayAudioDesc": "Szóljon a babához, hogy megnyugodjon. Tiszta hang olcsó telefonokon is.",
     "smartAlerts": "Okos riasztások",
-    "smartAlertsDesc": "Sírásérzékelés és mozgásriasztás azonnal minden csatlakoztatott eszközre."
+    "smartAlertsDesc": "Sírásérzékelés és mozgásriasztás azonnal minden csatlakoztatott eszközre.",
+    "e2eSecure": "Átvitel közben titkosítva",
+    "e2eSecureDesc": "A videó átvitel közben titkosított. Csak a privát linkeddel vagy megosztott hozzáféréssel rendelkezők nézhetik."
   },
   "auth": {
     "createAccount": "Fiók létrehozása",
@@ -147,7 +149,15 @@
       "Alap riasztások",
       "Közösségi támogatás"
     ],
-    "proFeatures": ["Korlátlan szoba", "4K Ultra HD adás", "Soha nincs reklám", "MI-alapú sírásérzékelés", "Kétirányú hang", "Kiemelt támogatás 24/7", "Több néző"],
+    "proFeatures": [
+      "Korlátlan szoba",
+      "4K Ultra HD adás",
+      "Soha nincs reklám",
+      "MI-alapú sírásérzékelés",
+      "Kétirányú hang",
+      "Kiemelt támogatás 24/7",
+      "Több néző"
+    ],
     "creditDebit": "Hitel-/betéti kártya",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
