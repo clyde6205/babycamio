@@ -269,6 +269,20 @@ BEGIN
     END IF;
   END IF;
 
+  -- 1b. Camera phones that stopped sending heartbeats: mark them disconnected and log
+  --     a disconnect event (replaces the old 2-minute edge job, which needed a key).
+  IF s.autofix THEN
+    WITH gone AS (
+      UPDATE public.camera_heartbeats SET status = 'disconnected', stream_active = false
+      WHERE last_heartbeat < now() - interval '3 minutes' AND status IS DISTINCT FROM 'disconnected'
+      RETURNING user_id, room_name)
+    , logged AS (
+      INSERT INTO public.sleep_events (user_id, room_name, event_type)
+      SELECT user_id, room_name, 'disconnect' FROM gone WHERE user_id IS NOT NULL AND room_name IS NOT NULL RETURNING 1)
+    SELECT count(*) INTO n FROM logged;
+    fixed := fixed + coalesce(n, 0);
+  END IF;
+
   -- 2. Error spikes reported by the app (crashes, failed streams, user reports).
   SELECT coalesce(sum(occurrences), 0) INTO errs FROM public.ops_alerts
   WHERE last_seen_at > now() - interval '1 hour' AND kind NOT IN ('test','user_report','suggestion');
@@ -518,5 +532,14 @@ BEGIN
     PERFORM cron.schedule('engine-tick', '*/5 * * * *', 'SELECT public.engine_tick()');
     PERFORM cron.schedule('engine-seo', '17 2 * * *', 'SELECT public.engine_seo_ping()');            -- 10:17 Manila
     PERFORM cron.schedule('engine-daily-report', '0 0 * * *', 'SELECT public.engine_daily_report(true)'); -- 08:00 Manila
+  END IF;
+END $$;
+
+-- The old camera-health job called an edge function with a key it is no longer
+-- allowed to use; the engine now does that work every 5 minutes.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
+    PERFORM cron.unschedule(jobid) FROM cron.job WHERE jobname = 'check-camera-health-every-2-min';
   END IF;
 END $$;
