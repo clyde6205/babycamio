@@ -45,3 +45,6 @@ verify_jwt = false
 
 [functions.migration-import]
 verify_jwt = false
+
+[functions.payments-setup]
+verify_jwt = true

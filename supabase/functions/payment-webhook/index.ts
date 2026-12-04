@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { activateProPeriod, paymentKey } from "../_shared/payments.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://babycam.io",
@@ -158,7 +159,7 @@ serve(async (req) => {
 
     switch (provider) {
       case "stripe": {
-        const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
+        const webhookSecret = await paymentKey(supabase, "STRIPE_WEBHOOK_SECRET");
         if (!webhookSecret) return json({ error: "Stripe webhook secret is not configured" }, 503);
         const verified = await verifyStripeSignature(rawBody, req.headers.get("stripe-signature"), webhookSecret);
         if (!verified) return json({ error: "Invalid Stripe webhook signature" }, 401);
@@ -191,7 +192,7 @@ serve(async (req) => {
             return await rejectActiveEvent({ error: "Stripe checkout does not match a valid BabyCam Pro purchase" }, 400);
           }
 
-          const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+          const stripeKey = await paymentKey(supabase, "STRIPE_SECRET_KEY");
           if (!stripeKey) return await rejectActiveEvent({ error: "Stripe API is not configured" }, 503);
           const stripeSubscriptionResponse = await fetch(
             `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(session.subscription)}`,
@@ -232,7 +233,7 @@ serve(async (req) => {
             ? invoice.subscription
             : invoice.subscription?.id || invoice.parent?.subscription_details?.subscription;
           if (typeof subscriptionId === "string") {
-            const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+            const stripeKey = await paymentKey(supabase, "STRIPE_SECRET_KEY");
             if (!stripeKey) return json({ error: "Stripe API is not configured" }, 503);
             const response = await fetch(
               `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subscriptionId)}`,
@@ -338,7 +339,7 @@ serve(async (req) => {
       }
 
       case "paymongo": {
-        const webhookSecret = Deno.env.get("PAYMONGO_WEBHOOK_SECRET");
+        const webhookSecret = await paymentKey(supabase, "PAYMONGO_WEBHOOK_SECRET");
         if (!webhookSecret) return json({ error: "PayMongo webhook secret is not configured" }, 503);
         const verified = await verifyPayMongoSignature(rawBody, req.headers.get("paymongo-signature"), webhookSecret);
         if (!verified) return json({ error: "Invalid PayMongo webhook signature" }, 401);
@@ -359,30 +360,13 @@ serve(async (req) => {
 
         if (paid && metadata.user_id) {
           const billing = metadata.billing === "annual" ? "annual" : "monthly";
-          const now = new Date();
-          const periodEnd = new Date(now);
-          if (billing === "annual") periodEnd.setFullYear(periodEnd.getFullYear() + 1);
-          else periodEnd.setMonth(periodEnd.getMonth() + 1);
-          const providerPaymentId = String(resource.id || event.data.id);
-
-          await supabase.from("subscriptions").update({
-            plan: "pro",
-            status: "active",
-            payment_provider: "paymongo",
-            provider_subscription_id: providerPaymentId,
-            current_period_start: now.toISOString(),
-            current_period_end: periodEnd.toISOString(),
-            cancel_at_period_end: false,
-          }).eq("user_id", metadata.user_id);
-
-          await supabase.from("payments").insert({
-            user_id: metadata.user_id,
-            amount_cents: resourceAttributes.amount || resourceAttributes.line_items?.[0]?.amount || 0,
-            currency: (resourceAttributes.currency || "PHP").toUpperCase(),
-            payment_provider: "paymongo",
-            provider_payment_id: providerPaymentId,
-            status: "succeeded",
-            metadata: { paymongo_event_type: eventType, billing },
+          const providerPaymentId = String(resourceAttributes.payments?.[0]?.id || resource.id || event.data.id);
+          const amount = Number(resourceAttributes.payments?.[0]?.attributes?.amount
+            || resourceAttributes.amount || resourceAttributes.line_items?.[0]?.amount || 0);
+          await activateProPeriod(supabase, {
+            userId: String(metadata.user_id), provider: "paymongo", billing, providerPaymentId,
+            amountCents: amount, currency: String(resourceAttributes.currency || resourceAttributes.line_items?.[0]?.currency || "PHP"),
+            meta: { paymongo_event_type: eventType, checkout_session: resource.id },
           });
         }
         break;

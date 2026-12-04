@@ -18,10 +18,36 @@ const Pricing = () => {
   const [user, setUser] = useState<any>(null);
   const [processing, setProcessing] = useState(false);
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+  const [methods, setMethods] = useState<{ stripe?: boolean; paypal?: boolean; paymongo?: boolean; php_monthly?: number; php_annual?: number }>({});
+  const [finishing, setFinishing] = useState(false);
+  const inPhilippines = (() => {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return tz === "Asia/Manila" || /^(tl|fil|ceb|hil|ilo)\b/i.test(navigator.language);
+    } catch { return false; }
+  })();
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
+    supabase.rpc("payment_methods_available" as never).then(({ data }) => { if (data) setMethods(data as typeof methods); });
   }, []);
+
+  // Returning from PayPal: confirm and capture the payment, then switch Pro on.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get("token");
+    if (params.get("paypal") !== "return" || !orderId) return;
+    setFinishing(true);
+    supabase.functions.invoke("create-checkout", { body: { provider: "paypal", action: "capture", orderId } })
+      .then(({ data, error }) => {
+        if (error || data?.error) throw new Error(data?.message || data?.error || error?.message);
+        toast({ title: "Welcome to Pro! 🎉", description: "Your payment went through. Ultra HD and no ads are on now." });
+        window.history.replaceState({}, "", "/pricing");
+        window.setTimeout(() => window.location.assign("/dashboard?payment=success"), 1200);
+      })
+      .catch((err: Error) => toast({ title: "Payment not finished", description: err.message || "Please try again or contact support.", variant: "destructive" }))
+      .finally(() => setFinishing(false));
+  }, [toast]);
 
   const handleSubscribe = async (provider: string) => {
     if (!user) {
@@ -154,14 +180,28 @@ const Pricing = () => {
             ) : (
               <div className="space-y-2">
                 <p className="mb-2 text-xs font-medium uppercase tracking-wider text-primary-foreground/60">{t("pricing.choosePayment")}</p>
-                <Button
-                  className="touch-target w-full justify-between bg-white/10 font-medium text-primary-foreground hover:bg-white/20"
-                  onClick={() => handleSubscribe("stripe")}
-                  disabled={processing}
-                >
-                  <span>{t("pricing.creditDebit")}</span>
-                  <span className="text-xs text-primary-foreground/40">{t("pricing.global")}</span>
-                </Button>
+                {(() => {
+                  const peso = billingCycle === "annual" ? methods.php_annual : methods.php_monthly;
+                  const options = [
+                    methods.paymongo && { id: "paymongo", label: "GCash · Maya · GrabPay · QR Ph", note: peso ? `₱${peso.toLocaleString()} · Philippines` : "Philippines", ph: true },
+                    methods.stripe && { id: "stripe", label: "Card · Apple Pay · Google Pay", note: t("pricing.global") },
+                    methods.paypal && { id: "paypal", label: "PayPal", note: t("pricing.global") },
+                  ].filter(Boolean) as { id: string; label: string; note: string; ph?: boolean }[];
+                  if (inPhilippines) options.sort((a, b) => Number(Boolean(b.ph)) - Number(Boolean(a.ph)));
+                  return options.map((option) => (
+                    <Button
+                      key={option.id}
+                      data-testid={`pay-${option.id}`}
+                      className="touch-target w-full justify-between bg-white/10 font-medium text-primary-foreground hover:bg-white/20"
+                      onClick={() => handleSubscribe(option.id)}
+                      disabled={processing || finishing}
+                    >
+                      <span>{option.label}</span>
+                      <span className="text-xs text-primary-foreground/50">{option.note}</span>
+                    </Button>
+                  ));
+                })()}
+                {finishing && <p className="text-sm text-primary-foreground/70">Finishing your PayPal payment…</p>}
                 <Button
                   className="touch-target w-full justify-between bg-gradient-to-r from-blue-600/30 to-indigo-600/30 font-medium text-primary-foreground ring-1 ring-blue-400/30 hover:from-blue-600/40 hover:to-indigo-600/40"
                   onClick={() => handleSubscribe("bitpay")}
@@ -171,7 +211,7 @@ const Pricing = () => {
                   <span className="text-xs text-primary-foreground/40">{t("pricing.global")}</span>
                 </Button>
                 <p className="pt-2 text-xs leading-5 text-primary-foreground/50">
-                  Additional regional payment methods are hidden until their verified checkout and webhook flows are configured.
+                  Secure checkout by {[methods.paymongo && "PayMongo", methods.stripe && "Stripe", methods.paypal && "PayPal"].filter(Boolean).join(", ") || "our payment partners"}. Cancel anytime.
                 </p>
               </div>
             )}
