@@ -5,6 +5,7 @@
 // which is what brings in non-English search traffic.
 import fs from "node:fs";
 import path from "node:path";
+import { ROUTES, routeShell } from "./route-seo.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIST = path.join(ROOT, "dist");
@@ -158,6 +159,9 @@ fs.writeFileSync(path.join(DIST, "en", "index.html"), page("en").replace(`<link 
 const shellPath = path.join(DIST, "index.html");
 if (fs.existsSync(shellPath)) {
   let shell = fs.readFileSync(shellPath, "utf8");
+  // Public app pages get their own title, description and canonical (served via vercel.json rewrites).
+  fs.mkdirSync(path.join(DIST, "seo"), { recursive: true });
+  for (const route of ROUTES) fs.writeFileSync(path.join(DIST, "seo", `${route.path}.html`), routeShell(shell, route));
   if (!shell.includes('hreflang="x-default"')) {
     shell = shell.replace('<link rel="canonical" href="https://babycam.io/" />', `<link rel="canonical" href="https://babycam.io/" />\n    ${alternates}`);
     fs.writeFileSync(shellPath, shell);

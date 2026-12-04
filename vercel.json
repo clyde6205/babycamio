@@ -9,6 +9,10 @@
       "destination": "/:lang/index.html"
     },
     {
+      "source": "/:page(pricing|install|signup|terms|privacy|disclaimer)",
+      "destination": "/seo/:page.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
