@@ -183,9 +183,9 @@ const Pricing = () => {
                 {(() => {
                   const peso = billingCycle === "annual" ? methods.php_annual : methods.php_monthly;
                   const options = [
-                    methods.paymongo && { id: "paymongo", label: "GCash · Maya · GrabPay · QR Ph", note: peso ? `₱${peso.toLocaleString()} · Philippines` : "Philippines", ph: true },
                     methods.stripe && { id: "stripe", label: "Card · Apple Pay · Google Pay", note: t("pricing.global") },
                     methods.paypal && { id: "paypal", label: "PayPal", note: t("pricing.global") },
+                    methods.paymongo && { id: "paymongo", label: "GCash · Maya · GrabPay · QR Ph", note: peso ? `₱${peso.toLocaleString()} · Philippines` : "Philippines", ph: true },
                   ].filter(Boolean) as { id: string; label: string; note: string; ph?: boolean }[];
                   if (inPhilippines) options.sort((a, b) => Number(Boolean(b.ph)) - Number(Boolean(a.ph)));
                   return options.map((option) => (
