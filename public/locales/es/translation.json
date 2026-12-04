@@ -116,7 +116,8 @@
     "cameraHealthy": "Cámara funcionando",
     "cameraOffline": "Cámara desconectada",
     "cameraBattery": "Batería de cámara baja",
-    "record": "Grabar"
+    "record": "Grabar",
+    "tapForSound": "Toca para activar el sonido"
   },
   "measure": {
     "title": "Herramienta de Medición",
@@ -184,7 +185,15 @@
       "Alertas Básicas",
       "Soporte Comunitario"
     ],
-    "proFeatures": ["Salas Ilimitadas", "Transmisión 4K Ultra HD", "Sin Anuncios", "Detección de Llanto IA", "Audio Bidireccional", "Soporte Prioritario 24/7", "Acceso Multi-Visor"],
+    "proFeatures": [
+      "Salas Ilimitadas",
+      "Transmisión 4K Ultra HD",
+      "Sin Anuncios",
+      "Detección de Llanto IA",
+      "Audio Bidireccional",
+      "Soporte Prioritario 24/7",
+      "Acceso Multi-Visor"
+    ],
     "creditDebit": "Tarjeta de Crédito/Débito",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
@@ -336,7 +345,8 @@
     "cancel": "Cancelar",
     "delete": "Eliminar",
     "back": "Atrás",
-    "copyright": "© {{year}} BabyCam.io™ — Todos los Derechos Reservados."
+    "copyright": "© {{year}} BabyCam.io™ — Todos los Derechos Reservados.",
+    "retry": "Reintentar"
   },
   "shareHub": {
     "open": "Código QR, WhatsApp y más",
@@ -369,5 +379,88 @@
   },
   "viewerAccess": {
     "ended": "El dueño de la cámara terminó tu acceso a esta cámara."
+  },
+  "flow": {
+    "dashboardHint": "Tus cámaras. Inicia una en el teléfono junto a tu bebé y mira desde cualquier lugar.",
+    "firstTitle": "Configura tu primera cámara en 3 pasos",
+    "step1": "Ponle un nombre a la cámara, como “Habitación del bebé”.",
+    "step2": "En el teléfono que se queda junto a tu bebé, toca “Usar como cámara”.",
+    "step3": "Toca “Compartir” y escanea el código QR con el teléfono con el que vas a mirar.",
+    "nameLabel": "Nombre de la cámara",
+    "createCamera": "Crear cámara",
+    "nextTip": "Siguiente: en el teléfono junto a tu bebé, toca “Usar como cámara”. Luego toca “Compartir” para enviar el código QR a quien vaya a mirar.",
+    "useAsCamera": "Usar como cámara",
+    "tapAgainToDelete": "Toca otra vez para borrar",
+    "sharedWithMe": "Compartidas conmigo",
+    "sharedWithMeHint": "Cámaras que otros padres han compartido con tu cuenta.",
+    "gotLink": "¿Alguien te envió un enlace de cámara?",
+    "pasteLink": "Pega el enlace aquí",
+    "recordings": "Grabaciones",
+    "sleep": "Sueño",
+    "family": "Familia",
+    "help": "Ayuda",
+    "installShare": "Instalar y compartir",
+    "moreTools": "Más herramientas"
+  },
+  "shareFlow": {
+    "share": "Compartir",
+    "scanHint": "En el otro teléfono, abre la cámara y apunta a este código.",
+    "showBig": "Ver grande",
+    "tapToClose": "Toca en cualquier lugar para cerrar",
+    "sendPicture": "Enviar QR",
+    "sendLink": "Enviar enlace",
+    "preparing": "Preparando tu enlace privado…",
+    "qrSaved": "Código QR guardado",
+    "qrSavedHint": "Adjunta la imagen en WhatsApp, Messenger o cualquier chat.",
+    "pickMessenger": "Elige Messenger en la lista",
+    "toPerson": "Enviar a un número o correo",
+    "whoCanWatch": "Quién puede ver ({{count}})",
+    "anyoneWithLink": "Cualquiera con el enlace o el QR",
+    "remove": "Quitar",
+    "newLink": "Nuevo enlace",
+    "newLinkHint": "“Nuevo enlace” desactiva al instante el enlace y el QR anteriores y desconecta a quien esté mirando con ellos.",
+    "noOneYet": "Nadie puede ver todavía.",
+    "emailInvites": "Invitaciones por correo"
+  },
+  "install": {
+    "title": "Consigue la app BabyCam",
+    "subtitle": "Gratis. Se instala desde esta página en segundos, sin tienda de apps ni descargas pesadas.",
+    "installedTitle": "BabyCam está instalada",
+    "installedBody": "Ábrela desde tu pantalla de inicio cuando quieras.",
+    "openApp": "Abrir mis cámaras",
+    "installNow": "Instalar BabyCam",
+    "done": "¡Instalada! Busca BabyCam en tu pantalla de inicio.",
+    "thisApp": "otra app",
+    "inAppTitle": "Abriste esto dentro de {{app}}",
+    "inAppBody": "Apps como Facebook y Messenger no pueden instalar otras apps. Abre primero esta página en el navegador de tu teléfono: es un toque.",
+    "openInChrome": "Abrir en Chrome",
+    "iosInApp1": "Toca ••• o el icono de brújula arriba o abajo de la pantalla.",
+    "iosInApp2": "Elige “Abrir en Safari” y vuelve a esta página.",
+    "copyInstead": "Copiar enlace para pegarlo en tu navegador",
+    "iosTitle": "Añade BabyCam a tu iPhone",
+    "iosStep1": "Toca el botón Compartir en la parte inferior de Safari",
+    "iosStep2": "Desliza y toca “Añadir a pantalla de inicio”",
+    "iosStep3": "Toca “Añadir”. BabyCam aparece en tu pantalla de inicio.",
+    "iosOtherBrowser": "Safari funciona mejor. En Chrome para iPhone: toca Compartir y luego “Añadir a pantalla de inicio”.",
+    "androidTitle": "Instala desde el menú del navegador",
+    "androidStep1": "Toca el menú arriba a la derecha",
+    "androidStep2": "Toca “Instalar app” o “Añadir a pantalla de inicio”",
+    "androidStep3": "Toca “Instalar”. BabyCam aparece junto a tus apps.",
+    "desktopTitle": "Escanea para instalar en tu teléfono",
+    "desktopBody": "Apunta la cámara de tu teléfono a este código para abrir BabyCam e instalarla.",
+    "whyTitle": "Por qué instalarla",
+    "why": [
+      "Se abre con un toque desde tu pantalla de inicio",
+      "Pantalla completa, sin barras del navegador",
+      "Alertas de llanto y movimiento en tu teléfono",
+      "Funciona con Wi-Fi y datos móviles"
+    ],
+    "shareTitle": "Cuéntaselo a otros padres",
+    "shareBody": "Envía BabyCam a familiares y amigos por código QR, WhatsApp, Messenger, Viber, SMS y más.",
+    "shareButton": "Compartir BabyCam",
+    "shareMessage": "Uso BabyCam.io para ver a mi bebé en vivo desde cualquier lugar. Es gratis, instálala aquí:",
+    "bannerText": "Instala BabyCam para abrirla con un toque y recibir alertas",
+    "bannerAction": "Instalar",
+    "notNow": "Ahora no"
   }
 }

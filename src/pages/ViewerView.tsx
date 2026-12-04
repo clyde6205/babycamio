@@ -152,6 +152,23 @@ const ViewerView = () => {
     roomName: roomName || "", participantName: displayName, isPublisher: false,
   });
 
+  // Phones block sound until the viewer taps once (a QR scan is not a tap on this page).
+  const [needsAudioTap, setNeedsAudioTap] = useState(false);
+  useEffect(() => {
+    if (!room) return;
+    const update = () => setNeedsAudioTap(!room.canPlaybackAudio);
+    room.on(RoomEvent.AudioPlaybackStatusChanged, update);
+    update();
+    return () => { room.off(RoomEvent.AudioPlaybackStatusChanged, update); };
+  }, [room]);
+  const enableSound = async () => {
+    try { await room?.startAudio(); } catch { /* still blocked */ }
+    try { await audioRef.current?.play(); } catch { /* still blocked */ }
+    try { await videoRef.current?.play(); } catch { /* ok */ }
+    setMuted(false);
+    setNeedsAudioTap(Boolean(room && !room.canPlaybackAudio));
+  };
+
   const autoConnectedRef = useRef(false);
   useEffect(() => {
     if (!autoConnectedRef.current && displayName && roomName && connectionState === ConnectionState.Disconnected && !isConnecting && !error) {
@@ -389,6 +406,16 @@ const ViewerView = () => {
       <div className="relative flex flex-1 items-center justify-center overflow-hidden">
         <video ref={videoRef} autoPlay playsInline muted={muted} className={`absolute inset-0 h-full w-full bg-black object-contain ${!hasRemoteVideo ? "hidden" : ""}`} />
         <audio ref={audioRef} autoPlay muted={muted} className="hidden" />
+        {isConnected && needsAudioTap && (
+          <button
+            type="button"
+            onClick={() => void enableSound()}
+            data-testid="enable-sound"
+            className="absolute left-1/2 top-4 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-xl animate-in fade-in slide-in-from-top-2"
+          >
+            <Volume2 className="h-5 w-5" /> {t("viewer.tapForSound")}
+          </button>
+        )}
         {isConnected && !hasRemoteVideo && (
           <div className="flex flex-col items-center justify-center gap-3 px-4 text-center">
             {hasRemoteAudio ? (

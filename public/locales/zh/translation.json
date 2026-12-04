@@ -116,7 +116,8 @@
     "cameraHealthy": "摄像头正常",
     "cameraOffline": "摄像头离线",
     "cameraBattery": "摄像头电量低",
-    "record": "录制"
+    "record": "录制",
+    "tapForSound": "点击开启声音"
   },
   "measure": {
     "title": "测量工具",
@@ -184,7 +185,15 @@
       "基础提醒",
       "社区支持"
     ],
-    "proFeatures": ["无限房间", "4K超高清流媒体", "无广告", "AI哭声检测", "双向音频", "24/7优先支持", "多观看者访问"],
+    "proFeatures": [
+      "无限房间",
+      "4K超高清流媒体",
+      "无广告",
+      "AI哭声检测",
+      "双向音频",
+      "24/7优先支持",
+      "多观看者访问"
+    ],
     "creditDebit": "信用卡/借记卡",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
@@ -336,7 +345,8 @@
     "cancel": "取消",
     "delete": "删除",
     "back": "返回",
-    "copyright": "© {{year}} BabyCam.io™ — 保留所有权利。"
+    "copyright": "© {{year}} BabyCam.io™ — 保留所有权利。",
+    "retry": "重试"
   },
   "shareHub": {
     "open": "二维码、WhatsApp 等",
@@ -369,5 +379,88 @@
   },
   "viewerAccess": {
     "ended": "摄像头主人已结束您对该摄像头的访问。"
+  },
+  "flow": {
+    "dashboardHint": "你的摄像头。在宝宝身边的手机上开启，在任何地方观看。",
+    "firstTitle": "3 步设置你的第一个摄像头",
+    "step1": "给摄像头起个名字，比如“婴儿房”。",
+    "step2": "在留在宝宝身边的手机上，点“用作摄像头”。",
+    "step3": "点“分享”，用你要观看的手机扫描二维码。",
+    "nameLabel": "摄像头名称",
+    "createCamera": "创建摄像头",
+    "nextTip": "下一步：在宝宝身边的手机上点“用作摄像头”。然后点“分享”，把二维码发给要观看的人。",
+    "useAsCamera": "用作摄像头",
+    "tapAgainToDelete": "再点一次即删除",
+    "sharedWithMe": "与我共享",
+    "sharedWithMeHint": "其他父母与你的账户共享的摄像头。",
+    "gotLink": "有人给你发了摄像头链接？",
+    "pasteLink": "在此粘贴链接",
+    "recordings": "录像",
+    "sleep": "睡眠",
+    "family": "家人",
+    "help": "帮助",
+    "installShare": "安装与分享",
+    "moreTools": "更多工具"
+  },
+  "shareFlow": {
+    "share": "分享",
+    "scanHint": "在另一部手机上打开相机，对准这个二维码。",
+    "showBig": "放大显示",
+    "tapToClose": "点击任意处关闭",
+    "sendPicture": "发送二维码",
+    "sendLink": "发送链接",
+    "preparing": "正在生成你的私密链接…",
+    "qrSaved": "二维码已保存",
+    "qrSavedHint": "在 WhatsApp、Messenger 或任何聊天中附上这张图片。",
+    "pickMessenger": "在列表中选择 Messenger",
+    "toPerson": "发送到手机号或邮箱",
+    "whoCanWatch": "可观看的人（{{count}}）",
+    "anyoneWithLink": "持有链接或二维码的任何人",
+    "remove": "移除",
+    "newLink": "新链接",
+    "newLinkHint": "“新链接”会立即停用旧链接和旧二维码，正在用它们观看的人会被断开。",
+    "noOneYet": "还没有人可以观看。",
+    "emailInvites": "邮件邀请"
+  },
+  "install": {
+    "title": "获取 BabyCam 应用",
+    "subtitle": "免费。几秒内即可从本页安装——无需应用商店，无需大文件下载。",
+    "installedTitle": "BabyCam 已安装",
+    "installedBody": "随时从主屏幕打开。",
+    "openApp": "打开我的摄像头",
+    "installNow": "安装 BabyCam",
+    "done": "安装完成！在主屏幕上找到 BabyCam。",
+    "thisApp": "其他应用",
+    "inAppTitle": "你是在 {{app}} 内打开的",
+    "inAppBody": "Facebook、Messenger 等应用无法安装其他应用。请先在手机浏览器中打开本页——只需点一下。",
+    "openInChrome": "在 Chrome 中打开",
+    "iosInApp1": "点屏幕顶部或底部的 ••• 或指南针图标。",
+    "iosInApp2": "选择“在 Safari 中打开”，然后回到本页。",
+    "copyInstead": "复制链接，粘贴到浏览器",
+    "iosTitle": "把 BabyCam 添加到 iPhone",
+    "iosStep1": "点 Safari 底部的分享按钮",
+    "iosStep2": "向下滑动，点“添加到主屏幕”",
+    "iosStep3": "点“添加”。BabyCam 会出现在主屏幕上。",
+    "iosOtherBrowser": "Safari 效果最好。iPhone 上的 Chrome：点分享，再点“添加到主屏幕”。",
+    "androidTitle": "从浏览器菜单安装",
+    "androidStep1": "点右上角的菜单",
+    "androidStep2": "点“安装应用”或“添加到主屏幕”",
+    "androidStep3": "点“安装”。BabyCam 会出现在你的应用中。",
+    "desktopTitle": "扫码在手机上安装",
+    "desktopBody": "用手机相机对准这个二维码，打开并安装 BabyCam。",
+    "whyTitle": "为什么要安装",
+    "why": [
+      "从主屏幕一键打开",
+      "全屏显示，没有浏览器栏",
+      "手机上接收哭声和动作提醒",
+      "Wi-Fi 和移动数据都能用"
+    ],
+    "shareTitle": "告诉其他父母",
+    "shareBody": "通过二维码、WhatsApp、Messenger、Viber、短信等把 BabyCam 发给家人朋友。",
+    "shareButton": "分享 BabyCam",
+    "shareMessage": "我用 BabyCam.io 随时随地看宝宝直播。免费——在这里安装：",
+    "bannerText": "安装 BabyCam，一键打开并接收提醒",
+    "bannerAction": "安装",
+    "notNow": "以后再说"
   }
 }

@@ -1,183 +1,147 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Video, Download, Smartphone, CheckCircle2, ArrowLeft, Copy, MessageSquare } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { QRCodeSVG } from "qrcode.react";
-import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import ShareHub from "@/components/ShareHub";
+import { copyText } from "@/lib/share";
+import { APP_URL, INSTALL_URL, openInChrome, useInstall } from "@/lib/install";
+import { ArrowLeft, CheckCircle2, Chrome, Copy, Download, MoreVertical, PlusSquare, Share, Share2, Smartphone } from "lucide-react";
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt(): Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
-
-const APP_URL = "https://babycam.io";
+const Step = ({ n, children }: { n: number; children: React.ReactNode }) => (
+  <li className="flex items-start gap-3">
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--brand-blue))] text-sm font-bold text-white">{n}</span>
+    <span className="pt-0.5 text-sm leading-6 text-primary-foreground/85">{children}</span>
+  </li>
+);
 
 const InstallApp = () => {
   const navigate = useNavigate();
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
+  const { t } = useTranslation();
+  const { toast } = useToast();
+  const { env, canPrompt, installed, install } = useInstall();
+  const [shareOpen, setShareOpen] = useState(false);
+  const inAppName = env.inApp && env.inApp !== "other" ? env.inApp[0].toUpperCase() + env.inApp.slice(1) : t("install.thisApp");
 
-  useEffect(() => {
-    // Check if already installed
-    if (window.matchMedia("(display-mode: standalone)").matches) {
-      setIsInstalled(true);
-    }
-
-    // Detect iOS
-    const ua = navigator.userAgent;
-    setIsIOS(/iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream);
-
-    // Listen for install prompt
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
-  }, []);
-
-  const handleInstall = async () => {
-    if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === "accepted") setIsInstalled(true);
-    setDeferredPrompt(null);
+  const doInstall = async () => {
+    const outcome = await install();
+    if (outcome === "accepted") toast({ title: t("install.done") });
   };
+
+  const copyLink = async () => {
+    if (await copyText(INSTALL_URL)) toast({ title: t("shareHub.linkCopied") });
+  };
+
+  const why = t("install.why", { returnObjects: true }) as string[];
 
   return (
     <div className="min-h-[100dvh] brand-gradient text-primary-foreground">
       <header className="flex items-center gap-3 px-5 py-4">
-        <button onClick={() => navigate("/")} className="touch-target">
+        <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/"))} className="touch-target" aria-label="Back">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <div className="flex items-center gap-2">
-          <Video className="h-6 w-6 text-[hsl(var(--brand-blue-light))]" />
-          <span className="text-lg font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            Baby<span className="text-[hsl(var(--brand-blue-light))]">Cam</span>.io
-          </span>
-        </div>
+        <span className="text-lg font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          Baby<span className="text-[hsl(var(--brand-blue-light))]">Cam</span>.io
+        </span>
       </header>
 
-      <main className="px-5 py-10 max-w-md mx-auto text-center space-y-6">
-        {isInstalled ? (
-          <>
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-green-500/20 mx-auto">
-              <CheckCircle2 className="h-10 w-10 text-green-400" />
-            </div>
-            <h1 className="text-2xl font-bold">Already Installed! ✓</h1>
-            <p className="text-primary-foreground/60">BabyCam.io is on your home screen. Open it from there for the best experience.</p>
-            <Button onClick={() => navigate("/dashboard")} className="bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white touch-target">
-              Go to Dashboard
+      <main className="mx-auto max-w-md space-y-6 px-5 pb-12 pt-4">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <img src="/icon-192.png" alt="BabyCam" width={88} height={88} className="rounded-[22px] shadow-xl shadow-black/40" />
+          <h1 className="text-2xl font-bold" data-testid="install-title">{installed ? t("install.installedTitle") : t("install.title")}</h1>
+          <p className="text-sm text-primary-foreground/65">{installed ? t("install.installedBody") : t("install.subtitle")}</p>
+        </div>
+
+        {/* The one right action for this phone */}
+        <section className="rounded-2xl border border-white/10 bg-white/5 p-5" data-testid="install-action">
+          {installed ? (
+            <Button size="lg" className="h-12 w-full bg-[hsl(var(--brand-blue))] text-base font-semibold text-white hover:bg-[hsl(var(--brand-blue-light))]" onClick={() => navigate("/dashboard")}>
+              <CheckCircle2 className="mr-2 h-5 w-5" /> {t("install.openApp")}
             </Button>
-          </>
-        ) : (
-          <>
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[hsl(var(--brand-blue))]/20 mx-auto">
-              <Download className="h-10 w-10 text-[hsl(var(--brand-blue-light))]" />
-            </div>
-            <h1 className="text-2xl font-bold">Install BabyCam.io</h1>
-            <p className="text-primary-foreground/60">Add to your home screen for instant access — no app store needed.</p>
-
-            {deferredPrompt ? (
-              <Button
-                size="lg"
-                onClick={handleInstall}
-                className="bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white text-base font-semibold px-10 touch-target w-full"
-              >
-                <Download className="mr-2 h-5 w-5" /> Install Now
-              </Button>
-            ) : isIOS ? (
-              <Card className="p-5 bg-white/5 border-white/10 text-left space-y-3">
-                <p className="text-sm font-semibold flex items-center gap-2">
-                  <Smartphone className="h-4 w-4" /> How to install on iPhone/iPad:
-                </p>
-                <ol className="text-sm text-primary-foreground/70 space-y-2 list-decimal list-inside">
-                  <li>Tap the <strong>Share</strong> button (square with arrow)</li>
-                  <li>Scroll down and tap <strong>"Add to Home Screen"</strong></li>
-                  <li>Tap <strong>"Add"</strong> to confirm</li>
-                </ol>
-              </Card>
-            ) : (
-              <Card className="p-5 bg-white/5 border-white/10 text-left space-y-3">
-                <p className="text-sm font-semibold flex items-center gap-2">
-                  <Smartphone className="h-4 w-4" /> How to install on Android:
-                </p>
-                <ol className="text-sm text-primary-foreground/70 space-y-2 list-decimal list-inside">
-                  <li>Tap the <strong>⋮ menu</strong> (three dots) in your browser</li>
-                  <li>Tap <strong>"Install app"</strong> or <strong>"Add to Home Screen"</strong></li>
-                  <li>Tap <strong>"Install"</strong> to confirm</li>
-                </ol>
-              </Card>
-            )}
-
-            <div className="space-y-2 text-left">
-              <p className="text-xs font-semibold text-primary-foreground/50 uppercase tracking-wider">Why install?</p>
-              {[
-                "Opens instantly like a native app",
-                "Works offline and on slow connections",
-                "Full-screen experience — no browser bars",
-                "Push notifications for alerts",
-              ].map((benefit, i) => (
-                <div key={i} className="flex items-center gap-2 text-sm text-primary-foreground/70">
-                  <CheckCircle2 className="h-4 w-4 text-green-400 flex-shrink-0" />
-                  {benefit}
-                </div>
-              ))}
-            </div>
-
-            {/* QR Code & Share Link */}
-            <Card className="p-5 bg-white/5 border-white/10 space-y-4">
-              <p className="text-sm font-semibold">Scan to install on any phone:</p>
-              <div className="flex justify-center">
-                <div className="bg-white p-3 rounded-xl">
-                  <QRCodeSVG value={APP_URL} size={180} />
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <input
-                  readOnly
-                  value={APP_URL}
-                  className="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-sm text-primary-foreground"
-                />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="border-white/20 text-primary-foreground"
-                  onClick={() => {
-                    navigator.clipboard.writeText(APP_URL);
-                    toast.success("Link copied!");
-                  }}
-                >
-                  <Copy className="h-4 w-4" />
+          ) : env.inApp ? (
+            <div className="space-y-4">
+              <p className="font-semibold">{t("install.inAppTitle", { app: inAppName })}</p>
+              <p className="text-sm text-primary-foreground/70">{t("install.inAppBody")}</p>
+              {env.platform === "android" ? (
+                <Button size="lg" className="h-12 w-full bg-[hsl(var(--brand-blue))] text-base font-semibold text-white" onClick={() => openInChrome(INSTALL_URL)}>
+                  <Chrome className="mr-2 h-5 w-5" /> {t("install.openInChrome")}
                 </Button>
-              </div>
-              {navigator.share && (
-                <Button
-                  variant="outline"
-                  className="w-full border-white/20 text-primary-foreground"
-                  onClick={() => navigator.share({ title: "BabyCam.io", text: "Install BabyCam.io - Professional baby monitoring", url: APP_URL })}
-                >
-                  Share Link
-                </Button>
+              ) : (
+                <ol className="space-y-3">
+                  <Step n={1}>{t("install.iosInApp1")}</Step>
+                  <Step n={2}>{t("install.iosInApp2")}</Step>
+                </ol>
               )}
-              <Button
-                variant="outline"
-                className="w-full border-white/20 text-primary-foreground"
-                onClick={() => {
-                  const smsBody = encodeURIComponent(
-                    `Hey! Check out BabyCam.io - a free professional baby monitor app. Install it here: ${APP_URL}`
-                  );
-                  window.open(`sms:?body=${smsBody}`, "_self");
-                }}
-              >
-                <MessageSquare className="h-4 w-4 mr-2" /> Send via SMS
+              <Button variant="outline" className="h-11 w-full border-white/20 bg-transparent text-primary-foreground" onClick={() => void copyLink()}>
+                <Copy className="mr-2 h-4 w-4" /> {t("install.copyInstead")}
               </Button>
-            </Card>
-          </>
-        )}
+            </div>
+          ) : canPrompt ? (
+            <Button size="lg" className="h-14 w-full bg-[hsl(var(--brand-blue))] text-lg font-semibold text-white hover:bg-[hsl(var(--brand-blue-light))]" onClick={() => void doInstall()} data-testid="install-now">
+              <Download className="mr-2 h-5 w-5" /> {t("install.installNow")}
+            </Button>
+          ) : env.platform === "ios" ? (
+            <div className="space-y-4">
+              <p className="font-semibold">{t("install.iosTitle")}</p>
+              <ol className="space-y-3">
+                <Step n={1}>{t("install.iosStep1")} <Share className="ml-1 inline h-4 w-4 align-text-bottom" /></Step>
+                <Step n={2}>{t("install.iosStep2")} <PlusSquare className="ml-1 inline h-4 w-4 align-text-bottom" /></Step>
+                <Step n={3}>{t("install.iosStep3")}</Step>
+              </ol>
+              {env.iosNonSafari && <p className="text-xs text-primary-foreground/60">{t("install.iosOtherBrowser")}</p>}
+            </div>
+          ) : env.platform === "android" ? (
+            <div className="space-y-4">
+              <p className="font-semibold">{t("install.androidTitle")}</p>
+              <ol className="space-y-3">
+                <Step n={1}>{t("install.androidStep1")} <MoreVertical className="ml-1 inline h-4 w-4 align-text-bottom" /></Step>
+                <Step n={2}>{t("install.androidStep2")}</Step>
+                <Step n={3}>{t("install.androidStep3")}</Step>
+              </ol>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-3 text-center">
+              <p className="font-semibold">{t("install.desktopTitle")}</p>
+              <div className="rounded-xl bg-white p-3"><QRCodeSVG value={INSTALL_URL} size={168} marginSize={1} /></div>
+              <p className="text-sm text-primary-foreground/65">{t("install.desktopBody")}</p>
+            </div>
+          )}
+        </section>
+
+        <section className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">{t("install.whyTitle")}</p>
+          {Array.isArray(why) && why.map((line) => (
+            <div key={line} className="flex items-center gap-2 text-sm text-primary-foreground/75">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" /> {line}
+            </div>
+          ))}
+        </section>
+
+        {/* Tell other parents */}
+        <section className="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-5 text-center">
+          <p className="font-semibold">{t("install.shareTitle")}</p>
+          <p className="text-sm text-primary-foreground/65">{t("install.shareBody")}</p>
+          <Button className="h-12 w-full bg-white text-base font-semibold text-slate-900 hover:bg-white/90" onClick={() => setShareOpen(true)} data-testid="share-app">
+            <Share2 className="mr-2 h-5 w-5" /> {t("install.shareButton")}
+          </Button>
+          <p className="flex items-center justify-center gap-1 text-xs text-primary-foreground/50">
+            <Smartphone className="h-3.5 w-3.5" /> {APP_URL.replace("https://", "")}/install
+          </p>
+        </section>
       </main>
+
+      {shareOpen && (
+        <ShareHub
+          open={shareOpen}
+          onOpenChange={setShareOpen}
+          title="BabyCam.io"
+          url={INSTALL_URL}
+          heading={t("install.shareTitle")}
+          subheading={t("install.shareBody")}
+          message={t("install.shareMessage")}
+        />
+      )}
     </div>
   );
 };

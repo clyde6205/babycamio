@@ -116,7 +116,8 @@
     "cameraHealthy": "카메라 정상",
     "cameraOffline": "카메라 오프라인",
     "cameraBattery": "카메라 배터리 부족",
-    "record": "녹화"
+    "record": "녹화",
+    "tapForSound": "눌러서 소리 켜기"
   },
   "measure": {
     "title": "측정 도구",
@@ -184,7 +185,15 @@
       "기본 알림",
       "커뮤니티 지원"
     ],
-    "proFeatures": ["무제한 룸", "4K Ultra HD 스트리밍", "광고 없음", "AI 울음 감지", "양방향 오디오", "24/7 우선 지원", "다중 시청자 접근"],
+    "proFeatures": [
+      "무제한 룸",
+      "4K Ultra HD 스트리밍",
+      "광고 없음",
+      "AI 울음 감지",
+      "양방향 오디오",
+      "24/7 우선 지원",
+      "다중 시청자 접근"
+    ],
     "creditDebit": "신용/직불카드",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
@@ -336,7 +345,8 @@
     "cancel": "취소",
     "delete": "삭제",
     "back": "뒤로",
-    "copyright": "© {{year}} BabyCam.io™ — All Rights Reserved."
+    "copyright": "© {{year}} BabyCam.io™ — All Rights Reserved.",
+    "retry": "다시 시도"
   },
   "shareHub": {
     "open": "QR 코드, WhatsApp 등",
@@ -369,5 +379,88 @@
   },
   "viewerAccess": {
     "ended": "카메라 소유자가 이 카메라에 대한 접근을 종료했습니다."
+  },
+  "flow": {
+    "dashboardHint": "내 카메라. 아기 곁의 휴대폰에서 켜고 어디서든 지켜보세요.",
+    "firstTitle": "3단계로 첫 카메라 설정하기",
+    "step1": "카메라 이름을 정하세요. 예: “아기방”.",
+    "step2": "아기 곁에 둘 휴대폰에서 “카메라로 사용”을 누르세요.",
+    "step3": "“공유”를 누르고, 지켜볼 휴대폰으로 QR 코드를 스캔하세요.",
+    "nameLabel": "카메라 이름",
+    "createCamera": "카메라 만들기",
+    "nextTip": "다음: 아기 곁의 휴대폰에서 “카메라로 사용”을 누르세요. 그런 다음 “공유”를 눌러 볼 사람에게 QR 코드를 보내세요.",
+    "useAsCamera": "카메라로 사용",
+    "tapAgainToDelete": "한 번 더 누르면 삭제",
+    "sharedWithMe": "나와 공유됨",
+    "sharedWithMeHint": "다른 부모가 내 계정과 공유한 카메라입니다.",
+    "gotLink": "누군가 카메라 링크를 보냈나요?",
+    "pasteLink": "여기에 링크 붙여넣기",
+    "recordings": "녹화",
+    "sleep": "수면",
+    "family": "가족",
+    "help": "도움말",
+    "installShare": "설치 및 공유",
+    "moreTools": "더 많은 도구"
+  },
+  "shareFlow": {
+    "share": "공유",
+    "scanHint": "다른 휴대폰에서 카메라를 열고 이 코드를 비추세요.",
+    "showBig": "크게 보기",
+    "tapToClose": "아무 곳이나 눌러 닫기",
+    "sendPicture": "QR 보내기",
+    "sendLink": "링크 보내기",
+    "preparing": "비공개 링크 준비 중…",
+    "qrSaved": "QR 코드 저장됨",
+    "qrSavedHint": "WhatsApp, Messenger, 카카오톡 등 채팅에 이미지를 첨부하세요.",
+    "pickMessenger": "목록에서 Messenger를 선택하세요",
+    "toPerson": "전화번호나 이메일로 보내기",
+    "whoCanWatch": "볼 수 있는 사람 ({{count}})",
+    "anyoneWithLink": "링크 또는 QR 코드가 있는 모든 사람",
+    "remove": "삭제",
+    "newLink": "새 링크",
+    "newLinkHint": "“새 링크”를 누르면 이전 링크와 QR 코드가 즉시 차단되고, 그것으로 보던 사람은 연결이 끊깁니다.",
+    "noOneYet": "아직 아무도 볼 수 없습니다.",
+    "emailInvites": "이메일 초대"
+  },
+  "install": {
+    "title": "BabyCam 앱 받기",
+    "subtitle": "무료. 이 페이지에서 몇 초 만에 설치됩니다. 앱 스토어도, 큰 다운로드도 필요 없어요.",
+    "installedTitle": "BabyCam이 설치되었습니다",
+    "installedBody": "언제든 홈 화면에서 여세요.",
+    "openApp": "내 카메라 열기",
+    "installNow": "BabyCam 설치",
+    "done": "설치 완료! 홈 화면에서 BabyCam을 찾으세요.",
+    "thisApp": "다른 앱",
+    "inAppTitle": "{{app}} 안에서 열었습니다",
+    "inAppBody": "Facebook, Messenger 같은 앱 안에서는 다른 앱을 설치할 수 없습니다. 먼저 휴대폰 브라우저에서 이 페이지를 여세요. 한 번만 누르면 됩니다.",
+    "openInChrome": "Chrome에서 열기",
+    "iosInApp1": "화면 위나 아래의 ••• 또는 나침반 아이콘을 누르세요.",
+    "iosInApp2": "“Safari에서 열기”를 선택한 뒤 이 페이지로 돌아오세요.",
+    "copyInstead": "링크를 복사해 브라우저에 붙여넣기",
+    "iosTitle": "iPhone에 BabyCam 추가",
+    "iosStep1": "Safari 하단의 공유 버튼을 누르세요",
+    "iosStep2": "아래로 내려 “홈 화면에 추가”를 누르세요",
+    "iosStep3": "“추가”를 누르면 홈 화면에 BabyCam이 나타납니다.",
+    "iosOtherBrowser": "Safari가 가장 잘 작동합니다. iPhone의 Chrome에서는 공유 → “홈 화면에 추가”.",
+    "androidTitle": "브라우저 메뉴에서 설치",
+    "androidStep1": "오른쪽 위 메뉴를 누르세요",
+    "androidStep2": "“앱 설치” 또는 “홈 화면에 추가”를 누르세요",
+    "androidStep3": "“설치”를 누르면 앱 목록에 BabyCam이 나타납니다.",
+    "desktopTitle": "스캔해서 휴대폰에 설치",
+    "desktopBody": "휴대폰 카메라로 이 코드를 비추면 BabyCam을 열고 설치할 수 있습니다.",
+    "whyTitle": "설치하면 좋은 점",
+    "why": [
+      "홈 화면에서 한 번에 열기",
+      "브라우저 바 없는 전체 화면",
+      "휴대폰으로 울음·움직임 알림",
+      "Wi-Fi와 모바일 데이터 모두 지원"
+    ],
+    "shareTitle": "다른 부모에게 알리기",
+    "shareBody": "QR 코드, WhatsApp, Messenger, Viber, 문자 등으로 가족과 친구에게 BabyCam을 보내세요.",
+    "shareButton": "BabyCam 공유",
+    "shareMessage": "BabyCam.io로 어디서든 아기를 실시간으로 봐요. 무료예요. 여기서 설치하세요:",
+    "bannerText": "BabyCam을 설치하고 한 번에 열고 알림 받기",
+    "bannerAction": "설치",
+    "notNow": "나중에"
   }
 }

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { QUALITY, tierOf, videoConstraints, captureSnapshot, recorderMimeType } from "@/lib/plan-quality";
 import { saveSnapshot, downloadBlob } from "@/lib/media-upload";
-import ShareSheet from "@/components/ShareSheet";
+import ShareHub from "@/components/ShareHub";
 import { useToast } from "@/hooks/use-toast";
 import { useLiveKit, type NetworkQuality } from "@/hooks/use-livekit";
 import { useMotionDetection } from "@/hooks/use-motion-detection";
@@ -464,7 +464,9 @@ const CameraView = () => {
 
   return (
     <div className="flex min-h-[100dvh] select-none flex-col bg-black text-white">
-      {viewerUrl && <ShareSheet open={showShareQR} onOpenChange={setShowShareQR} url={viewerUrl} title={friendlyName} roomName={roomName} roomId={roomId || undefined} />}
+      {viewerUrl && roomId && userId && (
+        <ShareHub open={showShareQR} onOpenChange={setShowShareQR} url={viewerUrl} title={friendlyName} owner={{ roomId, userId, roomName: roomName || "" }} />
+      )}
       <header className="relative z-10 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent px-4 py-3">
         <button onClick={handleDisconnect} className="touch-target flex items-center gap-2" aria-label="End camera"><ArrowLeft className="h-5 w-5" /></button>
         <div className="flex items-center gap-3">

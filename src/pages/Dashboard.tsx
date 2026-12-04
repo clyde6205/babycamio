@@ -21,6 +21,7 @@ import OnboardingWizard from "@/components/OnboardingWizard";
 import CopyrightFooter from "@/components/CopyrightFooter";
 import AdBanner from "@/components/AdBanner";
 import SponsorVideoPlayer from "@/components/SponsorVideoPlayer";
+import InstallBanner from "@/components/InstallBanner";
 
 interface Room {
   id: string;
@@ -48,20 +49,9 @@ const Dashboard = () => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [joinCode, setJoinCode] = useState("");
-  const [showJoin, setShowJoin] = useState(false);
   const { isPro } = useSubscription();
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(display-mode: standalone)").matches) setIsInstalled(true);
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-    window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
-  }, []);
+  const [justCreated, setJustCreated] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   useEffect(() => {
     if (!localStorage.getItem("babycam_onboarded")) setShowOnboarding(true);
@@ -150,6 +140,7 @@ const Dashboard = () => {
     } else {
       setNewRoomName("");
       setShowCreate(false);
+      setJustCreated(roomSlug);
       await fetchRooms();
       toast({ title: t("dashboard.roomCreated"), description: `"${label}" is ready to use.` });
     }
@@ -157,6 +148,12 @@ const Dashboard = () => {
   };
 
   const deleteRoom = async (id: string) => {
+    if (pendingDelete !== id) {
+      setPendingDelete(id);
+      window.setTimeout(() => setPendingDelete((current) => (current === id ? null : current)), 4000);
+      return;
+    }
+    setPendingDelete(null);
     const { error } = await supabase.from("rooms").delete().eq("id", id);
     if (error) {
       toast({ title: t("common.error"), description: error.message, variant: "destructive" });
@@ -260,87 +257,92 @@ const Dashboard = () => {
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 py-6 sm:px-5">
-        <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
-          <div>
+      <main className="mx-auto max-w-2xl px-4 pb-28 pt-5 animate-in fade-in duration-300 sm:px-5">
+        <div className="mb-5 flex items-end justify-between gap-3">
+          <div className="min-w-0">
             <h1 className="text-2xl font-bold">{t("dashboard.myRooms")}</h1>
-            <p className="text-sm text-muted-foreground">{t("dashboard.manageRooms")}</p>
+            <p className="text-sm text-muted-foreground">{t("flow.dashboardHint")}</p>
           </div>
-          <div className="flex gap-2">
-            <Button size="sm" onClick={() => setShowCreate(!showCreate)} className="touch-target">
+          {rooms.length > 0 && (
+            <Button size="sm" onClick={() => setShowCreate((value) => !value)} className="touch-target shrink-0" data-testid="new-camera">
               <Plus className="mr-1 h-4 w-4" /> {t("dashboard.newRoom")}
             </Button>
-            <Button size="sm" variant="secondary" onClick={() => setShowJoin(!showJoin)} className="touch-target">
-              <Eye className="mr-1 h-4 w-4" /> Join Room
-            </Button>
-          </div>
+          )}
         </div>
 
-        {showJoin && (
-          <Card className="mb-6 p-4">
-            <p className="mb-2 text-sm text-muted-foreground">Paste the private viewer link or room UUID sent by the camera owner:</p>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Input
-                value={joinCode}
-                onChange={(e) => setJoinCode(e.target.value)}
-                placeholder="Private viewer link or room UUID"
-                className="touch-target"
-                onKeyDown={(e) => e.key === "Enter" && handleJoinRoom()}
-              />
-              <Button onClick={handleJoinRoom} className="touch-target">
-                <Eye className="mr-1 h-4 w-4" /> Watch
-              </Button>
-            </div>
-          </Card>
-        )}
-
-        {showCreate && (
-          <Card className="mb-6 p-4">
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Input value={newRoomName} onChange={(e) => setNewRoomName(e.target.value)} placeholder={t("dashboard.roomPlaceholder")} className="touch-target" onKeyDown={(e) => e.key === "Enter" && createRoom()} />
-              <Button onClick={createRoom} disabled={creating} className="touch-target">
-                {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : t("dashboard.create")}
-              </Button>
+        {!loading && (showCreate || rooms.length === 0) && (
+          <Card className="mb-5 space-y-4 p-4 animate-in fade-in slide-in-from-top-2 duration-200" data-testid="create-camera">
+            {rooms.length === 0 && (
+              <div className="space-y-3">
+                <h2 className="text-lg font-semibold">{t("flow.firstTitle")}</h2>
+                <ol className="space-y-2 text-sm text-muted-foreground">
+                  {[t("flow.step1"), t("flow.step2"), t("flow.step3")].map((step, index) => (
+                    <li key={index} className="flex gap-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{index + 1}</span>
+                      <span className="pt-0.5">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            <div className="space-y-2">
+              <label htmlFor="new-camera-name" className="text-sm font-medium">{t("flow.nameLabel")}</label>
+              <div className="flex gap-2">
+                <Input
+                  id="new-camera-name"
+                  value={newRoomName}
+                  onChange={(e) => setNewRoomName(e.target.value)}
+                  placeholder={t("dashboard.roomPlaceholder")}
+                  className="touch-target"
+                  onKeyDown={(e) => e.key === "Enter" && createRoom()}
+                />
+                <Button onClick={createRoom} disabled={creating || !newRoomName.trim()} className="touch-target shrink-0" data-testid="create-camera-submit">
+                  {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : t("flow.createCamera")}
+                </Button>
+              </div>
             </div>
           </Card>
         )}
 
         {loading ? (
           <div className="flex items-center justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>
-        ) : rooms.length === 0 && sharedRooms.length === 0 ? (
-          <div className="rounded-xl border-2 border-dashed p-8 text-center sm:p-12">
-            <Eye className="mx-auto mb-3 h-12 w-12 text-primary/40" />
-            <h3 className="mb-1 text-lg font-semibold">Welcome to BabyCam.io</h3>
-            <p className="mb-4 text-sm text-muted-foreground">Create your first private camera room to start broadcasting.</p>
-            <Button size="lg" onClick={() => setShowCreate(true)} className="touch-target">
-              <Plus className="mr-2 h-5 w-5" /> Set Up My Camera
-            </Button>
-          </div>
         ) : (
           <div className="space-y-3">
             {rooms.map((room) => (
-              <Card key={room.id} className="p-4">
+              <Card
+                key={room.id}
+                data-testid="room-card"
+                className={`p-4 transition-shadow ${justCreated === room.room_name ? "ring-2 ring-primary animate-in fade-in zoom-in-95 duration-300" : ""}`}
+              >
                 <div className="mb-3 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="truncate font-semibold capitalize">{roomDisplayName(room.room_name)}</h3>
-                    <p className="text-xs text-muted-foreground">{room.is_active ? `🟢 ${t("dashboard.live")}` : `⚫ ${t("dashboard.offline")}`} · {room.room_type}</p>
+                    <h3 className="truncate text-base font-semibold capitalize">{roomDisplayName(room.room_name)}</h3>
+                    <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ${room.is_active ? "bg-green-500/15 text-green-500" : "bg-muted text-muted-foreground"}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${room.is_active ? "bg-green-500" : "bg-muted-foreground"}`} />
+                      {room.is_active ? t("dashboard.live") : t("dashboard.offline")}
+                    </span>
                   </div>
-                  <div className="flex shrink-0 gap-1">
-                    <ShareDialog roomId={room.id} roomName={room.room_name} userId={user.id} />
-                    <Button variant="ghost" size="icon" className="h-11 w-11 text-destructive" onClick={() => deleteRoom(room.id)} aria-label="Delete room">
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void deleteRoom(room.id)}
+                    className={`flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs ${pendingDelete === room.id ? "bg-destructive text-destructive-foreground" : "text-muted-foreground hover:text-destructive"}`}
+                    aria-label="Delete room"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    {pendingDelete === room.id && t("flow.tapAgainToDelete")}
+                  </button>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    <Button size="sm" className="touch-target" onClick={() => navigate(`/camera/${room.room_name}`)}>
-                      <Camera className="mr-1 h-4 w-4" /> {t("dashboard.startCamera")}
-                    </Button>
-                    <Button size="sm" variant="secondary" className="touch-target" onClick={() => navigate(`/viewer/${room.id}`)}>
-                      <Eye className="mr-1 h-4 w-4" /> {t("dashboard.watch")}
-                    </Button>
-                  </div>
+                {justCreated === room.room_name && (
+                  <p className="mb-3 rounded-lg bg-primary/10 px-3 py-2 text-xs text-primary">{t("flow.nextTip")}</p>
+                )}
+                <div className="grid grid-cols-3 gap-2">
+                  <Button size="sm" className="touch-target h-auto flex-col gap-1 py-2.5" onClick={() => navigate(`/camera/${room.room_name}`)} data-testid="start-camera">
+                    <Camera className="h-5 w-5" /> <span className="text-xs">{t("flow.useAsCamera")}</span>
+                  </Button>
+                  <Button size="sm" variant="secondary" className="touch-target h-auto flex-col gap-1 py-2.5" onClick={() => navigate(`/viewer/${room.id}`)}>
+                    <Eye className="h-5 w-5" /> <span className="text-xs">{t("dashboard.watch")}</span>
+                  </Button>
+                  <ShareDialog roomId={room.id} roomName={room.room_name} userId={user.id} className="h-auto flex-col gap-1 py-2.5 [&>svg]:mr-0 [&>svg]:h-5 [&>svg]:w-5" />
                 </div>
               </Card>
             ))}
@@ -350,80 +352,85 @@ const Dashboard = () => {
         {sharedRooms.length > 0 && (
           <section className="mt-8 space-y-3" aria-labelledby="shared-rooms-heading">
             <div>
-              <h2 id="shared-rooms-heading" className="text-lg font-bold">Shared with me</h2>
-              <p className="text-xs text-muted-foreground">Cameras other owners have shared with your account.</p>
+              <h2 id="shared-rooms-heading" className="text-lg font-bold">{t("flow.sharedWithMe")}</h2>
+              <p className="text-xs text-muted-foreground">{t("flow.sharedWithMeHint")}</p>
             </div>
             {sharedRooms.map((room) => (
               <Card key={room.id} className="flex items-center justify-between gap-3 p-4">
                 <div className="min-w-0">
                   <h3 className="truncate font-semibold capitalize">{roomDisplayName(room.room_name)}</h3>
-                  <p className="text-xs text-muted-foreground">{room.is_active ? "Live" : "Offline"} · Shared camera</p>
+                  <p className="text-xs text-muted-foreground">{room.is_active ? t("dashboard.live") : t("dashboard.offline")}</p>
                 </div>
                 <Button className="touch-target shrink-0" onClick={() => navigate(`/viewer/${room.id}`)}>
-                  <Eye className="mr-1 h-4 w-4" /> Watch
+                  <Eye className="mr-1 h-4 w-4" /> {t("dashboard.watch")}
                 </Button>
               </Card>
             ))}
           </section>
         )}
 
+        <Card className="mt-6 p-4">
+          <p className="mb-2 text-sm font-medium">{t("flow.gotLink")}</p>
+          <div className="flex gap-2">
+            <Input
+              value={joinCode}
+              onChange={(e) => setJoinCode(e.target.value)}
+              placeholder={t("flow.pasteLink")}
+              className="touch-target"
+              onKeyDown={(e) => e.key === "Enter" && handleJoinRoom()}
+            />
+            <Button onClick={handleJoinRoom} variant="secondary" className="touch-target shrink-0">
+              <Eye className="mr-1 h-4 w-4" /> {t("dashboard.watch")}
+            </Button>
+          </div>
+        </Card>
+
         <MultiCameraGrid rooms={rooms} />
 
-        <div className="mb-4 mt-8">
-          <h2 className="mb-1 text-lg font-bold">{t("dashboard.handyTools")}</h2>
-          <p className="text-xs text-muted-foreground">{t("dashboard.handyToolsDesc")}</p>
+        <div className="mb-3 mt-8">
+          <h2 className="text-lg font-bold">{t("dashboard.handyTools")}</h2>
         </div>
-        <div className="grid grid-cols-2 gap-3 min-[430px]:grid-cols-3 sm:grid-cols-4">
-          {[
-            ["/recordings", Film, "Recordings", "text-primary"],
-            ["/sleep", Moon, "Sleep", "text-indigo-400"],
+        {(() => {
+          const tools: [string, typeof Film, string, string][] = [
+            ["/recordings", Film, t("flow.recordings"), "text-primary"],
+            ["/sleep", Moon, t("flow.sleep"), "text-indigo-400"],
+            ["/family", Heart, t("flow.family"), "text-red-400"],
+            ["/troubleshoot", Activity, t("flow.help"), "text-destructive"],
             ["/care-log", Baby, "Care Log", "text-blue-400"],
             ["/milestones", Star, "Milestones", "text-yellow-400"],
             ["/caregiver", UserPlus, "Caregiver", "text-purple-400"],
-            ["/family", Heart, "Family", "text-red-400"],
             ["/referral", Gift, "Refer", "text-yellow-400"],
             ["/ai", Bot, t("dashboard.aiAssistant"), "text-primary"],
-            ["/troubleshoot", Activity, "Fix viewer error", "text-destructive"],
             ["/tools/measure", Ruler, t("dashboard.measure"), "text-primary"],
             ["/tools/level", Crosshair, t("dashboard.level"), "text-primary"],
             ["/settings", BatteryCharging, "Battery", "text-green-400"],
-            ["/install", Download, "Install & Share", "text-primary"],
+            ["/install", Download, t("flow.installShare"), "text-primary"],
             ["/diagnostics", Activity, "Diagnostics", "text-primary"],
             ["/external-cameras", Cctv, "CCTV", "text-primary"],
-          ].map(([path, Icon, label, tone]) => {
-            const TypedIcon = Icon as typeof Film;
-            return (
-              <button key={String(path)} className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border bg-card p-4 text-card-foreground transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate(String(path))}>
-                <TypedIcon className={`h-6 w-6 ${tone}`} />
-                <span className="text-center text-xs font-medium leading-4">{String(label)}</span>
-              </button>
-            );
-          })}
-        </div>
+          ];
+          const tile = ([path, Icon, label, tone]: (typeof tools)[number]) => (
+            <button key={path} className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border bg-card p-3 text-card-foreground transition-colors hover:bg-muted/50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={() => navigate(path)}>
+              <Icon className={`h-6 w-6 ${tone}`} />
+              <span className="text-center text-xs font-medium leading-4">{label}</span>
+            </button>
+          );
+          return (
+            <>
+              <div className="grid grid-cols-4 gap-2">{tools.slice(0, 4).map(tile)}</div>
+              <details className="group mt-2">
+                <summary className="flex cursor-pointer list-none items-center justify-center gap-1 rounded-lg py-2 text-sm text-muted-foreground hover:text-foreground">
+                  {t("flow.moreTools")} <Smartphone className="h-3.5 w-3.5 transition-transform group-open:rotate-90" />
+                </summary>
+                <div className="grid grid-cols-3 gap-2 pt-1 min-[430px]:grid-cols-4">{tools.slice(4).map(tile)}</div>
+              </details>
+            </>
+          );
+        })()}
 
-        {!isInstalled && (
-          <div className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-4 z-50 sm:right-6">
-            <Button
-              size="lg"
-              className="gap-2 rounded-full px-5 shadow-lg shadow-primary/30"
-              onClick={async () => {
-                if (deferredPrompt) {
-                  await deferredPrompt.prompt();
-                  const { outcome } = await deferredPrompt.userChoice;
-                  if (outcome === "accepted") setIsInstalled(true);
-                  setDeferredPrompt(null);
-                } else {
-                  navigate("/install");
-                }
-              }}
-            >
-              <Smartphone className="h-5 w-5" /> Install App
-            </Button>
-          </div>
-        )}
         <SponsorVideoPlayer placement="dashboard" className="mt-6" />
       </main>
 
+      <InstallBanner />
       <AdBanner />
       <CopyrightFooter variant="dark" showLinks={false} />
     </div>

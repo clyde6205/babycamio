@@ -116,7 +116,8 @@
     "cameraHealthy": "Malusog ang camera",
     "cameraOffline": "Camera offline",
     "cameraBattery": "Mababang baterya ng camera",
-    "record": "I-record"
+    "record": "I-record",
+    "tapForSound": "I-tap para buksan ang tunog"
   },
   "measure": {
     "title": "Measurement Tool",
@@ -184,7 +185,15 @@
       "Basic Alerts",
       "Community Support"
     ],
-    "proFeatures": ["Walang Limitasyong Rooms", "4K Ultra HD Streaming", "Walang Ads", "AI Cry Detection", "Two-Way Audio", "Priority Support 24/7", "Multi-Viewer Access"],
+    "proFeatures": [
+      "Walang Limitasyong Rooms",
+      "4K Ultra HD Streaming",
+      "Walang Ads",
+      "AI Cry Detection",
+      "Two-Way Audio",
+      "Priority Support 24/7",
+      "Multi-Viewer Access"
+    ],
     "creditDebit": "Credit/Debit card",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
@@ -336,7 +345,8 @@
     "cancel": "I-cancel",
     "delete": "I-delete",
     "back": "Bumalik",
-    "copyright": "© {{year}} BabyCam.io™ — Lahat ng Karapatan ay Nakalaan."
+    "copyright": "© {{year}} BabyCam.io™ — Lahat ng Karapatan ay Nakalaan.",
+    "retry": "Subukan ulit"
   },
   "shareHub": {
     "open": "QR code, WhatsApp at iba pa",
@@ -369,5 +379,88 @@
   },
   "viewerAccess": {
     "ended": "Tinapos na ng may-ari ng camera ang access mo sa camera na ito."
+  },
+  "flow": {
+    "dashboardHint": "Mga camera mo. Buksan ang isa sa phone na katabi ni baby, at manood kahit saan.",
+    "firstTitle": "I-set up ang unang camera mo sa 3 hakbang",
+    "step1": "Bigyan ng pangalan ang camera, gaya ng “Kwarto ni Baby”.",
+    "step2": "Sa phone na maiiwan sa tabi ni baby, i-tap ang “Gamitin bilang camera”.",
+    "step3": "I-tap ang “I-share” at i-scan ang QR code gamit ang phone na panonoorin mo.",
+    "nameLabel": "Pangalan ng camera",
+    "createCamera": "Gumawa ng camera",
+    "nextTip": "Susunod: sa phone na katabi ni baby, i-tap ang “Gamitin bilang camera”. Pagkatapos, i-tap ang “I-share” para ipadala ang QR code sa manonood.",
+    "useAsCamera": "Gamitin bilang camera",
+    "tapAgainToDelete": "I-tap ulit para burahin",
+    "sharedWithMe": "Ibinahagi sa akin",
+    "sharedWithMeHint": "Mga camera na ibinahagi ng ibang magulang sa account mo.",
+    "gotLink": "May nagpadala ba sa iyo ng camera link?",
+    "pasteLink": "I-paste dito ang link",
+    "recordings": "Mga recording",
+    "sleep": "Tulog",
+    "family": "Pamilya",
+    "help": "Tulong",
+    "installShare": "I-install at i-share",
+    "moreTools": "Iba pang tools"
+  },
+  "shareFlow": {
+    "share": "I-share",
+    "scanHint": "Sa kabilang phone, buksan ang camera at itapat sa code na ito.",
+    "showBig": "Palakihin",
+    "tapToClose": "I-tap kahit saan para isara",
+    "sendPicture": "Ipadala ang QR",
+    "sendLink": "Ipadala ang link",
+    "preparing": "Inihahanda ang private link mo…",
+    "qrSaved": "Na-save ang QR code",
+    "qrSavedHint": "I-attach ang larawan sa Messenger, Viber, WhatsApp o kahit anong chat.",
+    "pickMessenger": "Piliin ang Messenger sa listahan",
+    "toPerson": "Ipadala sa numero o email",
+    "whoCanWatch": "Sino ang puwedeng manood ({{count}})",
+    "anyoneWithLink": "Kahit sino na may link o QR code",
+    "remove": "Alisin",
+    "newLink": "Bagong link",
+    "newLinkHint": "Ang “Bagong link” ay agad na pinapatay ang lumang link at QR code, at dinidiskonekta ang nanonood gamit ang mga iyon.",
+    "noOneYet": "Wala pang puwedeng manood.",
+    "emailInvites": "Mga imbitasyon sa email"
+  },
+  "install": {
+    "title": "Kunin ang BabyCam app",
+    "subtitle": "Libre. Mai-install mula sa page na ito sa loob ng ilang segundo — walang app store, walang mabigat na download.",
+    "installedTitle": "Naka-install na ang BabyCam",
+    "installedBody": "Buksan ito mula sa home screen kahit kailan.",
+    "openApp": "Buksan ang mga camera ko",
+    "installNow": "I-install ang BabyCam",
+    "done": "Na-install na! Hanapin ang BabyCam sa home screen mo.",
+    "thisApp": "ibang app",
+    "inAppTitle": "Binuksan mo ito sa loob ng {{app}}",
+    "inAppBody": "Hindi kayang mag-install ng ibang app ang Facebook at Messenger. Buksan muna ang page na ito sa browser ng phone mo — isang tap lang.",
+    "openInChrome": "Buksan sa Chrome",
+    "iosInApp1": "I-tap ang ••• o ang compass icon sa itaas o ibaba ng screen.",
+    "iosInApp2": "Piliin ang “Open in Safari”, tapos bumalik sa page na ito.",
+    "copyInstead": "Kopyahin ang link at i-paste sa browser",
+    "iosTitle": "Idagdag ang BabyCam sa iPhone mo",
+    "iosStep1": "I-tap ang Share button sa ibaba ng Safari",
+    "iosStep2": "Mag-scroll pababa at i-tap ang “Add to Home Screen”",
+    "iosStep3": "I-tap ang “Add”. Lalabas ang BabyCam sa home screen mo.",
+    "iosOtherBrowser": "Pinakamaayos sa Safari. Sa Chrome ng iPhone: i-tap ang Share, tapos “Add to Home Screen”.",
+    "androidTitle": "I-install mula sa menu ng browser",
+    "androidStep1": "I-tap ang menu sa kanang itaas",
+    "androidStep2": "I-tap ang “Install app” o “Add to Home screen”",
+    "androidStep3": "I-tap ang “Install”. Lalabas ang BabyCam kasama ng mga app mo.",
+    "desktopTitle": "I-scan para i-install sa phone",
+    "desktopBody": "Itapat ang camera ng phone mo sa code na ito para buksan at i-install ang BabyCam.",
+    "whyTitle": "Bakit i-install",
+    "why": [
+      "Isang tap lang mula sa home screen",
+      "Full screen, walang browser bar",
+      "Alerto sa iyak at galaw sa phone mo",
+      "Gumagana sa Wi-Fi at mobile data"
+    ],
+    "shareTitle": "Ikuwento sa ibang magulang",
+    "shareBody": "Ipadala ang BabyCam sa pamilya at kaibigan gamit ang QR code, Messenger, Viber, WhatsApp, SMS at iba pa.",
+    "shareButton": "I-share ang BabyCam",
+    "shareMessage": "Gamit ko ang BabyCam.io para mapanood nang live si baby kahit saan. Libre ito — i-install dito:",
+    "bannerText": "I-install ang BabyCam para mabuksan sa isang tap at makatanggap ng alerto",
+    "bannerAction": "I-install",
+    "notNow": "Mamaya na"
   }
 }

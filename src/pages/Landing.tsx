@@ -9,6 +9,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import CopyrightFooter from "@/components/CopyrightFooter";
 import { AnimateOnScroll } from "@/hooks/use-scroll-animate";
 
+import InstallBanner from "@/components/InstallBanner";
 const APP_URL = "https://babycam.io";
 
 const TRUST_BADGES = [
@@ -95,7 +96,7 @@ const Landing = () => {
             <div className="flex flex-col items-center gap-6 md:flex-row md:gap-10">
               <div className="shrink-0">
                 <div className="rounded-2xl bg-white p-4 shadow-lg">
-                  <QRCodeSVG value={APP_URL} size={180} />
+                  <QRCodeSVG value={`${APP_URL}/install`} size={180} />
                 </div>
               </div>
               <div className="space-y-3 text-center md:text-left">
@@ -267,6 +268,7 @@ const Landing = () => {
       </AnimateOnScroll>
 
       <CopyrightFooter variant="light" />
+      <InstallBanner />
     </div>
   );
 };

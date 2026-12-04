@@ -116,7 +116,8 @@
     "cameraHealthy": "Caméra en bonne santé",
     "cameraOffline": "Caméra hors ligne",
     "cameraBattery": "Batterie caméra faible",
-    "record": "Enregistrer"
+    "record": "Enregistrer",
+    "tapForSound": "Touchez pour activer le son"
   },
   "measure": {
     "title": "Outil de Mesure",
@@ -184,7 +185,15 @@
       "Alertes Basiques",
       "Support Communautaire"
     ],
-    "proFeatures": ["Salles Illimitées", "Streaming 4K Ultra HD", "Sans Publicités", "Détection de Pleurs IA", "Audio Bidirectionnel", "Support Prioritaire 24/7", "Accès Multi-Spectateurs"],
+    "proFeatures": [
+      "Salles Illimitées",
+      "Streaming 4K Ultra HD",
+      "Sans Publicités",
+      "Détection de Pleurs IA",
+      "Audio Bidirectionnel",
+      "Support Prioritaire 24/7",
+      "Accès Multi-Spectateurs"
+    ],
     "creditDebit": "Carte de Crédit/Débit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
@@ -336,7 +345,8 @@
     "cancel": "Annuler",
     "delete": "Supprimer",
     "back": "Retour",
-    "copyright": "© {{year}} BabyCam.io™ — Tous Droits Réservés."
+    "copyright": "© {{year}} BabyCam.io™ — Tous Droits Réservés.",
+    "retry": "Réessayer"
   },
   "shareHub": {
     "open": "QR code, WhatsApp et plus",
@@ -369,5 +379,88 @@
   },
   "viewerAccess": {
     "ended": "Le propriétaire de la caméra a mis fin à votre accès."
+  },
+  "flow": {
+    "dashboardHint": "Vos caméras. Lancez-en une sur le téléphone près de bébé, regardez de n’importe où.",
+    "firstTitle": "Installez votre première caméra en 3 étapes",
+    "step1": "Donnez un nom à la caméra, par exemple « Chambre de bébé ».",
+    "step2": "Sur le téléphone qui reste près de bébé, touchez « Utiliser comme caméra ».",
+    "step3": "Touchez « Partager » et scannez le QR code avec le téléphone qui sert à regarder.",
+    "nameLabel": "Nom de la caméra",
+    "createCamera": "Créer la caméra",
+    "nextTip": "Ensuite : sur le téléphone près de bébé, touchez « Utiliser comme caméra ». Puis touchez « Partager » pour envoyer le QR code à ceux qui regarderont.",
+    "useAsCamera": "Utiliser comme caméra",
+    "tapAgainToDelete": "Touchez encore pour supprimer",
+    "sharedWithMe": "Partagées avec moi",
+    "sharedWithMeHint": "Caméras que d’autres parents ont partagées avec votre compte.",
+    "gotLink": "Quelqu’un vous a envoyé un lien de caméra ?",
+    "pasteLink": "Collez le lien ici",
+    "recordings": "Enregistrements",
+    "sleep": "Sommeil",
+    "family": "Famille",
+    "help": "Aide",
+    "installShare": "Installer et partager",
+    "moreTools": "Plus d’outils"
+  },
+  "shareFlow": {
+    "share": "Partager",
+    "scanHint": "Sur l’autre téléphone, ouvrez l’appareil photo et visez ce code.",
+    "showBig": "Agrandir",
+    "tapToClose": "Touchez n’importe où pour fermer",
+    "sendPicture": "Envoyer le QR",
+    "sendLink": "Envoyer le lien",
+    "preparing": "Préparation de votre lien privé…",
+    "qrSaved": "QR code enregistré",
+    "qrSavedHint": "Joignez l’image dans WhatsApp, Messenger ou une autre messagerie.",
+    "pickMessenger": "Choisissez Messenger dans la liste",
+    "toPerson": "Envoyer à un numéro ou un e-mail",
+    "whoCanWatch": "Qui peut regarder ({{count}})",
+    "anyoneWithLink": "Toute personne ayant le lien ou le QR code",
+    "remove": "Retirer",
+    "newLink": "Nouveau lien",
+    "newLinkHint": "« Nouveau lien » désactive aussitôt l’ancien lien et l’ancien QR code, et déconnecte ceux qui regardaient avec.",
+    "noOneYet": "Personne ne peut encore regarder.",
+    "emailInvites": "Invitations par e-mail"
+  },
+  "install": {
+    "title": "Obtenez l’app BabyCam",
+    "subtitle": "Gratuite. S’installe depuis cette page en quelques secondes, sans boutique d’apps ni gros téléchargement.",
+    "installedTitle": "BabyCam est installée",
+    "installedBody": "Ouvrez-la depuis votre écran d’accueil quand vous voulez.",
+    "openApp": "Ouvrir mes caméras",
+    "installNow": "Installer BabyCam",
+    "done": "Installée ! Retrouvez BabyCam sur votre écran d’accueil.",
+    "thisApp": "une autre app",
+    "inAppTitle": "Vous avez ouvert ceci dans {{app}}",
+    "inAppBody": "Les apps comme Facebook et Messenger ne peuvent pas installer d’autres apps. Ouvrez d’abord cette page dans le navigateur de votre téléphone : un seul toucher.",
+    "openInChrome": "Ouvrir dans Chrome",
+    "iosInApp1": "Touchez ••• ou l’icône boussole en haut ou en bas de l’écran.",
+    "iosInApp2": "Choisissez « Ouvrir dans Safari », puis revenez sur cette page.",
+    "copyInstead": "Copier le lien pour le coller dans votre navigateur",
+    "iosTitle": "Ajoutez BabyCam à votre iPhone",
+    "iosStep1": "Touchez le bouton Partager en bas de Safari",
+    "iosStep2": "Faites défiler et touchez « Sur l’écran d’accueil »",
+    "iosStep3": "Touchez « Ajouter ». BabyCam apparaît sur votre écran d’accueil.",
+    "iosOtherBrowser": "Safari fonctionne le mieux. Dans Chrome sur iPhone : touchez Partager puis « Sur l’écran d’accueil ».",
+    "androidTitle": "Installez depuis le menu du navigateur",
+    "androidStep1": "Touchez le menu en haut à droite",
+    "androidStep2": "Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil »",
+    "androidStep3": "Touchez « Installer ». BabyCam apparaît avec vos apps.",
+    "desktopTitle": "Scannez pour installer sur votre téléphone",
+    "desktopBody": "Visez ce code avec l’appareil photo de votre téléphone pour ouvrir BabyCam et l’installer.",
+    "whyTitle": "Pourquoi l’installer",
+    "why": [
+      "S’ouvre d’un toucher depuis l’écran d’accueil",
+      "Plein écran, sans barres du navigateur",
+      "Alertes pleurs et mouvement sur votre téléphone",
+      "Fonctionne en Wi-Fi et en données mobiles"
+    ],
+    "shareTitle": "Parlez-en à d’autres parents",
+    "shareBody": "Envoyez BabyCam à la famille et aux amis par QR code, WhatsApp, Messenger, Viber, SMS et plus.",
+    "shareButton": "Partager BabyCam",
+    "shareMessage": "J’utilise BabyCam.io pour regarder mon bébé en direct de n’importe où. C’est gratuit, installez-la ici :",
+    "bannerText": "Installez BabyCam pour l’ouvrir d’un toucher et recevoir les alertes",
+    "bannerAction": "Installer",
+    "notNow": "Plus tard"
   }
 }

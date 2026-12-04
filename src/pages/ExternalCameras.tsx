@@ -515,7 +515,7 @@ const CameraCard = ({
             </div>
             {/* Share button — only if linked to a room */}
             {cam.room_id && userId && (
-              <ShareDialog roomId={cam.room_id} roomName={`cctv-${cam.name.toLowerCase().replace(/\s+/g, "-")}`} userId={userId} />
+              <ShareDialog variant="icon" roomId={cam.room_id} roomName={`cctv-${cam.name.toLowerCase().replace(/\s+/g, "-")}`} userId={userId} />
             )}
           </div>
           {cam.notes && <p className="text-xs text-muted-foreground mb-2">{cam.notes}</p>}

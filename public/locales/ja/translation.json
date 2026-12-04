@@ -116,7 +116,8 @@
     "cameraHealthy": "カメラ正常",
     "cameraOffline": "カメラオフライン",
     "cameraBattery": "カメラ電池残量低",
-    "record": "録画"
+    "record": "録画",
+    "tapForSound": "タップして音声をオン"
   },
   "measure": {
     "title": "測定ツール",
@@ -184,7 +185,15 @@
       "基本アラート",
       "コミュニティサポート"
     ],
-    "proFeatures": ["無制限ルーム", "4K Ultra HDストリーミング", "広告なし", "AI泣き声検出", "双方向オーディオ", "24時間優先サポート", "マルチビューアアクセス"],
+    "proFeatures": [
+      "無制限ルーム",
+      "4K Ultra HDストリーミング",
+      "広告なし",
+      "AI泣き声検出",
+      "双方向オーディオ",
+      "24時間優先サポート",
+      "マルチビューアアクセス"
+    ],
     "creditDebit": "クレジット/デビットカード",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
@@ -336,7 +345,8 @@
     "cancel": "キャンセル",
     "delete": "削除",
     "back": "戻る",
-    "copyright": "© {{year}} BabyCam.io™ — All Rights Reserved."
+    "copyright": "© {{year}} BabyCam.io™ — All Rights Reserved.",
+    "retry": "再試行"
   },
   "shareHub": {
     "open": "QRコード・WhatsAppなど",
@@ -369,5 +379,88 @@
   },
   "viewerAccess": {
     "ended": "カメラの持ち主があなたの視聴権限を終了しました。"
+  },
+  "flow": {
+    "dashboardHint": "あなたのカメラ。赤ちゃんのそばのスマホで起動し、どこからでも見守れます。",
+    "firstTitle": "3ステップで最初のカメラを設定",
+    "step1": "カメラに「子ども部屋」などの名前を付けます。",
+    "step2": "赤ちゃんのそばに置くスマホで「カメラとして使う」をタップ。",
+    "step3": "「共有」をタップし、見守る側のスマホでQRコードを読み取ります。",
+    "nameLabel": "カメラ名",
+    "createCamera": "カメラを作成",
+    "nextTip": "次へ：赤ちゃんのそばのスマホで「カメラとして使う」をタップ。続けて「共有」をタップし、見守る人にQRコードを送ります。",
+    "useAsCamera": "カメラとして使う",
+    "tapAgainToDelete": "もう一度タップで削除",
+    "sharedWithMe": "共有されたカメラ",
+    "sharedWithMeHint": "ほかの保護者があなたのアカウントに共有したカメラです。",
+    "gotLink": "カメラのリンクを受け取りましたか？",
+    "pasteLink": "ここにリンクを貼り付け",
+    "recordings": "録画",
+    "sleep": "睡眠",
+    "family": "家族",
+    "help": "ヘルプ",
+    "installShare": "インストールと共有",
+    "moreTools": "その他のツール"
+  },
+  "shareFlow": {
+    "share": "共有",
+    "scanHint": "もう一台のスマホでカメラを開き、このコードに向けてください。",
+    "showBig": "大きく表示",
+    "tapToClose": "どこかをタップして閉じる",
+    "sendPicture": "QRを送る",
+    "sendLink": "リンクを送る",
+    "preparing": "専用リンクを準備中…",
+    "qrSaved": "QRコードを保存しました",
+    "qrSavedHint": "WhatsApp、Messenger、LINEなどのチャットに画像を添付してください。",
+    "pickMessenger": "一覧からMessengerを選んでください",
+    "toPerson": "電話番号やメールに送る",
+    "whoCanWatch": "視聴できる人（{{count}}）",
+    "anyoneWithLink": "リンクまたはQRコードを持つ全員",
+    "remove": "削除",
+    "newLink": "新しいリンク",
+    "newLinkHint": "「新しいリンク」を押すと、古いリンクとQRコードはすぐ無効になり、それで見ている人は切断されます。",
+    "noOneYet": "まだ誰も視聴できません。",
+    "emailInvites": "メール招待"
+  },
+  "install": {
+    "title": "BabyCamアプリを入手",
+    "subtitle": "無料。このページから数秒でインストール。アプリストアも大きなダウンロードも不要です。",
+    "installedTitle": "BabyCamはインストール済みです",
+    "installedBody": "ホーム画面からいつでも開けます。",
+    "openApp": "マイカメラを開く",
+    "installNow": "BabyCamをインストール",
+    "done": "インストールしました！ホーム画面のBabyCamを開いてください。",
+    "thisApp": "他のアプリ",
+    "inAppTitle": "{{app}}の中で開いています",
+    "inAppBody": "FacebookやMessengerなどのアプリ内では他のアプリをインストールできません。まずスマホのブラウザでこのページを開いてください。",
+    "openInChrome": "Chromeで開く",
+    "iosInApp1": "画面の上か下にある ••• またはコンパスのアイコンをタップ。",
+    "iosInApp2": "「Safariで開く」を選び、このページに戻ってください。",
+    "copyInstead": "リンクをコピーしてブラウザに貼り付け",
+    "iosTitle": "iPhoneにBabyCamを追加",
+    "iosStep1": "Safari下部の共有ボタンをタップ",
+    "iosStep2": "下にスクロールして「ホーム画面に追加」をタップ",
+    "iosStep3": "「追加」をタップ。ホーム画面にBabyCamが表示されます。",
+    "iosOtherBrowser": "Safariがおすすめです。iPhoneのChromeでは、共有 →「ホーム画面に追加」。",
+    "androidTitle": "ブラウザのメニューからインストール",
+    "androidStep1": "右上のメニューをタップ",
+    "androidStep2": "「アプリをインストール」または「ホーム画面に追加」をタップ",
+    "androidStep3": "「インストール」をタップ。アプリ一覧にBabyCamが表示されます。",
+    "desktopTitle": "スキャンしてスマホにインストール",
+    "desktopBody": "スマホのカメラをこのコードに向けると、BabyCamを開いてインストールできます。",
+    "whyTitle": "インストールのメリット",
+    "why": [
+      "ホーム画面からワンタップで起動",
+      "ブラウザのバーなしの全画面",
+      "泣き声・動きの通知をスマホで受信",
+      "Wi-Fiでもモバイルデータでも使える"
+    ],
+    "shareTitle": "ほかのパパ・ママに教える",
+    "shareBody": "QRコード、LINE、WhatsApp、Messenger、SMSなどでBabyCamを家族や友人に送れます。",
+    "shareButton": "BabyCamを共有",
+    "shareMessage": "BabyCam.ioで赤ちゃんをどこからでもライブで見守っています。無料です。ここからインストール：",
+    "bannerText": "BabyCamをインストールしてワンタップで起動・通知を受け取る",
+    "bannerAction": "インストール",
+    "notNow": "あとで"
   }
 }

@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { RTL_LANGUAGES } from "@/i18n";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import AppGate from "@/components/AppGate";
@@ -58,6 +58,19 @@ const Invite = lazy(() => import("./pages/Invite"));
 const Troubleshoot = lazy(() => import("./pages/Troubleshoot"));
 const InviteCamera = lazy(() => import("./pages/InviteCamera"));
 
+/** Gentle fade between screens and a fresh scroll position on every new page. */
+const RouteTransition = ({ children }: { children: React.ReactNode }) => {
+  const location = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+  return (
+    <div key={location.pathname} className="page-fade">
+      {children}
+    </div>
+  );
+};
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -104,6 +117,7 @@ const App = () => {
         <BrowserRouter>
           <Suspense fallback={<PageLoader />}>
             <AppGate>
+            <RouteTransition>
             <Routes>
               <Route path="/" element={<SafePage scope="Landing"><Landing /></SafePage>} />
               <Route path="/login" element={<SafePage scope="Auth"><Auth mode="login" /></SafePage>} />
@@ -133,8 +147,13 @@ const App = () => {
               <Route path="/viewer/:roomName" element={<SafePage scope="Viewer"><ViewerView /></SafePage>} />
               <Route path="/diagnostics" element={<SafePage scope="Diagnostics"><Diagnostics /></SafePage>} />
               <Route path="/external-cameras" element={<SafePage scope="ExternalCameras"><ExternalCameras /></SafePage>} />
+              <Route path="/auth" element={<Navigate to="/login" replace />} />
+              <Route path="/download" element={<Navigate to="/install" replace />} />
+              <Route path="/app" element={<Navigate to="/install" replace />} />
+              <Route path="/get" element={<Navigate to="/install" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </RouteTransition>
             </AppGate>
           </Suspense>
         </BrowserRouter>

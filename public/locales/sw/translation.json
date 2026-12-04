@@ -116,7 +116,8 @@
     "cameraHealthy": "Kamera iko sawa",
     "cameraOffline": "Kamera nje ya mtandao",
     "cameraBattery": "Betri ya kamera iko chini",
-    "record": "Rekodi"
+    "record": "Rekodi",
+    "tapForSound": "Gusa kuwasha sauti"
   },
   "measure": {
     "title": "Zana ya Kupima",
@@ -184,7 +185,15 @@
       "Tahadhari za Msingi",
       "Msaada wa Jamii"
     ],
-    "proFeatures": ["Vyumba Visivyo na Kikomo", "Utiririshaji 4K Ultra HD", "Bila Matangazo", "Ugunduzi wa Kilio kwa AI", "Sauti ya Njia Mbili", "Msaada wa Kipaumbele 24/7", "Ufikiaji wa Watazamaji Wengi"],
+    "proFeatures": [
+      "Vyumba Visivyo na Kikomo",
+      "Utiririshaji 4K Ultra HD",
+      "Bila Matangazo",
+      "Ugunduzi wa Kilio kwa AI",
+      "Sauti ya Njia Mbili",
+      "Msaada wa Kipaumbele 24/7",
+      "Ufikiaji wa Watazamaji Wengi"
+    ],
     "creditDebit": "Kadi ya Mkopo/Debit",
     "paypal": "PayPal",
     "gcashMaya": "GCash / Maya",
@@ -336,7 +345,8 @@
     "cancel": "Ghairi",
     "delete": "Futa",
     "back": "Rudi",
-    "copyright": "© {{year}} BabyCam.io™ — Haki Zote Zimehifadhiwa."
+    "copyright": "© {{year}} BabyCam.io™ — Haki Zote Zimehifadhiwa.",
+    "retry": "Jaribu tena"
   },
   "shareHub": {
     "open": "Msimbo wa QR, WhatsApp na zaidi",
@@ -369,5 +379,88 @@
   },
   "viewerAccess": {
     "ended": "Mmiliki wa kamera amesitisha ruhusa yako ya kutazama kamera hii."
+  },
+  "flow": {
+    "dashboardHint": "Kamera zako. Iwashe kwenye simu iliyo karibu na mtoto, tazama ukiwa popote.",
+    "firstTitle": "Weka kamera yako ya kwanza kwa hatua 3",
+    "step1": "Ipe kamera jina, kama “Chumba cha mtoto”.",
+    "step2": "Kwenye simu itakayokaa karibu na mtoto, gusa “Tumia kama kamera”.",
+    "step3": "Gusa “Shiriki” na uchanganue msimbo wa QR kwa simu utakayotazama nayo.",
+    "nameLabel": "Jina la kamera",
+    "createCamera": "Unda kamera",
+    "nextTip": "Inayofuata: kwenye simu iliyo karibu na mtoto, gusa “Tumia kama kamera”. Kisha gusa “Shiriki” kutuma msimbo wa QR kwa atakayetazama.",
+    "useAsCamera": "Tumia kama kamera",
+    "tapAgainToDelete": "Gusa tena kufuta",
+    "sharedWithMe": "Zilizoshirikiwa nami",
+    "sharedWithMeHint": "Kamera ambazo wazazi wengine wameshiriki na akaunti yako.",
+    "gotLink": "Umetumiwa kiungo cha kamera?",
+    "pasteLink": "Bandika kiungo hapa",
+    "recordings": "Rekodi",
+    "sleep": "Usingizi",
+    "family": "Familia",
+    "help": "Msaada",
+    "installShare": "Sakinisha na shiriki",
+    "moreTools": "Zana zaidi"
+  },
+  "shareFlow": {
+    "share": "Shiriki",
+    "scanHint": "Kwenye simu nyingine, fungua kamera na uielekeze kwenye msimbo huu.",
+    "showBig": "Onyesha kubwa",
+    "tapToClose": "Gusa popote kufunga",
+    "sendPicture": "Tuma QR",
+    "sendLink": "Tuma kiungo",
+    "preparing": "Inaandaa kiungo chako cha faragha…",
+    "qrSaved": "Msimbo wa QR umehifadhiwa",
+    "qrSavedHint": "Ambatisha picha kwenye WhatsApp, Messenger au gumzo lolote.",
+    "pickMessenger": "Chagua Messenger kwenye orodha",
+    "toPerson": "Tuma kwa namba ya simu au barua pepe",
+    "whoCanWatch": "Wanaoweza kutazama ({{count}})",
+    "anyoneWithLink": "Yeyote mwenye kiungo au msimbo wa QR",
+    "remove": "Ondoa",
+    "newLink": "Kiungo kipya",
+    "newLinkHint": "“Kiungo kipya” huzima mara moja kiungo na msimbo wa QR wa zamani na kuwaondoa wanaotazama kupitia hivyo.",
+    "noOneYet": "Bado hakuna anayeweza kutazama.",
+    "emailInvites": "Mialiko ya barua pepe"
+  },
+  "install": {
+    "title": "Pata programu ya BabyCam",
+    "subtitle": "Bure. Inasakinishwa kutoka ukurasa huu kwa sekunde — bila duka la programu wala upakuaji mkubwa.",
+    "installedTitle": "BabyCam imesakinishwa",
+    "installedBody": "Ifungue kutoka skrini ya nyumbani wakati wowote.",
+    "openApp": "Fungua kamera zangu",
+    "installNow": "Sakinisha BabyCam",
+    "done": "Imesakinishwa! Tafuta BabyCam kwenye skrini ya nyumbani.",
+    "thisApp": "programu nyingine",
+    "inAppTitle": "Umefungua hii ndani ya {{app}}",
+    "inAppBody": "Programu kama Facebook na Messenger haziwezi kusakinisha programu nyingine. Fungua ukurasa huu kwanza kwenye kivinjari cha simu — mguso mmoja tu.",
+    "openInChrome": "Fungua kwenye Chrome",
+    "iosInApp1": "Gusa ••• au aikoni ya dira juu au chini ya skrini.",
+    "iosInApp2": "Chagua “Fungua kwenye Safari”, kisha urudi kwenye ukurasa huu.",
+    "copyInstead": "Nakili kiungo ubandike kwenye kivinjari",
+    "iosTitle": "Ongeza BabyCam kwenye iPhone",
+    "iosStep1": "Gusa kitufe cha Shiriki chini ya Safari",
+    "iosStep2": "Sogeza chini na uguse “Ongeza kwenye Skrini ya Nyumbani”",
+    "iosStep3": "Gusa “Ongeza”. BabyCam itaonekana kwenye skrini ya nyumbani.",
+    "iosOtherBrowser": "Safari hufanya kazi vizuri zaidi. Kwenye Chrome ya iPhone: gusa Shiriki, kisha “Ongeza kwenye Skrini ya Nyumbani”.",
+    "androidTitle": "Sakinisha kutoka menyu ya kivinjari",
+    "androidStep1": "Gusa menyu juu kulia",
+    "androidStep2": "Gusa “Sakinisha programu” au “Ongeza kwenye skrini ya kwanza”",
+    "androidStep3": "Gusa “Sakinisha”. BabyCam itaonekana pamoja na programu zako.",
+    "desktopTitle": "Changanua ili usakinishe kwenye simu",
+    "desktopBody": "Elekeza kamera ya simu kwenye msimbo huu ili kufungua na kusakinisha BabyCam.",
+    "whyTitle": "Kwa nini usakinishe",
+    "why": [
+      "Hufunguka kwa mguso mmoja kutoka skrini ya nyumbani",
+      "Skrini nzima, bila mistari ya kivinjari",
+      "Arifa za kilio na mwendo kwenye simu yako",
+      "Hufanya kazi kwa Wi-Fi na data ya simu"
+    ],
+    "shareTitle": "Waambie wazazi wengine",
+    "shareBody": "Tuma BabyCam kwa familia na marafiki kwa msimbo wa QR, WhatsApp, Messenger, Viber, SMS na zaidi.",
+    "shareButton": "Shiriki BabyCam",
+    "shareMessage": "Ninatumia BabyCam.io kumtazama mtoto wangu moja kwa moja nikiwa popote. Ni bure — isakinishe hapa:",
+    "bannerText": "Sakinisha BabyCam ufungue kwa mguso mmoja na upate arifa",
+    "bannerAction": "Sakinisha",
+    "notNow": "Si sasa"
   }
 }
