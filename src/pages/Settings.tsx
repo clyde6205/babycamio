@@ -29,6 +29,10 @@ const Settings = () => {
   const { t } = useTranslation();
   const { toast } = useToast();
   const { user, loading: authLoading } = useAutoAuth();
+  // Signed-out visitors go to sign-in instead of an endless spinner or empty page.
+  useEffect(() => {
+    if (!authLoading && !user) navigate("/login", { replace: true });
+  }, [authLoading, user, navigate]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
   const [keyValues, setKeyValues] = useState<Record<string, Record<string, string>>>({});

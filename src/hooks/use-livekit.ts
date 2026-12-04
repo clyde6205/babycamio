@@ -371,7 +371,14 @@ export const useLiveKit = ({
         } else {
           if (videoTrack) {
             console.log("[LiveKit] Publishing pre-acquired video track directly");
-            await room.localParticipant.publishTrack(videoTrack, { source: Track.Source.Camera });
+            // Pro keeps full resolution (up to 4K) and lowers frame rate first when the
+            // phone or network is strained; LiveKit only does this by itself when it
+            // captured the camera, not for a pre-acquired track.
+            const capturedHeight = videoTrack.getSettings().height ?? 0;
+            await room.localParticipant.publishTrack(videoTrack, {
+              source: Track.Source.Camera,
+              degradationPreference: planTier === "pro" && capturedHeight >= 1080 ? "maintain-resolution" : "balanced",
+            });
           }
           if (audioTrack) {
             console.log("[LiveKit] Publishing pre-acquired audio track directly");
@@ -402,7 +409,7 @@ export const useLiveKit = ({
       try { await room.localParticipant.setCameraEnabled(true); } catch { /* ok */ }
       try { await room.localParticipant.setMicrophoneEnabled(true); } catch { /* ok */ }
     }
-  }, [isPublisher]);
+  }, [isPublisher, planTier]);
 
   // ── Core connect with full resilience ──
   const connectToRoom = useCallback(async (externalStream?: MediaStream) => {

@@ -32,6 +32,10 @@ const Recordings = () => {
   const { t } = useTranslation();
   const { toast } = useToast();
   const { user, loading: authLoading } = useAutoAuth();
+  // Signed-out visitors go to sign-in instead of an endless spinner or empty page.
+  useEffect(() => {
+    if (!authLoading && !user) navigate("/login", { replace: true });
+  }, [authLoading, user, navigate]);
   const { isPro } = useSubscription();
   const [recordings, setRecordings] = useState<Recording[]>([]);
   const [loading, setLoading] = useState(true);
