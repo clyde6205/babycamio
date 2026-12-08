@@ -49,6 +49,7 @@ const FEATURES = [
 const page = (lang) => {
   const t = (k) => get(lang, "landing", k);
   const p = (k) => get(lang, "pricing", k);
+  const installLabel = get(lang, "install", "installNow");
   const dir = RTL.has(lang) ? "rtl" : "ltr";
   const title = `${t("heroTitle")} — ${t("heroTitleSub")} | BabyCam.io`;
   const desc = t("heroDesc");
@@ -113,13 +114,14 @@ const page = (lang) => {
     <div class="wrap">
       <header>
         <a class="brand" href="${app("")}"><img src="/app-icon-192.png" alt="" width="40" height="40">BabyCam.io</a>
-        <nav><a href="${app("login")}">${esc(t("login"))}</a> · <a href="${app("pricing")}">${esc(t("pricing"))}</a></nav>
+        <nav><a href="${app("install")}">${esc(installLabel)}</a> · <a href="${app("login")}">${esc(t("login"))}</a> · <a href="${app("pricing")}">${esc(t("pricing"))}</a></nav>
       </header>
       <section class="hero">
         <h1>${esc(t("heroTitle"))}<small>${esc(t("heroTitleSub"))}</small></h1>
         <p class="lead">${esc(desc)}</p>
         <div class="cta">
           <a class="btn primary" href="${app("signup")}">${esc(t("startFree"))}</a>
+          <a class="btn ghost" href="${app("install")}">📲 ${esc(installLabel)}</a>
           <a class="btn ghost" href="${app("login")}">${esc(t("signIn"))}</a>
         </div>
       </section>
