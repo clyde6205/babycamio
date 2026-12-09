@@ -99,15 +99,14 @@ const ViewerView = () => {
 
     const resolveRoom = async () => {
       try {
-        const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
-        const headers: Record<string, string> = {
-          "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-        };
+        const endpoint = import.meta.env.VITE_NEON_LIVEKIT_FUNCTION_URL;
+        if (!endpoint) return;
+        const headers: Record<string, string> = { "Content-Type": "application/json" };
         const { data: { session } } = await supabase.auth.getSession();
-        if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+        const authToken = session?.token || session?.access_token;
+        if (authToken) headers.Authorization = `Bearer ${authToken}`;
 
-        const response = await fetch(`https://${projectId}.supabase.co/functions/v1/livekit-token`, {
+        const response = await fetch(endpoint, {
           method: "POST",
           headers,
           body: JSON.stringify({ roomName, participantName: "room-metadata", isPublisher: false }),
