@@ -1,7 +1,7 @@
 import "./i18n";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
-import { isSupabaseConfigured } from "./integrations/supabase/client";
+import { isNeonConfigured } from "./integrations/supabase/client";
 import "./index.css";
 import { initInstallCapture } from "./lib/install";
 import { initAppUpdates } from "./lib/app-update";
