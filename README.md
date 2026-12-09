@@ -1,128 +1,80 @@
 # BabyCam.io
 
-Private baby-camera monitoring built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Supabase, LiveKit, and Capacitor.
+Private baby-camera monitoring built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Neon Managed Auth/Postgres/Object Storage/Functions, LiveKit, and Capacitor.
 
 ## What the app does
 
 - Camera owners create private rooms and broadcast from a phone or browser.
-- Viewers watch through unguessable room-UUID links; no viewer account is required.
-- Owners can invite viewers by email, share QR codes, use talkback, play lullabies, record clips, and monitor camera health.
-- Supabase stores account, room, recording, invitation, subscription, and settings data behind row-level security.
-- LiveKit tokens are issued only after the edge function verifies room ownership, shared access, or a private viewer UUID.
+- Viewers watch through unguessable invitation/share links.
+- Owners can invite viewers, share QR codes, use talkback, play lullabies, record clips, and monitor camera health.
+- Neon stores accounts, profiles, rooms, invitations, subscriptions, payment records, settings, and storage metadata with row-level security.
+- Neon Functions issue LiveKit tokens only after verifying the signed-in owner or a valid viewer/invitation token.
 
-## Local development
+## Independent backend
 
-Requirements:
+BabyCam does not require Lovable or Supabase. The independent Neon backend project and migration notes are in `neon/README.md`.
 
-- Node.js 20+
-- npm
-- A Supabase project
-- LiveKit Cloud credentials (or a compatible LiveKit server)
+Required Vercel browser environment variables:
 
-```bash
-npm ci
-cp .env.example .env
-npm run dev
+```env
+VITE_NEON_URL=https://YOUR-NEON-ENDPOINT/neondb
+VITE_NEON_STORAGE_FUNCTION_URL=https://YOUR-BRANCH-ID-storageapi.compute.YOUR-REGION.aws.neon.tech
+VITE_NEON_LIVEKIT_FUNCTION_URL=https://YOUR-BRANCH-ID-livekittoken.compute.YOUR-REGION.aws.neon.tech
+VITE_NEON_AI_FUNCTION_URL=https://YOUR-BRANCH-ID-aichat.compute.YOUR-REGION.aws.neon.tech
 ```
 
-Fill `.env` with your local values:
+These are public endpoints, not credentials. Never put a database password, S3 secret, provider secret, or service key in a `VITE_*` variable.
 
-```bash
-VITE_SUPABASE_PROJECT_ID=your-project-ref
-VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your-anon-or-publishable-key
-```
+## Authentication and account transition
 
-Never commit `.env` or service-role keys. The publishable key is safe for the browser; the service-role key is not.
+Neon Managed Auth handles password sign-in and email verification. After authentication, the client calls `public.sync_current_user()` to create the BabyCam profile and subscription records. The founder email receives the admin role through the existing database trigger.
 
-## Database setup
+The previous Supabase/Lovable user store was not available for export. Existing password hashes and user rows were not imported. Previous users must create a new Neon account using their existing email address and a new password. Original recordings were not copied because the old storage service was inaccessible.
 
-Apply every SQL file in `supabase/migrations` in filename order. The latest migrations enforce owner-only access to camera data and expose two narrow RPCs:
+## Neon Functions and secrets
 
-- `validate_invitation(token)` returns an invitation's room UUID only for a valid token.
-- `get_camera_health(room_id)` returns only operational health for a private room UUID.
+Function source is under `neon/functions`:
 
-Anonymous users cannot read the rooms, recordings, sleep events, heartbeat, profile, invitation, payment, or subscription tables directly.
+- `storageapi`: private recordings and sponsor-video upload, signed download, and deletion.
+- `livekittoken`: verifies user/viewer access and issues short-lived LiveKit tokens.
+- `aichat`: gated AI chat and cry classification through Neon AI Gateway.
 
-## Edge functions
+Neon injects the database, Auth, Data API, and Object Storage runtime credentials. Do not copy them into the browser.
 
-Deploy the functions in `supabase/functions` with the Supabase CLI or dashboard.
+LiveKit streaming requires these server-side Neon Function secrets:
 
-Required for streaming:
-
-```bash
+```env
 LIVEKIT_URL=wss://your-livekit-host
 LIVEKIT_API_KEY=your-livekit-api-key
 LIVEKIT_API_SECRET=your-livekit-api-secret
 ```
 
-Required for verified Stripe webhooks:
+The old LiveKit secrets were not present in the connected Vercel environment and were not recoverable from the deleted backend. Streaming will return a configuration error until these are added.
+
+AI calls are deliberately disabled by default. The AI Function requires `BABYCAM_AI_ENABLED=true` before it makes any paid Neon AI Gateway request. Do not enable it until the owner approves the provider usage/credit budget.
+
+## Payments
+
+Payment database structures and webhook-deduplication tables are preserved. Payment provider credentials must be configured as server-side Neon Function secrets before checkout/webhook functions are activated. Never store payment secrets in browser environment variables or database compatibility stubs.
+
+## Build and deploy
 
 ```bash
-STRIPE_SECRET_KEY=...
-STRIPE_WEBHOOK_SECRET=...
-```
-
-Required for BitPay:
-
-```bash
-BITPAY_API_TOKEN=...
-```
-
-The BitPay webhook treats IPNs only as notifications and retrieves the invoice from BitPay's API with this token before processing payment status. Do not trust IPN payload fields as payment evidence.
-
-Optional checkout origin controls:
-
-```bash
-APP_BASE_URL=https://babycam.io
-ALLOWED_CHECKOUT_ORIGINS=https://babycam.io,https://www.babycam.io
-```
-
-Optional scheduled camera-health checks:
-
-```bash
-HEALTH_CHECK_SECRET=use-a-long-random-secret
-```
-
-Call `check-camera-health` as a scheduled POST with either the service-role bearer token or `x-health-check-secret`. PayMongo, PayPal, and M-Pesa remain disabled until their provider-specific pricing/capture/webhook configuration is completed.
-
-Revoking access (`revoke-share` function) blocks the link in the database and immediately disconnects anyone watching through it via the LiveKit server API; viewers also re-check their access every minute as a backstop.
-
-## Plan limits
-
-Camera-room limits and recording storage allowances (500 MB Free / 10 GB Pro) are enforced in the database (`enforce_camera_limit` and `enforce_recording_row` triggers plus a storage upload policy), not only in the app UI.
-
-## Languages
-
-The app ships 13 languages bundled from `public/locales/<code>/translation.json`: English, Spanish, French, Portuguese, German, Chinese, Japanese, Korean, Arabic (RTL), Hindi, Swahili, Tagalog and Russian. `src/test/i18n.test.ts` fails the build if any language is missing a key or drops an interpolation variable.
-
-## Production build
-
-```bash
-npm ci
+npm install
 npm run build
 ```
 
-The build output is written to `dist/`.
+The build output is written to `dist/`. Vercel hosts the web app; Neon is the independent backend.
 
 ## Android app
 
-Capacitor packages the local `dist` build; the app no longer depends on an external preview URL.
-
-```bash
-npm run build
-npx cap sync android
-npx cap open android
-```
-
-Build and sign the Android app from Android Studio. Do not commit keystores, `local.properties`, or generated Android build output.
+Capacitor packages the local `dist` build. Build and sign Android from Android Studio. Do not commit keystores, `local.properties`, or generated Android build output.
 
 ## Security notes
 
-- Anonymous viewer links use random per-invitation UUID tokens stored in `shared_access`; revoking a grant blocks new token issuance. Room primary keys are not anonymous share credentials.
-- Publishing requires an authenticated room owner.
-- Viewer tokens can subscribe and publish microphone audio for talkback, but cannot publish camera, screen, or LiveKit data packets.
-- Stripe, PayMongo, and BitPay webhook handlers reject unsigned or unconfigured requests.
-- Checkout success/cancel URLs are restricted to an origin allow-list.
-- Supabase service-role keys belong only in edge-function secrets.
-- If an environment file was ever committed, rotate every credential it contained; deleting the file does not remove it from Git history.
+- Every public-schema table has row-level security enabled.
+- Private storage objects are owner/admin scoped; buckets are private.
+- Viewer links use high-entropy grants and can be revoked.
+- LiveKit tokens are short-lived and issued server-side.
+- Payment webhooks must reject unsigned or unconfigured requests.
+- Keep all server credentials in Neon Function secrets or Vercel server-only environment variables.
