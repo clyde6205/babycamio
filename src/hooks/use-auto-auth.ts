@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import type { User } from "@supabase/supabase-js";
+type User = { id: string; email?: string; is_anonymous?: boolean; user_metadata?: Record<string, unknown> };
 
 /**
  * Checks for an existing session. Never blocks the app — if no session exists,
