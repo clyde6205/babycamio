@@ -32,7 +32,7 @@ const Auth = ({ mode }: AuthProps) => {
 
     try {
       if (awaitingVerification) {
-        const { error } = await supabase.auth.emailOtp.verifyEmail({ email, otp: verificationCode.trim() });
+        const { error } = await supabase.auth.verifyOtp({ email, token: verificationCode.trim(), type: "signup" });
         if (error) throw error;
         const { error: profileError } = await supabase.rpc("sync_current_user");
         if (profileError) throw profileError;
