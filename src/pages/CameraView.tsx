@@ -177,54 +177,32 @@ const CameraView = () => {
     }
 
     if (userId && motionLevel > 3) {
-      const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        if (!session) return;
-        fetch(`https://${projectId}.supabase.co/functions/v1/ai-cry-detection`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session.access_token}`,
-            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          },
-          body: JSON.stringify({
-            audioLevel: motionLevel * 10,
-            motionLevel,
-            roomName: roomName || "",
-            timestamp: new Date().toISOString(),
-          }),
-        }).then((response) => response.json()).then((result) => {
-          if (result.classification === "crying" || result.classification === "fussing") {
-            room.localParticipant.publishData(encoder.encode(JSON.stringify({
-              type: "cry_detection",
-              classification: result.classification,
-              confidence: result.confidence,
-            })), { reliable: true });
-
-            supabase.from("sleep_events").insert({
-              user_id: userId,
-              room_name: roomName || "",
-              event_type: "cry",
-              intensity: result.confidence || 0.8,
-            }).then(() => {});
-
-            fetch(`https://${projectId}.supabase.co/functions/v1/send-push-notification`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${session.access_token}`,
-                apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-              },
-              body: JSON.stringify({
-                userId,
-                roomName: roomName || "",
-                alertType: "cry",
-                message: `Baby is ${result.classification} in ${friendlyRoomName(roomName || "camera")}`,
-              }),
-            }).catch(() => {});
-          }
-        }).catch(() => {});
-      });
+      const aiUrl = import.meta.env.VITE_NEON_AI_FUNCTION_URL;
+      if (aiUrl) {
+        supabase.auth.getSession().then(({ data: { session } }) => {
+          const token = session?.token || session?.access_token;
+          if (!token) return;
+          fetch(`${aiUrl}/cry-detection`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ audioLevel: motionLevel * 10, motionLevel, roomName: roomName || "" }),
+          }).then(async (response) => response.ok ? response.json() : null).then((result) => {
+            if (result?.classification === "crying" || result?.classification === "fussing") {
+              room.localParticipant.publishData(encoder.encode(JSON.stringify({
+                type: "cry_detection",
+                classification: result.classification,
+                confidence: result.confidence,
+              })), { reliable: true });
+              supabase.from("sleep_events").insert({
+                user_id: userId,
+                room_name: roomName || "",
+                event_type: "cry",
+                intensity: result.confidence || 0.8,
+              }).then(() => {});
+            }
+          }).catch(() => {});
+        });
+      }
     }
   }, [isMotionDetected, room, connectionState, motionLevel, userId, roomName]);
 
