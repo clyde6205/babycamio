@@ -23,12 +23,23 @@ const Auth = ({ mode }: AuthProps) => {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [awaitingVerification, setAwaitingVerification] = useState(false);
+  const [verificationCode, setVerificationCode] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     try {
+      if (awaitingVerification) {
+        const { error } = await supabase.auth.verifyOtp({ email, token: verificationCode.trim(), type: "signup" });
+        if (error) throw error;
+        const { error: profileError } = await supabase.rpc("sync_current_user");
+        if (profileError) throw profileError;
+        navigate("/dashboard");
+        return;
+      }
+
       // Sign out any existing anonymous session first
       const { data: { session: currentSession } } = await supabase.auth.getSession();
       if (currentSession?.user?.is_anonymous) {
@@ -47,13 +58,18 @@ const Auth = ({ mode }: AuthProps) => {
         });
         if (error) throw error;
         if (data.session) {
+          const { error: profileError } = await supabase.rpc("sync_current_user");
+          if (profileError) throw profileError;
           navigate("/dashboard");
         } else {
-          toast({ title: t("auth.checkEmail"), description: t("auth.checkEmailDesc") });
+          setAwaitingVerification(true);
+          toast({ title: "Check your email", description: "Enter the verification code we sent to finish creating your BabyCam account." });
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        const { error: profileError } = await supabase.rpc("sync_current_user");
+        if (profileError) throw profileError;
         navigate("/dashboard");
       }
     } catch (err: any) {
@@ -90,6 +106,14 @@ const Auth = ({ mode }: AuthProps) => {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {awaitingVerification ? (
+              <div className="space-y-2">
+                <p className="text-sm text-primary-foreground/70">We sent a verification code to {email}. Enter it below to activate your account.</p>
+                <Label htmlFor="verification-code" className="text-primary-foreground/80">Email verification code</Label>
+                <Input id="verification-code" inputMode="numeric" autoComplete="one-time-code" value={verificationCode} onChange={(e) => setVerificationCode(e.target.value)} placeholder="Enter code" required className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 touch-target" />
+              </div>
+            ) : (
+              <>
             {mode === "signup" && (
               <div className="space-y-2">
                 <Label htmlFor="name" className="text-primary-foreground/80">{t("auth.displayName")}</Label>
@@ -105,9 +129,11 @@ const Auth = ({ mode }: AuthProps) => {
               <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required minLength={mode === "signup" ? MIN_PASSWORD_LENGTH : 6} autoComplete={mode === "signup" ? "new-password" : "current-password"} className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
             </div>
 
-            <Button type="submit" disabled={loading} className="w-full bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white font-semibold touch-target">
+              </>
+            )}
+            <Button type="submit" disabled={loading || (awaitingVerification && verificationCode.trim().length < 4)} className="w-full bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white font-semibold touch-target">
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {mode === "signup" ? t("auth.createBtn") : t("auth.signInBtn")}
+              {awaitingVerification ? "Verify email" : mode === "signup" ? t("auth.createBtn") : t("auth.signInBtn")}
             </Button>
           </form>
 
