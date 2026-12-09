@@ -1,12 +1,12 @@
 import { createClient } from "@neon/neon-js/supabase";
 import type { Database } from "./types";
 
-const NEON_DATABASE_URL = import.meta.env.VITE_NEON_DATABASE_URL?.trim();
+const NEON_DATABASE_URL = import.meta.env.VITE_NEON_URL?.trim();
 
 export const isSupabaseConfigured = Boolean(NEON_DATABASE_URL);
 
 if (!isSupabaseConfigured) {
-  console.error("[Neon] Missing VITE_NEON_DATABASE_URL. Configure the independent BabyCam Neon backend before building.");
+  console.error("[Neon] Missing VITE_NEON_URL. Configure the independent BabyCam Neon backend before building.");
 }
 
 // Keep the existing export name temporarily so the application can migrate
