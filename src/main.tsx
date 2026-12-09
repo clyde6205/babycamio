@@ -39,7 +39,7 @@ const MissingConfiguration = () => (
     <div className="w-full max-w-md rounded-2xl border bg-card p-6 text-center shadow-sm">
       <h1 className="text-xl font-bold">BabyCam.io is not configured</h1>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        The independent Neon backend is not configured. Set <code>VITE_NEON_DATABASE_URL</code> in the deployment environment, then rebuild the app.
+        The independent Neon backend is not configured. Set <code>VITE_NEON_URL</code> in the deployment environment, then rebuild the app.
       </p>
     </div>
   </main>
