@@ -181,10 +181,7 @@ export class AccessDeniedError extends Error {
 }
 const isAccessDenied = (err: unknown) => Boolean((err as { accessDenied?: boolean })?.accessDenied);
 
-const tokenEndpoint = () => {
-  const base = import.meta.env.VITE_SUPABASE_URL || `https://${import.meta.env.VITE_SUPABASE_PROJECT_ID}.supabase.co`;
-  return `${String(base).replace(/\/+$/, "")}/functions/v1/livekit-token`;
-};
+const tokenEndpoint = () => import.meta.env.VITE_NEON_LIVEKIT_FUNCTION_URL;
 
 const fetchTokenWithRetry = async (
   roomName: string,
@@ -192,14 +189,12 @@ const fetchTokenWithRetry = async (
   isPublisher: boolean,
   maxRetries = 3
 ): Promise<{ token: string; url: string }> => {
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-  };
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
 
   try {
     const { data: { session } } = await supabase.auth.getSession();
-    if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+    const token = session?.token || session?.access_token;
+    if (token) headers.Authorization = `Bearer ${token}`;
   } catch { /* no auth */ }
 
   let lastError: Error | null = null;
@@ -209,8 +204,10 @@ const fetchTokenWithRetry = async (
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 30000); // 30s timeout — generous for slow networks worldwide
 
+      const endpoint = tokenEndpoint();
+      if (!endpoint) throw new Error("Neon LiveKit endpoint is not configured");
       const response = await fetch(
-        tokenEndpoint(),
+        endpoint,
         {
           method: "POST",
           headers,
