@@ -20,6 +20,7 @@ Apply in order:
 5. `migrations/0005_payment_vault_compat.sql`
 6. `migrations/0006_grants_and_storage_policies.sql`
 7. `migrations/0007_founder_ai_console_safe.sql`
+8. `migrations/0008_storage_and_viewer_tokens.sql`
 
 The `public.auth_users` compatibility table is intentionally not exposed to the Data API. The browser calls `public.sync_current_user()` after a successful Neon Auth session; that function derives the identity from the verified JWT and creates the app profile/subscription through the original triggers.
 
