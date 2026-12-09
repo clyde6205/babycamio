@@ -5,6 +5,7 @@ await mkdir("dist/neon", { recursive: true });
 for (const [entry, outfile] of [
   ["neon/functions/storageapi/index.mjs", "dist/neon/storageapi.mjs"],
   ["neon/functions/livekittoken/index.mjs", "dist/neon/livekittoken.mjs"],
+  ["neon/functions/aichat/index.mjs", "dist/neon/aichat.mjs"],
 ]) {
   await build({
     entryPoints: [entry],
