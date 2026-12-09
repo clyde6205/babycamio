@@ -1,18 +1,27 @@
-import { createClient } from "@neon/neon-js/supabase";
+import { createClient, SupabaseAuthAdapter } from "@neon/neon-js/supabase";
 import type { Database } from "./types";
 
-const NEON_URL = import.meta.env.VITE_NEON_URL?.trim();
+const AUTH_URL = import.meta.env.VITE_NEON_AUTH_URL?.trim();
+const DATA_API_URL = import.meta.env.VITE_NEON_DATA_API_URL?.trim();
 const STORAGE_FUNCTION_URL = import.meta.env.VITE_NEON_STORAGE_FUNCTION_URL?.trim();
 
-export const isNeonConfigured = Boolean(NEON_URL);
+export const isNeonConfigured = Boolean(AUTH_URL && DATA_API_URL);
 
 if (!isNeonConfigured) {
-  console.error("[Neon] Missing VITE_NEON_URL. Configure the independent BabyCam Neon backend before building.");
+  console.error("[Neon] Missing VITE_NEON_AUTH_URL or VITE_NEON_DATA_API_URL. Configure the independent BabyCam backend before building.");
 }
 
-const neonClient: any = createClient<Database>(
-  NEON_URL || "https://missing-neon-configuration.invalid/neondb",
-);
+// Neon SDK requires the auth adapter and Data API URL as separate configuration.
+// Passing a single URL here silently leaves the auth/data clients unconfigured.
+const neonClient: any = createClient<Database>({
+  auth: {
+    url: AUTH_URL || "https://missing-neon-auth-configuration.invalid",
+    adapter: SupabaseAuthAdapter(),
+  },
+  dataApi: {
+    url: DATA_API_URL || "https://missing-neon-data-api-configuration.invalid/neondb/rest/v1",
+  },
+});
 
 async function storageRequest(action: string, payload: Record<string, unknown>) {
   try {
