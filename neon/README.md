@@ -34,13 +34,14 @@ No database password, service-role key, S3 secret, or payment secret belongs in 
 
 ## Neon Functions
 
-Function source is under `functions/`. `scripts/build-neon-functions.mjs` bundles dependencies into `dist/neon/` for deployment. Neon injects `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, and Object Storage `AWS_*` credentials at runtime.
+Function source is under `functions/`. The functions use native Node 24 APIs and Neon-injected runtime credentials. `scripts/build-neon-functions.mjs` produces optional deployment bundles. Neon injects `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_JWKS_URL`, and Object Storage `AWS_*` credentials at runtime.
 
 ## Explicit migration boundaries
 
 - Existing Supabase/Lovable user password hashes and account records were not available for export. Users must create a new Neon account using the same email and a new password. The founder email is automatically assigned the admin role on first sign-in.
 - The original recordings/media files were not copied because the old storage backend is inaccessible. The new private Neon buckets are provisioned.
-- LiveKit token code is ported, but its `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, and `LIVEKIT_URL` must be supplied as Neon Function secrets before streaming works.
+- LiveKit token code is ported to Neon Functions, but its `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, and `LIVEKIT_URL` must be supplied as Neon Function secrets before streaming works.
+- AI chat and cry-classification endpoints are ported but gated off until `BABYCAM_AI_ENABLED=true` is explicitly authorized. No AI requests or credits are used while disabled.
 - Payment database structures are migrated. Payment provider secrets are deliberately not copied into Postgres; payment endpoints must be ported to Neon Functions and configured with server-side PayMongo/PayPal secrets.
 - Founder AI Engine tables and safe management RPCs are present, but the background AI worker and automated code-fix runtime remain disabled until migrated and audited. The UI cannot enable auto-fix yet.
 - Legacy Supabase Edge Functions are retained only as migration reference. They are not part of the new Neon runtime.
