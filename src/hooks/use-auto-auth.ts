@@ -18,6 +18,8 @@ export function useAutoAuth() {
         const { data: { session } } = await supabase.auth.getSession();
         if (session?.user && mounted) {
           setUser(session.user);
+          // Sync Neon identity into BabyCam's app profile/subscription records.
+          await supabase.rpc("sync_current_user");
         }
       } catch {
         // No session, that's fine
