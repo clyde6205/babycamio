@@ -78,20 +78,26 @@ const Diagnostics = () => {
     setResults(initial);
 
     // Test 1: Edge function reachability + latency
-    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
-    const edgeUrl = `https://${projectId}.supabase.co/functions/v1/livekit-token`;
+    const edgeUrl = import.meta.env.VITE_NEON_LIVEKIT_FUNCTION_URL || "";
     let livekitUrl = "";
     let latencyMs = 0;
 
     // A real viewer link (…/diagnostics?link=<viewer link or code>) tests the full token path.
     // Without one, the service must politely refuse: that refusal proves it is online and locked.
     const linkParam = new URLSearchParams(window.location.search).get("link") || "";
-    const viewerKey = (linkParam.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i) || [""])[0];
-    const callEdge = () => fetch(edgeUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
-      body: JSON.stringify({ roomName: viewerKey || "diagnostics-check", participantName: "diagnostics", isPublisher: false }),
-    });
+    const viewerKey = (linkParam.match(/(?:[0-9a-f]{48}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i) || [""])[0];
+    const callEdge = async () => {
+      if (!edgeUrl) throw new Error("Neon LiveKit endpoint is not configured");
+      const { data: { session } } = await supabase.auth.getSession();
+      const token = session?.token || session?.access_token;
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      return fetch(edgeUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ roomName: viewerKey || "diagnostics-check", participantName: "diagnostics", isPublisher: false }),
+      });
+    };
 
     try {
       // First call may include a server cold start; time the second one for real latency.
