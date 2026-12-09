@@ -1,29 +1,18 @@
-import { createClient } from '@supabase/supabase-js';
-import type { Database } from './types';
-import { brokeredPreviewStorage } from './previewAuthStorage';
+import { createClient } from "@neon/neon-js/supabase";
+import type { Database } from "./types";
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL?.trim();
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
+const NEON_DATABASE_URL = import.meta.env.VITE_NEON_DATABASE_URL?.trim();
 
-export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
+export const isSupabaseConfigured = Boolean(NEON_DATABASE_URL);
 
 if (!isSupabaseConfigured) {
-  console.error(
-    '[Supabase] Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. The app will show a configuration screen instead of a blank page.',
-  );
+  console.error("[Neon] Missing VITE_NEON_DATABASE_URL. Configure the independent BabyCam Neon backend before building.");
 }
 
-// The placeholder client is never used for a real request because main.tsx gates
-// rendering on isSupabaseConfigured. It keeps module evaluation safe in tests and
-// in misconfigured preview builds.
-export const supabase = createClient<Database>(
-  SUPABASE_URL || 'https://missing-configuration.supabase.co',
-  SUPABASE_PUBLISHABLE_KEY || 'missing-configuration',
-  {
-    auth: {
-      storage: brokeredPreviewStorage(),
-      persistSession: true,
-      autoRefreshToken: true,
-    },
-  },
+// Keep the existing export name temporarily so the application can migrate
+// incrementally without touching every consumer in one release. This is the
+// Neon Supabase-compatible adapter: auth and PostgREST-style queries are served
+// by Neon Managed Better Auth and Neon Data API, not Supabase.
+export const supabase: any = createClient<Database>(
+  NEON_DATABASE_URL || "https://missing-neon-configuration.invalid/neondb",
 );
