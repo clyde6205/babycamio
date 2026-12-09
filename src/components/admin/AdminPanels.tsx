@@ -126,7 +126,6 @@ export const SponsorVideosPanel = () => {
     if (file.size > 5 * 1024 ** 3) { toast({ title: "Video too large (max 5 GB)", variant: "destructive" }); return; }
     setProgress(0);
     const { data: { user } } = await supabase.auth.getUser();
-    const { data: { session } } = await supabase.auth.getSession();
     // Auto-detect real resolution from the file
     const detected = await new Promise<string>((resolve) => {
       const v = document.createElement("video");
@@ -141,19 +140,14 @@ export const SponsorVideosPanel = () => {
     });
     const ext = file.name.split(".").pop() || "mp4";
     const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    // Direct upload with real byte progress
-    const error = await new Promise<string | null>((resolve) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/sponsor-videos/${path}`);
-      xhr.setRequestHeader("Authorization", `Bearer ${session?.access_token}`);
-      xhr.setRequestHeader("apikey", import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
-      xhr.setRequestHeader("Content-Type", file.type || "video/mp4");
-      xhr.setRequestHeader("x-upsert", "false");
-      xhr.upload.onprogress = (e) => e.lengthComputable && setProgress(Math.round((e.loaded / e.total) * 100));
-      xhr.onload = () => resolve(xhr.status < 300 ? null : xhr.responseText || `HTTP ${xhr.status}`);
-      xhr.onerror = () => resolve("Network error — check your connection and try again");
-      xhr.send(file);
+    // Upload through the authenticated Neon Object Storage Function.
+    setProgress(10);
+    const { error: uploadError } = await supabase.storage.from("sponsor-videos").upload(path, file, {
+      contentType: file.type || "video/mp4",
+      upsert: false,
     });
+    setProgress(uploadError ? null : 100);
+    const error = uploadError?.message || null;
     if (error) { setProgress(null); toast({ title: "Upload failed", description: error, variant: "destructive" }); return; }
     form.resolution = form.resolution === "auto" || !form.resolution ? detected : form.resolution;
     const { error: e2 } = await supabase.from("sponsor_videos" as any).insert({ ...form, click_url: form.click_url || null, storage_path: path, created_by: user?.id });
