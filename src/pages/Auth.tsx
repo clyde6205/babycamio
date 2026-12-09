@@ -105,6 +105,11 @@ const Auth = ({ mode }: AuthProps) => {
             {mode === "signup" ? t("auth.startMonitoring") : t("auth.signInDashboard")}
           </p>
 
+          {!awaitingVerification && mode === "login" && (
+            <p className="text-xs leading-relaxed text-primary-foreground/65">
+              BabyCam now uses its independent sign-in service. Accounts from the previous backend were not transferred; if you had an old account, create a new one with the same email and a new password.
+            </p>
+          )}
           <form onSubmit={handleSubmit} className="space-y-4">
             {awaitingVerification ? (
               <div className="space-y-2">
