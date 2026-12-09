@@ -8,29 +8,6 @@ import { VitePWA } from "vite-plugin-pwa";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  // Public browser config for the production BabyCam backend (Lovable Cloud, which holds
-  // all real users, rooms and recordings). These two values are designed to be public
-  // (access is enforced by Supabase RLS), and keeping them as a last-resort fallback
-  // guarantees a hosted build (Lovable, Vercel, Android) can never again ship the
-  // "BabyCam.io is not configured" screen to real users.
-  const DEFAULT_SUPABASE_URL = "https://ztzplsvrmtvdjykxffyj.supabase.co";
-  const DEFAULT_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0enBsc3ZybXR2ZGp5a3hmZnlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2MjM1NDQsImV4cCI6MjA4NzE5OTU0NH0.IHJYKn1iTsbdyiBcW6wC0AlqUalp3AF23tezz6rw3OY";
-
-  const explicitUrl = env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || "";
-  const explicitKey = env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "";
-  // URL and key must come from the same project: only use a configured pair together.
-  const useConfigured = Boolean(explicitUrl && explicitKey);
-  const supabaseUrl = useConfigured ? explicitUrl : DEFAULT_SUPABASE_URL;
-  const supabasePublishableKey = useConfigured ? explicitKey : DEFAULT_SUPABASE_PUBLISHABLE_KEY;
-  // The project id is always derived from the URL so the two can never disagree.
-  let supabaseProjectId = "";
-  try {
-    const host = new URL(supabaseUrl).hostname;
-    supabaseProjectId = host.endsWith(".supabase.co") ? host.split(".")[0] : "";
-  } catch {
-    supabaseProjectId = "";
-  }
-  if (!supabaseProjectId) supabaseProjectId = env.VITE_SUPABASE_PROJECT_ID || process.env.SUPABASE_PROJECT_ID || "";
 
   return ({
   server: {
@@ -54,7 +31,7 @@ export default defineConfig(({ mode }) => {
         globPatterns: ["**/*.{css,html,ico,webmanifest}", "assets/index-*.js", "assets/vendor-react-*.js", "assets/vendor-ui-*.js", "assets/vendor-query-*.js"],
         maximumFileSizeToCacheInBytes: 1024 * 1024,
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [new RegExp("^/(zh-Hant|ceb|ckb|haw|hil|ilo|af|am|ar|as|az|be|bg|bn|bs|ca|cs|cy|da|de|dv|el|eo|es|et|eu|fa|fi|fr|fy|ga|gd|gl|gu|ha|he|hi|hr|ht|hu|hy|id|ig|is|it|ja|jv|ka|kk|km|kn|ko|ku|ky|lb|lo|lt|lv|mg|mi|mk|ml|mn|mr|ms|mt|my|nb|ne|nl|ny|om|or|pa|pl|ps|pt|qu|ro|ru|rw|sd|si|sk|sl|sm|sn|so|sq|sr|st|su|sv|sw|ta|te|tg|th|ti|tk|tl|tr|tt|ug|uk|ur|uz|vi|xh|yi|yo|zh|zu|en)/?$"), /^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/~oauth/, /^\/api/, /^\/functions/, /^https:\/\/.*\.supabase\.co/],
+        navigateFallbackDenylist: [new RegExp("^/(zh-Hant|ceb|ckb|haw|hil|ilo|af|am|ar|as|az|be|bg|bn|bs|ca|cs|cy|da|de|dv|el|eo|es|et|eu|fa|fi|fr|fy|ga|gd|gl|gu|ha|he|hi|hr|ht|hu|hy|id|ig|is|it|ja|jv|ka|kk|km|kn|ko|ku|ky|lb|lo|lt|lv|mg|mi|mk|ml|mn|mr|ms|mt|my|nb|ne|nl|ny|om|or|pa|pl|ps|pt|qu|ro|ru|rw|sd|si|sk|sl|sm|sn|so|sq|sr|st|su|sv|sw|ta|te|tg|th|ti|tk|tl|tr|tt|ug|uk|ur|uz|vi|xh|yi|yo|zh|zu|en)/?$"), /^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/~oauth/, /^\/api/, /^\/functions/],
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/],
         runtimeCaching: [
           {
@@ -141,10 +118,6 @@ export default defineConfig(({ mode }) => {
     },
     sourcemap: mode === "development",
   },
-  define: {
-    "import.meta.env.VITE_SUPABASE_PROJECT_ID": JSON.stringify(supabaseProjectId),
-    "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl),
-    "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(supabasePublishableKey),
-  },
+
   });
 });
