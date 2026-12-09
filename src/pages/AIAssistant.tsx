@@ -11,16 +11,11 @@ import { supabase } from "@/integrations/supabase/client";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const AI_MODELS = [
-  { id: "google/gemini-3-flash-preview", name: "Gemini 3 Flash (Fast)", provider: "Google" },
-  { id: "google/gemini-2.5-flash", name: "Gemini 2.5 Flash", provider: "Google" },
-  { id: "google/gemini-2.5-pro", name: "Gemini 2.5 Pro (Best)", provider: "Google" },
-  { id: "openai/gpt-5-nano", name: "GPT-5 Nano (Fast)", provider: "OpenAI" },
-  { id: "openai/gpt-5-mini", name: "GPT-5 Mini", provider: "OpenAI" },
-  { id: "openai/gpt-5", name: "GPT-5 (Best)", provider: "OpenAI" },
-  { id: "openai/gpt-5.2", name: "GPT-5.2 (Latest)", provider: "OpenAI" },
+  { id: "gemini-3-flash", name: "Gemini 3 Flash", provider: "Google" },
+  { id: "gpt-5-mini", name: "GPT-5 Mini", provider: "OpenAI" },
 ];
 
-const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-chat`;
+const CHAT_URL = import.meta.env.VITE_NEON_AI_FUNCTION_URL;
 
 const AIAssistant = () => {
   const navigate = useNavigate();
@@ -28,7 +23,7 @@ const AIAssistant = () => {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [model, setModel] = useState("google/gemini-3-flash-preview");
+  const [model, setModel] = useState("gemini-3-flash");
   const [showSettings, setShowSettings] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -48,16 +43,17 @@ const AIAssistant = () => {
 
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.access_token) {
+      const authToken = session?.token || session?.access_token;
+      if (!authToken) {
         navigate("/login");
         throw new Error("Please sign in to use the AI assistant.");
       }
+      if (!CHAT_URL) throw new Error("Neon AI endpoint is not configured.");
       const resp = await fetch(CHAT_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${session.access_token}`,
+          Authorization: `Bearer ${authToken}`,
         },
         // Only plain user/assistant turns are sent; the server re-validates.
         body: JSON.stringify({ messages: allMessages.slice(-30).map(({ role, content }) => ({ role, content })), model }),
