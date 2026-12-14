@@ -35,7 +35,9 @@
     "signInLink": "Aloggen",
     "createOneLink": "Een uleeën",
     "checkEmail": "Kuckt Är E-Mail",
-    "checkEmailDesc": "Mir hunn Iech e Confirmatiounslink geschéckt. Confirméiert Är E-Mail fir weiderzefueren."
+    "checkEmailDesc": "Mir hunn Iech e Confirmatiounslink geschéckt. Confirméiert Är E-Mail fir weiderzefueren.",
+    "confirmFirst": "Bestätegt w.e.g. fir d'éischt Är E-Mail-Adress",
+    "confirmResent": "Mir hunn Iech grad en neie Link vu hello@babycam.io geschéckt. Tippt drop fir ze bestätegen an Iech unzemellen."
   },
   "dashboard": {
     "myRooms": "Meng Zëmmer",
@@ -54,7 +56,12 @@
     "level": "Waasserwo",
     "aiAssistant": "KI-Assistent",
     "live": "Live",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Raum erstellen",
+    "noRoomsDesc": "Erstellt Ären éischte Raum fir unzefänke mat Iwwerwaachen",
+    "noRoomsTitle": "Nach keng Raim",
+    "roomCodeCopied": "Raumcode kopéiert",
+    "shareWithViewers": "Deelt dëst mat de Spectateuren."
   },
   "camera": {
     "goLive": "Live goen",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD prett",
     "readyHd": "Full HD prett",
     "readyStandard": "Standardqualitéit",
-    "readyLowBandwidth": "Modus fir schwaach Verbindung"
+    "readyLowBandwidth": "Modus fir schwaach Verbindung",
+    "activityLevel": "Aktivitéitsniveau:",
+    "autoRecord": "Automatesch ophuelen",
+    "connectFailed": "De Video-Server ass net erreechbar. Iwwerpréift Äre Wi-Fi oder d'Mobilfunkdaten — probéiert automatesch nach eng Kéier…",
+    "motion": "Beweegung",
+    "motionDetected": "Beweegung erkannt!",
+    "noMotion": "Keng Beweegung",
+    "record": "Ophuelen"
   },
   "viewer": {
     "watching": "GËTT GEKUCKT",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Feeler",
-    "copyright": "© {{year}} BabyCam.io™ — All Rechter reservéiert."
+    "copyright": "© {{year}} BabyCam.io™ — All Rechter reservéiert.",
+    "back": "Zeréck",
+    "cancel": "Ofbriechen",
+    "delete": "Läschen",
+    "loading": "Lueden...",
+    "retry": "Nach eng Kéier probéieren",
+    "save": "Späicheren"
   },
   "shareHub": {
     "open": "QR-Code, WhatsApp a méi",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "De Besëtzer vun der Kamera huet Ären Zougang zu dëser Kamera ofgeschalt."
+  },
+  "admin": {
+    "accessDenied": "Zougang verweigert",
+    "activeNow": "Elo aktiv",
+    "backToDashboard": "Zeréck op den Dashboard",
+    "footerConsole": "Grënner-Konsol",
+    "legalPages": "Juristesch Säiten",
+    "legalPagesDesc": "Säite fir Notzungsbedéngungen, Dateschutz an Haftungsausschloss sinn online op",
+    "live": "Live",
+    "noPrivileges": "Dir hutt keng Admin-Rechter.",
+    "noRooms": "Keng Raim",
+    "noSubscriptions": "Keng Abonnementer",
+    "noUsersFound": "Keng Benotzer fonnt",
+    "offline": "Offline",
+    "owner": "Besëtzer",
+    "proSubscribers": "Pro-Abonnenten",
+    "rooms": "Raim",
+    "searchPlaceholder": "Sich no Benotzer, Raim...",
+    "subscriptions": "Abonnementer",
+    "title": "Grënner-Konsol",
+    "totalRooms": "Raim am Ganzen",
+    "totalUsers": "Benotzer am Ganzen",
+    "user": "Benotzer",
+    "users": "Benotzer"
+  },
+  "disclaimer": {
+    "contact": "Kontakt",
+    "contactText": "Wann Dir Froen zu dësem Haftungsausschloss hutt, kontaktéiert eis op",
+    "importantBanner": "WICHTEG: Liest w.e.g. dësen Haftungsausschloss suergfälteg duerch, ier Dir BabyCam.io benotzt.",
+    "indemnification": "Schuedlosstellung",
+    "indemnificationText": "Dir erkläert Iech bereet, BabyCam.io schuedlos ze halen an ze schützen géint all Uspréch, Schied oder Käschten, déi aus Ärer Notzung vum Service oder enger Verletzung vun dëse Bedéngungen entstinn.",
+    "lastUpdated": "Zulescht aktualiséiert:",
+    "limitationLiability": "Haftungsbeschränkung",
+    "limitationLiabilityText": "AM GRÉISSTMEIGLECHE VUM GESETZ ERLAABTEN ËMFANG SËNN BABYCAM.IO, HENG GRËNNER, MATARBECHTER AN VERBONNEN ENTITÉITEN NET HAFTBAR FIR VERLETZUNGEN, VERLUSCHTER, USPRÉCH ODER SCHIED VUN EENGER AART, DÉI DUERCH ODER AM ZESUMMENHANG MAT ÄRER NOTZUNG VUM SERVICE ENTSTIINN.",
+    "noMedical": "Keng medezinesch oder Sécherheetsgarantien",
+    "noMedicalText": "BabyCam.io bitt kee medezinesche Rot, Diagnosen oder Sécherheetsgarantien. Funktioune wéi \"Kräisch-Erkennung\" a \"Beweegungsalarmer\" sinn KI-ënnerstëtzt a kënne falsch Alarmer oder Feeler opweisen. Verloosst Iech fir d'Sécherheet vun Ärem Kand ni nëmmen op dës Funktiounen.",
+    "notSubstitute": "Keen Ersatz fir d'Opsiicht",
+    "notSubstituteText": "BabyCam.io ass en Iwwerwaachungsinstrument an ass KEE Ersatz fir eng richteg perséinlech Opsiicht vu Kanner, Puppelcher oder ofhängege Persounen. Elteren a Betreier mussen ëmmer dofir suergen, datt eng adequat kierperlech Opsiicht gewährleischt ass, onofhängeg vun der Notzung vun dësem Service.",
+    "serviceAvailability": "Disponibilitéit vum Service",
+    "serviceAvailabilityText": "De Live-Streaming hänkt vun der Internetverbindung, de Fäegkeete vum Apparat an der Infrastruktur vun Drëttubidder (LiveKit) of. Mir kënnen net 100% Disponibilitéit garantéieren. Ënnerbriechunge vum Service kënnen duerch Netzwierkproblemer, Ënnerhalt oder Ëmstänn ausserhalb vun eiser Kontroll optrieden.",
+    "thirdParty": "Drëttubidder-Servicer",
+    "thirdPartyText": "BabyCam.io integréiert Servicer vun Drëtten, dorënner LiveKit (Streaming), Stripe, PayPal, PayMongo an M-Pesa (Bezuelungen). Mir sinn net verantwortlech fir d'Disponibilitéit, Richtegkeet oder Sécherheet vun dësen Drëttubidder-Servicer.",
+    "title": "Haftungsausschloss",
+    "userResponsibility": "Verantwortung vum Benotzer",
+    "userResponsibilityList": [
+      "Dofir suergen, datt Är Notzung vum Service de lokalen Gesetzer a Virschrëfte entsprécht",
+      "D'Zoustëmmung vun alle Persounen anzehuelen, déi opgeholl oder iwwerwaacht kënne ginn",
+      "D'Sécherheet vun Ärem Kont a gedeelten Zougangscoden oprechtzuerhalen",
+      "D'kierperlech Sécherheet an d'Wuelbefanne vun alle Persounen, déi iwwerwaacht ginn"
+    ],
+    "userResponsibilityText": "Dir sidd eleng verantwortlech fir:"
+  },
+  "flow": {
+    "createCamera": "Kamera erstellen",
+    "dashboardHint": "Är Kameraen. Start eng um Telefon beim Puppelchen a kuckt vun iwwerall zou.",
+    "family": "Famill",
+    "firstTitle": "Riicht Är éischt Kamera an 3 Schrëtt an",
+    "gotLink": "Hutt Dir e Kamera-Link vu engem kritt?",
+    "help": "Hëllef",
+    "installShare": "Installéieren & deelen",
+    "moreTools": "Méi Funktiounen",
+    "nameLabel": "Numm vun der Kamera",
+    "nextTip": "Als nächst: Um Telefon beim Puppelchen op „Als Kamera benotzen“ tippen. Duerno op „Deelen“ tippen fir de QR-Code un deejéinegen ze schécken, dee nokuckt.",
+    "pasteLink": "Link hei drasetzen",
+    "recordings": "Opnamen",
+    "sharedWithMe": "Mat mir gedeelt",
+    "sharedWithMeHint": "Kameraen, déi aner Eltere mat Ärem Kont gedeelt hunn.",
+    "sleep": "Schlof",
+    "step1": "Gitt der Kamera en Numm, wéi z. B. „Kannerzëmmer“.",
+    "step2": "Um Telefon, deen nieft Ärem Puppelche bleift, tippt op „Als Kamera benotzen“.",
+    "step3": "Tippt op „Deelen“ a scannt de QR-Code mam Telefon, mat deem Dir nokucke wëllt.",
+    "tapAgainToDelete": "Nach eng Kéier tippen fir ze läschen",
+    "useAsCamera": "Als Kamera benotzen"
+  },
+  "install": {
+    "androidStep1": "Tippt op de Menü uewe riets",
+    "androidStep2": "Tippt op „App installéieren“ oder „Zum Heembildschierm dobäisetzen“",
+    "androidStep3": "Tippt op „Installéieren“. BabyCam gëtt elo bei Ären Appen ugewisen.",
+    "androidTitle": "Iwwer Äre Browser-Menü installéieren",
+    "bannerAction": "Installéieren",
+    "bannerText": "Installéiert BabyCam fir Zougang mat engem Klick an Alarmer",
+    "copyInstead": "Link kopéiere fir en an Ärem Browser anzesetzen",
+    "desktopBody": "Halt Är Handyskamera op dëse Code fir BabyCam opzemaachen an z'installéieren.",
+    "desktopTitle": "Scanne fir um Handy z'installéieren",
+    "done": "Installéiert! Dir fannt BabyCam op Ärem Heembildschierm.",
+    "inAppBody": "Appe wéi Facebook a Messenger kënnen keng aner Appen installéieren. Maacht dës Säit fir d'éischt am Browser vun Ärem Handy op — et dauert just ee Klick.",
+    "inAppTitle": "Dir hutt dëst an {{app}} opgemaach",
+    "installNow": "BabyCam installéieren"
   }
 }

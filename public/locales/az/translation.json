@@ -35,7 +35,9 @@
     "signInLink": "Daxil olun",
     "createOneLink": "Yaradın",
     "checkEmail": "E-poçtunuzu yoxlayın",
-    "checkEmailDesc": "Sizə təsdiq linki göndərdik. Davam etmək üçün e-poçtunuzu təsdiqləyin."
+    "checkEmailDesc": "Sizə təsdiq linki göndərdik. Davam etmək üçün e-poçtunuzu təsdiqləyin.",
+    "confirmFirst": "Zəhmət olmasa, əvvəlcə e-poçtunuzu təsdiqləyin",
+    "confirmResent": "hello@babycam.io ünvanından sizə yeni link göndərdik. Təsdiqləmək və daxil olmaq üçün ona toxunun."
   },
   "dashboard": {
     "myRooms": "Otaqlarım",
@@ -54,7 +56,12 @@
     "level": "Səviyyə",
     "aiAssistant": "Sİ köməkçisi",
     "live": "Canlı",
-    "offline": "Oflayn"
+    "offline": "Oflayn",
+    "createRoom": "Otaq yarat",
+    "noRoomsDesc": "İzləməyə başlamaq üçün ilk otağınızı yaradın",
+    "noRoomsTitle": "Hələ heç bir otaq yoxdur",
+    "roomCodeCopied": "Otaq kodu kopyalandı",
+    "shareWithViewers": "Bunu izləyəcək şəxslərlə paylaşın."
   },
   "camera": {
     "goLive": "Canlı yayımla",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD hazırdır",
     "readyHd": "Full HD hazırdır",
     "readyStandard": "Standart keyfiyyət",
-    "readyLowBandwidth": "Zəif internet rejimi"
+    "readyLowBandwidth": "Zəif internet rejimi",
+    "activityLevel": "Aktivlik səviyyəsi:",
+    "autoRecord": "Avto-yazma",
+    "connectFailed": "Video serverinə qoşulmaq olmur. Wi-Fi və ya mobil datanı yoxlayın — avtomatik yenidən cəhd edilir…",
+    "motion": "Hərəkət",
+    "motionDetected": "Hərəkət aşkarlandı!",
+    "noMotion": "Hərəkət yoxdur",
+    "record": "Yaz"
   },
   "viewer": {
     "watching": "İZLƏNİLİR",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Xəta",
-    "copyright": "© {{year}} BabyCam.io™ — Bütün hüquqlar qorunur."
+    "copyright": "© {{year}} BabyCam.io™ — Bütün hüquqlar qorunur.",
+    "back": "Geri",
+    "cancel": "Ləğv et",
+    "delete": "Sil",
+    "loading": "Yüklənir...",
+    "retry": "Yenidən cəhd et",
+    "save": "Saxla"
   },
   "shareHub": {
     "open": "QR kod, WhatsApp və daha çox",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kamera sahibi bu kameraya girişinizi dayandırıb."
+  },
+  "admin": {
+    "accessDenied": "Giriş qadağandır",
+    "activeNow": "İndi aktivdir",
+    "backToDashboard": "İdarə panelinə qayıt",
+    "footerConsole": "Təsisçi paneli",
+    "legalPages": "Hüquqi səhifələr",
+    "legalPagesDesc": "İstifadə Şərtləri, Məxfilik Siyasəti və Məsuliyyətdən İmtina səhifələri aktivdir:",
+    "live": "Canlı",
+    "noPrivileges": "Admin səlahiyyətiniz yoxdur.",
+    "noRooms": "Otaq yoxdur",
+    "noSubscriptions": "Abunəlik yoxdur",
+    "noUsersFound": "İstifadəçi tapılmadı",
+    "offline": "Oflayn",
+    "owner": "Sahib",
+    "proSubscribers": "Pro abunəçiləri",
+    "rooms": "Otaqlar",
+    "searchPlaceholder": "İstifadəçiləri, otaqları axtarın...",
+    "subscriptions": "Abunəliklər",
+    "title": "Təsisçi paneli",
+    "totalRooms": "Ümumi otaqlar",
+    "totalUsers": "Ümumi istifadəçilər",
+    "user": "İstifadəçi",
+    "users": "İstifadəçilər"
+  },
+  "disclaimer": {
+    "contact": "Əlaqə",
+    "contactText": "Bu məsuliyyətdən imtina bəyanatı ilə bağlı suallarınız varsa, bizimlə əlaqə saxlayın:",
+    "importantBanner": "VACİB: BabyCam.io istifadə etməzdən əvvəl bu məsuliyyətdən imtina bəyanatını diqqətlə oxuyun.",
+    "indemnification": "Təzminat",
+    "indemnificationText": "Xidmətdən istifadəniz və ya bu şərtlərin pozulması nəticəsində yaranan hər hansı iddia, zərər və ya xərclərə görə BabyCam.io şirkətini məsuliyyətdən azad etməyə və ona dəyən zərəri ödəməyə razılaşırsınız.",
+    "lastUpdated": "Son yenilənmə:",
+    "limitationLiability": "Məsuliyyətin məhdudlaşdırılması",
+    "limitationLiabilityText": "QANUNVERİCİLİYİN İCAZƏ VERDİYİ MAKSİMUM HƏDDƏDƏK, BABYCAM.IO, ONUN TƏSİSÇİLƏRİ, ƏMƏKDAŞLARI VƏ TƏRƏFDAŞLARI XİDMƏTDƏN İSTİFADƏNİZDƏN YARANAN VƏ YA BUNUNLA BAĞLI OLAN HƏR HANSI XƏSARƏT, İTKİ, İDDİA VƏ YA İSTƏNİLƏN NÖV ZƏRƏRƏ GÖRƏ MƏSULİYYƏT DAŞIMIR.",
+    "noMedical": "Tibbi və ya Təhlükəsizlik Zəmanəti Yoxdur",
+    "noMedicalText": "BabyCam.io tibbi məsləhət, diaqnoz və ya təhlükəsizlik zəmanəti vermir. \"Ağlama təyini\" və \"hərəkət bildirişləri\" kimi funksiyalar süni intellekt dəstəklidir və yanlış müsbət və ya mənfi nəticələr verə bilər. Övladınızın təhlükəsizliyi üçün heç vaxt yalnız bu funksiyalara güvənməyin.",
+    "notSubstitute": "Nəzarətin Əvəzedicisi Deyil",
+    "notSubstituteText": "BabyCam.io bir izləmə vasitəsidir və uşaqlara, körpələrə və ya himayədə olanlara birbaşa şəxsi nəzarətin əvəzedicisi DEYİLDİR. Valideynlər və baxıcılar bu Xidmətin istifadəsindən asılı olmayaraq, hər zaman lazımi fiziki nəzarətin təmin olunmasına cavabdehdirlər.",
+    "serviceAvailability": "Xidmətin Əlçatanlığı",
+    "serviceAvailabilityText": "Canlı yayım internet bağlantısından, cihazın imkanlarından və üçüncü tərəf infrastrukturundan (LiveKit) asılıdır. Biz 100% fasiləsiz işləməyə zəmanət verə bilmərik. Şəbəkə problemləri, texniki qulluq və ya nəzarətimizdən kənar hallar səbəbindən xidmətdə fasilələr yarana bilər.",
+    "thirdParty": "Üçüncü Tərəf Xidmətləri",
+    "thirdPartyText": "BabyCam.io LiveKit (yayım), Stripe, PayPal, PayMongo və M-Pesa (ödənişlər) daxil olmaqla üçüncü tərəf xidmətləri ilə inteqrasiya olunur. Biz bu üçüncü tərəf xidmətlərinin əlçatanlığına, dəqiqliyinə və ya təhlükəsizliyinə görə məsuliyyət daşımırıq.",
+    "title": "Məsuliyyətdən imtina",
+    "userResponsibility": "İstifadəçinin Məsuliyyəti",
+    "userResponsibilityList": [
+      "Xidmətdən istifadənizin yerli qanun və qaydalara uyğun olmasını təmin etmək",
+      "Qeydə alına və ya izlənə biləcək bütün şəxslərdən razılıq almaq",
+      "Hesabınızın və paylaşılan giriş kodlarının təhlükəsizliyini qorumaq",
+      "İzlənilən hər hansı bir şəxsin fiziki təhlükəsizliyi və rifahı"
+    ],
+    "userResponsibilityText": "Aşağıdakılara görə yalnız siz məsuliyyət daşıyırsınız:"
+  },
+  "flow": {
+    "createCamera": "Kamera yarat",
+    "dashboardHint": "Kameralarınız. Birini körpənizin yanındakı telefonda başladın, istənilən yerdən izləyin.",
+    "family": "Ailə",
+    "firstTitle": "İlk kameranızı 3 addımda qurun",
+    "gotLink": "Kimsə sizə kamera linki göndərib?",
+    "help": "Kömək",
+    "installShare": "Quraşdırın və paylaşın",
+    "moreTools": "Digər alətlər",
+    "nameLabel": "Kameranın adı",
+    "nextTip": "Növbəti: körpənizin yanında qalacaq telefonda “Kamera kimi istifadə et” düyməsinə toxunun. Sonra izləyəcək şəxsə QR kodunu göndərmək üçün “Paylaş” düyməsinə toxunun.",
+    "pasteLink": "Linki bura yapışdırın",
+    "recordings": "Yazılar",
+    "sharedWithMe": "Mənimlə paylaşılanlar",
+    "sharedWithMeHint": "Digər valideynlərin hesabınızla paylaşdığı kameralar.",
+    "sleep": "Yuxu",
+    "step1": "Kameraya ad verin, məsələn, “Uşaq otağı”.",
+    "step2": "Körpənizin yanında qalan telefonda “Kamera kimi istifadə et” düyməsinə toxunun.",
+    "step3": "“Paylaş” düyməsinə toxunun və izləyəcəyiniz telefonla QR kodunu skan edin.",
+    "tapAgainToDelete": "Silmək üçün yenidən toxunun",
+    "useAsCamera": "Kamera kimi istifadə et"
+  },
+  "install": {
+    "androidStep1": "Yuxarı sağdakı menyuya toxunun",
+    "androidStep2": "“Tətbiqi quraşdır” və ya “Əsas ekrana əlavə et” seçiminə toxunun",
+    "androidStep3": "“Quraşdır” düyməsinə toxunun. BabyCam tətbiqlərinizin arasında görünəcək.",
+    "androidTitle": "Brauzer menyunuzdan quraşdırın",
+    "bannerAction": "Quraşdır",
+    "bannerText": "Tək toxunuşla giriş və bildirişlər üçün BabyCam quraşdırın",
+    "copyInstead": "Brauzerinizə yapışdırmaq üçün linki kopyalayın",
+    "desktopBody": "BabyCam tətbiqini açıb quraşdırmaq üçün telefonunuzun kamerasını bu koda tərəf yönəldin.",
+    "desktopTitle": "Telefonunuza quraşdırmaq üçün skan edin",
+    "done": "Quraşdırıldı! BabyCam tətbiqini əsas ekranınızda tapın.",
+    "inAppBody": "Facebook və Messenger kimi tətbiqlər başqa tətbiqləri quraşdıra bilmir. Əvvəlcə bu səhifəni telefonunuzun brauzerində açın — cəmi bir toxunuş tələb olunur.",
+    "inAppTitle": "Bunu {{app}} daxilində açdınız",
+    "installNow": "BabyCam quraşdır"
   }
 }

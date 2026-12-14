@@ -35,7 +35,9 @@
     "signInLink": "Konekte",
     "createOneLink": "Kreye youn",
     "checkEmail": "Tcheke imèl ou",
-    "checkEmailDesc": "Nou voye yon lyen verifikasyon ba ou. Konfime imèl ou pou kontinye."
+    "checkEmailDesc": "Nou voye yon lyen verifikasyon ba ou. Konfime imèl ou pou kontinye.",
+    "confirmFirst": "Tanpri konfime imèl ou anvan",
+    "confirmResent": "Nou fèk voye yon nouvo lyen ba ou soti nan hello@babycam.io. Tape sou li pou konfime epi konekte."
   },
   "dashboard": {
     "myRooms": "Chanm mwen yo",
@@ -54,7 +56,12 @@
     "level": "Nivo",
     "aiAssistant": "Asistan AI",
     "live": "An dirèk",
-    "offline": "Pa konekte"
+    "offline": "Pa konekte",
+    "createRoom": "Kreye yon chanm",
+    "noRoomsDesc": "Kreye premye chanm ou pou kòmanse veye tibebe w la",
+    "noRoomsTitle": "Poko gen chanm",
+    "roomCodeCopied": "Kòd chanm nan kopye",
+    "shareWithViewers": "Pataje sa a ak moun k ap gade yo."
   },
   "camera": {
     "goLive": "Pase an dirèk",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD pare",
     "readyHd": "Full HD pare",
     "readyStandard": "Kalite nòmal",
-    "readyLowBandwidth": "Mòd entènèt ralanti"
+    "readyLowBandwidth": "Mòd entènèt ralanti",
+    "activityLevel": "Nivo aktivite:",
+    "autoRecord": "Anrejistreman otomatik",
+    "connectFailed": "Pa ka jwenn sèvè videyo a. Verifye Wi-Fi oswa done mobil — n ap reye otomatikman…",
+    "motion": "Mouvman",
+    "motionDetected": "Mouvman Detekte!",
+    "noMotion": "Pa gen mouvman",
+    "record": "Anrejistre"
   },
   "viewer": {
     "watching": "AP GADE",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Erè",
-    "copyright": "© {{year}} BabyCam.io™ — Tout dwa rezève."
+    "copyright": "© {{year}} BabyCam.io™ — Tout dwa rezève.",
+    "back": "Retounen",
+    "cancel": "Anile",
+    "delete": "Efase",
+    "loading": "K ap chaje...",
+    "retry": "Reye",
+    "save": "Anrejistre"
   },
   "shareHub": {
     "open": "Kòd QR, WhatsApp ak plis",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Pwopriyetè kamera a fini aksè ou sou kamera sa a."
+  },
+  "admin": {
+    "accessDenied": "Aksè Refize",
+    "activeNow": "Aktif Kounye a",
+    "backToDashboard": "Retounen nan Tablo Bò",
+    "footerConsole": "Konsole Fondatè a",
+    "legalPages": "Paj Legal",
+    "legalPagesDesc": "Paj Kondisyon Sèvis, Règleman sou Konfidansyalite ak Limitasyon Responsablite disponib sou",
+    "live": "An dirèk",
+    "noPrivileges": "Ou pa gen dwa administratè.",
+    "noRooms": "Pa gen chanm",
+    "noSubscriptions": "Pa gen abònman",
+    "noUsersFound": "Pa jwenn okenn itilizatè",
+    "offline": "Dekonekte",
+    "owner": "Pwopriyetè",
+    "proSubscribers": "Abonye Pro",
+    "rooms": "Chanm",
+    "searchPlaceholder": "Chèche itilizatè, chanm...",
+    "subscriptions": "Abònman",
+    "title": "Konsole Fondatè a",
+    "totalRooms": "Total Chanm",
+    "totalUsers": "Total Itilizatè",
+    "user": "Itilizatè",
+    "users": "Itilizatè yo"
+  },
+  "disclaimer": {
+    "contact": "Kontak",
+    "contactText": "Si w gen kesyon sou avètisman sa a, kontakte nou nan",
+    "importantBanner": "ENPÒTAN: Tanpri li avètisman sa a avèk atansyon anvan ou itilize BabyCam.io.",
+    "indemnification": "Endemnizasyon",
+    "indemnificationText": "Ou dakò pou dedomaje epi pwoteje BabyCam.io kont nenpòt reklamasyon, domaj, oswa depans ki soti nan itilizasyon Sèvis la oswa vyolasyon kondisyon sa yo.",
+    "lastUpdated": "Dènye modifikasyon:",
+    "limitationLiability": "Limitasyon Responsablite",
+    "limitationLiabilityText": "NAN LIMIT LALWA PÈMÈT LA, BABYCAM.IO, FONDATÈ L YO, ANPLWAYE L YO, AK AFILYE L YO PAP RESPONSAB POU OKENN BLESI, PÈT, REKLAMASYON, OSWA DOMAJ NENPÒT KALITE KI SOTI NAN OUBYEN KI GEN RAPÒ AK ITILIZASYON SÈVIS LA.",
+    "noMedical": "Pa Gen Garanti Medikal oswa Sekirite",
+    "noMedicalText": "BabyCam.io pa bay konsèy medikal, dyagnostik, oswa garanti sekirite. Fonksyon tankou \"deteksyon kriye\" ak \"alèt mouvman\" se asistans entèlijans atifisyèl (AI) e yo ka fè erè oswa fo alèt. Pa janm konte sèlman sou fonksyon sa yo pou sekirite pitit ou a.",
+    "notSubstitute": "Li Pa Ranplase Siveyans Moun",
+    "notSubstituteText": "BabyCam.io se yon zouti siveyans epi li PA ranplase bon siveyans an pèsòn pou timoun, tibebe, oswa moun ki depann de ou. Paran ak moun k ap pran swen yo dwe toujou asire yo kenbe yon siveyans fizik apwopriye kèlkeswa itilizasyon Sèvis sa a.",
+    "serviceAvailability": "Disponibilite Sèvis la",
+    "serviceAvailabilityText": "Difizyon an dirèk depann de koneksyon entènèt la, kapasite aparèy la, ak enfrastrikti twazyèm pati (LiveKit). Nou pa ka garanti sèvis la ap disponib 100% tout tan. Sèvis la ka koupe akòz pwoblèm rezo, antretyen, oswa sitiyasyon nou pa ka kontwole.",
+    "thirdParty": "Sèvis Twazyèm Pati",
+    "thirdPartyText": "BabyCam.io entegre ak sèvis twazyèm pati tankou LiveKit (difizyon), Stripe, PayPal, PayMongo, ak M-Pesa (peman). Nou pa responsab pou disponiblite, presizyon, oswa sekirite sèvis twazyèm pati sa yo.",
+    "title": "Limitasyon Responsablite",
+    "userResponsibility": "Responsablite Itilizatè a",
+    "userResponsibilityList": [
+      "Asire itilizasyon Sèvis la respekte lwa ak règleman lokal yo",
+      "Jwenn konsantman tout moun ki ka parèt nan anrejistreman oswa siveyans la",
+      "Kenbe sekirite kont ou ak kòd aksè ou pataje yo",
+      "Sekirite fizik ak byennèt tout moun y ap veye yo"
+    ],
+    "userResponsibilityText": "Ou responsab sèlman pou:"
+  },
+  "flow": {
+    "createCamera": "Kreye kamera",
+    "dashboardHint": "Kamera w yo. Kòmanse youn sou telefòn ki bò kote tibebe a, gade depi nenpòt kote.",
+    "family": "Fanmi",
+    "firstTitle": "Konfigire premye kamera w la nan 3 etap",
+    "gotLink": "Èske yon moun voye yon lyen kamera ba ou?",
+    "help": "Èd",
+    "installShare": "Enstale epi pataje",
+    "moreTools": "Plis zouti",
+    "nameLabel": "Non kamera a",
+    "nextTip": "Apre sa: sou telefòn ki bò kote tibebe w la, tape sou “Itilize kòm kamera”. Apre sa, tape “Pataje” pou voye kòd QR la bay moun ki pral gade a.",
+    "pasteLink": "Kole lyen an isit la",
+    "recordings": "Anrejistreman yo",
+    "sharedWithMe": "Pataje avè m",
+    "sharedWithMeHint": "Kamera lòt paran te pataje ak kont ou.",
+    "sleep": "Dòmi",
+    "step1": "Bay kamera a yon non, tankou “Chanm Tibebe”.",
+    "step2": "Sou telefòn ki rete bò kote tibebe w la, tape “Itilize kòm kamera”.",
+    "step3": "Tape “Pataje” epi eskane kòd QR la ak telefòn ou pral gade a.",
+    "tapAgainToDelete": "Tape ankò pou efase",
+    "useAsCamera": "Itilize kòm kamera"
+  },
+  "install": {
+    "androidStep1": "Tape sou meni ki anlè adwat la",
+    "androidStep2": "Tape sou “Enstale aplikasyon” oswa “Mete sou Ekran Prensipal”",
+    "androidStep3": "Tape sou “Enstale”. BabyCam ap parèt nan mitan aplikasyon w yo.",
+    "androidTitle": "Enstale l nan meni navigatè w la",
+    "bannerAction": "Enstale",
+    "bannerText": "Enstale BabyCam pou ouvri l ak yon sèl touche epi resevwa alèt",
+    "copyInstead": "Kopye lyen an pou w kole l nan navigatè w la",
+    "desktopBody": "Vize kòd sa a ak kamera telefòn ou pou louvri BabyCam epi enstale l.",
+    "desktopTitle": "Eskane pou enstale sou telefòn ou",
+    "done": "Li enstale! Jwenn BabyCam sou ekran prensipal ou a.",
+    "inAppBody": "Aplikasyon tankou Facebook ak Messenger pa ka enstale lòt aplikasyon. Louvri paj sa a nan navigatè telefòn ou anvan — li pran yon sèl tape.",
+    "inAppTitle": "Ou louvri sa a anndan {{app}}",
+    "installNow": "Enstale BabyCam"
   }
 }

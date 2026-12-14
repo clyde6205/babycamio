@@ -43,7 +43,9 @@
     "signInLink": "Accedi",
     "createOneLink": "Creane uno",
     "checkEmail": "Controlla la tua email",
-    "checkEmailDesc": "Ti abbiamo inviato un link di verifica. Conferma la tua email per continuare."
+    "checkEmailDesc": "Ti abbiamo inviato un link di verifica. Conferma la tua email per continuare.",
+    "confirmFirst": "Conferma prima la tua email",
+    "confirmResent": "Ti abbiamo appena inviato un nuovo link da hello@babycam.io. Toccalo per confermare e accedere."
   },
   "dashboard": {
     "myRooms": "Le mie stanze",
@@ -95,7 +97,8 @@
     "autoRecord": "Registrazione automatica",
     "motion": "Movimento",
     "noMotion": "Nessun movimento",
-    "record": "Registra"
+    "record": "Registra",
+    "connectFailed": "Impossibile raggiungere il server video. Controlla il Wi-Fi o la rete dati — nuovo tentativo automatico…"
   },
   "viewer": {
     "watchLive": "Guarda in diretta",
@@ -236,7 +239,8 @@
     "cancel": "Annulla",
     "delete": "Elimina",
     "back": "Indietro",
-    "copyright": "© {{year}} BabyCam.io™ — Tutti i diritti riservati."
+    "copyright": "© {{year}} BabyCam.io™ — Tutti i diritti riservati.",
+    "retry": "Riprova"
   },
   "shareHub": {
     "open": "Codice QR, WhatsApp e altro",
@@ -269,5 +273,99 @@
   },
   "viewerAccess": {
     "ended": "Il proprietario della telecamera ha terminato il tuo accesso a questa telecamera."
+  },
+  "admin": {
+    "accessDenied": "Accesso negato",
+    "activeNow": "Attivo ora",
+    "backToDashboard": "Torna alla dashboard",
+    "footerConsole": "Console del fondatore",
+    "legalPages": "Pagine legali",
+    "legalPagesDesc": "Le pagine dei Termini di servizio, dell'Informativa sulla privacy e del Disclaimer sono disponibili su",
+    "live": "In diretta",
+    "noPrivileges": "Non hai i privilegi di amministratore.",
+    "noRooms": "Nessuna stanza",
+    "noSubscriptions": "Nessun abbonamento",
+    "noUsersFound": "Nessun utente trovato",
+    "offline": "Offline",
+    "owner": "Proprietario",
+    "proSubscribers": "Abbonati Pro",
+    "rooms": "Stanze",
+    "searchPlaceholder": "Cerca utenti, stanze...",
+    "subscriptions": "Abbonamenti",
+    "title": "Console del fondatore",
+    "totalRooms": "Totale stanze",
+    "totalUsers": "Totale utenti",
+    "user": "Utente",
+    "users": "Utenti"
+  },
+  "disclaimer": {
+    "contact": "Contatti",
+    "contactText": "In caso di domande su questa liberatoria, contattaci all'indirizzo",
+    "importantBanner": "IMPORTANTE: Leggi attentamente questa liberatoria prima di utilizzare BabyCam.io.",
+    "indemnification": "Manleva",
+    "indemnificationText": "Accetti di manlevare e tenere indenne BabyCam.io da qualsiasi reclamo, danno o spesa derivante dall'uso del Servizio o dalla violazione dei presenti termini.",
+    "lastUpdated": "Ultimo aggiornamento:",
+    "limitationLiability": "Limitazione di responsabilità",
+    "limitationLiabilityText": "NELLA MISURA MASSIMA CONSENTITA DALLA LEGGE, BABYCAM.IO, I SUOI FONDATORI, DIPENDENTI E AFFILIATI NON SARANNO RESPONSABILI PER ALCUNA LESIONE, PERDITA, RECLAMO O DANNO DI QUALSIASI TIPO DERIVANTE DA O CONNESSO ALL'UTILIZZO DEL SERVIZIO.",
+    "noMedical": "Nessuna garanzia medica o di sicurezza",
+    "noMedicalText": "BabyCam.io non fornisce consulenza medica, diagnosi o garanzie di sicurezza. Funzionalità come il \"rilevamento del pianto\" e gli \"avvisi di movimento\" si basano sull'intelligenza artificiale e possono generare falsi positivi o falsi negativi. Non fare mai affidamento esclusivo su queste funzionalità per la sicurezza di tuo figlio.",
+    "notSubstitute": "Non sostituisce la supervisione di un adulto",
+    "notSubstituteText": "BabyCam.io è uno strumento di monitoraggio e NON sostituisce un'adeguata supervisione in presenza di bambini, neonati o persone a carico. Genitori e accompagnatori devono sempre garantire una supervisione fisica appropriata, indipendentemente dall'utilizzo di questo Servizio.",
+    "serviceAvailability": "Disponibilità del servizio",
+    "serviceAvailabilityText": "Lo streaming live dipende dalla connessione Internet, dalle prestazioni del dispositivo e da infrastrutture di terze parti (LiveKit). Non possiamo garantire una disponibilità del 100%. Possono verificarsi interruzioni del servizio a causa di problemi di rete, interventi di manutenzione o circostanze indipendenti dalla nostra volontà.",
+    "thirdParty": "Servizi di terze parti",
+    "thirdPartyText": "BabyCam.io si integra con servizi terzi, tra cui LiveKit (streaming), Stripe, PayPal, PayMongo e M-Pesa (pagamenti). Non siamo responsabili della disponibilità, dell'accuratezza o della sicurezza di questi servizi di terze parti.",
+    "title": "Disclaimer",
+    "userResponsibility": "Responsabilità dell'utente",
+    "userResponsibilityList": [
+      "Assicurarsi che l'uso del Servizio sia conforme alle leggi e alle normative locali",
+      "Ottenere il consenso di tutte le persone che potrebbero essere riprese o monitorate",
+      "Garantire la sicurezza del proprio account e dei codici di accesso condivisi",
+      "La sicurezza fisica e il benessere delle persone monitorate"
+    ],
+    "userResponsibilityText": "Sei l'unico responsabile di:"
+  },
+  "flow": {
+    "createCamera": "Crea fotocamera",
+    "dashboardHint": "Le tue fotocamere. Avviane una sul telefono vicino al bimbo e guarda da qualsiasi luogo.",
+    "family": "Famiglia",
+    "firstTitle": "Configura la tua prima fotocamera in 3 passaggi",
+    "gotLink": "Hai ricevuto un link da qualcuno?",
+    "help": "Aiuto",
+    "installShare": "Installa e condividi",
+    "moreTools": "Altri strumenti",
+    "nameLabel": "Nome della fotocamera",
+    "nextTip": "Ora: sul telefono vicino al bimbo, tocca “Usa come fotocamera”. Poi tocca “Condividi” per inviare il codice QR a chi guarderà.",
+    "pasteLink": "Incolla il link qui",
+    "recordings": "Registrazioni",
+    "sharedWithMe": "Condivise con me",
+    "sharedWithMeHint": "Fotocamere condivise da altri genitori con il tuo account.",
+    "sleep": "Nanna",
+    "step1": "Scegli un nome per la fotocamera, ad esempio “Cameretta”.",
+    "step2": "Sul telefono che resta vicino al bimbo, tocca “Usa come fotocamera”.",
+    "step3": "Tocca “Condividi” e inquadra il codice QR con il telefono da cui guarderai.",
+    "tapAgainToDelete": "Tocca di nuovo per eliminare",
+    "useAsCamera": "Usa come fotocamera"
+  },
+  "install": {
+    "androidStep1": "Tocca il menu in alto a destra",
+    "androidStep2": "Tocca “Installa app” o “Aggiungi a schermata Home”",
+    "androidStep3": "Tocca “Installa”. BabyCam apparirà tra le tue app.",
+    "androidTitle": "Installa dal menu del browser",
+    "bannerAction": "Installa",
+    "bannerText": "Installa BabyCam per aprirla subito e ricevere gli avvisi",
+    "copyInstead": "Copia il link per incollarlo nel browser",
+    "desktopBody": "Inquadra questo codice con la fotocamera del telefono per aprire BabyCam e installarla.",
+    "desktopTitle": "Inquadra per installare sul telefono",
+    "done": "Installata! Trovi BabyCam sulla schermata Home.",
+    "inAppBody": "Le app come Facebook e Messenger non possono installare altre app. Apri prima questa pagina nel browser del telefono: basta un tocco.",
+    "inAppTitle": "Hai aperto il link dentro {{app}}",
+    "installNow": "Installa BabyCam",
+    "installedBody": "Aprila dalla schermata Home in qualsiasi momento.",
+    "installedTitle": "BabyCam è installata",
+    "iosInApp1": "Tocca ••• o l'icona della bussola in alto o in basso sullo schermo.",
+    "iosInApp2": "Scegli “Apri in Safari”, poi torna su questa pagina.",
+    "iosOtherBrowser": "Funziona al meglio con Safari. In Chrome su iPhone: tocca Condividi, poi “Aggiungi alla schermata Home”.",
+    "iosStep1": "Tocca il pulsante Condividi in basso su Safari"
   }
 }

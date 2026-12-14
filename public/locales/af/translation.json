@@ -35,7 +35,9 @@
     "signInLink": "Teken in",
     "createOneLink": "Skep een",
     "checkEmail": "Kyk na jou e-pos",
-    "checkEmailDesc": "Ons het vir jou 'n verifikasieskakel gestuur. Bevestig jou e-pos om voort te gaan."
+    "checkEmailDesc": "Ons het vir jou 'n verifikasieskakel gestuur. Bevestig jou e-pos om voort te gaan.",
+    "confirmFirst": "Bevestig asseblief eers jou e-posadres",
+    "confirmResent": "Ons het pas vir jou 'n nuwe skakel vanaf hello@babycam.io gestuur. Tik daarop om te bevestig en aan te meld."
   },
   "dashboard": {
     "myRooms": "My kamers",
@@ -54,7 +56,12 @@
     "level": "Waterpas",
     "aiAssistant": "KI-assistent",
     "live": "Regstreeks",
-    "offline": "Vanlyn"
+    "offline": "Vanlyn",
+    "createRoom": "Skep kamer",
+    "noRoomsDesc": "Skep jou eerste kamer om te begin monitor",
+    "noRoomsTitle": "Nog geen kamers nie",
+    "roomCodeCopied": "Kamercode gekopieer",
+    "shareWithViewers": "Deel dit met kykers."
   },
   "camera": {
     "goLive": "Gaan regstreeks",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD gereed",
     "readyHd": "Full HD gereed",
     "readyStandard": "Standaardgehalte",
-    "readyLowBandwidth": "Laebandwydte-modus"
+    "readyLowBandwidth": "Laebandwydte-modus",
+    "activityLevel": "Aktiwiteitsvlak:",
+    "autoRecord": "Outo-opname",
+    "connectFailed": "Kan nie die videobedienaar bereik nie. Gaan Wi-Fi of mobiele data na — probeer outomaties weer…",
+    "motion": "Beweging",
+    "motionDetected": "Beweging bespeur!",
+    "noMotion": "Geen beweging nie",
+    "record": "Neem op"
   },
   "viewer": {
     "watching": "KYK TANS",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Fout",
-    "copyright": "© {{year}} BabyCam.io™ — Alle regte voorbehou."
+    "copyright": "© {{year}} BabyCam.io™ — Alle regte voorbehou.",
+    "back": "Terug",
+    "cancel": "Kanselleer",
+    "delete": "Vee uit",
+    "loading": "Laai tans...",
+    "retry": "Probeer weer",
+    "save": "Stoor"
   },
   "shareHub": {
     "open": "QR-kode, WhatsApp en meer",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Die kamera-eienaar het jou toegang tot hierdie kamera beëindig."
+  },
+  "admin": {
+    "accessDenied": "Toegang geweier",
+    "activeNow": "Nou aktief",
+    "backToDashboard": "Terug na kontroleskerm",
+    "footerConsole": "Stigter se konsole",
+    "legalPages": "Regsbladsye",
+    "legalPagesDesc": "Diensbepalings, Privaatheidsbeleid en Vrywaringsbladsye is regstreeks beskikbaar by",
+    "live": "Regstreeks",
+    "noPrivileges": "Jy het nie administrateurregte nie.",
+    "noRooms": "Geen kamers nie",
+    "noSubscriptions": "Geen intekeninge nie",
+    "noUsersFound": "Geen gebruikers gevind nie",
+    "offline": "Vanlyn",
+    "owner": "Eienaar",
+    "proSubscribers": "Pro-intekenare",
+    "rooms": "Kamers",
+    "searchPlaceholder": "Soek gebruikers, kamers...",
+    "subscriptions": "Intekeninge",
+    "title": "Stigter se konsole",
+    "totalRooms": "Totale kamers",
+    "totalUsers": "Totale gebruikers",
+    "user": "Gebruiker",
+    "users": "Gebruikers"
+  },
+  "disclaimer": {
+    "contact": "Kontak",
+    "contactText": "As jy vrae oor hierdie vrywaring het, kontak ons by",
+    "importantBanner": "BELANGRIK: Lees asseblief hierdie vrywaring noukeurig deur voordat jy BabyCam.io gebruik.",
+    "indemnification": "Vrywaring en skadeloosstelling",
+    "indemnificationText": "Jy stem in om BabyCam.io te vrywaar en skadeloos te stel teen enige eise, skadevergoeding of uitgawes wat spruit uit jou gebruik van die Diens of die oortreding van hierdie bepalings.",
+    "lastUpdated": "Laas bygewerk:",
+    "limitationLiability": "Beperking van aanspreeklikheid",
+    "limitationLiabilityText": "TOT DIE MAKSIMUM MATE WAT DEUR DIE WET TOEGELAAT WORD, SAL BABYCAM.IO, SY STIGTERS, WERKNEMERS EN GEAFFILIEERDES NIE AANSPREEKLIK WEES VIR ENIGE BESERING, VERLIES, EIS OF SKADE VAN ENIGE AARD WAT SPRUIT UIT OF VERBAND HOU MET JOU GEBRUIK VAN DIE DIENS NIE.",
+    "noMedical": "Geen mediese of veiligheidswaarborge nie",
+    "noMedicalText": "BabyCam.io verskaf nie mediese raad, diagnoses of veiligheidswaarborge nie. Funksies soos \"huil-opsporing\" en \"bewegingswaarskuwings\" word deur KI ondersteun en kan vals positiewes of negatiewes lewer. Moet nooit uitsluitlik op hierdie funksies staatmaak vir die veiligheid van jou kind nie.",
+    "notSubstitute": "Nie 'n plaasvervanger vir toesig nie",
+    "notSubstituteText": "BabyCam.io is 'n monitoringsinstrument en is NIE 'n plaasvervanger vir behoorlike fisiese toesig oor kinders, babas of afhanklikes nie. Ouers en versorgers moet altyd toesien dat toepaslike fisiese toesig gehandhaaf word, ongeag die gebruik van hierdie Diens.",
+    "serviceAvailability": "Beskikbaarheid van diens",
+    "serviceAvailabilityText": "Regstreekse stroming hang af van internetverbinding, toestelvermoëns en derdeparty-infrastruktuur (LiveKit). Ons kan nie 100% uptyd waarborg nie. Diensonderbrekings kan voorkom as gevolg van netwerkprobleme, instandhouding of omstandighede buite ons beheer.",
+    "thirdParty": "Derdeparty-dienste",
+    "thirdPartyText": "BabyCam.io integreer met derdeparty-dienste, insluitend LiveKit (stroming), Stripe, PayPal, PayMongo en M-Pesa (betalings). Ons is nie verantwoordelik vir die beskikbaarheid, akkuraatheid of sekuriteit van hierdie derdeparty-dienste nie.",
+    "title": "Vrywaring",
+    "userResponsibility": "Gebruikersverantwoordelikheid",
+    "userResponsibilityList": [
+      "Om te verseker dat jou gebruik van die Diens aan plaaslike wette en regulasies voldoen",
+      "Om toestemming te verkry van alle individue wat moontlik opgeneem of gemonitor word",
+      "Om die sekuriteit van jou rekening en gedeelde toegangskodes te handhaaf",
+      "Die fisiese veiligheid en welstand van enige individue wat gemonitor word"
+    ],
+    "userResponsibilityText": "Jy is uitsluitlik verantwoordelik vir:"
+  },
+  "flow": {
+    "createCamera": "Skep kamera",
+    "dashboardHint": "Jou kameras. Begin een op die foon naby jou baba, kyk van enige plek af.",
+    "family": "Gesin",
+    "firstTitle": "Stel jou eerste kamera in 3 stappe op",
+    "gotLink": "Het jy 'n kameraskakel by iemand gekry?",
+    "help": "Hulp",
+    "installShare": "Installeer en deel",
+    "moreTools": "Nog nutsgoed",
+    "nameLabel": "Kameranaam",
+    "nextTip": "Volgende: tik op die foon naby jou baba op “Gebruik as kamera”. Tik dan op “Deel” om die QR-kode te stuur na wie ook al sal kyk.",
+    "pasteLink": "Plak die skakel hier",
+    "recordings": "Opnames",
+    "sharedWithMe": "Met my gedeel",
+    "sharedWithMeHint": "Kameras wat ander ouers met jou rekening gedeel het.",
+    "sleep": "Slaap",
+    "step1": "Gee die kamera 'n naam, soos “Babatkamer”.",
+    "step2": "Tik op die foon wat naby jou baba bly op “Gebruik as kamera”.",
+    "step3": "Tik op “Deel” en skandeer die QR-kode met die foon waarop jy sal kyk.",
+    "tapAgainToDelete": "Tik weer om uit te vee",
+    "useAsCamera": "Gebruik as kamera"
+  },
+  "install": {
+    "androidStep1": "Tik op die kieslys regs bo",
+    "androidStep2": "Tik op “Installeer app” of “Voeg by tuisskerm”",
+    "androidStep3": "Tik op “Installeer”. BabyCam verskyn tussen jou apps.",
+    "androidTitle": "Installeer vanaf jou blaaierkieslys",
+    "bannerAction": "Installeer",
+    "bannerText": "Installeer BabyCam vir eentik-toegang en waarskuwings",
+    "copyInstead": "Kopieer skakel om in jou blaaier te plak",
+    "desktopBody": "Rig jou foonkamera na hierdie kode om BabyCam oop te maak en te installeer.",
+    "desktopTitle": "Skandeer om op jou foon te installeer",
+    "done": "Geïnstalleer! Vind BabyCam op jou tuisskerm.",
+    "inAppBody": "Apps soos Facebook en Messenger kan nie ander apps installeer nie. Maak eers hierdie bladsy in jou foon se blaaier oop — dit neem net een tik.",
+    "inAppTitle": "Jy het dit binne {{app}} oopgemaak",
+    "installNow": "Installeer BabyCam"
   }
 }

@@ -35,7 +35,9 @@
     "signInLink": "Sumrek",
     "createOneLink": "Agaramid ti maysa",
     "checkEmail": "Kitaem ti emailmo",
-    "checkEmailDesc": "Nangipatulodkami ti link a pangpasingked. Kumpirmaem ti emailmo tapno agtuloy."
+    "checkEmailDesc": "Nangipatulodkami ti link a pangpasingked. Kumpirmaem ti emailmo tapno agtuloy.",
+    "confirmFirst": "Pangngaasi ta kumpirmarem pay ti email-mo",
+    "confirmResent": "Kaka-email mi laeng ti baro a link manipud iti hello@babycam.io. Piselen tapno makumpirmar ken makastrek."
   },
   "dashboard": {
     "myRooms": "Dagiti kuartok",
@@ -54,7 +56,12 @@
     "level": "Level",
     "aiAssistant": "AI a katulongan",
     "live": "Live",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Mangpartuat iti Kuarto",
+    "noRoomsDesc": "Partuaten ti umuna a kuartom tapno marugian ti panagbantay",
+    "noRoomsTitle": "Awan pay ti kuarto",
+    "roomCodeCopied": "Nakkopia ti code ti kuarto",
+    "shareWithViewers": "Ibingay daytoy kadagiti agbuya."
   },
   "camera": {
     "goLive": "Ag-live",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD nakasagana",
     "readyHd": "Full HD nakasagana",
     "readyStandard": "Standard a kalidad",
-    "readyLowBandwidth": "Mode ti nabannayat nga internet"
+    "readyLowBandwidth": "Mode ti nabannayat nga internet",
+    "activityLevel": "Lebel ti aktibidad:",
+    "autoRecord": "Awtomatiko a panagrekord",
+    "connectFailed": "Saan a makakonekta iti video server. Kitaen ti Wi-Fi wenno mobile data — awtomatiko nga ipadas manen…",
+    "motion": "Kuti",
+    "motionDetected": "Adda Kuti a Namadlaw!",
+    "noMotion": "Awan ti Kuti",
+    "record": "Irekord"
   },
   "viewer": {
     "watching": "MABUYBUYA",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Biddut",
-    "copyright": "© {{year}} BabyCam.io™ — Amin a karbengan ket naireserba."
+    "copyright": "© {{year}} BabyCam.io™ — Amin a karbengan ket naireserba.",
+    "back": "Agsubli",
+    "cancel": "Kanselaren",
+    "delete": "Ikkaten",
+    "loading": "Agkarga...",
+    "retry": "Ipadas manen",
+    "save": "Iidulin"
   },
   "shareHub": {
     "open": "QR code, WhatsApp ken dadduma pay",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Inleppas ti akinkukua ti camera ti accessmo iti daytoy a camera."
+  },
+  "admin": {
+    "accessDenied": "Nalappedan ti Access",
+    "activeNow": "Aktibo Ita",
+    "backToDashboard": "Agsubli iti Dashboard",
+    "footerConsole": "Console ti Nangbangon",
+    "legalPages": "Legal a Pampanid",
+    "legalPagesDesc": "Dagiti panid ti Pagannurotan ti Serbisio, Annuroten iti Pribasidad, ken Disclaimer ket live idiay",
+    "live": "Live",
+    "noPrivileges": "Awanan ka iti pribilehio ti admin.",
+    "noRooms": "Awan ti kuarto",
+    "noSubscriptions": "Awan ti subskripsion",
+    "noUsersFound": "Awan nabirukan nga agar-aramat",
+    "offline": "Offline",
+    "owner": "Akin-kua",
+    "proSubscribers": "Pro Subscribers",
+    "rooms": "Dagiti Kuarto",
+    "searchPlaceholder": "Agbiruk kadagiti agar-aramat, kuarto...",
+    "subscriptions": "Dagiti Subskripsion",
+    "title": "Console ti Nangbangon",
+    "totalRooms": "Dagup ti Kuarto",
+    "totalUsers": "Dagup ti Agar-aramat",
+    "user": "Agar-aramat",
+    "users": "Dagiti Agar-aramat"
+  },
+  "disclaimer": {
+    "contact": "Kontak",
+    "contactText": "No adda saludsodmo maipapan iti daytoy a disclaimer, kontaken kami iti",
+    "importantBanner": "NAPATEG: Pangngaasi ta basaen a naimbag daytoy a disclaimer sakbay nga usaren ti BabyCam.io.",
+    "indemnification": "Indemnipikasion",
+    "indemnificationText": "Umanamongka a mangsalaknib ken mangispal iti BabyCam.io manipud iti aniaman a reklamo, danyos, wenno gastos nga aggapu iti panagusarmo iti Serbisio wenno panagsalungsing kadagitoy a termino.",
+    "lastUpdated": "Naudi a napabaro:",
+    "limitationLiability": "Limitasion ti Responsibilidad",
+    "limitationLiabilityText": "ITI KASAKNAP NGA IPALUBOS TI LINTEG, TI BABYCAM.IO, DAGITI NANGBANGON KENNIEI, TRABAHOADOR, KEN KAKADUA KET SAAN NGA AGPANGNGAUDI ITI ANIAMAN A DUGOL, PUKAW, REKLAMO, WENNO DANYOS ITI ANIAMAN A KITA NGA AGGAPU WENNO MAINAIG ITI PANAGUSARMO ITI SERBISIO.",
+    "noMedical": "Awan ti Medikal wenno Kinatalged a Garantiya",
+    "noMedicalText": "Ti BabyCam.io ket saan a mangted iti medikal a balakad, diagnosis, wenno garantiya iti kinatalged. Dagiti pasilidad kas iti \"cry detection\" ken \"motion alerts\" ket tinulongan ti AI ken mabalin nga adda saan a pudno a positibo wenno negatibo. Dimo pulos pananginanamaen laeng dagitoy a pasilidad para iti kinatalged ti anakmo.",
+    "notSubstitute": "Saan a Sukat iti Panangbantay",
+    "notSubstituteText": "Ti BabyCam.io ket maysa a ramit a pangbantay ken SAAN a sukat para iti umno a personal a panangbantay kadagiti ubbing, maladaga, wenno agpannuray. Dagiti nagannak ken agtartaraken ket masapul a kanayon a siguraduenda ti umno a pisikal a panangbantay uray pay us-usaren daytoy a Serbisio.",
+    "serviceAvailability": "Kinasagana ti Serbisio",
+    "serviceAvailabilityText": "Ti live streaming ket agpannuray iti koneksion ti internet, kabaelan ti ramit, ken imprastraktura ti maikatlo a partido (LiveKit). Saanmi a magarantisaran ti 100% a panagserbi. Mabalin nga adda panagsardeng ti serbisio gapu iti problema ti network, panangtarimaan, wenno kasasaad a di kontrolado.",
+    "thirdParty": "Serbisio ti Maikatlo a Partido",
+    "thirdPartyText": "Ti BabyCam.io ket makitinnulong kadagiti serbisio ti maikatlo a partido a pakairamanan ti LiveKit (streaming), Stripe, PayPal, PayMongo, ken M-Pesa (pagbayad). Saankami a responsable iti kaadda, kinusto, wenno kinatalged dagitoy a serbisio ti maikatlo a partido.",
+    "title": "Disclaimer",
+    "userResponsibility": "Responsibilidad ti Agar-aramat",
+    "userResponsibilityList": [
+      "Panangsigurado a ti panagusarmo iti Serbisio ket maitunos kadagiti lokal a linteg ken pagannurotan",
+      "Panangala iti pammalubos manipud kadagiti amin a tattao a mabalin a marekord wenno mabantayan",
+      "Panangsalimetmet iti kinatalged ti account-mo ken dagiti naibingay a code ti access",
+      "Ti pisikal a kinatalged ken pagsayaatan ti asinoman a tattao a mabambantayan"
+    ],
+    "userResponsibilityText": "Sika laeng ti akin-responsibilidad iti:"
+  },
+  "flow": {
+    "createCamera": "Mangpartuat iti camera",
+    "dashboardHint": "Dagiti cameram. Mangirugi iti maysa iti telepono nga asideg ken maladagam, agbuya manipud sadinoman.",
+    "family": "Pamilia",
+    "firstTitle": "I-setup ti umuna a cameram iti 3 nga addang",
+    "gotLink": "Adda naawatmo a link ti camera manipud iti sabali?",
+    "help": "Tulong",
+    "installShare": "I-install ken ibingay",
+    "moreTools": "Adu pay a ramit",
+    "nameLabel": "Nagan ti camera",
+    "nextTip": "Sumaruno: iti telepono nga asideg ken maladagam, piselen ti “Usaren kas camera”. Kalpasanna, piselen ti “Ibingay” tapno maipatulod ti QR code iti asinoman nga agbuya.",
+    "pasteLink": "Ipigket ti link ditoy",
+    "recordings": "Dagiti Rekording",
+    "sharedWithMe": "Naibingay kaniak",
+    "sharedWithMeHint": "Dagiti camera nga imbingay ti sabali a nagannak iti account-mo.",
+    "sleep": "Turog",
+    "step1": "Ikkam ti nagan ti camera, kas iti “Nursery”.",
+    "step2": "Iti telepono nga agtalinaed nga asideg ken maladagam, piselen ti “Usaren kas camera”.",
+    "step3": "Piselen ti “Ibingay” ket i-scan ti QR code babaen ti telepono nga usarem nga agbuya.",
+    "tapAgainToDelete": "Piselen manen tapno maikkat",
+    "useAsCamera": "Usaren kas camera"
+  },
+  "install": {
+    "androidStep1": "Piselen ti menu iti ngato a kannawan",
+    "androidStep2": "Piselen ti “I-install ti app” wenno “Inayon iti Home screen”",
+    "androidStep3": "Piselen ti “I-install”. Agparang ti BabyCam kadagiti app-mo.",
+    "androidTitle": "I-install manipud iti menu ti browser-mo",
+    "bannerAction": "I-install",
+    "bannerText": "I-install ti BabyCam para iti maysa-pisil nga access ken dagiti alerto",
+    "copyInstead": "Kopiaen ti link tapno maipigket iti browser-mo",
+    "desktopBody": "Iturong ti camera ti teleponom iti daytoy a code tapno malukatan ti BabyCam ken mai-install daytoy.",
+    "desktopTitle": "I-scan tapno mai-install iti teleponom",
+    "done": "Nai-installen! Biroken ti BabyCam iti home screen-mo.",
+    "inAppBody": "Dagiti app kas iti Facebook ken Messenger ket saan a maka-install iti sabali nga app. Lukatan daytoy a panid iti browser ti teleponom nga umuna — maysa laeng a pisil.",
+    "inAppTitle": "Inlukatmo daytoy iti uneg ti {{app}}",
+    "installNow": "I-install ti BabyCam"
   }
 }

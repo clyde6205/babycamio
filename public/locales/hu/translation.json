@@ -35,7 +35,9 @@
     "signInLink": "Bejelentkezés",
     "createOneLink": "Hozzon létre egyet",
     "checkEmail": "Nézze meg az e-mailjeit",
-    "checkEmailDesc": "Küldtünk egy megerősítő linket. A folytatáshoz erősítse meg az e-mail-címét."
+    "checkEmailDesc": "Küldtünk egy megerősítő linket. A folytatáshoz erősítse meg az e-mail-címét.",
+    "confirmFirst": "Kérjük, először erősítsd meg az e-mail-címed",
+    "confirmResent": "Küldtünk egy új linket a hello@babycam.io címről. Koppints rá a megerősítéshez és a bejelentkezéshez."
   },
   "dashboard": {
     "myRooms": "Szobáim",
@@ -54,7 +56,12 @@
     "level": "Vízmérték",
     "aiAssistant": "MI-asszisztens",
     "live": "Élő",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Szoba létrehozása",
+    "noRoomsDesc": "A megfigyelés megkezdéséhez hozd létre az első szobát",
+    "noRoomsTitle": "Még nincsenek szobák",
+    "roomCodeCopied": "Szobakód másolva",
+    "shareWithViewers": "Oszd meg a nézőkkel."
   },
   "camera": {
     "goLive": "Élő adás indítása",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD kész",
     "readyHd": "Full HD kész",
     "readyStandard": "Normál minőség",
-    "readyLowBandwidth": "Gyenge kapcsolat mód"
+    "readyLowBandwidth": "Gyenge kapcsolat mód",
+    "activityLevel": "Aktivitási szint:",
+    "autoRecord": "Automatikus rögzítés",
+    "connectFailed": "Nem érhető el a videoszerver. Ellenőrizd a Wi-Fi-t vagy a mobilnetet – automatikus újrapróbálkozás…",
+    "motion": "Mozgás",
+    "motionDetected": "Mozgás észlelve!",
+    "noMotion": "Nincs mozgás",
+    "record": "Felvétel"
   },
   "viewer": {
     "watching": "NÉZIK",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Hiba",
-    "copyright": "© {{year}} BabyCam.io™ — Minden jog fenntartva."
+    "copyright": "© {{year}} BabyCam.io™ — Minden jog fenntartva.",
+    "back": "Vissza",
+    "cancel": "Mégse",
+    "delete": "Törlés",
+    "loading": "Betöltés...",
+    "retry": "Újra",
+    "save": "Mentés"
   },
   "shareHub": {
     "open": "QR-kód, WhatsApp és több",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "A kamera tulajdonosa megszüntette a hozzáférését ehhez a kamerához."
+  },
+  "admin": {
+    "accessDenied": "Hozzáférés megtagadva",
+    "activeNow": "Most aktív",
+    "backToDashboard": "Vissza a vezérlőpultra",
+    "footerConsole": "Alapítói konzol",
+    "legalPages": "Jogi oldalak",
+    "legalPagesDesc": "A Felhasználási feltételek, Adatvédelmi szabályzat és Jogi nyilatkozat elérhető itt:",
+    "live": "Élő",
+    "noPrivileges": "Nincsenek adminisztrátori jogosultságaid.",
+    "noRooms": "Nincsenek szobák",
+    "noSubscriptions": "Nincsenek előfizetések",
+    "noUsersFound": "Nem találhatók felhasználók",
+    "offline": "Offline",
+    "owner": "Tulajdonos",
+    "proSubscribers": "Pro előfizetők",
+    "rooms": "Szobák",
+    "searchPlaceholder": "Felhasználók, szobák keresése...",
+    "subscriptions": "Előfizetések",
+    "title": "Alapítói konzol",
+    "totalRooms": "Összes szoba",
+    "totalUsers": "Összes felhasználó",
+    "user": "Felhasználó",
+    "users": "Felhasználók"
+  },
+  "disclaimer": {
+    "contact": "Kapcsolat",
+    "contactText": "Ha kérdésed van ezzel a jogi nyilatkozattal kapcsolatban, írj nekünk ide:",
+    "importantBanner": "FONTOS: Kérjük, figyelmesen olvasd el ezt a jogi nyilatkozatot a BabyCam.io használata előtt.",
+    "indemnification": "Kártalanítás",
+    "indemnificationText": "Elfogadod, hogy kártalanítod és mentesíted a BabyCam.io-t minden olyan követelés, kár vagy költség alól, amely a Szolgáltatás használatából vagy ezen feltételek megsértéséből ered.",
+    "lastUpdated": "Utoljára frissítve:",
+    "limitationLiability": "Felelősség korlátozása",
+    "limitationLiabilityText": "A TÖRVÉNY ÁLTAL MEGENGEDETT LEGNAGYOBB MÉRTÉKBEN A BABYCAM.IO, ANNAK ALAPÍTÓI, ALKALMAZOTTAI ÉS PARTNEREI NEM VÁLLALNAK FELELŐSSÉGET SEMMILYEN SÉRÜLÉSÉRT, VESZTESÉGÉRT, KÖVETELÉSÉRT VAGY KÁRÉRT, AMELY A SZOLGÁLTATÁS HASZNÁLATÁBÓL ERED VAGY AZZAL KAPCSOLATOS.",
+    "noMedical": "Nincsenek orvosi vagy biztonsági garanciák",
+    "noMedicalText": "A BabyCam.io nem nyújt orvosi tanácsot, diagnózist vagy biztonsági garanciát. Az olyan funkciók, mint a „sírásérzékelés” és a „mozgásértesítések”, mesterséges intelligencia által támogatottak, és téves riasztásokat vagy kihagyásokat eredményezhetnek. Soha ne hagyatkozz kizárólag ezekre a funkciókra gyermeked biztonsága érdekében.",
+    "notSubstitute": "Nem helyettesíti a felügyeletet",
+    "notSubstituteText": "A BabyCam.io egy megfigyelőeszköz, és NEM helyettesíti a gyermekek, csecsemők vagy eltartottak megfelelő személyes felügyeletét. A szülőknek és gondviselőknek a Szolgáltatás használatától függetlenül mindig gondoskodniuk kell a megfelelő közvetlen fizikai felügyeletről.",
+    "serviceAvailability": "A szolgáltatás elérhetősége",
+    "serviceAvailabilityText": "Az élő közvetítés az internetkapcsolattól, az eszköz képességeitől és külső infrastruktúrától (LiveKit) függ. Nem tudunk 100%-os üzemidőt garantálni. Hálózati problémák, karbantartás vagy rajtunk kívül álló körülmények miatt szolgáltatáskimaradások fordulhatnak elő.",
+    "thirdParty": "Harmadik felek szolgáltatásai",
+    "thirdPartyText": "A BabyCam.io harmadik felek szolgáltatásaival integrálódik, beleértve a LiveKit (közvetítés), Stripe, PayPal, PayMongo és M-Pesa (fizetések) szolgáltatásokat. Nem vállalunk felelősséget ezen harmadik felek szolgáltatásainak elérhetőségéért, pontosságáért vagy biztonságáért.",
+    "title": "Jogi nyilatkozat",
+    "userResponsibility": "Felhasználói felelősség",
+    "userResponsibilityList": [
+      "Annak biztosítása, hogy a Szolgáltatás használata megfelel a helyi törvényeknek és előírásoknak",
+      "Beleegyezés beszerzése minden olyan személytől, akiről felvétel készülhet vagy akit megfigyelhetnek",
+      "Fiókod és a megosztott hozzáférési kódok biztonságának megőrzése",
+      "Bármely megfigyelt személy fizikai biztonsága és jóléte"
+    ],
+    "userResponsibilityText": "Kizárólag te vagy felelős a következőkért:"
+  },
+  "flow": {
+    "createCamera": "Kamera létrehozása",
+    "dashboardHint": "Kameráid. Indíts el egyet a baba melletti telefonon, és nézd bárhonnan.",
+    "family": "Család",
+    "firstTitle": "Állítsd be az első kamerát 3 lépésben",
+    "gotLink": "Kaptál egy kameralinket valakitől?",
+    "help": "Súgó",
+    "installShare": "Telepítés és megosztás",
+    "moreTools": "További eszközök",
+    "nameLabel": "Kamera neve",
+    "nextTip": "Következő lépés: a baba melletti telefonon koppints a „Használat kameraként” gombra. Ezután koppints a „Megosztás” gombra a QR-kód elküldéséhez annak, aki nézni fogja.",
+    "pasteLink": "Illeszd be ide a linket",
+    "recordings": "Felvételek",
+    "sharedWithMe": "Velem megosztva",
+    "sharedWithMeHint": "Kamerák, amelyeket más szülők megosztottak a fiókoddal.",
+    "sleep": "Alvás",
+    "step1": "Adj nevet a kamerának, például „Gyerekszoba”.",
+    "step2": "A baba mellett maradó telefonon koppints a „Használat kameraként” gombra.",
+    "step3": "Koppints a „Megosztás” gombra, és olvasd be a QR-kódot azzal a telefonnal, amin nézni fogod.",
+    "tapAgainToDelete": "Koppints újra a törléshez",
+    "useAsCamera": "Használat kameraként"
+  },
+  "install": {
+    "androidStep1": "Koppints a jobb felső sarokban lévő menüre",
+    "androidStep2": "Koppints az „Alkalmazás telepítése” vagy a „Hozzáadás a kezdőképernyőhöz” lehetőségre",
+    "androidStep3": "Koppints a „Telepítés” gombra. A BabyCam megjelenik az alkalmazásaid között.",
+    "androidTitle": "Telepítés a böngésző menüjéből",
+    "bannerAction": "Telepítés",
+    "bannerText": "Telepítsd a BabyCam alkalmazást az egyérintéses eléréshez és értesítésekhez",
+    "copyInstead": "Link másolása a böngészőbe való beillesztéshez",
+    "desktopBody": "Irányítsd a telefonod kameráját erre a kódra a BabyCam megnyitásához és telepítéséhez.",
+    "desktopTitle": "Olvasd be a telefonodra való telepítéshez",
+    "done": "Telepítve! Keresd a BabyCam ikont a kezdőképernyőn.",
+    "inAppBody": "Az olyan alkalmazások, mint a Facebook és a Messenger, nem tudnak más appokat telepíteni. Először nyisd meg ezt az oldalt a telefonod böngészőjében – csak egy koppintás.",
+    "inAppTitle": "Ezt a(z) {{app}} alkalmazáson belül nyitottad meg",
+    "installNow": "BabyCam telepítése"
   }
 }

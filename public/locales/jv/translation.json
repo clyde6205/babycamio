@@ -35,7 +35,9 @@
     "signInLink": "Mlebu",
     "createOneLink": "Gawe siji",
     "checkEmail": "Priksa email sampeyan",
-    "checkEmailDesc": "Kita wis ngirim link verifikasi. Konfirmasi email kanggo nerusake."
+    "checkEmailDesc": "Kita wis ngirim link verifikasi. Konfirmasi email kanggo nerusake.",
+    "confirmFirst": "Tulung konfirmasi email dhisik",
+    "confirmResent": "Kita wis ngirim tautan anyar saka hello@babycam.io menyang email sampeyan. Tutul kanggo konfirmasi lan mlebu."
   },
   "dashboard": {
     "myRooms": "Kamarku",
@@ -54,7 +56,12 @@
     "level": "Waterpas",
     "aiAssistant": "Asisten AI",
     "live": "Langsung",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Nggawe Kamar",
+    "noRoomsDesc": "Gawea kamar kapisan sampeyan kanggo miwiti mantau",
+    "noRoomsTitle": "Durung ana kamar",
+    "roomCodeCopied": "Kode kamar wis disalin",
+    "shareWithViewers": "Bagiake iki karo sing nonton."
   },
   "camera": {
     "goLive": "Siaran langsung",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD siap",
     "readyHd": "Full HD siap",
     "readyStandard": "Kualitas standar",
-    "readyLowBandwidth": "Mode internet alon"
+    "readyLowBandwidth": "Mode internet alon",
+    "activityLevel": "Tingkat aktivitas:",
+    "autoRecord": "Rekam otomatis",
+    "connectFailed": "Ora bisa nyambung menyang server video. Priksa Wi-Fi utawa data seluler — nyoba maneh kanthi otomatis…",
+    "motion": "Gerakan",
+    "motionDetected": "Ana Gerakan!",
+    "noMotion": "Ora Ana Gerakan",
+    "record": "Rekam"
   },
   "viewer": {
     "watching": "LAGI DITONTON",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Kasalahan",
-    "copyright": "© {{year}} BabyCam.io™ — Kabeh hak dilindhungi."
+    "copyright": "© {{year}} BabyCam.io™ — Kabeh hak dilindhungi.",
+    "back": "Bali",
+    "cancel": "Batal",
+    "delete": "Busak",
+    "loading": "Ngamot...",
+    "retry": "Coba maneh",
+    "save": "Simpen"
   },
   "shareHub": {
     "open": "Kode QR, WhatsApp lan liyane",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Sing nduwe kamera wis mungkasi akses sampeyan menyang kamera iki."
+  },
+  "admin": {
+    "accessDenied": "Akses Ditolak",
+    "activeNow": "Aktif Saiki",
+    "backToDashboard": "Bali menyang Dasbor",
+    "footerConsole": "Konsol Pangadeg",
+    "legalPages": "Kaca Ukum",
+    "legalPagesDesc": "Kaca Katemtuan Layanan, Kabijakan Privasi, lan Panyangkalan wis aktif ing",
+    "live": "Langsung",
+    "noPrivileges": "Sampeyan ora duwe hak admin.",
+    "noRooms": "Ora ana kamar",
+    "noSubscriptions": "Ora ana langganan",
+    "noUsersFound": "Ora ana pangguna ditemokake",
+    "offline": "Offline",
+    "owner": "Pamilik",
+    "proSubscribers": "Pelanggan Pro",
+    "rooms": "Kamar",
+    "searchPlaceholder": "Golek pangguna, kamar...",
+    "subscriptions": "Langganan",
+    "title": "Konsol Pangadeg",
+    "totalRooms": "Gunggung Kamar",
+    "totalUsers": "Gunggung Pangguna",
+    "user": "Pangguna",
+    "users": "Pangguna"
+  },
+  "disclaimer": {
+    "contact": "Kontak",
+    "contactText": "Yen sampeyan duwe pitakonan babagan panyangkalan iki, hubungi kita ing",
+    "importantBanner": "PENTING: Waca panyangkalan iki kanthi teliti sadurunge nggunakake BabyCam.io.",
+    "indemnification": "Ganti Rugi",
+    "indemnificationText": "Sampeyan setuju kanggo mbebasake lan nglindhungi BabyCam.io saka kabeh tuntutan, karusakan, utawa biaya sing kedadeyan saka panggunaan Layanan sampeyan utawa pelanggaran katemtuan iki.",
+    "lastUpdated": "Paling anyar dianyari:",
+    "limitationLiability": "Watesan Tanggung Jawab",
+    "limitationLiabilityText": "SAJRONING WATES MAKSIMUM SING DIIDINAKE DENING UKUM, BABYCAM.IO, PARA PANGADEGE, KARYAWAN, LAN AFILIASINE ORA TANGGUNG JAWAB ATAS CIDRA, RUGI, TUNTUTAN, UTAWA KERUSAKAN JINIS APA WAE SING TIMBUL SAKA UTAWA GANDHENGAN KARO PANGGUNAAN LAYANAN IKI.",
+    "noMedical": "Ora Ana Jaminan Medis utawa Keamanan",
+    "noMedicalText": "BabyCam.io ora nyedhiyani saran medis, diagnosis, utawa jaminan keamanan. Fitur kaya \"deteksi tangisan\" lan \"tandha gerakan\" dibantu dening AI lan bisa uga ngasilake tandha palsu utawa luput. Aja tau mung ngandelake fitur-fitur iki kanggo keamanan anak sampeyan.",
+    "notSubstitute": "Dudu Gantine Pengawasan Langsung",
+    "notSubstituteText": "BabyCam.io mung piranti pamantau lan DUDU gantine pengawasan langsung marang bocah, bayi, utawa wong sing gumantung. Wong tuwa lan pengasuh kudu mesthi njaga pengawasan fisik langsung tanpa preduli panggunaan Layanan iki.",
+    "serviceAvailability": "Kasedhiyan Layanan",
+    "serviceAvailabilityText": "Streaming langsung gumantung marang sambungan internet, kemampuan piranti, lan infrastruktur pihak katelu (LiveKit). Kita ora bisa njamin 100% tansah aktif. Gangguan layanan bisa kedadeyan amarga masalah jaringan, pangopènan, utawa kahanan ing njaba kendhali kita.",
+    "thirdParty": "Layanan Pihak Katelu",
+    "thirdPartyText": "BabyCam.io nggabungake layanan pihak katelu kalebu LiveKit (streaming), Stripe, PayPal, PayMongo, lan M-Pesa (pembayaran). Kita ora tanggung jawab marang kasedhiyan, akurasi, utawa keamanan layanan pihak katelu iki.",
+    "title": "Panyangkalan",
+    "userResponsibility": "Tanggung Jawab Pangguna",
+    "userResponsibilityList": [
+      "Mesthekake yen panggunaan Layanan sampeyan tundhuk karo ukum lan aturan lokal",
+      "Njaluk idin saka kabeh wong sing bakal direkam utawa dipantau",
+      "Njaga keamanan akun lan kode akses sing dibagiake",
+      "Keamanan fisik lan karaharjan kabeh individu sing dipantau"
+    ],
+    "userResponsibilityText": "Sampeyan tanggung jawab kanthi penuh kanggo:"
+  },
+  "flow": {
+    "createCamera": "Gawe kamera",
+    "dashboardHint": "Kamera sampeyan. Wiwiti siji ing HP cedhak bayi sampeyan, pantau saka ngendi wae.",
+    "family": "Kulawarga",
+    "firstTitle": "Setel kamera kapisan sampeyan ing 3 langkah",
+    "gotLink": "Olih link kamera saka wong liya?",
+    "help": "Pitulung",
+    "installShare": "Pasang & bagi",
+    "moreTools": "Piranti liyane",
+    "nameLabel": "Jeneng kamera",
+    "nextTip": "Sabanjure: ing HP cedhak bayi sampeyan, tutul “Gunakake minangka kamera”. Banjur tutul “Bagi” kanggo ngirim kode QR menyang sapa wae sing bakal nonton.",
+    "pasteLink": "Tempel link ing kene",
+    "recordings": "Rekaman",
+    "sharedWithMe": "Dibagi karo aku",
+    "sharedWithMeHint": "Kamera sing dibagiake dening wong tuwa liyane menyang akun sampeyan.",
+    "sleep": "Turu",
+    "step1": "Wenehi jeneng kamerane, kayata “Kamar Bayi”.",
+    "step2": "Ing HP sing ana ing cedhak bayi, tutul “Gunakake minangka kamera”.",
+    "step3": "Tutul “Bagi” banjur pindai kode QR nganggo HP sing bakal sampeyan gunakake kanggo nonton.",
+    "tapAgainToDelete": "Tutul maneh kanggo mbusak",
+    "useAsCamera": "Gunakake minangka kamera"
+  },
+  "install": {
+    "androidStep1": "Tutul menu ing sisih tengen ndhuwur",
+    "androidStep2": "Tutul “Pasang aplikasi” utawa “Tambah menyang Layar Utama”",
+    "androidStep3": "Tutul “Pasang”. BabyCam bakal katon bareng aplikasi sampeyan.",
+    "androidTitle": "Pasang saka menu browser sampeyan",
+    "bannerAction": "Pasang",
+    "bannerText": "Pasang BabyCam kanggo akses sak tutulan lan kabar tandha",
+    "copyInstead": "Salin link kanggo ditempel ing browser sampeyan",
+    "desktopBody": "Arahake kamera HP sampeyan menyang kode iki kanggo mbukak BabyCam lan masange.",
+    "desktopTitle": "Pindai kanggo masang ing HP sampeyan",
+    "done": "Kapasang! Temokake BabyCam ing layar utama sampeyan.",
+    "inAppBody": "Aplikasi kayata Facebook lan Messenger ora bisa masang aplikasi liya. Bukak kaca iki ing browser HP sampeyan dhisik — mung butuh sak tutulan.",
+    "inAppTitle": "Sampeyan mbukak iki ing njero {{app}}",
+    "installNow": "Pasang BabyCam"
   }
 }

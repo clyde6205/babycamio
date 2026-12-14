@@ -35,7 +35,9 @@
     "signInLink": "Hasi saioa",
     "createOneLink": "Sortu bat",
     "checkEmail": "Begiratu zure posta",
-    "checkEmailDesc": "Egiaztatzeko esteka bidali dizugu. Berretsi posta jarraitzeko."
+    "checkEmailDesc": "Egiaztatzeko esteka bidali dizugu. Berretsi posta jarraitzeko.",
+    "confirmFirst": "Mesedez, berretsi zure helbide elektronikoa lehenik",
+    "confirmResent": "Esteka berri bat bidali dizugu hello@babycam.io helbidetik. Sakatu berresteko eta saioa hasteko."
   },
   "dashboard": {
     "myRooms": "Nire gelak",
@@ -54,7 +56,12 @@
     "level": "Maila",
     "aiAssistant": "AA laguntzailea",
     "live": "Zuzenean",
-    "offline": "Lineaz kanpo"
+    "offline": "Lineaz kanpo",
+    "createRoom": "Sortu gela",
+    "noRoomsDesc": "Sortu zure lehen gela kontrolatzen hasteko",
+    "noRoomsTitle": "Oraindik ez dago gelarik",
+    "roomCodeCopied": "Gelaren kodea kopiatu da",
+    "shareWithViewers": "Partekatu hau ikusleekin."
   },
   "camera": {
     "goLive": "Hasi zuzenekoa",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD prest",
     "readyHd": "Full HD prest",
     "readyStandard": "Kalitate estandarra",
-    "readyLowBandwidth": "Banda-zabalera txikiko modua"
+    "readyLowBandwidth": "Banda-zabalera txikiko modua",
+    "activityLevel": "Jarduera-maila:",
+    "autoRecord": "Grabaketa automatikoa",
+    "connectFailed": "Ezin da bideo-zerbitzarira konektatu. Egiaztatu Wi-Fi edo datu mugikorrak — automatikoki berriro saiatzen…",
+    "motion": "Mugimendua",
+    "motionDetected": "Mugimendua hauteman da!",
+    "noMotion": "Mugimendurik ez",
+    "record": "Grabatu"
   },
   "viewer": {
     "watching": "IKUSTEN",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Errorea",
-    "copyright": "© {{year}} BabyCam.io™ — Eskubide guztiak erreserbatuta."
+    "copyright": "© {{year}} BabyCam.io™ — Eskubide guztiak erreserbatuta.",
+    "back": "Atzera",
+    "cancel": "Utzi",
+    "delete": "Ezabatu",
+    "loading": "Kargatzen...",
+    "retry": "Saiatu berriro",
+    "save": "Gorde"
   },
   "shareHub": {
     "open": "QR kodea, WhatsApp eta gehiago",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kameraren jabeak kamera honetarako zure sarbidea amaitu du."
+  },
+  "admin": {
+    "accessDenied": "Sarbidea ukatuta",
+    "activeNow": "Orain aktibo",
+    "backToDashboard": "Itzuli panelera",
+    "footerConsole": "Sortzailearen panela",
+    "legalPages": "Legezko orriak",
+    "legalPagesDesc": "Zerbitzu-baldintzak, Pribatutasun-politika eta Ohar legala zuzenean daude hemen:",
+    "live": "Zuzenean",
+    "noPrivileges": "Ez duzu administratzaile-baimenik.",
+    "noRooms": "Ez dago gelarik",
+    "noSubscriptions": "Ez dago harpidetzarik",
+    "noUsersFound": "Ez da erabiltzailerik aurkitu",
+    "offline": "Deskonektatuta",
+    "owner": "Jabea",
+    "proSubscribers": "Pro harpidedunak",
+    "rooms": "Gelak",
+    "searchPlaceholder": "Bilatu erabiltzaileak, gelak...",
+    "subscriptions": "Harpidetzak",
+    "title": "Sortzailearen panela",
+    "totalRooms": "Gela guztiak",
+    "totalUsers": "Erabiltzaile guztiak",
+    "user": "Erabiltzailea",
+    "users": "Erabiltzaileak"
+  },
+  "disclaimer": {
+    "contact": "Kontaktua",
+    "contactText": "Ohar legal honi buruzko galderarik baduzu, jarri gurekin harremanetan hemen:",
+    "importantBanner": "GARRANTZITSUA: Mesedez, irakurri arretaz ohar legal hau BabyCam.io erabili aurretik.",
+    "indemnification": "Kalte-ordaina",
+    "indemnificationText": "BabyCam.io kalterik gabe uztea onartzen duzu Zerbitzuaren erabileratik edo baldintza hauek urratzetik eratorritako edozein erreklamazio, kalte edo gasturen aurrean.",
+    "lastUpdated": "Azken eguneratzea:",
+    "limitationLiability": "Erantzukizunaren muga",
+    "limitationLiabilityText": "LEGEAK ONARTZEN DUEN NEURRI HANDIENEAN, BABYCAM.IO, BERE SORTZAILEAK, LANGILEAK ETA BAZKIDEAK EZ DIRA ZERBITZUAREN ERABILERATIK EDO HORREKIN LOTUTAKO EDOZEIN MOTATAKO LESIO, GALERA, ERREKLAMAZIO EDO KALTEREN ERANTZULE IZANGO.",
+    "noMedical": "Berme mediko edo segurtasunezkorik ez",
+    "noMedicalText": "BabyCam.io-k ez du mediku-aholkurik, diagnostikorik edo segurtasun-bermerik ematen. \"Negar-hautematea\" eta \"mugimendu-alertak\" bezalako funtzioak adimen artifizial bidez lagunduta daude eta positibo edo negatibo faltsuak eman ditzakete. Inoiz ez fidatu soilik funtzio hauetan zure haurraren segurtasunerako.",
+    "notSubstitute": "Ez da gainbegiratzearen ordezkoa",
+    "notSubstituteText": "BabyCam.io monitorizazio-tresna bat da eta EZ da haurrak, jaioberriak edo mendeko pertsonak aurrez aurre behar bezala zaintzearen ordezkoa. Gurasoek eta zaintzaileek beti ziurtatu behar dute gainbegiratze fisiko egokia mantentzen dela, Zerbitzu hau erabili arren.",
+    "serviceAvailability": "Zerbitzuaren erabilgarritasuna",
+    "serviceAvailabilityText": "Zuzeneko emisioa Interneteko konexioaren, gailuaren ahalmenen eta hirugarrenen azpiegituraren (LiveKit) araberakoa da. Ezin dugu % 100eko funtzionamendua bermatu. Zerbitzu-etenak gerta daitezke sare-arazoen, mantentze-lanen edo gure kontroletik kanpoko egoeren ondorioz.",
+    "thirdParty": "Hirugarrenen zerbitzuak",
+    "thirdPartyText": "BabyCam.io hirugarrenen zerbitzuekin integratzen da, hala nola LiveKit (emisioa), Stripe, PayPal, PayMongo eta M-Pesa (ordainketak). Ez gara hirugarrenen zerbitzu hauen erabilgarritasunaren, zehaztasunaren edo segurtasunaren erantzule.",
+    "title": "Ohar legala",
+    "userResponsibility": "Erabiltzailearen erantzukizuna",
+    "userResponsibilityList": [
+      "Zerbitzuaren erabilera tokiko lege eta araudietara egokitzen dela ziurtatzea",
+      "Grabatuak edo kontrolatuak izan daitezkeen pertsona guztien baimena lortzea",
+      "Zure kontuaren eta partekatutako sarbide-kodeen segurtasuna mantentzea",
+      "Kontrolatzen ari den edozein pertsonaren segurtasun fisikoa eta ongizatea"
+    ],
+    "userResponsibilityText": "Honen erantzule bakarra zara:"
+  },
+  "flow": {
+    "createCamera": "Sortu kamera",
+    "dashboardHint": "Zure kamerak. Piztu bat haurraren ondoko telefonoan, ikusi edonondik.",
+    "family": "Familia",
+    "firstTitle": "Konfiguratu zure lehen kamera 3 urratsetan",
+    "gotLink": "Norbaitek kameraren esteka bat bidali dizu?",
+    "help": "Laguntza",
+    "installShare": "Instalatu eta partekatu",
+    "moreTools": "Tresna gehiago",
+    "nameLabel": "Kameraren izena",
+    "nextTip": "Hurrengoa: haurraren ondoko telefonoan, sakatu “Erabili kamera gisa”. Ondoren, sakatu “Partekatu” QR kodea ikusiko duenari bidaltzeko.",
+    "pasteLink": "Itsatsi esteka hemen",
+    "recordings": "Grabaketak",
+    "sharedWithMe": "Nirekin partekatuta",
+    "sharedWithMeHint": "Beste guraso batzuek zure kontuarekin partekatu dituzten kamerak.",
+    "sleep": "Loa",
+    "step1": "Jarri izena kamerari, adibidez “Haurraren gela”.",
+    "step2": "Haurraren ondoan geratuko den telefonoan, sakatu “Erabili kamera gisa”.",
+    "step3": "Sakatu “Partekatu” eta eskaneatu QR kodea ikusteko erabiliko duzun telefonoarekin.",
+    "tapAgainToDelete": "Sakatu berriro ezabatzeko",
+    "useAsCamera": "Erabili kamera gisa"
+  },
+  "install": {
+    "androidStep1": "Sakatu goiko eskuineko menua",
+    "androidStep2": "Sakatu “Instalatu aplikazioa” edo “Gehitu hasierako pantailan”",
+    "androidStep3": "Sakatu “Instalatu”. BabyCam zure aplikazioen artean agertuko da.",
+    "androidTitle": "Instalatu zure arakatzailearen menutik",
+    "bannerAction": "Instalatu",
+    "bannerText": "Instalatu BabyCam ukitu batean sartzeko eta alertak jasotzeko",
+    "copyInstead": "Kopiatu esteka arakatzailean itsasteko",
+    "desktopBody": "Zuzendu telefonoaren kamera kode honetara BabyCam irekitzeko eta instalatzeko.",
+    "desktopTitle": "Eskaneatu telefonoan instalatzeko",
+    "done": "Instalatuta! Aurkitu BabyCam hasierako pantailan.",
+    "inAppBody": "Facebook eta Messenger bezalako aplikazioek ezin dituzte beste aplikazio batzuk instalatu. Ireki orri hau lehenik telefonoaren arakatzailean — ukitu bat besterik ez da.",
+    "inAppTitle": "{{app}} aplikazioaren barruan ireki duzu hau",
+    "installNow": "Instalatu BabyCam"
   }
 }

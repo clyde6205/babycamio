@@ -35,7 +35,9 @@
     "signInLink": "Mewngofnodwch",
     "createOneLink": "Crëwch un",
     "checkEmail": "Gwiriwch eich e-bost",
-    "checkEmailDesc": "Rydym wedi anfon dolen ddilysu. Cadarnhewch eich e-bost i barhau."
+    "checkEmailDesc": "Rydym wedi anfon dolen ddilysu. Cadarnhewch eich e-bost i barhau.",
+    "confirmFirst": "Cadarnhewch eich e-bost yn gyntaf os gwelwch yn dda",
+    "confirmResent": "Rydym newydd e-bostio dolen newydd atoch o hello@babycam.io. Tapiwch hi i gadarnhau a mewngofnodi."
   },
   "dashboard": {
     "myRooms": "Fy ystafelloedd",
@@ -54,7 +56,12 @@
     "level": "Lefel",
     "aiAssistant": "Cynorthwyydd AI",
     "live": "Byw",
-    "offline": "All-lein"
+    "offline": "All-lein",
+    "createRoom": "Creu Ystafell",
+    "noRoomsDesc": "Crëwch eich ystafell gyntaf i ddechrau monitro",
+    "noRoomsTitle": "Dim ystafelloedd eto",
+    "roomCodeCopied": "Cod yr ystafell wedi'i gopïo",
+    "shareWithViewers": "Rhannwch hwn gyda gwylwyr."
   },
   "camera": {
     "goLive": "Mynd yn fyw",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD yn barod",
     "readyHd": "Full HD yn barod",
     "readyStandard": "Ansawdd safonol",
-    "readyLowBandwidth": "Modd led band isel"
+    "readyLowBandwidth": "Modd led band isel",
+    "activityLevel": "Lefel gweithgarwch:",
+    "autoRecord": "Hunan-recordio",
+    "connectFailed": "Methu cyrraedd y gweinydd fideo. Gwiriwch Wi-Fi neu ddata symudol — yn ailgeisio'n awtomatig…",
+    "motion": "Symudiad",
+    "motionDetected": "Wedi Canfod Symudiad!",
+    "noMotion": "Dim Symudiad",
+    "record": "Recordio"
   },
   "viewer": {
     "watching": "YN GWYLIO",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Gwall",
-    "copyright": "© {{year}} BabyCam.io™ — Cedwir pob hawl."
+    "copyright": "© {{year}} BabyCam.io™ — Cedwir pob hawl.",
+    "back": "Yn ôl",
+    "cancel": "Canslo",
+    "delete": "Dileu",
+    "loading": "Wrthi'n llwytho...",
+    "retry": "Ailgeisio",
+    "save": "Cadw"
   },
   "shareHub": {
     "open": "Cod QR, WhatsApp a mwy",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Mae perchennog y camera wedi dod â'ch mynediad i'r camera hwn i ben."
+  },
+  "admin": {
+    "accessDenied": "Gwrthodwyd Mynediad",
+    "activeNow": "Gweithredol Nawr",
+    "backToDashboard": "Yn ôl i'r Dangosfwrdd",
+    "footerConsole": "Consol y Sylfaenydd",
+    "legalPages": "Tudalennau Cyfreithiol",
+    "legalPagesDesc": "Mae tudalennau Telerau Gwasanaeth, Polisi Preifatrwydd, ac Ymwadiad yn fyw ar",
+    "live": "Byw",
+    "noPrivileges": "Nid oes gennych freintiau gweinyddwr.",
+    "noRooms": "Dim ystafelloedd",
+    "noSubscriptions": "Dim tanysgrifiadau",
+    "noUsersFound": "Heb ddod o hyd i ddefnyddwyr",
+    "offline": "All-lein",
+    "owner": "Perchennog",
+    "proSubscribers": "Tanysgrifwyr Pro",
+    "rooms": "Ystafelloedd",
+    "searchPlaceholder": "Chwilio defnyddwyr, ystafelloedd...",
+    "subscriptions": "Tanysgrifiadau",
+    "title": "Consol y Sylfaenydd",
+    "totalRooms": "Cyfanswm Ystafelloedd",
+    "totalUsers": "Cyfanswm Defnyddwyr",
+    "user": "Defnyddiwr",
+    "users": "Defnyddwyr"
+  },
+  "disclaimer": {
+    "contact": "Cyswllt",
+    "contactText": "Os oes gennych gwestiynau am yr ymwadiad hwn, cysylltwch â ni ar",
+    "importantBanner": "PWYSIG: Darllenwch yr ymwadiad hwn yn ofalus cyn defnyddio BabyCam.io.",
+    "indemnification": "Indemniad",
+    "indemnificationText": "Rydych yn cytuno i indemnio a chadw BabyCam.io yn ddiniwed rhag unrhyw hawliadau, iawndal, neu gostau sy'n deillio o'ch defnydd o'r Gwasanaeth neu dorri'r telerau hyn.",
+    "lastUpdated": "Diweddarwyd ddiwethaf:",
+    "limitationLiability": "Cyfyngiad Atebolrwydd",
+    "limitationLiabilityText": "I'R EITHAF A GANIATEIR GAN Y GYFRAITH, NI FYDD BABYCAM.IO, EI SYLFAENWYR, EI GYFLOGEION, NA'I GYSYLLTIEDIGION YN ATEBOL AM UNRHYW ANAF, COLLLED, HAWLIAD, NEU DDIFROD O UNRHYW FATH SY'N DEILLIO O NEU'N GYSYLLTIEDIG Â'CH DEFNYDD O'R GWASANAETH.",
+    "noMedical": "Dim Gwarantau Meddygol na Diogelwch",
+    "noMedicalText": "Nid yw BabyCam.io yn darparu cyngor meddygol, diagnosisau, na gwarantau diogelwch. Mae nodweddion megis \"canfod crio\" a \"rhybuddion symudiad\" yn cael eu cynorthwyo gan AI a gallant gynhyrchu canlyniadau cadarnhaol neu negyddol ffug. Peidiwch byth â dibynnu'n llwyr ar y nodweddion hyn ar gyfer diogelwch eich plentyn.",
+    "notSubstitute": "Ddim yn Ddirprwy am Oruchwyliaeth",
+    "notSubstituteText": "Offeryn monitro yw BabyCam.io ac NID yw'n ddirprwy am oruchwyliaeth bersonol briodol o blant, babanod, neu ddibynyddion. Rhaid i rieni a gofalwyr bob amser sicrhau bod goruchwyliaeth gorfforol briodol yn cael ei chynnal waeth beth fo'r defnydd o'r Gwasanaeth hwn.",
+    "serviceAvailability": "Argaeledd y Gwasanaeth",
+    "serviceAvailabilityText": "Mae ffrydio byw yn dibynnu ar gysylltedd rhyngrwyd, galluoedd dyfeisiau, ac isadeiledd trydydd parti (LiveKit). Ni allwn warantu 100% o amser gweithredu. Gall ymyriadau gwasanaeth ddigwydd oherwydd problemau rhwydwaith, gwaith cynnal a chadw, neu amgylchiadau y tu hwnt i'n rheolaeth.",
+    "thirdParty": "Gwasanaethau Trydydd Parti",
+    "thirdPartyText": "Mae BabyCam.io yn integreiddio â gwasanaethau trydydd parti gan gynnwys LiveKit (ffrydio), Stripe, PayPal, PayMongo, ac M-Pesa (taliadau). Nid ydym yn gyfrifol am argaeledd, cywirdeb, na diogelwch y gwasanaethau trydydd parti hyn.",
+    "title": "Ymwadiad",
+    "userResponsibility": "Cyfrifoldeb y Defnyddiwr",
+    "userResponsibilityList": [
+      "Sicrhau bod eich defnydd o'r Gwasanaeth yn cydymffurfio â deddfau a rheoliadau lleol",
+      "Cael caniatâd gan bob unigolyn a allai gael ei recordio neu ei fonitro",
+      "Cynnal diogelwch eich cyfrif a chodau mynediad a rennir",
+      "Diogelwch corfforol a lles unrhyw unigolion sy'n cael eu monitro"
+    ],
+    "userResponsibilityText": "Rydych chi'n gwbl gyfrifol am:"
+  },
+  "flow": {
+    "createCamera": "Creu camera",
+    "dashboardHint": "Eich camerâu. Dechreuwch un ar y ffôn ger eich babi, a gwyliwch o unrhyw le.",
+    "family": "Teulu",
+    "firstTitle": "Sefydlwch eich camera cyntaf mewn 3 cham",
+    "gotLink": "Wedi cael dolen camera gan rywun?",
+    "help": "Cymorth",
+    "installShare": "Gosod a rhannu",
+    "moreTools": "Mwy o offer",
+    "nameLabel": "Enw'r camera",
+    "nextTip": "Nesaf: ar y ffôn ger eich babi, tapiwch “Defnyddio fel camera”. Yna tapiwch “Rhannu” i anfon y cod QR at bwy bynnag fydd yn gwylio.",
+    "pasteLink": "Gludwch y ddolen yma",
+    "recordings": "Recordiadau",
+    "sharedWithMe": "Wedi'i rannu gyda mi",
+    "sharedWithMeHint": "Camerâu mae rhieni eraill wedi'u rhannu gyda'ch cyfrif.",
+    "sleep": "Cwsg",
+    "step1": "Rhowch enw i'r camera, fel “Meithrinfa”.",
+    "step2": "Ar y ffôn sy'n aros ger eich babi, tapiwch “Defnyddio fel camera”.",
+    "step3": "Tapiwch “Rhannu” a sganiwch y cod QR gyda'r ffôn y byddwch yn gwylio arno.",
+    "tapAgainToDelete": "Tapiwch eto i ddileu",
+    "useAsCamera": "Defnyddio fel camera"
+  },
+  "install": {
+    "androidStep1": "Tapiwch y ddewislen ar y brig ar y dde",
+    "androidStep2": "Tapiwch “Gosod ap” neu “Ychwanegu at y Sgrin Cartref”",
+    "androidStep3": "Tapiwch “Gosod”. Bydd BabyCam yn ymddangos gyda'ch apiau.",
+    "androidTitle": "Gosod o ddewislen eich porwr",
+    "bannerAction": "Gosod",
+    "bannerText": "Gosodwch BabyCam ar gyfer mynediad un-tap a rhybuddion",
+    "copyInstead": "Copïo'r ddolen i'w gludo yn eich porwr",
+    "desktopBody": "Pwyntiwch gamera eich ffôn at y cod hwn i agor BabyCam a'i osod.",
+    "desktopTitle": "Sganiwch i osod ar eich ffôn",
+    "done": "Wedi'i osod! Dewch o hyd i BabyCam ar eich sgrin gartref.",
+    "inAppBody": "Ni all apiau fel Facebook a Messenger osod apiau eraill. Agorwch y dudalen hon ym mhorwr eich ffôn yn gyntaf — dim ond un tap sydd ei angen.",
+    "inAppTitle": "Fe wnaethoch agor hwn y tu mewn i {{app}}",
+    "installNow": "Gosod BabyCam"
   }
 }

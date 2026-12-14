@@ -35,7 +35,9 @@
     "signInLink": "Sulod",
     "createOneLink": "Paghimo og usa",
     "checkEmail": "Susiha ang imong email",
-    "checkEmailDesc": "Nagpadala mi og link sa pagpamatuod. Kumpirmaha ang imong email aron magpadayon."
+    "checkEmailDesc": "Nagpadala mi og link sa pagpamatuod. Kumpirmaha ang imong email aron magpadayon.",
+    "confirmFirst": "Palihug kumpirmaha una ang imong email",
+    "confirmResent": "Bag-o lang mi nag-email nimo og bag-ong link gikan sa hello@babycam.io. Pindota kini aron makumpirma ug maka-sign in."
   },
   "dashboard": {
     "myRooms": "Akong mga kwarto",
@@ -54,7 +56,12 @@
     "level": "Level",
     "aiAssistant": "AI nga katabang",
     "live": "Live",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Paghimo og Kwarto",
+    "noRoomsDesc": "Paghimo sa imong unang kwarto aron magsugod sa pagbantay",
+    "noRoomsTitle": "Walay mga kwarto pa",
+    "roomCodeCopied": "Nakopya ang code sa kwarto",
+    "shareWithViewers": "I-share kini sa mga motan-aw."
   },
   "camera": {
     "goLive": "Pag-live",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD andam na",
     "readyHd": "Full HD andam na",
     "readyStandard": "Standard nga kalidad",
-    "readyLowBandwidth": "Mode sa hinay nga internet"
+    "readyLowBandwidth": "Mode sa hinay nga internet",
+    "activityLevel": "Lebel sa lihok:",
+    "autoRecord": "Awtomatikong pag-rekord",
+    "connectFailed": "Dili makonektar sa video server. Susiha ang Wi-Fi o mobile data — awtomatikong mosulay pag-usab…",
+    "motion": "Lihok",
+    "motionDetected": "May Nakitang Lihok!",
+    "noMotion": "Walay Lihok",
+    "record": "I-rekord"
   },
   "viewer": {
     "watching": "GITAN-AW",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Sayop",
-    "copyright": "© {{year}} BabyCam.io™ — Tanang katungod gigahin."
+    "copyright": "© {{year}} BabyCam.io™ — Tanang katungod gigahin.",
+    "back": "Balik",
+    "cancel": "I-kansela",
+    "delete": "I-delete",
+    "loading": "Nag-load...",
+    "retry": "Sulayi pag-usab",
+    "save": "I-save"
   },
   "shareHub": {
     "open": "QR code, WhatsApp ug uban pa",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Gitapos sa tag-iya sa camera ang imong access niini nga camera."
+  },
+  "admin": {
+    "accessDenied": "Wala Gitugotan ang Pag-access",
+    "activeNow": "Aktibo Karon",
+    "backToDashboard": "Balik sa Dashboard",
+    "footerConsole": "Console sa Nagtukod",
+    "legalPages": "Mga Legal nga Panid",
+    "legalPagesDesc": "Ang mga panid sa Termino sa Serbisyo, Polisiya sa Pribasiya, ug Disclaimer anaa na sa",
+    "live": "Live",
+    "noPrivileges": "Wala kay mga katungod sa admin.",
+    "noRooms": "Walay mga kwarto",
+    "noSubscriptions": "Walay mga subskripsyon",
+    "noUsersFound": "Walay nakit-ang mga tiggamit",
+    "offline": "Offline",
+    "owner": "Tag-iya",
+    "proSubscribers": "Mga Pro Subscriber",
+    "rooms": "Mga Kwarto",
+    "searchPlaceholder": "Pangitaa ang mga tiggamit, kwarto...",
+    "subscriptions": "Mga Subskripsyon",
+    "title": "Founder's Console",
+    "totalRooms": "Kinatibuk-ang Kwarto",
+    "totalUsers": "Kinatibuk-ang Tiggamit",
+    "user": "Tiggamit",
+    "users": "Mga Tiggamit"
+  },
+  "disclaimer": {
+    "contact": "Kontaka Kami",
+    "contactText": "Kon aduna kay mga pangutana bahin niining disclaimer, kontaka kami sa",
+    "importantBanner": "IMPORTANTE: Palihug basaha kining disclaimer og maayo sa dili pa mogamit sa BabyCam.io.",
+    "indemnification": "Indemnipikasyon",
+    "indemnificationText": "Uyon ka sa pagpanalipod ug pagpalingkawas sa BabyCam.io gikan sa bisan unsang mga pag-angkon, kadaot, o gasto nga motumaw gikan sa imong paggamit sa Serbisyo o paglapas niining mga termino.",
+    "lastUpdated": "Kataposang gi-update:",
+    "limitationLiability": "Limitasyon sa Tulubagon",
+    "limitationLiabilityText": "SA KINATIBUK-ANG GILAPDON NGA GITUGOT SA BALAOD, ANG BABYCAM.IO, ANG MGA NAGSUGOD NIINI, MGA EMPLEYADO, UG MGA KAUBAN DILI MANUBAG SA BISAN UNSANG KADAOT, KAWALAN, PAG-ANGKON, O KADAOT SA BISAN UNSANG MATANG NGA MOTUMAW GIKAN O MAY KALABOTAN SA IMONG PAGGAMIT SA SERBISYO.",
+    "noMedical": "Walay Medikal o Garantiya sa Kaluwasan",
+    "noMedicalText": "Ang BabyCam.io wala naghatag og medikal nga tambag, pagdayagnos, o mga garantiya sa kaluwasan. Ang mga feature sama sa \"cry detection\" ug \"motion alerts\" gisuportahan sa AI ug mahimong makahatag og sayop nga mga pahibalo. Ayaw gayod pagsalig lamang niini nga mga feature alang sa kaluwasan sa imong anak.",
+    "notSubstitute": "Dili Kapuli sa Pagbantay",
+    "notSubstituteText": "Ang BabyCam.io usa ka galamiton sa pagbantay ug DILI kapuli sa hustong personal nga pag-atiman sa mga bata, masuso, o mga dependente. Ang mga ginikanan ug mga tig-atiman kinahanglan kanunay nga mosiguro nga mapadayon ang hustong pisikal nga pagbantay bisan pa man sa paggamit niini nga Serbisyo.",
+    "serviceAvailability": "Pagkaanaa sa Serbisyo",
+    "serviceAvailabilityText": "Ang live streaming nagdepende sa koneksyon sa internet, katakos sa device, ug imprastruktura sa ikatulo nga partido (LiveKit). Dili kami makagarantiya og 100% nga paggana sa tanang panahon. Mahimong mahitabo ang mga pagkabalda sa serbisyo tungod sa mga isyu sa network, pagmentinar, o mga sirkumstansya nga dili namo makontrol.",
+    "thirdParty": "Mga Serbisyo sa Ikatulo nga Partido",
+    "thirdPartyText": "Ang BabyCam.io nag-integrate sa mga serbisyo sa ikatulo nga partido lakip ang LiveKit (streaming), Stripe, PayPal, PayMongo, ug M-Pesa (mga bayad). Dili kami responsable sa pagkaanaa, katukma, o seguridad niining mga serbisyo sa ikatulo nga partido.",
+    "title": "Disclaimer",
+    "userResponsibility": "Responsibilidad sa Tiggamit",
+    "userResponsibilityList": [
+      "Pagsiguro nga ang imong paggamit sa Serbisyo subay sa lokal nga mga balaod ug regulasyon",
+      "Pagkuha og pagtugot gikan sa tanang indibidwal nga mahimong ma-rekord o mabantayan",
+      "Pagmentinar sa seguridad sa imong account ug sa gipaambit nga mga access code",
+      "Ang pisikal nga kaluwasan ug kaayohan sa bisan kinsang indibidwal nga gibantayan"
+    ],
+    "userResponsibilityText": "Ikaw lamang ang responsable sa:"
+  },
+  "flow": {
+    "createCamera": "Paghimo og kamera",
+    "dashboardHint": "Ang imong mga kamera. Pagsugod og usa sa telepono duol sa imong bata, tan-awa bisan asa.",
+    "family": "Pamilya",
+    "firstTitle": "I-set up ang imong unang kamera sa 3 ka lakang",
+    "gotLink": "Nakatanggap og link sa kamera gikan sa uban?",
+    "help": "Tabang",
+    "installShare": "I-install ug i-share",
+    "moreTools": "Dugang mga galamiton",
+    "nameLabel": "Ngalan sa kamera",
+    "nextTip": "Sunod: sa telepono duol sa imong bata, pindota ang “Gamita isip kamera”. Dayon pindota ang “I-share” aron ipadala ang QR code sa motan-aw.",
+    "pasteLink": "I-paste ang link dinhi",
+    "recordings": "Mga Rekording",
+    "sharedWithMe": "Gipaambit kanako",
+    "sharedWithMeHint": "Mga kamera nga gipaambit sa ubang mga ginikanan sa imong account.",
+    "sleep": "Katulog",
+    "step1": "Hatagi og ngalan ang kamera, sama sa “Kwarto sa Bata”.",
+    "step2": "Sa telepono nga ibilin duol sa imong bata, pindota ang “Gamita isip kamera”.",
+    "step3": "Pindota ang “I-share” ug i-scan ang QR code gamit ang telepono nga imong gamiton sa pagtan-aw.",
+    "tapAgainToDelete": "Pindota pag-usab aron i-delete",
+    "useAsCamera": "Gamita isip kamera"
+  },
+  "install": {
+    "androidStep1": "Pindota ang menu sa ibabaw nga tuo",
+    "androidStep2": "Pindota ang “I-install ang app” o “Idugang sa Home screen”",
+    "androidStep3": "Pindota ang “I-install”. Makita na ang BabyCam uban sa imong mga app.",
+    "androidTitle": "I-install gikan sa menu sa imong browser",
+    "bannerAction": "I-install",
+    "bannerText": "I-install ang BabyCam para sa usa ka pislit nga pag-access ug mga alerto",
+    "copyInstead": "Kopyaha ang link aron i-paste sa imong browser",
+    "desktopBody": "Ipunting ang kamera sa imong telepono niining code aron maablihan ang BabyCam ug ma-install kini.",
+    "desktopTitle": "I-scan aron ma-install sa imong telepono",
+    "done": "Na-install na! Pangitaa ang BabyCam sa imong home screen.",
+    "inAppBody": "Ang mga app sama sa Facebook ug Messenger dili maka-install og ubang mga app. Ablihi una kining panid sa browser sa imong telepono — usa lang kini ka pislit.",
+    "inAppTitle": "Giablihan nimo kini sulod sa {{app}}",
+    "installNow": "I-install ang BabyCam"
   }
 }

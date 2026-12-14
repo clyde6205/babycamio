@@ -35,7 +35,9 @@
     "signInLink": "Prisijunkite",
     "createOneLink": "Sukurkite",
     "checkEmail": "Patikrinkite el. paštą",
-    "checkEmailDesc": "Išsiuntėme patvirtinimo nuorodą. Patvirtinkite el. paštą, kad galėtumėte tęsti."
+    "checkEmailDesc": "Išsiuntėme patvirtinimo nuorodą. Patvirtinkite el. paštą, kad galėtumėte tęsti.",
+    "confirmFirst": "Pirmiausia patvirtinkite savo el. paštą",
+    "confirmResent": "Ką tik išsiuntėme naują nuorodą iš hello@babycam.io. Bakstelėkite ją, kad patvirtintumėte ir prisijungtumėte."
   },
   "dashboard": {
     "myRooms": "Mano kambariai",
@@ -54,7 +56,12 @@
     "level": "Gulsčiukas",
     "aiAssistant": "DI asistentas",
     "live": "Tiesiogiai",
-    "offline": "Neprisijungta"
+    "offline": "Neprisijungta",
+    "createRoom": "Sukurti kambarį",
+    "noRoomsDesc": "Sukurkite savo pirmąjį kambarį, kad pradėtumėte stebėjimą",
+    "noRoomsTitle": "Kambarių dar nėra",
+    "roomCodeCopied": "Kambario kodas nukopijuotas",
+    "shareWithViewers": "Bendrinkite tai su stebėtojais."
   },
   "camera": {
     "goLive": "Transliuoti",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD paruošta",
     "readyHd": "Full HD paruošta",
     "readyStandard": "Standartinė kokybė",
-    "readyLowBandwidth": "Lėto ryšio režimas"
+    "readyLowBandwidth": "Lėto ryšio režimas",
+    "activityLevel": "Aktyvumo lygis:",
+    "autoRecord": "Automatinis įrašymas",
+    "connectFailed": "Nepavyksta pasiekti vaizdo serverio. Patikrinkite Wi-Fi ar mobiliuosius duomenis – bandoma vėl automatiškai…",
+    "motion": "Judesys",
+    "motionDetected": "Užfiksuotas judesys!",
+    "noMotion": "Nėra judesio",
+    "record": "Įrašyti"
   },
   "viewer": {
     "watching": "ŽIŪRIMA",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Klaida",
-    "copyright": "© {{year}} BabyCam.io™ — Visos teisės saugomos."
+    "copyright": "© {{year}} BabyCam.io™ — Visos teisės saugomos.",
+    "back": "Atgal",
+    "cancel": "Atšaukti",
+    "delete": "Ištrinti",
+    "loading": "Kraunama...",
+    "retry": "Bandyti dar kartą",
+    "save": "Išsaugoti"
   },
   "shareHub": {
     "open": "QR kodas, WhatsApp ir daugiau",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kameros savininkas nutraukė jūsų prieigą prie šios kameros."
+  },
+  "admin": {
+    "accessDenied": "Prieiga uždrausta",
+    "activeNow": "Aktyvūs dabar",
+    "backToDashboard": "Grįžti į valdymo pultą",
+    "footerConsole": "Įkūrėjo pultas",
+    "legalPages": "Teisiniai puslapiai",
+    "legalPagesDesc": "Paslaugų teikimo sąlygos, Privatumo politika ir Atsakomybės apribojimas pasiekiami adresu",
+    "live": "Tiesiogiai",
+    "noPrivileges": "Neturite administratoriaus teisių.",
+    "noRooms": "Kambarių nėra",
+    "noSubscriptions": "Prenumeratų nėra",
+    "noUsersFound": "Vartotojų nerasta",
+    "offline": "Neprisijungęs",
+    "owner": "Savininkas",
+    "proSubscribers": "Pro prenumeratoriai",
+    "rooms": "Kambariai",
+    "searchPlaceholder": "Ieškoti vartotojų, kambarių...",
+    "subscriptions": "Prenumeratos",
+    "title": "Įkūrėjo pultas",
+    "totalRooms": "Iš viso kambarių",
+    "totalUsers": "Iš viso vartotojų",
+    "user": "Vartotojas",
+    "users": "Vartotojai"
+  },
+  "disclaimer": {
+    "contact": "Kontaktai",
+    "contactText": "Jei turite klausimų apie šį atsakomybės apribojimą, susisiekite su mumis el. paštu",
+    "importantBanner": "SVARBU: prieš naudodamiesi BabyCam.io, atidžiai perskaitykite šį atsakomybės apribojimą.",
+    "indemnification": "Žalos atlyginimas",
+    "indemnificationText": "Jūs sutinkate apsaugoti BabyCam.io nuo bet kokių pretenzijų, žalos ar išlaidų, kylančių dėl jūsų naudojimosi Paslauga arba šių sąlygų pažeidimo.",
+    "lastUpdated": "Paskutinį kartą atnaujinta:",
+    "limitationLiability": "Atsakomybės apribojimas",
+    "limitationLiabilityText": "KIEK TAI LEIDŽIA ĮSTATYMAI, BABYCAM.IO, JOS ĮKŪRĖJAI, DARBUOTOJAI IR SUSIJĘ ASMENYS NEATSAKO UŽ JOKIUS SUŽEIDIMUS, NUOSTOLIUS, PRETENZIJAS AR BET KOKIĄ ŽALĄ, KILUSIĄ DĖL AR SUSIJUSIĄ SU JŪSŲ NAUDOJIMUSI PASLAUGA.",
+    "noMedical": "Nėra medicininių ar saugumo garantijų",
+    "noMedicalText": "BabyCam.io neteikia medicininių konsultacijų, diagnozių ar saugumo garantijų. Tokios funkcijos kaip „verksmo aptikimas“ ir „judesio įspėjimai“ yra paremtos dirbtiniu intelektu ir gali klysti (sukelti klaidingus teigiamus ar neigiamus pranešimus). Niekada nepasikliaukite vien šiomis funkcijomis užtikrindami savo vaiko saugumą.",
+    "notSubstitute": "Nepakeičia priežiūros",
+    "notSubstituteText": "BabyCam.io yra stebėjimo įrankis ir NEPAKEIČIA tinkamos tiesioginės vaikų, kūdikių ar priklausomų asmenų priežiūros. Tėvai ir globėjai visada privalo užtikrinti tiesioginę fizinę priežiūrą, nepriklausomai nuo šios Paslaugos naudojimo.",
+    "serviceAvailability": "Paslaugos prieinamumas",
+    "serviceAvailabilityText": "Tiesioginė transliacija priklauso nuo interneto ryšio, įrenginio galimybių ir trečiųjų šalių infrastruktūros (LiveKit). Negalime garantuoti 100 % nepertraukiamo veikimo. Paslaugos trikdžiai gali atsirasti dėl tinklo problemų, priežiūros darbų ar nuo mūsų nepriklausančių aplinkybių.",
+    "thirdParty": "Trečiųjų šalių paslaugos",
+    "thirdPartyText": "BabyCam.io integruojasi su trečiųjų šalių paslaugomis, įskaitant LiveKit (transliacijos), Stripe, PayPal, PayMongo ir M-Pesa (mokėjimai). Mes neatsakome už šių trečiųjų šalių paslaugų prieinamumą, tikslumą ar saugumą.",
+    "title": "Atsakomybės apribojimas",
+    "userResponsibility": "Vartotojo atsakomybė",
+    "userResponsibilityList": [
+      "Užtikrinti, kad jūsų naudojimasis Paslauga atitiktų vietos įstatymus ir teisės aktus",
+      "Gauti visų asmenų, kurie gali būti filmuojami ar stebimi, sutikimą",
+      "Užtikrinti paskyros ir bendrinamų prieigos kodų saugumą",
+      "Fizinį bet kurių stebimų asmenų saugumą ir gerovę"
+    ],
+    "userResponsibilityText": "Jūs esate visiškai atsakingi už:"
+  },
+  "flow": {
+    "createCamera": "Sukurti kamerą",
+    "dashboardHint": "Jūsų kameros. Įjunkite vieną telefone šalia kūdikio ir stebėkite iš bet kur.",
+    "family": "Šeima",
+    "firstTitle": "Nustatykite savo pirmąją kamerą per 3 žingsnius",
+    "gotLink": "Gavote kameros nuorodą iš kito asmens?",
+    "help": "Pagalba",
+    "installShare": "Įdiegti ir bendrinti",
+    "moreTools": "Daugiau įrankių",
+    "nameLabel": "Kameros pavadinimas",
+    "nextTip": "Toliau: telefone šalia kūdikio bakstelėkite „Naudoti kaip kamerą“. Tada bakstelėkite „Bendrinti“, kad nusiųstumėte QR kodą stebėtojui.",
+    "pasteLink": "Įklijuokite nuorodą čia",
+    "recordings": "Įrašai",
+    "sharedWithMe": "Bendrinta su manimi",
+    "sharedWithMeHint": "Kameros, kuriomis su jūsų paskyra pasidalijo kiti tėvai.",
+    "sleep": "Miegas",
+    "step1": "Suteikite kamerai pavadinimą, pvz., „Vaiko kambarys“.",
+    "step2": "Telefone, kuris liks šalia kūdikio, bakstelėkite „Naudoti kaip kamerą“.",
+    "step3": "Bakstelėkite „Bendrinti“ ir nuskenuokite QR kodą telefonu, kuriuo stebėsite.",
+    "tapAgainToDelete": "Bakstelėkite dar kartą, kad ištrintumėte",
+    "useAsCamera": "Naudoti kaip kamerą"
+  },
+  "install": {
+    "androidStep1": "Bakstelėkite meniu viršuje, dešinėje",
+    "androidStep2": "Bakstelėkite „Įdiegti programą“ arba „Pridėti prie pagrindinio ekrano“",
+    "androidStep3": "Bakstelėkite „Įdiegti“. BabyCam atsiras tarp jūsų programų.",
+    "androidTitle": "Įdiekite iš naršyklės meniu",
+    "bannerAction": "Įdiegti",
+    "bannerText": "Įdiekite BabyCam patogiai prieigai ir pranešimams vienu palietimu",
+    "copyInstead": "Nukopijuokite nuorodą ir įklijuokite į naršyklę",
+    "desktopBody": "Nukreipkite telefono kamerą į šį kodą, kad atidarytumėte ir įdiegtumėte BabyCam.",
+    "desktopTitle": "Nuskenuokite, kad įdiegtumėte į telefoną",
+    "done": "Įdiegta! Raskite BabyCam pagrindiniame ekrane.",
+    "inAppBody": "Tokios programos kaip Facebook ir Messenger negali diegti kitų programų. Pirmiausia atidarykite šį puslapį savo telefono naršyklėje – tai užtruks vos akimirką.",
+    "inAppTitle": "Atidarėte programoje {{app}}",
+    "installNow": "Įdiegti BabyCam"
   }
 }

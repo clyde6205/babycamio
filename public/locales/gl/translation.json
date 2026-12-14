@@ -35,7 +35,9 @@
     "signInLink": "Inicia sesión",
     "createOneLink": "Crea unha",
     "checkEmail": "Revisa o correo",
-    "checkEmailDesc": "Enviámosche unha ligazón de verificación. Confirma o correo para continuar."
+    "checkEmailDesc": "Enviámosche unha ligazón de verificación. Confirma o correo para continuar.",
+    "confirmFirst": "Por favor, confirma o teu correo electrónico primeiro",
+    "confirmResent": "Acabamos de enviarche unha nova ligazón desde hello@babycam.io. Toca nela para confirmar e iniciar sesión."
   },
   "dashboard": {
     "myRooms": "As miñas habitacións",
@@ -54,7 +56,12 @@
     "level": "Nivel",
     "aiAssistant": "Asistente de IA",
     "live": "En directo",
-    "offline": "Sen conexión"
+    "offline": "Sen conexión",
+    "createRoom": "Crear sala",
+    "noRoomsDesc": "Crea a túa primeira sala para comezar a monitorizar",
+    "noRoomsTitle": "Aínda non hai salas",
+    "roomCodeCopied": "Copiouse o código da sala",
+    "shareWithViewers": "Comparte isto con quen vaia ver."
   },
   "camera": {
     "goLive": "Emitir en directo",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD listo",
     "readyHd": "Full HD listo",
     "readyStandard": "Calidade estándar",
-    "readyLowBandwidth": "Modo de pouca largura de banda"
+    "readyLowBandwidth": "Modo de pouca largura de banda",
+    "activityLevel": "Nivel de actividade:",
+    "autoRecord": "Gravación automática",
+    "connectFailed": "Non se pode conectar co servidor de vídeo. Comproba o Wi-Fi ou os datos móbiles — reintentando automaticamente…",
+    "motion": "Movemento",
+    "motionDetected": "Detectouse movemento!",
+    "noMotion": "Sen movemento",
+    "record": "Gravar"
   },
   "viewer": {
     "watching": "VENDO",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Erro",
-    "copyright": "© {{year}} BabyCam.io™ — Todos os dereitos reservados."
+    "copyright": "© {{year}} BabyCam.io™ — Todos os dereitos reservados.",
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "loading": "Cargando...",
+    "retry": "Reintentar",
+    "save": "Gardar"
   },
   "shareHub": {
     "open": "Código QR, WhatsApp e máis",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "O dono da cámara pechou o teu acceso a esta cámara."
+  },
+  "admin": {
+    "accessDenied": "Acceso denegado",
+    "activeNow": "Activo agora",
+    "backToDashboard": "Volver ao panel",
+    "footerConsole": "Consola do fundador",
+    "legalPages": "Páxinas legais",
+    "legalPagesDesc": "Os Termos de servizo, a Política de privacidade e o Aviso legal están dispoñibles en",
+    "live": "En directo",
+    "noPrivileges": "Non tes permisos de administrador.",
+    "noRooms": "Non hai salas",
+    "noSubscriptions": "Non hai subscricións",
+    "noUsersFound": "Non se atoparon usuarios",
+    "offline": "Fóra de liña",
+    "owner": "Propietario",
+    "proSubscribers": "Subscritores Pro",
+    "rooms": "Salas",
+    "searchPlaceholder": "Buscar usuarios, salas...",
+    "subscriptions": "Subscricións",
+    "title": "Consola do fundador",
+    "totalRooms": "Salas totais",
+    "totalUsers": "Usuarios totais",
+    "user": "Usuario",
+    "users": "Usuarios"
+  },
+  "disclaimer": {
+    "contact": "Contacto",
+    "contactText": "Se tes preguntas sobre este aviso legal, contáctanos en",
+    "importantBanner": "IMPORTANTE: Por favor, le atentamente este aviso legal antes de utilizar BabyCam.io.",
+    "indemnification": "Indemnización",
+    "indemnificationText": "Aceptas indemnizar e eximir de toda responsabilidade a BabyCam.io ante calquera reclamación, dano ou gasto derivado do teu uso do Servizo ou do incumprimento destes termos.",
+    "lastUpdated": "Última actualización:",
+    "limitationLiability": "Limitación de responsabilidade",
+    "limitationLiabilityText": "NA MÁXIMA MEDIDA PERMITIDA POLA LEI, BABYCAM.IO, OS SEUS FUNDADORES, EMPREGADOS E FILIAIS NON SERÁN RESPONSABLES DE NINGUNHA LESIÓN, PERDA, RECLAMACIÓN OU DANO DE NINGÚN TIPO DERIVADO OU RELACIONADO CO SEU USO DO SERVIZO.",
+    "noMedical": "Sen garantías médicas ou de seguridade",
+    "noMedicalText": "BabyCam.io non ofrece asesoramento médico, diagnósticos nin garantías de seguridade. Funcións como a «detección de choro» e as «alertas de movemento» están asistidas por intelixencia artificial e poden producir falsos positivos ou negativos. Nunca dependas unicamente destas funcións para a seguridade do teu fillo ou filla.",
+    "notSubstitute": "Non substitúe a supervisión",
+    "notSubstituteText": "BabyCam.io é unha ferramenta de monitorización e NON substitúe a supervisión presencial adecuada de nenos, bebés ou persoas dependentes. Os pais e coidadores deben garantir sempre que se manteña unha supervisión física adecuada, con independencia do uso deste Servizo.",
+    "serviceAvailability": "Dispoñibilidade do servizo",
+    "serviceAvailabilityText": "A emisión en directo depende da conexión a internet, das capacidades do dispositivo e da infraestrutura de terceiros (LiveKit). Non podemos garantir unha dispoñibilidade do 100%. Poden producirse interrupcións do servizo debido a problemas de rede, mantemento ou circunstancias alleas ao noso control.",
+    "thirdParty": "Servizos de terceiros",
+    "thirdPartyText": "BabyCam.io intégrase con servizos de terceiros, incluídos LiveKit (emisión en directo), Stripe, PayPal, PayMongo e M-Pesa (pagos). Non nos facemos responsables da dispoñibilidade, precisión ou seguridade destes servizos de terceiros.",
+    "title": "Aviso legal",
+    "userResponsibility": "Responsabilidade do usuario",
+    "userResponsibilityList": [
+      "Garantir que o teu uso do Servizo cumpre coas leis e normativas locais",
+      "Obter o consentimento de todas as persoas que poidan ser gravadas ou monitorizadas",
+      "Manter a seguridade da túa conta e dos códigos de acceso compartidos",
+      "A seguridade física e o benestar de calquera persoa que sexa monitorizada"
+    ],
+    "userResponsibilityText": "Vostede é o único responsable de:"
+  },
+  "flow": {
+    "createCamera": "Crear cámara",
+    "dashboardHint": "As túas cámaras. Inicia unha no teléfono preto do teu bebé e mira desde calquera lugar.",
+    "family": "Familia",
+    "firstTitle": "Configura a túa primeira cámara en 3 pasos",
+    "gotLink": "Recibiches a ligazón dunha cámara de alguén?",
+    "help": "Axuda",
+    "installShare": "Instalar e compartir",
+    "moreTools": "Máis ferramentas",
+    "nameLabel": "Nome da cámara",
+    "nextTip": "Seguinte paso: no teléfono que quede co teu bebé, toca en «Usar como cámara». Despois toca en «Compartir» para enviar o código QR a quen queira ver.",
+    "pasteLink": "Pega a ligazón aquí",
+    "recordings": "Gravacións",
+    "sharedWithMe": "Compartido comigo",
+    "sharedWithMeHint": "Cámaras que outros pais compartiron coa túa conta.",
+    "sleep": "Soño",
+    "step1": "Dálle un nome á cámara, como «Habitación do bebé».",
+    "step2": "No teléfono que quede preto do teu bebé, toca en «Usar como cámara».",
+    "step3": "Toca en «Compartir» e escanea o código QR co teléfono desde o que vas mirar.",
+    "tapAgainToDelete": "Toca de novo para eliminar",
+    "useAsCamera": "Usar como cámara"
+  },
+  "install": {
+    "androidStep1": "Toca no menú da esquina superior dereita",
+    "androidStep2": "Toca en «Instalar aplicación» ou «Engadir á pantalla de inicio»",
+    "androidStep3": "Toca en «Instalar». BabyCam aparecerá coas túas aplicacións.",
+    "androidTitle": "Instala desde o menú do teu navegador",
+    "bannerAction": "Instalar",
+    "bannerText": "Instala BabyCam para acceder cun só toque e recibir alertas",
+    "copyInstead": "Copia a ligazón para pegala no teu navegador",
+    "desktopBody": "Apunta a cámara do teu teléfono a este código para abrir BabyCam e instalala.",
+    "desktopTitle": "Escanea para instalar no teu teléfono",
+    "done": "Xa está instalada! Atopa BabyCam na túa pantalla de inicio.",
+    "inAppBody": "Aplicacións como Facebook e Messenger non poden instalar outras aplicacións. Abre primeiro esta páxina no navegador do teu teléfono: leva só un toque.",
+    "inAppTitle": "Abrichis isto dentro de {{app}}",
+    "installNow": "Instalar BabyCam"
   }
 }

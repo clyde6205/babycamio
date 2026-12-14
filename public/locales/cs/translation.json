@@ -35,7 +35,9 @@
     "signInLink": "Přihlásit se",
     "createOneLink": "Vytvořit",
     "checkEmail": "Zkontrolujte e-mail",
-    "checkEmailDesc": "Poslali jsme vám ověřovací odkaz. Pro pokračování potvrďte e-mail."
+    "checkEmailDesc": "Poslali jsme vám ověřovací odkaz. Pro pokračování potvrďte e-mail.",
+    "confirmFirst": "Nejprve prosím potvrďte svůj e-mail",
+    "confirmResent": "Právě jsme vám poslali nový odkaz z hello@babycam.io. Klepnutím potvrďte a přihlaste se."
   },
   "dashboard": {
     "myRooms": "Moje místnosti",
@@ -54,7 +56,12 @@
     "level": "Vodováha",
     "aiAssistant": "AI asistent",
     "live": "Živě",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Vytvořit místnost",
+    "noRoomsDesc": "Vytvořte svou první místnost a začněte sledovat",
+    "noRoomsTitle": "Zatím žádné místnosti",
+    "roomCodeCopied": "Kód místnosti zkopírován",
+    "shareWithViewers": "Sdílejte s těmi, kdo budou sledovat."
   },
   "camera": {
     "goLive": "Vysílat živě",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD připraveno",
     "readyHd": "Full HD připraveno",
     "readyStandard": "Standardní kvalita",
-    "readyLowBandwidth": "Režim slabého signálu"
+    "readyLowBandwidth": "Režim slabého signálu",
+    "activityLevel": "Úroveň aktivity:",
+    "autoRecord": "Automatický záznam",
+    "connectFailed": "Nelze se spojit s video serverem. Zkontrolujte Wi-Fi nebo mobilní data – zkoušíme to znovu…",
+    "motion": "Pohyb",
+    "motionDetected": "Zaznamenán pohyb!",
+    "noMotion": "Bez pohybu",
+    "record": "Nahrávat"
   },
   "viewer": {
     "watching": "SLEDUJE SE",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Chyba",
-    "copyright": "© {{year}} BabyCam.io™ — Všechna práva vyhrazena."
+    "copyright": "© {{year}} BabyCam.io™ — Všechna práva vyhrazena.",
+    "back": "Zpět",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "loading": "Načítání...",
+    "retry": "Zkusit znovu",
+    "save": "Uložit"
   },
   "shareHub": {
     "open": "QR kód, WhatsApp a další",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Majitel kamery ukončil váš přístup k této kameře."
+  },
+  "admin": {
+    "accessDenied": "Přístup odepřen",
+    "activeNow": "Nyní aktivní",
+    "backToDashboard": "Zpět na přehled",
+    "footerConsole": "Konzole zakladatele",
+    "legalPages": "Právní stránky",
+    "legalPagesDesc": "Obchodní podmínky, Zásady ochrany osobních údajů a Vyloučení odpovědnosti jsou dostupné na",
+    "live": "Živě",
+    "noPrivileges": "Nemáte oprávnění správce.",
+    "noRooms": "Žádné místnosti",
+    "noSubscriptions": "Žádná předplatná",
+    "noUsersFound": "Nebyli nalezeni žádní uživatelé",
+    "offline": "Offline",
+    "owner": "Vlastník",
+    "proSubscribers": "Předplatitelé Pro",
+    "rooms": "Místnosti",
+    "searchPlaceholder": "Hledat uživatele, místnosti...",
+    "subscriptions": "Předplatná",
+    "title": "Konzole zakladatele",
+    "totalRooms": "Celkem místností",
+    "totalUsers": "Celkem uživatelů",
+    "user": "Uživatel",
+    "users": "Uživatelé"
+  },
+  "disclaimer": {
+    "contact": "Kontakt",
+    "contactText": "Máte-li dotazy k tomuto vyloučení odpovědnosti, kontaktujte nás na",
+    "importantBanner": "DŮLEŽITÉ: Před použitím BabyCam.io si prosím pečlivě přečtěte toto vyloučení odpovědnosti.",
+    "indemnification": "Odškodnění",
+    "indemnificationText": "Souhlasíte s tím, že odškodníte a zbavíte BabyCam.io odpovědnosti za jakékoli nároky, škody nebo výdaje vzniklé v důsledku vašeho používání Služby nebo porušení těchto podmínek.",
+    "lastUpdated": "Poslední aktualizace:",
+    "limitationLiability": "Omezení odpovědnosti",
+    "limitationLiabilityText": "V MAXIMÁLNÍM ROZSAHU POVOLENÉM ZÁKONEM NENESOU SLUŽBA BABYCAM.IO, JEJÍ ZAKLADATELÉ, ZAMĚSTNANCI ANI PARTNEŘI ODPOVĚDNOST ZA JAKÉKOLI ZRANĚNÍ, ZTRÁTU, NÁROK ČI ŠKODU JAKÉHOKOLI DRUHU VZNIKLOU V DŮSLEDKU ČI V SOUVISLOSTI S VAŠÍM POUŽÍVÁNÍM TÉTO SLUŽBY.",
+    "noMedical": "Žádné lékařské ani bezpečnostní záruky",
+    "noMedicalText": "BabyCam.io neposkytuje lékařské rady, diagnózy ani bezpečnostní záruky. Funkce jako „detekce pláče“ a „upozornění na pohyb“ využívají umělou inteligenci a mohou vykazovat falešně pozitivní i negativní výsledky. Nikdy se při zajišťování bezpečnosti dítěte nespoléhejte výhradně na tyto funkce.",
+    "notSubstitute": "Nenahrazuje osobní dohled",
+    "notSubstituteText": "BabyCam.io je monitorovací nástroj a NENAHRAZUJE řádný osobní dohled nad dětmi, kojenci či závislými osobami. Rodiče a pečovatelé musí vždy zajistit odpovídající fyzický dohled bez ohledu na použití této Služby.",
+    "serviceAvailability": "Dostupnost služby",
+    "serviceAvailabilityText": "Živý přenos závisí na internetovém připojení, možnostech zařízení a infrastruktuře třetích stran (LiveKit). Nemůžeme zaručit 100% dostupnost. K přerušení služby může dojít z důvodu problémů se sítí, údržby nebo okolností mimo naši kontrolu.",
+    "thirdParty": "Služby třetích stran",
+    "thirdPartyText": "BabyCam.io je integrována se službami třetích stran včetně LiveKit (streamování), Stripe, PayPal, PayMongo a M-Pesa (platby). Neodpovídáme za dostupnost, přesnost ani bezpečnost těchto služeb třetích stran.",
+    "title": "Vyloučení odpovědnosti",
+    "userResponsibility": "Odpovědnost uživatele",
+    "userResponsibilityList": [
+      "Zajištění toho, že vaše používání Služby je v souladu s místními zákony a předpisy",
+      "Získání souhlasu od všech osob, které mohou být nahrávány nebo sledovány",
+      "Zabezpečení vašeho účtu a sdílených přístupových kódů",
+      "Fyzickou bezpečnost a blaho všech sledovaných osob"
+    ],
+    "userResponsibilityText": "Nesete výhradní odpovědnost za:"
+  },
+  "flow": {
+    "createCamera": "Vytvořit kameru",
+    "dashboardHint": "Vaše kamery. Spusťte jednu na telefonu u miminka a sledujte odkudkoli.",
+    "family": "Rodina",
+    "firstTitle": "Nastavte svou první kameru ve 3 krocích",
+    "gotLink": "Máte od někoho odkaz na kameru?",
+    "help": "Nápověda",
+    "installShare": "Nainstalovat a sdílet",
+    "moreTools": "Další nástroje",
+    "nameLabel": "Název kamery",
+    "nextTip": "Dále: na telefonu u miminka klepněte na „Použít jako kameru“. Pak klepněte na „Sdílet“ a pošlete QR kód tomu, kdo se bude dívat.",
+    "pasteLink": "Vložte odkaz sem",
+    "recordings": "Záznamy",
+    "sharedWithMe": "Sdíleno se mnou",
+    "sharedWithMeHint": "Kamery, které s vaším účtem sdíleli ostatní rodiče.",
+    "sleep": "Spánek",
+    "step1": "Pojmenujte kameru, například „Dětský pokoj“.",
+    "step2": "Na telefonu, který zůstane u miminka, klepněte na „Použít jako kameru“.",
+    "step3": "Klepněte na „Sdílet“ a naskenujte QR kód telefonem, na kterém budete miminko sledovat.",
+    "tapAgainToDelete": "Klepněte znovu pro smazání",
+    "useAsCamera": "Použít jako kameru"
+  },
+  "install": {
+    "androidStep1": "Klepněte na nabídku vpravo nahoře",
+    "androidStep2": "Klepněte na „Instalovat aplikaci“ nebo „Přidat na plochu“",
+    "androidStep3": "Klepněte na „Instalovat“. BabyCam se objeví mezi aplikacemi.",
+    "androidTitle": "Instalace z nabídky prohlížeče",
+    "bannerAction": "Instalovat",
+    "bannerText": "Nainstalujte BabyCam pro rychlý přístup na jedno klepnutí a upozornění",
+    "copyInstead": "Místo toho zkopírovat odkaz do prohlížeče",
+    "desktopBody": "Namiřte fotoaparát telefonu na tento kód, otevřete BabyCam a nainstalujte ji.",
+    "desktopTitle": "Naskenujte a nainstalujte do telefonu",
+    "done": "Nainstalováno! BabyCam najdete na domovské obrazovce.",
+    "inAppBody": "Aplikace jako Facebook a Messenger neumí instalovat jiné aplikace. Otevřete tuto stránku v prohlížeči telefonu – stačí jedno klepnutí.",
+    "inAppTitle": "Otevřeno v aplikaci {{app}}",
+    "installNow": "Nainstalovat BabyCam"
   }
 }

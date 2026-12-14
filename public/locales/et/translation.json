@@ -35,7 +35,9 @@
     "signInLink": "Logi sisse",
     "createOneLink": "Loo uus",
     "checkEmail": "Kontrolli e-posti",
-    "checkEmailDesc": "Saatsime kinnituslingi. Jätkamiseks kinnita oma e-post."
+    "checkEmailDesc": "Saatsime kinnituslingi. Jätkamiseks kinnita oma e-post.",
+    "confirmFirst": "Palun kinnitage esmalt oma e-posti aadress",
+    "confirmResent": "Saatsime teile äsja uue lingi aadressilt hello@babycam.io. Kinnitamiseks ja sisselogimiseks puudutage seda."
   },
   "dashboard": {
     "myRooms": "Minu toad",
@@ -54,7 +56,12 @@
     "level": "Lood",
     "aiAssistant": "AI-assistent",
     "live": "Otse",
-    "offline": "Võrguühenduseta"
+    "offline": "Võrguühenduseta",
+    "createRoom": "Loo ruum",
+    "noRoomsDesc": "Jälgimise alustamiseks looge oma esimene ruum",
+    "noRoomsTitle": "Ruume pole veel",
+    "roomCodeCopied": "Ruumi kood kopeeritud",
+    "shareWithViewers": "Jaga seda vaatajatega."
   },
   "camera": {
     "goLive": "Alusta otseülekannet",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD valmis",
     "readyHd": "Full HD valmis",
     "readyStandard": "Tavakvaliteet",
-    "readyLowBandwidth": "Aeglase ühenduse režiim"
+    "readyLowBandwidth": "Aeglase ühenduse režiim",
+    "activityLevel": "Aktiivsustase:",
+    "autoRecord": "Automaatne salvestamine",
+    "connectFailed": "Videoserveriga ei saa ühendust. Kontrollige Wi-Fi-t või mobiilset andmesidet — proovitakse automaatselt uuesti…",
+    "motion": "Liikumine",
+    "motionDetected": "Tuvastati liikumine!",
+    "noMotion": "Liikumist pole",
+    "record": "Salvesta"
   },
   "viewer": {
     "watching": "VAATAMINE",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Viga",
-    "copyright": "© {{year}} BabyCam.io™ — Kõik õigused kaitstud."
+    "copyright": "© {{year}} BabyCam.io™ — Kõik õigused kaitstud.",
+    "back": "Tagasi",
+    "cancel": "Tühista",
+    "delete": "Kustuta",
+    "loading": "Laadimine...",
+    "retry": "Proovi uuesti",
+    "save": "Salvesta"
   },
   "shareHub": {
     "open": "QR-kood, WhatsApp ja muu",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kaamera omanik lõpetas sinu juurdepääsu sellele kaamerale."
+  },
+  "admin": {
+    "accessDenied": "Juurdepääs keelatud",
+    "activeNow": "Praegu aktiivne",
+    "backToDashboard": "Tagasi töölauale",
+    "footerConsole": "Asutaja konsool",
+    "legalPages": "Juriidilised lehed",
+    "legalPagesDesc": "Kasutustingimused, privaatsuspoliitika ja lahtiütlus on saadaval aadressil",
+    "live": "Otse",
+    "noPrivileges": "Teil puuduvad administraatori õigused.",
+    "noRooms": "Ruume pole",
+    "noSubscriptions": "Tellimusi pole",
+    "noUsersFound": "Kasutajaid ei leitud",
+    "offline": "Võrguühenduseta",
+    "owner": "Omanik",
+    "proSubscribers": "Pro tellijad",
+    "rooms": "Ruumid",
+    "searchPlaceholder": "Otsi kasutajaid, ruume...",
+    "subscriptions": "Tellimused",
+    "title": "Asutaja konsool",
+    "totalRooms": "Ruume kokku",
+    "totalUsers": "Kasutajaid kokku",
+    "user": "Kasutaja",
+    "users": "Kasutajad"
+  },
+  "disclaimer": {
+    "contact": "Kontakt",
+    "contactText": "Kui teil on selle lahtiütluse kohta küsimusi, võtke meiega ühendust aadressil",
+    "importantBanner": "TÄHTIS: Palun lugege see lahtiütlus enne BabyCam.io kasutamist hoolikalt läbi.",
+    "indemnification": "Hüvitamine",
+    "indemnificationText": "Nõustute hüvitama ja kaitsma BabyCam.io-d mis tahes nõuete, kahjude või kulude eest, mis tulenevad Teenuse kasutamisest või käesolevate tingimuste rikkumisest.",
+    "lastUpdated": "Viimati uuendatud:",
+    "limitationLiability": "Vastutuse piirang",
+    "limitationLiabilityText": "SEADUSEGA LUBATUD MAKSIMAALSES ULATUSES EI VASTUTA BABYCAM.IO, SELLE ASUTAJAD, TÖÖTAJAD EGA SIDUSETTEVÕTTED ÜHEGI VIGASTUSE, KAHJU, NÕUDE EGA MIS TAHES KAHJUDE EEST, MIS TULENEVAD TEENUSE KASUTAMISEST VÕI ON SELLEGA SEOTUD.",
+    "noMedical": "Meditsiiniliste ja ohutusgarantiide puudumine",
+    "noMedicalText": "BabyCam.io ei paku meditsiinilist nõu, diagnoose ega ohutusgarantiisid. Sellised funktsioonid nagu \"nututuvastus\" ja \"liikumismärguanded\" töötavad tehisintellekti toel ning võivad anda valepositiivseid või valenegatiivseid tulemusi. Ärge kunagi lootke oma lapse ohutuse tagamisel ainult nendele funktsioonidele.",
+    "notSubstitute": "Ei asenda järelevalvet",
+    "notSubstituteText": "BabyCam.io on jälgimisvahend ja EI asenda laste, imikute ega ülalpeetavate nõuetekohast vahetut järelevalvet. Vanemad ja hooldajad peavad alati tagama piisava füüsilise järelevalve, sõltumata selle Teenuse kasutamisest.",
+    "serviceAvailability": "Teenuse kättesaadavus",
+    "serviceAvailabilityText": "Otseülekanne sõltub internetiühendusest, seadme võimalustest ja kolmandate osapoolte infrastruktuurist (LiveKit). Me ei saa garanteerida 100% toimivusaega. Teenuse katkestusi võib esineda võrguprobleemide, hooldustööde või meist mittesõltuvate asjaolude tõttu.",
+    "thirdParty": "Kolmandate osapoolte teenused",
+    "thirdPartyText": "BabyCam.io on integreeritud kolmandate osapoolte teenustega, sealhulgas LiveKit (otseülekanne), Stripe, PayPal, PayMongo ja M-Pesa (maksed). Me ei vastuta nende kolmandate osapoolte teenuste kättesaadavuse, täpsuse ega turvalisuse eest.",
+    "title": "Lahtiütlus",
+    "userResponsibility": "Kasutaja vastutus",
+    "userResponsibilityList": [
+      "Tagamine, et teiepoolne Teenuse kasutamine vastab kohalikele seadustele ja eeskirjadele",
+      "Nõusoleku saamine kõigilt isikutelt, keda võidakse salvestada või jälgida",
+      "Oma konto ja jagatud juurdepääsukoodide turvalisuse tagamine",
+      "Kõigi jälgitavate isikute füüsiline turvalisus ja heaolu"
+    ],
+    "userResponsibilityText": "Teie vastutate ainuisikuliselt järgmise eest:"
+  },
+  "flow": {
+    "createCamera": "Loo kaamera",
+    "dashboardHint": "Sinu kaamerad. Käivita üks beebi lähedal olevas telefonis, vaata ükskõik kust.",
+    "family": "Perekond",
+    "firstTitle": "Seadista oma esimene kaamera 3 sammuga",
+    "gotLink": "Said kelleltki kaamera lingi?",
+    "help": "Abi",
+    "installShare": "Paigalda ja jaga",
+    "moreTools": "Veel tööriistu",
+    "nameLabel": "Kaamera nimi",
+    "nextTip": "Järgmiseks: puuduta beebi juures olevas telefonis valikut „Kasuta kaamerana“. Seejärel puuduta „Jaga“, et saata QR-kood vaatajale.",
+    "pasteLink": "Kleebi link siia",
+    "recordings": "Salvestised",
+    "sharedWithMe": "Minuga jagatud",
+    "sharedWithMeHint": "Kaamerad, mida teised vanemad on sinu kontoga jaganud.",
+    "sleep": "Uni",
+    "step1": "Pane kaamerale nimi, näiteks „Lastetuba“.",
+    "step2": "Puuduta beebi juurde jäävas telefonis valikut „Kasuta kaamerana“.",
+    "step3": "Puuduta „Jaga“ ja skanni QR-kood telefoniga, millest hakkad vaatama.",
+    "tapAgainToDelete": "Kustutamiseks puuduta uuesti",
+    "useAsCamera": "Kasuta kaamerana"
+  },
+  "install": {
+    "androidStep1": "Puuduta üleval paremal olevat menüüd",
+    "androidStep2": "Puuduta „Installi rakendus“ või „Lisa avakuvale“",
+    "androidStep3": "Puuduta „Installi“. BabyCam ilmub sinu rakenduste hulka.",
+    "androidTitle": "Paigalda brauseri menüüst",
+    "bannerAction": "Paigalda",
+    "bannerText": "Paigalda BabyCam mugavaks avamiseks ja märguanneteks",
+    "copyInstead": "Kopeeri link brauserisse kleepimiseks",
+    "desktopBody": "Suuna oma telefoni kaamera sellele koodile, et avada ja paigaldada BabyCam.",
+    "desktopTitle": "Skanni telefoni paigaldamiseks",
+    "done": "Paigaldatud! Leia BabyCam oma avakuvalt.",
+    "inAppBody": "Sellised rakendused nagu Facebook ja Messenger ei saa teisi rakendusi paigaldada. Ava see leht esmalt oma telefoni brauseris — see võtab vaid ühe puudutuse.",
+    "inAppTitle": "Avasid selle rakenduses {{app}}",
+    "installNow": "Paigalda BabyCam"
   }
 }

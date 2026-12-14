@@ -35,7 +35,9 @@
     "signInLink": "Têkeve",
     "createOneLink": "Yekî çêke",
     "checkEmail": "E-nameya xwe kontrol bike",
-    "checkEmailDesc": "Me girêdana piştrastkirinê ji te re şand. Ji bo berdewamkirinê e-nameya xwe piştrast bike."
+    "checkEmailDesc": "Me girêdana piştrastkirinê ji te re şand. Ji bo berdewamkirinê e-nameya xwe piştrast bike.",
+    "confirmFirst": "Ji kerema xwe pêşî e-peyama xwe piştrast bike",
+    "confirmResent": "Me lînkek nû ji hello@babycam.io bi e-peyamê ji te re şand. Ji bo piştrastkirin û têketinê pê li lînkê bike."
   },
   "dashboard": {
     "myRooms": "Odeyên min",
@@ -54,7 +56,12 @@
     "level": "Ast",
     "aiAssistant": "Alîkarê AI",
     "live": "Zindî",
-    "offline": "Negirêdayî"
+    "offline": "Negirêdayî",
+    "createRoom": "Odeyê Çêbike",
+    "noRoomsDesc": "Ji bo destpêkirina çavdêriyê odeya xwe ya yekem çêbike",
+    "noRoomsTitle": "Hêj ode nînin",
+    "roomCodeCopied": "Koda odeyê hat kopîkirin",
+    "shareWithViewers": "Vê bi temaşevanan re parve bike."
   },
   "camera": {
     "goLive": "Zindî dest pê bike",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD amade ye",
     "readyHd": "Full HD amade ye",
     "readyStandard": "Kalîteya standard",
-    "readyLowBandwidth": "Moda înterneta hêdî"
+    "readyLowBandwidth": "Moda înterneta hêdî",
+    "activityLevel": "Asta çalakiyê:",
+    "autoRecord": "Tomarkirina bixweber",
+    "connectFailed": "Pêwendî bi pêşkêşkara vîdyoyê re nayê danîn. Wi-Fi an înterneta mobîl kontrol bike — bixweber ji nû ve tê ceribandin…",
+    "motion": "Tevger",
+    "motionDetected": "Tevger Hat Dîtin!",
+    "noMotion": "Tevger Nîne",
+    "record": "Tomar bike"
   },
   "viewer": {
     "watching": "TÊ TEMAŞEKIRIN",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Çewtî",
-    "copyright": "© {{year}} BabyCam.io™ — Hemû maf parastî ne."
+    "copyright": "© {{year}} BabyCam.io™ — Hemû maf parastî ne.",
+    "back": "Vegere",
+    "cancel": "Betal bike",
+    "delete": "Jê bibe",
+    "loading": "Tê barkirin...",
+    "retry": "Dîsa biceribîne",
+    "save": "Tomar bike"
   },
   "shareHub": {
     "open": "Koda QR, WhatsApp û bêtir",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Xwediyê kamerayê gihîştina te ya vê kamerayê bi dawî kir."
+  },
+  "admin": {
+    "accessDenied": "Gihîştin Hat Redkirin",
+    "activeNow": "Niha Çalak e",
+    "backToDashboard": "Vegere Panela Kontrolê",
+    "footerConsole": "Konsola Avaker",
+    "legalPages": "Rûpelên Yasayî",
+    "legalPagesDesc": "Rûpelên Şertên Xizmetê, Polîtîkaya Nepaniyê û Daxuyaniya Berpirsiyariyê çalak in li",
+    "live": "Zindî",
+    "noPrivileges": "Mafên te yên rêveberiyê nînin.",
+    "noRooms": "Ode nînin",
+    "noSubscriptions": "Abonetî nînin",
+    "noUsersFound": "Bikarhêner nehat dîtin",
+    "offline": "Ne li ser xetê",
+    "owner": "Xwedî",
+    "proSubscribers": "Abonên Pro",
+    "rooms": "Ode",
+    "searchPlaceholder": "Bikarhêner, odeyan bigere...",
+    "subscriptions": "Abonetî",
+    "title": "Konsola Avaker",
+    "totalRooms": "Tevahiya Odeyan",
+    "totalUsers": "Tevahiya Bikarhêneran",
+    "user": "Bikarhêner",
+    "users": "Bikarhêner"
+  },
+  "disclaimer": {
+    "contact": "Têkilî",
+    "contactText": "Heke pirsên we li ser vê daxuyaniyê hebin, bi me re têkevin têkiliyê li",
+    "importantBanner": "GIRÎNG: Ji kerema xwe berî bikaranîna BabyCam.io vê daxuyaniyê bi baldarî bixwînin.",
+    "indemnification": "Qerebûkirin",
+    "indemnificationText": "Hûn dipejirînin ku hûn ê BabyCam.io ji her dozkirin, zirar an lêçûnên ku ji ber bikaranîna we ya Xizmetê an binpêkirina van şertan derdikevin, biparêzin û qerebû bikin.",
+    "lastUpdated": "Nûvekirina dawî:",
+    "limitationLiability": "Sînorkirina Berpirsiyariyê",
+    "limitationLiabilityText": "HEYA ASTA HERÎ ZÊDE YA KU YASA DESTÛRÊ DIDÊ, BABYCAM.IO, AVAKERÊN WÊ, XEBATKAR Û HEVKARÊN WÊ JI BO ÇÛ BÛYERÊN BIRÎNDARBÛN, ZIYAN, DOZ AN HER CÛRE ZERARÊN KU JI BIKARANÎNA WE YA XIZMETÊ DERDIKEVIN BERPIRSIYAR NÎNIN.",
+    "noMedical": "Bê Garantiya Bijîşkî an Ewlehiyê",
+    "noMedicalText": "BabyCam.io şîretên bijîşkî, teşhîs an garantiyên ewlehiyê nade. Taybetmendiyên mîna \"tesbîtkirina girînê\" û \"hişyariyên tevgerê\" bi alîkariya hişê çêkirî ne û dibe ku hişyariyên şaş bidin. Ji bo ewlehiya zarokê xwe tu carî tenê xwe nespêrin van taybetmendiyan.",
+    "notSubstitute": "Ne Cîgirê Çavdêriyê ye",
+    "notSubstituteText": "BabyCam.io amûreke çavdêriyê ye û BI TU AWAYÎ nabe cîgirê çavdêriya rasteqîn a dêûbav an lênêrînê li ser zarok, pitik an kesên pêdivîdar. Pêdivî ye ku dêûbav û lênêr her gav serbixwe ji vê Xizmetê çavdêriya fîzîkî bidomînin.",
+    "serviceAvailability": "Hebûna Xizmetê",
+    "serviceAvailabilityText": "Weşana zindî girêdayî pêwendiya înternetê, kapasîteya cîhazê û binesaziya aliyên sêyemîn (LiveKit) e. Em nikarin 100% bênavberbûnê garantî bikin. Qutbûnên xizmetê dibe ku ji ber pirsgirêkên torê, tamîratê an şertên li derveyî kontrola me rû bidin.",
+    "thirdParty": "Xizmetên Aliyên Sêyemîn",
+    "thirdPartyText": "BabyCam.io bi xizmetên aliyên sêyemîn re mîna LiveKit (weşan), Stripe, PayPal, PayMongo, û M-Pesa (peredan) hevgirtî ye. Em ji bo hebûn, rastbûn an ewlehiya van xizmetên aliyên sêyemîn ne berpirsiyar in.",
+    "title": "Daxuyaniya Berpirsiyariyê",
+    "userResponsibility": "Berpirsiyariya Bikarhêner",
+    "userResponsibilityList": [
+      "Bawerkirina ku bikaranîna we ya Xizmetê bi yasa û rêzikên herêmî re lihevhatî ye",
+      "Girtina erêkirinê ji hemû kesên ku dibe ku werin tomarkirin an şopandin",
+      "Parastina ewlehiya hesabê xwe û kodên gihîştinê yên hatine parvekirin",
+      "Ewlehiya fîzîkî û rihetiya kesên ku têne şopandin"
+    ],
+    "userResponsibilityText": "Tenê hûn berpirsiyar in ji bo:"
+  },
+  "flow": {
+    "createCamera": "Kamerayê çêbike",
+    "dashboardHint": "Kamerayên te. Yekî li ser telefona nêzî pitika xwe veke, ji her derê temaşe bike.",
+    "family": "Malbat",
+    "firstTitle": "Kameraya xwe ya yekem di 3 gavan de saz bike",
+    "gotLink": "Ji kesekî lînka kamerayê ji te re hat?",
+    "help": "Alîkarî",
+    "installShare": "Saz bike û parve bike",
+    "moreTools": "Amûrên din",
+    "nameLabel": "Navê kamerayê",
+    "nextTip": "Pêşve: li ser telefona nêzî pitika xwe, pê li “Wekî kamera bi kar bîne” bike. Paşê pê li “Parve bike” bike da ku koda QR ji kesê ku temaşe bike re bişînî.",
+    "pasteLink": "Lînkê li vir pêve bike",
+    "recordings": "Tomar",
+    "sharedWithMe": "Bi min re hatiye parvekirin",
+    "sharedWithMeHint": "Kamerayên ku dêûbavên din bi hesabê te re parve kirine.",
+    "sleep": "Xew",
+    "step1": "Navekî bide kamerayê, mîna “Odeya Pitikê”.",
+    "step2": "Li ser telefona ku dê li ba pitika te bimîne, pê li “Wekî kamera bi kar bîne” bike.",
+    "step3": "Pê li “Parve bike” bike û bi telefona ku tu yê pê temaşe bikî koda QR bixwîne.",
+    "tapAgainToDelete": "Ji bo jêbirinê dîsa pê bike",
+    "useAsCamera": "Wekî kamera bi kar bîne"
+  },
+  "install": {
+    "androidStep1": "Pê li menuya li jorê rastê bike",
+    "androidStep2": "Pê li “Sepanê saz bike” an “Li ser ekrana sereke zêde bike” bike",
+    "androidStep3": "Pê li “Saz bike” bike. BabyCam dê di nava sepanên te de xuya bibe.",
+    "androidTitle": "Ji menuya geroka xwe saz bike",
+    "bannerAction": "Saz bike",
+    "bannerText": "Ji bo gihîştina bi yek car pêlêkirinê û hişyariyan BabyCam saz bike",
+    "copyInstead": "Lînkê kopî bike da ku di geroka xwe de pêve bikî",
+    "desktopBody": "Kameraya telefona xwe nîşanî vê kodê bide da ku BabyCam vebe û bê sazkirin.",
+    "desktopTitle": "Ji bo sazkirina li ser telefona xwe skan bike",
+    "done": "Hat sazkirin! BabyCam li ser ekrana xwe ya sereke bibîne.",
+    "inAppBody": "Sepanên wekî Facebook û Messenger nikarin sepanên din saz bikin. Pêşî vê rûpelê di geroka telefona xwe de veke — tenê yek car pêlêkirin hewce ye.",
+    "inAppTitle": "Te ev di hundirê {{app}} de vekir",
+    "installNow": "BabyCam saz bike"
   }
 }

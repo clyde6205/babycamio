@@ -35,7 +35,9 @@
     "signInLink": "ይግቡ",
     "createOneLink": "ይፍጠሩ",
     "checkEmail": "ኢሜይልዎን ይመልከቱ",
-    "checkEmailDesc": "የማረጋገጫ አገናኝ ልከናል። ለመቀጠል ኢሜይልዎን ያረጋግጡ።"
+    "checkEmailDesc": "የማረጋገጫ አገናኝ ልከናል። ለመቀጠል ኢሜይልዎን ያረጋግጡ።",
+    "confirmFirst": "እባክዎ መጀመሪያ ኢሜይልዎን ያረጋግጡ",
+    "confirmResent": "አዲስ ሊንክ በ hello@babycam.io ልከንልዎታል። ለማረጋገጥ እና ለመግባት ይንኩት።"
   },
   "dashboard": {
     "myRooms": "ክፍሎቼ",
@@ -54,7 +56,12 @@
     "level": "ደረጃ",
     "aiAssistant": "የAI ረዳት",
     "live": "ቀጥታ",
-    "offline": "ከመስመር ውጭ"
+    "offline": "ከመስመር ውጭ",
+    "createRoom": "ክፍል ፍጠር",
+    "noRoomsDesc": "ክትትል ለመጀመር የመጀመሪያዎን ክፍል ይፍጠሩ",
+    "noRoomsTitle": "እስካሁን ምንም ክፍሎች የሉም",
+    "roomCodeCopied": "የክፍሉ ኮድ ተቀድቷል",
+    "shareWithViewers": "ይህንን ለተመልካቾች ያጋሩ።"
   },
   "camera": {
     "goLive": "ቀጥታ ጀምር",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD ዝግጁ",
     "readyHd": "Full HD ዝግጁ",
     "readyStandard": "መደበኛ ጥራት",
-    "readyLowBandwidth": "የዝቅተኛ ፍጥነት ሁነታ"
+    "readyLowBandwidth": "የዝቅተኛ ፍጥነት ሁነታ",
+    "activityLevel": "የእንቅስቃሴ ደረጃ፦",
+    "autoRecord": "በራስ-ሰር ይቅረጹ",
+    "connectFailed": "የቪዲዮ አገልጋዩን ማግኘት አልተቻለም። Wi-Fi ወይም የተንቀሳቃሽ ስልክ ዳታን ያረጋግጡ — በራስ-ሰር እንደገና እየሞከረ ነው…",
+    "motion": "እንቅስቃሴ",
+    "motionDetected": "እንቅስቃሴ ተገኝቷል!",
+    "noMotion": "ምንም እንቅስቃሴ የለም",
+    "record": "ቅረጽ"
   },
   "viewer": {
     "watching": "እየታየ ነው",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "ስህተት",
-    "copyright": "© {{year}} BabyCam.io™ — መብቱ በሕግ የተጠበቀ ነው።"
+    "copyright": "© {{year}} BabyCam.io™ — መብቱ በሕግ የተጠበቀ ነው።",
+    "back": "ተመለስ",
+    "cancel": "ይቅር",
+    "delete": "ሰርዝ",
+    "loading": "በመጫን ላይ...",
+    "retry": "እንደገና ሞክር",
+    "save": "አስቀምጥ"
   },
   "shareHub": {
     "open": "QR ኮድ፣ WhatsApp እና ሌሎች",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "የካሜራው ባለቤት የዚህን ካሜራ መዳረሻዎን አቋርጧል።"
+  },
+  "admin": {
+    "accessDenied": "መዳረሻ ተከልክሏል",
+    "activeNow": "አሁን ንቁ",
+    "backToDashboard": "ወደ ዳሽቦርድ ተመለስ",
+    "footerConsole": "የመስራች ኮንሶል",
+    "legalPages": "ህጋዊ ገጾች",
+    "legalPagesDesc": "የአገልግሎት ውሎች፣ የግላዊነት ፖሊሲ እና የማስተባበያ ገጾች እዚህ ይገኛሉ፦",
+    "live": "በቀጥታ",
+    "noPrivileges": "የአስተዳዳሪ ፈቃድ የለዎትም።",
+    "noRooms": "ምንም ክፍሎች የሉም",
+    "noSubscriptions": "ምንም ምዝገባዎች የሉም",
+    "noUsersFound": "ምንም ተጠቃሚዎች አልተገኙም",
+    "offline": "ከመስመር ውጭ",
+    "owner": "ባለቤት",
+    "proSubscribers": "የPro ተመዝጋቢዎች",
+    "rooms": "ክፍሎች",
+    "searchPlaceholder": "ተጠቃሚዎችን፣ ክፍሎችን ይፈልጉ...",
+    "subscriptions": "ምዝገባዎች",
+    "title": "የመስራች ኮንሶል",
+    "totalRooms": "ጠቅላላ ክፍሎች",
+    "totalUsers": "ጠቅላላ ተጠቃሚዎች",
+    "user": "ተጠቃሚ",
+    "users": "ተጠቃሚዎች"
+  },
+  "disclaimer": {
+    "contact": "እውቂያ",
+    "contactText": "ስለዚህ ማስተባበያ ጥያቄዎች ካሉዎት በሚከተለው አድራሻ ያግኙን፦",
+    "importantBanner": "አስፈላጊ፦ እባክዎ BabyCam.io ከመጠቀምዎ በፊት ይህንን ማስተባበያ በጥንቃቄ ያንብቡ።",
+    "indemnification": "ካሳ መክፈል",
+    "indemnificationText": "አገልግሎቱን በመጠቀምዎ ወይም እነዚህን ውሎች በመጣስዎ ምክንያት ከሚነሱ ማናቸውም የይገባኛል ጥያቄዎች፣ ጉዳቶች ወይም ወጪዎች BabyCam.io ነፃ ለማድረግ እና ካሳ ለመክፈል ተስማምተዋል።",
+    "lastUpdated": "ለመጨረሻ ጊዜ የተሻሻለው፦",
+    "limitationLiability": "የተጠያቂነት ገደብ",
+    "limitationLiabilityText": "በሕግ በተፈቀደው ከፍተኛ መጠን፣ BABYCAM.IO፣ መስራቾቹ፣ ሠራተኞቹ እና ተባባሪዎቹ አገልግሎቱን ከመጠቀምዎ ጋር በተያያዘ ለሚደርስ ማንኛውም ጉዳት፣ ኪሳራ፣ የይገባኛል ጥያቄ ወይም ለማንኛውም ዓይነት ጉዳት ተጠያቂ አይሆኑም።",
+    "noMedical": "የህክምና ወይም የደህንነት ዋስትናዎች የሉም",
+    "noMedicalText": "BabyCam.io የህክምና ምክር፣ ምርመራ ወይም የደህንነት ዋስትናዎችን አይሰጥም። እንደ \"የለቅሶ ማወቂያ\" እና \"የእንቅስቃሴ ማንቂያዎች\" ያሉ ባህሪያት በ AI የታገዙ ናቸው እና የተሳሳተ ውጤት ሊሰጡ ይችላሉ። ለልጅዎ ደህንነት በፍጹም በእነዚህ ባህሪያት ላይ ብቻ አይተማመኑ።",
+    "notSubstitute": "የቀጥታ ክትትል ምትክ አይደለም",
+    "notSubstituteText": "BabyCam.io የክትትል መሳሪያ ነው፤ እና ለህፃናት ወይም ጥገኞች የሚደረግ ትክክለኛ የአካል ክትትል ምትክ አይደለም። ወላጆች እና ተንከባካቢዎች ይህ አገልግሎት ጥቅም ላይ ቢውልም ባይውልም ሁልጊዜ ተገቢውን የአካል ክትትል ማድረግ አለባቸው።",
+    "serviceAvailability": "የአገልግሎት ተደራሽነት",
+    "serviceAvailabilityText": "የቀጥታ ስርጭቱ በበይነመረብ ግንኙነት፣ በመሳሪያ ችሎታዎች እና በሶስተኛ ወገን መሠረተ ልማት (LiveKit) ላይ የተመሰረተ ነው። 100% ያልተቋረጠ አገልግሎት ዋስትና መስጠት አንችልም። በኔትወርክ ችግሮች፣ ጥገናዎች ወይም ከአቅማችን በላይ በሆኑ ሁኔታዎች ምክንያት የአገልግሎት መቆራረጦች ሊከሰቱ ይችላሉ።",
+    "thirdParty": "የሶስተኛ ወገን አገልግሎቶች",
+    "thirdPartyText": "BabyCam.io LiveKit (ስርጭት)፣ Stripe፣ PayPal፣ PayMongo እና M-Pesa (ክፍያዎች) ን ጨምሮ ከሶስተኛ ወገን አገልግሎቶች ጋር ይገናኛል። ለእነዚህ የሶስተኛ ወገን አገልግሎቶች ተደራሽነት፣ ትክክለኛነት ወይም ደህንነት እኛ ተጠያቂ አይደለንም።",
+    "title": "ማስተባበያ",
+    "userResponsibility": "የተጠቃሚ ኃላፊነት",
+    "userResponsibilityList": [
+      "የአገልግሎት አጠቃቀምዎ የአካባቢ ህጎችን እና ደንቦችን የሚያከብር መሆኑን ማረጋገጥ",
+      "ሊቀረጹ ወይም ክትትል ሊደረግባቸው ከሚችሉ ግለሰቦች ሁሉ ፈቃድ ማግኘት",
+      "የመለያዎን እና የተጋሩ የመዳረሻ ኮዶችዎን ደህንነት መጠበቅ",
+      "ክትትል የሚደረግባቸው ማናቸውም ግለሰቦች አካላዊ ደህንነትና እንክብካቤ"
+    ],
+    "userResponsibilityText": "ለሚከተሉት እርስዎ ብቻ ኃላፊ ነዎት፦"
+  },
+  "flow": {
+    "createCamera": "ካሜራ ፍጠር",
+    "dashboardHint": "የእርስዎ ካሜራዎች። በልጅዎ አጠገብ ባለው ስልክ ላይ አንዱን ያስጀምሩ፣ ከየትኛውም ቦታ ሆነው ይመልከቱ።",
+    "family": "ቤተሰብ",
+    "firstTitle": "የመጀመሪያዎን ካሜራ በ 3 ደረጃዎች ያዋቅሩ",
+    "gotLink": "ከአንድ ሰው የካሜራ ሊንክ ደርሶዎታል?",
+    "help": "እገዛ",
+    "installShare": "ጫን እና አጋራ",
+    "moreTools": "ተጨማሪ መሣሪያዎች",
+    "nameLabel": "የካሜራ ስም",
+    "nextTip": "ቀጣይ፡ በልጅዎ አጠገብ ባለው ስልክ ላይ “እንደ ካሜራ ተጠቀም” የሚለውን ይንኩ። ከዚያ ለሚመለከተው ሰው የ QR ኮዱን ለመላክ “አጋራ” የሚለውን ይንኩ።",
+    "pasteLink": "ሊንኩን እዚህ ይለጥፉ",
+    "recordings": "ቅጂዎች",
+    "sharedWithMe": "ለእኔ የተጋሩ",
+    "sharedWithMeHint": "ሌሎች ወላጆች ለመለያዎ ያጋሯቸው ካሜራዎች።",
+    "sleep": "እንቅልፍ",
+    "step1": "ለካሜራው ስም ይስጡ፣ ለምሳሌ “የህፃን ክፍል”።",
+    "step2": "በልጅዎ አጠገብ በሚቀመጠው ስልክ ላይ “እንደ ካሜራ ተጠቀም” የሚለውን ይንኩ።",
+    "step3": "“አጋራ” የሚለውን ይንኩ እና በሚመለከቱበት ስልክ የ QR ኮዱን ይቃኙ።",
+    "tapAgainToDelete": "ለመሰረዝ እንደገና ይንኩ",
+    "useAsCamera": "እንደ ካሜራ ተጠቀም"
+  },
+  "install": {
+    "androidStep1": "ከላይ በቀኝ በኩል ያለውን ምናሌ ይንኩ",
+    "androidStep2": "“መተግበሪያ ጫን” ወይም “ወደ መነሻ ገጽ አክል” የሚለውን ይንኩ",
+    "androidStep3": "“ጫን” የሚለውን ይንኩ። BabyCam ከመተግበሪያዎችዎ ጋር ይታያል።",
+    "androidTitle": "ከአሳሽዎ ምናሌ ይጫኑ",
+    "bannerAction": "ጫን",
+    "bannerText": "ለቀላል መዳረሻ እና ማንቂያዎች BabyCamን ይጫኑ",
+    "copyInstead": "በአሳሽዎ ውስጥ ለመለጠፍ ሊንኩን ይቅዱ",
+    "desktopBody": "BabyCamን ለመክፈት እና ለመጫን የስልክዎን ካሜራ ወደዚህ ኮድ ያቅኑ።",
+    "desktopTitle": "በስልክዎ ላይ ለመጫን ይቃኙ",
+    "done": "ተጭኗል! BabyCamን በመነሻ ማያዎ ላይ ያግኙት።",
+    "inAppBody": "እንደ Facebook እና Messenger ያሉ መተግበሪያዎች ሌሎች መተግበሪያዎችን መጫን አይችሉም። መጀመሪያ ይህንን ገጽ በስልክዎ አሳሽ ውስጥ ይክፈቱት — አንድ ጊዜ መታ ማድረግ ብቻ በቂ ነው።",
+    "inAppTitle": "ይህንን የከፈቱት በ {{app}} ውስጥ ነው",
+    "installNow": "BabyCamን ጫን"
   }
 }

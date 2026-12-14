@@ -35,7 +35,9 @@
     "signInLink": "Skráðu þig inn",
     "createOneLink": "Stofnaðu einn",
     "checkEmail": "Athugaðu tölvupóstinn",
-    "checkEmailDesc": "Við sendum þér staðfestingartengil. Staðfestu netfangið til að halda áfram."
+    "checkEmailDesc": "Við sendum þér staðfestingartengil. Staðfestu netfangið til að halda áfram.",
+    "confirmFirst": "Vinsamlegast staðfestu netfangið þitt fyrst",
+    "confirmResent": "Við sendum þér nýjan tengil frá hello@babycam.io. Ýttu á hann til að staðfesta og skrá þig inn."
   },
   "dashboard": {
     "myRooms": "Herbergin mín",
@@ -54,7 +56,12 @@
     "level": "Hallamál",
     "aiAssistant": "Gervigreindaraðstoð",
     "live": "Í beinni",
-    "offline": "Ótengt"
+    "offline": "Ótengt",
+    "createRoom": "Búa til herbergi",
+    "noRoomsDesc": "Búðu til fyrsta herbergið þitt til að byrja að fylgjast með",
+    "noRoomsTitle": "Engin herbergi enn",
+    "roomCodeCopied": "Herbergiskóði afritaður",
+    "shareWithViewers": "Deildu þessu með þeim sem eiga að fylgjast með."
   },
   "camera": {
     "goLive": "Fara í beina útsendingu",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD tilbúið",
     "readyHd": "Full HD tilbúið",
     "readyStandard": "Venjuleg gæði",
-    "readyLowBandwidth": "Hæg tenging"
+    "readyLowBandwidth": "Hæg tenging",
+    "activityLevel": "Hreyfistig:",
+    "autoRecord": "Sjálfvirk upptaka",
+    "connectFailed": "Næst ekki samband við myndþjóninn. Athugaðu Wi-Fi eða farsímagögn — reynir aftur sjálfkrafa…",
+    "motion": "Hreyfing",
+    "motionDetected": "Hreyfing greindist!",
+    "noMotion": "Engin hreyfing",
+    "record": "Taka upp"
   },
   "viewer": {
     "watching": "Í ÁHORFI",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Villa",
-    "copyright": "© {{year}} BabyCam.io™ — Allur réttur áskilinn."
+    "copyright": "© {{year}} BabyCam.io™ — Allur réttur áskilinn.",
+    "back": "Til baka",
+    "cancel": "Hætta við",
+    "delete": "Eyða",
+    "loading": "Hleður...",
+    "retry": "Reyna aftur",
+    "save": "Vista"
   },
   "shareHub": {
     "open": "QR-kóði, WhatsApp og fleira",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Eigandi myndavélarinnar lokaði á aðgang þinn að þessari myndavél."
+  },
+  "admin": {
+    "accessDenied": "Aðgangi hafnað",
+    "activeNow": "Virk núna",
+    "backToDashboard": "Aftur í stjórnborð",
+    "footerConsole": "Stjórnborð stofnanda",
+    "legalPages": "Lagalegar síður",
+    "legalPagesDesc": "Skilmálar, persónuverndarstefna og fyrirvarar eru aðgengilegir á",
+    "live": "Í beinni",
+    "noPrivileges": "Þú hefur ekki stjórnendaréttindi.",
+    "noRooms": "Engin herbergi",
+    "noSubscriptions": "Engar áskriftir",
+    "noUsersFound": "Engir notendur fundust",
+    "offline": "Ótengt",
+    "owner": "Eigandi",
+    "proSubscribers": "Pro áskrifendur",
+    "rooms": "Herbergi",
+    "searchPlaceholder": "Leita að notendum, herbergjum...",
+    "subscriptions": "Áskriftir",
+    "title": "Stjórnborð stofnanda",
+    "totalRooms": "Herbergi alls",
+    "totalUsers": "Notendur alls",
+    "user": "Notandi",
+    "users": "Notendur"
+  },
+  "disclaimer": {
+    "contact": "Hafa samband",
+    "contactText": "Ef þú hefur spurningar um þennan fyrirvara skaltu hafa samband við okkur á",
+    "importantBanner": "MIKILVÆGT: Vinsamlegast lestu þennan fyrirvara vandlega áður en þú notar BabyCam.io.",
+    "indemnification": "Skaðleysi",
+    "indemnificationText": "Þú samþykkir að skaðlausa og fría BabyCam.io af öllum kröfum, tjóni eða kostnaði sem stafar af notkun þinni á þjónustunni eða brotum á þessum skilmálum.",
+    "lastUpdated": "Síðast uppfært:",
+    "limitationLiability": "Takmörkun ábyrgðar",
+    "limitationLiabilityText": "AÐ ÞVÍ MARKI SEM LÖG LEYFA SKAL BABYCAM.IO, STOFNENDUR ÞESS, STARFSMENN OG TENGDIR AÐILAR EKKI BERA ÁBYRGÐ Á NEINU TJÓNI, MEIÐSLUM, KRÖFUM EÐA SKAÐA AF NEINU TAGI SEM STAFAR AF EÐA TENGIST NOTKUN ÞINNI Á ÞJÓNUSTUNNI.",
+    "noMedical": "Engar læknisfræðilegar eða öryggislegar ábyrgðir",
+    "noMedicalText": "BabyCam.io veitir ekki læknisfræðilega ráðgjöf, greiningar eða öryggisábyrgðir. Eiginleikar eins og „grátgreining“ og „hreyfiviðvaranir“ eru studdir af gervigreind og geta gefið falskar jákvæðar eða neikvæðar niðurstöður. Treystu aldrei eingöngu á þessa eiginleika fyrir öryggi barnsins þíns.",
+    "notSubstitute": "Kemur ekki í staðinn fyrir eftirlit",
+    "notSubstituteText": "BabyCam.io er eftirlitstæki og kemur EKKI í staðinn fyrir viðeigandi persónulegt eftirlit með börnum, ungbörnum eða öðrum sem eru háðir umönnun. Foreldrar og umönnunaraðilar verða alltaf að tryggja viðeigandi líkamlegt eftirlit óháð notkun þessarar þjónustu.",
+    "serviceAvailability": "Aðgengi þjónustu",
+    "serviceAvailabilityText": "Beinstreymi veltur á nettengingu, getu tækja og innviðum þriðja aðila (LiveKit). Við getum ekki ábyrgst 100% spennitíma. Truflanir á þjónustu geta orðið vegna netvandamála, viðhalds eða aðstæðna sem við ráðum ekki við.",
+    "thirdParty": "Þjónustur þriðja aðila",
+    "thirdPartyText": "BabyCam.io tengist þjónustum þriðja aðila, þar á meðal LiveKit (streymi), Stripe, PayPal, PayMongo og M-Pesa (greiðslur). Við berum ekki ábyrgð á aðgengi, nákvæmni eða öryggi þessara þriðja aðila þjónustna.",
+    "title": "Fyrirvari",
+    "userResponsibility": "Ábyrgð notanda",
+    "userResponsibilityList": [
+      "Að tryggja að notkun þín á þjónustunni sé í samræmi við gildandi lög og reglur",
+      "Að afla samþykkis frá öllum einstaklingum sem kunna að vera teknir upp eða vaktaðir",
+      "Að viðhalda öryggi aðgangs þíns og deiltra aðgangskóða",
+      "Líkamlegt öryggi og velferð allra einstaklinga sem fylgst er með"
+    ],
+    "userResponsibilityText": "Þú berð ein(n) ábyrgð á:"
+  },
+  "flow": {
+    "createCamera": "Búa til myndavél",
+    "dashboardHint": "Myndavélarnar þínar. Ræstu eina í símanum hjá barninu og fylgstu með hvaðan sem er.",
+    "family": "Fjölskylda",
+    "firstTitle": "Settu upp fyrstu myndavélina í 3 skrefum",
+    "gotLink": "Frakstu tengil á myndavél frá einhverjum?",
+    "help": "Aðstoð",
+    "installShare": "Setja upp og deila",
+    "moreTools": "Fleiri verkfæri",
+    "nameLabel": "Heiti myndavélar",
+    "nextTip": "Næst: í símanum hjá barninu, ýttu á „Nota sem myndavél“. Ýttu svo á „Deila“ til að senda QR-kóðann til þess sem á að fylgjast með.",
+    "pasteLink": "Límdu tengilinn hér",
+    "recordings": "Upptökur",
+    "sharedWithMe": "Deilt með mér",
+    "sharedWithMeHint": "Myndavélar sem aðrir foreldrar hafa deilt með aðganginum þínum.",
+    "sleep": "Svefn",
+    "step1": "Gefðu myndavélinni nafn, t.d. „Barnaherbergi“.",
+    "step2": "Í símanum sem verður hjá barninu ýtirðu á „Nota sem myndavél“.",
+    "step3": "Ýttu á „Deila“ og skannaðu QR-kóðann með símanum sem þú ætlar að horfa í.",
+    "tapAgainToDelete": "Ýttu aftur til að eyða",
+    "useAsCamera": "Nota sem myndavél"
+  },
+  "install": {
+    "androidStep1": "Ýttu á valmyndina efst til hægri",
+    "androidStep2": "Ýttu á „Setja upp forrit“ eða „Bæta við heimaskjá“",
+    "androidStep3": "Ýttu á „Setja upp“. BabyCam birtist með forritunum þínum.",
+    "androidTitle": "Settu upp úr valmynd vafrans",
+    "bannerAction": "Setja upp",
+    "bannerText": "Settu upp BabyCam til að opna með einum smelli og fá tilkynningar",
+    "copyInstead": "Afrita tengil til að líma í vafrann",
+    "desktopBody": "Beindu myndavél símans að þessum kóða til að opna BabyCam og setja það upp.",
+    "desktopTitle": "Skannaðu til að setja upp í símanum",
+    "done": "Uppsett! Þú finnur BabyCam á heimaskjánum þínum.",
+    "inAppBody": "Forrit eins og Facebook og Messenger geta ekki sett upp önnur forrit. Opnaðu þessa síðu fyrst í vafra símans — það tekur aðeins eitt handtak.",
+    "inAppTitle": "Þú opnaðir þetta inni í {{app}}",
+    "installNow": "Setja upp BabyCam"
   }
 }

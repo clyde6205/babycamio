@@ -35,7 +35,9 @@
     "signInLink": "Logáil isteach",
     "createOneLink": "Cruthaigh ceann",
     "checkEmail": "Seiceáil do ríomhphost",
-    "checkEmailDesc": "Sheolamar nasc fíoraithe chugat. Deimhnigh do ríomhphost chun leanúint ar aghaidh."
+    "checkEmailDesc": "Sheolamar nasc fíoraithe chugat. Deimhnigh do ríomhphost chun leanúint ar aghaidh.",
+    "confirmFirst": "Deimhnigh do ríomhphost ar dtús, le do thoil",
+    "confirmResent": "Chuireamar nasc nua chugat trí ríomhphost ó hello@babycam.io. Tapáil air chun deimhniú agus logáil isteach."
   },
   "dashboard": {
     "myRooms": "Mo sheomraí",
@@ -54,7 +56,12 @@
     "level": "Leibhéal",
     "aiAssistant": "Cúntóir IS",
     "live": "Beo",
-    "offline": "As líne"
+    "offline": "As líne",
+    "createRoom": "Cruthaigh Seomra",
+    "noRoomsDesc": "Cruthaigh do chéad seomra le tosú ag déanamh monatóireachta",
+    "noRoomsTitle": "Gan seomraí fós",
+    "roomCodeCopied": "Cód an tseomra cóipeáilte",
+    "shareWithViewers": "Roinn é seo le lucht féachana."
   },
   "camera": {
     "goLive": "Craol beo",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD réidh",
     "readyHd": "Full HD réidh",
     "readyStandard": "Caighdeán caighdeánach",
-    "readyLowBandwidth": "Mód leithead banda íseal"
+    "readyLowBandwidth": "Mód leithead banda íseal",
+    "activityLevel": "Leibhéal gníomhaíochta:",
+    "autoRecord": "Uath-thaifeadadh",
+    "connectFailed": "Ní féidir an freastalaí físeáin a shroicheadh. Seiceáil Wi-Fi nó sonraí soghluaiste — ag iarraidh arís go huathoibríoch…",
+    "motion": "Gluaiseacht",
+    "motionDetected": "Braitheadh Gluaiseacht!",
+    "noMotion": "Gan Ghluaiseacht",
+    "record": "Taifead"
   },
   "viewer": {
     "watching": "AG FÉACHAINT",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Earráid",
-    "copyright": "© {{year}} BabyCam.io™ — Gach ceart ar cosaint."
+    "copyright": "© {{year}} BabyCam.io™ — Gach ceart ar cosaint.",
+    "back": "Ar ais",
+    "cancel": "Cealaigh",
+    "delete": "Scrios",
+    "loading": "Á lódáil...",
+    "retry": "Bain triail eile as",
+    "save": "Sábháil"
   },
   "shareHub": {
     "open": "Cód QR, WhatsApp agus tuilleadh",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Chuir úinéir an cheamara deireadh le do rochtain ar an gceamara seo."
+  },
+  "admin": {
+    "accessDenied": "Rochtain Diúltaithe",
+    "activeNow": "Gníomhach Anois",
+    "backToDashboard": "Ar ais go dtí an Painéal Rialaithe",
+    "footerConsole": "Consól an Bhunaitheora",
+    "legalPages": "Leathanaigh Dhlíthiúla",
+    "legalPagesDesc": "Tá Téarmaí Seirbhíse, Beartas Príobháideachais agus Séanadh beo ag",
+    "live": "Beo",
+    "noPrivileges": "Níl pribhléidí riarthóra agat.",
+    "noRooms": "Gan seomraí",
+    "noSubscriptions": "Gan síntiúis",
+    "noUsersFound": "Ní bhfuarthas aon úsáideoirí",
+    "offline": "As líne",
+    "owner": "Úinéir",
+    "proSubscribers": "Síntiúsóirí Pro",
+    "rooms": "Seomraí",
+    "searchPlaceholder": "Déan cuardach ar úsáideoirí, seomraí...",
+    "subscriptions": "Síntiúis",
+    "title": "Consól an Bhunaitheora",
+    "totalRooms": "Iomlán na Seomraí",
+    "totalUsers": "Iomlán na nÚsáideoirí",
+    "user": "Úsáideoir",
+    "users": "Úsáideoirí"
+  },
+  "disclaimer": {
+    "contact": "Teagmháil",
+    "contactText": "Má tá ceisteanna agat faoin séanadh seo, déan teagmháil linn ag",
+    "importantBanner": "TÁBHACHTACH: Léigh an séanadh seo go cúramach sula n-úsáideann tú BabyCam.io.",
+    "indemnification": "Slánú",
+    "indemnificationText": "Aontaíonn tú BabyCam.io a shlánú agus a choinneáil saor ó dhochar ó aon éilimh, damáistí nó costais a éiríonn as d’úsáid as an tSeirbhís nó as sárú ar na téarmaí seo.",
+    "lastUpdated": "Nuashonraithe is déanaí:",
+    "limitationLiability": "Teorannú Dliteanais",
+    "limitationLiabilityText": "CHOMH FADA AGUS A CHEADAÍTEAR FAOI AN DLÍ, NÍ BHEIDH BABYCAM.IO, A BHUNAITHEOIRÍ, A FHOSTAITHE, NÁ A CHUID CLEAMHNAITHEACHA FAOI DHILEATHEAS MAIDIR LE HAON GHOIN, CAILLTEANAS, ÉILEAMH, NÓ DAMÁISTE D’AON CHINEÁL A ÉIRÍONN AS D’ÚSÁID AS AN TSEIRBHÍS NÓ A BHAINEANN LEIS.",
+    "noMedical": "Gan Ráthaíochtaí Leighis ná Sábháilteachta",
+    "noMedicalText": "Ní chuireann BabyCam.io comhairle leighis, diagnóisí ná ráthaíochtaí sábháilteachta ar fáil. Is le cúnamh IS a oibríonn gnéithe cosúil le \"braathadh caoineadh\" agus \"foláirimh ghluaiseachta\" agus d'fhéadfadh bréag-dheimhneacha nó bréag-dhiúltacha tarlú. Ná bí ag brath go hiomlán ar na gnéithe seo maidir le sábháilteacht do linbh.",
+    "notSubstitute": "Ní hÁit ar Mhaoirseacht É",
+    "notSubstituteText": "Uirlis mhonatóireachta is ea BabyCam.io agus NÍ hionadú é ar mhaoirseacht chuí phearsanta ar leanaí, naíonáin nó cleithiúnaithe. Ní mór do thuismitheoirí agus do chúramóirí a chinntiú i gcónaí go gcoimeádtar maoirseacht chuí fhisiciúil beag beann ar úsáid na Seirbhíse seo.",
+    "serviceAvailability": "Infhaighteacht Seirbhíse",
+    "serviceAvailabilityText": "Braitheann sruthú beo ar nascacht idirlín, cumais feiste, agus bonneagar tríú páirtí (LiveKit). Ní féidir linn feidhmiú gan bhriseadh 100% a ráthú. D’fhéadfadh briseadh seirbhíse tarlú mar gheall ar fhadhbanna líonra, cothabháil, nó cúinsí lasmuigh dár smacht.",
+    "thirdParty": "Seirbhísí Tríú Páirtí",
+    "thirdPartyText": "Comhtháthaíonn BabyCam.io le seirbhísí tríú páirtí lena n-áirítear LiveKit (sruthú), Stripe, PayPal, PayMongo, agus M-Pesa (íocaíochtaí). Nílimid freagrach as infhaighteacht, cruinneas, ná slándáil na seirbhísí tríú páirtí seo.",
+    "title": "Séanadh",
+    "userResponsibility": "Freagracht an Úsáideora",
+    "userResponsibilityList": [
+      "A chinntiú go gcomhlíonann d’úsáid as an tSeirbhís dlíthe agus rialacháin áitiúla",
+      "Toiliú a fháil ó gach duine a bhféadfaí iad a thaifeadadh nó monatóireacht a dhéanamh orthu",
+      "Slándáil do chuntais agus na gcód rochtana roinnte a chothabháil",
+      "Sábháilteacht fhisiciúil agus leas aon duine a ndéantar monatóireacht air"
+    ],
+    "userResponsibilityText": "Tusa amháin atá freagrach as:"
+  },
+  "flow": {
+    "createCamera": "Cruthaigh ceamara",
+    "dashboardHint": "Do chuid ceamaraí. Tosaigh ceann ar an nguthán gar do do leanbh, féach air ó áit ar bith.",
+    "family": "Teaghlach",
+    "firstTitle": "Socraigh do chéad cheamara i 3 chéim",
+    "gotLink": "An bhfuair tú nasc ceamara ó dhuine éigin?",
+    "help": "Cabhair",
+    "installShare": "Suiteáil & roinn",
+    "moreTools": "Tuilleadh uirlisí",
+    "nameLabel": "Ainm an cheamara",
+    "nextTip": "Ar aghaidh: ar an nguthán gar do do leanbh, tapáil “Úsáid mar cheamara”. Ansin tapáil “Roinn” chun an cód QR a sheoladh chuig an té a bheidh ag faire.",
+    "pasteLink": "Greamaigh an nasc anseo",
+    "recordings": "Taifeadtaí",
+    "sharedWithMe": "Roinnte liom",
+    "sharedWithMeHint": "Ceamaraí a roinn tuismitheoirí eile le do chuntas.",
+    "sleep": "Codladh",
+    "step1": "Tabhair ainm ar an gceamara, mar shampla “Naíolann”.",
+    "step2": "Ar an nguthán a fhanann gar do do leanbh, tapáil “Úsáid mar cheamara”.",
+    "step3": "Tapáil “Roinn” agus scan an cód QR leis an nguthán a mbeidh tú ag faire air.",
+    "tapAgainToDelete": "Tapáil arís chun scriosadh",
+    "useAsCamera": "Úsáid mar cheamara"
+  },
+  "install": {
+    "androidStep1": "Tapáil an roghchlár ag barr ar dheis",
+    "androidStep2": "Tapáil “Suiteáil an aip” nó “Cuir leis an Scáileán Baile”",
+    "androidStep3": "Tapáil “Suiteáil”. Beidh BabyCam le feiceáil le d'aipeanna.",
+    "androidTitle": "Suiteáil ó roghchlár do bhrabhsálaí",
+    "bannerAction": "Suiteáil",
+    "bannerText": "Suiteáil BabyCam le haghaidh rochtain aon-tapála agus foláirimh",
+    "copyInstead": "Cóipeáil an nasc le greamú i do bhrabhsálaí",
+    "desktopBody": "Dírigh ceamara do ghutháin ar an gcód seo chun BabyCam a oscailt agus a shuiteáil.",
+    "desktopTitle": "Scan chun é a shuiteáil ar do ghuthán",
+    "done": "Suiteáilte! Faigh BabyCam ar do scáileán baile.",
+    "inAppBody": "Ní féidir le haipeanna cosúil le Facebook agus Messenger aipeanna eile a shuiteáil. Oscail an leathanach seo i mbrabhsálaí do ghutháin ar dtús — ní thógann sé ach tapáil amháin.",
+    "inAppTitle": "D'oscail tú é seo taobh istigh de {{app}}",
+    "installNow": "Suiteáil BabyCam"
   }
 }

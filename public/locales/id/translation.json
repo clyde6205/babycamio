@@ -43,7 +43,9 @@
     "signInLink": "Masuk",
     "createOneLink": "Buat akun",
     "checkEmail": "Cek email Anda",
-    "checkEmailDesc": "Kami telah mengirim tautan verifikasi. Konfirmasikan email Anda untuk melanjutkan."
+    "checkEmailDesc": "Kami telah mengirim tautan verifikasi. Konfirmasikan email Anda untuk melanjutkan.",
+    "confirmFirst": "Harap konfirmasi email Anda terlebih dahulu",
+    "confirmResent": "Kami baru saja mengirimkan tautan baru dari hello@babycam.io. Ketuk tautan tersebut untuk mengonfirmasi dan masuk."
   },
   "dashboard": {
     "myRooms": "Ruangan saya",
@@ -95,7 +97,8 @@
     "autoRecord": "Rekam otomatis",
     "motion": "Gerakan",
     "noMotion": "Tidak ada gerakan",
-    "record": "Rekam"
+    "record": "Rekam",
+    "connectFailed": "Tidak dapat terhubung ke server video. Periksa Wi-Fi atau data seluler — mencoba ulang otomatis…"
   },
   "viewer": {
     "watchLive": "Tonton langsung",
@@ -236,7 +239,8 @@
     "cancel": "Batal",
     "delete": "Hapus",
     "back": "Kembali",
-    "copyright": "© {{year}} BabyCam.io™ — Hak cipta dilindungi."
+    "copyright": "© {{year}} BabyCam.io™ — Hak cipta dilindungi.",
+    "retry": "Coba lagi"
   },
   "shareHub": {
     "open": "Kode QR, WhatsApp, dan lainnya",
@@ -269,5 +273,99 @@
   },
   "viewerAccess": {
     "ended": "Pemilik kamera telah mengakhiri akses Anda ke kamera ini."
+  },
+  "admin": {
+    "accessDenied": "Akses Ditolak",
+    "activeNow": "Aktif Sekarang",
+    "backToDashboard": "Kembali ke Dasbor",
+    "footerConsole": "Konsol Pendiri",
+    "legalPages": "Halaman Hukum",
+    "legalPagesDesc": "Ketentuan Layanan, Kebijakan Privasi, dan Halaman Penafian dapat diakses di",
+    "live": "Live",
+    "noPrivileges": "Anda tidak memiliki hak akses admin.",
+    "noRooms": "Tidak ada ruangan",
+    "noSubscriptions": "Tidak ada langganan",
+    "noUsersFound": "Pengguna tidak ditemukan",
+    "offline": "Offline",
+    "owner": "Pemilik",
+    "proSubscribers": "Pelanggan Pro",
+    "rooms": "Ruangan",
+    "searchPlaceholder": "Cari pengguna, ruangan...",
+    "subscriptions": "Langganan",
+    "title": "Konsol Pendiri",
+    "totalRooms": "Total Ruangan",
+    "totalUsers": "Total Pengguna",
+    "user": "Pengguna",
+    "users": "Pengguna"
+  },
+  "disclaimer": {
+    "contact": "Kontak",
+    "contactText": "Jika Anda memiliki pertanyaan tentang penafian ini, hubungi kami di",
+    "importantBanner": "PENTING: Harap baca penafian ini dengan saksama sebelum menggunakan BabyCam.io.",
+    "indemnification": "Ganti Rugi",
+    "indemnificationText": "Anda setuju untuk mengganti rugi dan membebaskan BabyCam.io dari klaim, kerugian, atau biaya apa pun yang timbul dari penggunaan Layanan oleh Anda atau pelanggaran terhadap ketentuan ini.",
+    "lastUpdated": "Terakhir diperbarui:",
+    "limitationLiability": "Batasan Tanggung Jawab",
+    "limitationLiabilityText": "SEJAUH DIIZINKAN OLEH HUKUM, BABYCAM.IO, PENDIRINYA, KARYAWAN, DAN AFILIASINYA TIDAK BERTANGGUNG JAWAB ATAS CEDERA, KERUGIAN, KLAIM, ATAU KERUSAKAN APA PUN YANG TIMBUL DARI ATAU TERKAIT DENGAN PENGGUNAAN LAYANAN OLEH ANDA.",
+    "noMedical": "Bukan Jaminan Medis atau Keselamatan",
+    "noMedicalText": "BabyCam.io tidak menyediakan saran medis, diagnosis, atau jaminan keselamatan. Fitur seperti \"deteksi tangisan\" dan \"peringatan gerakan\" dibantu oleh AI dan dapat menghasilkan hasil positif palsu atau negatif palsu. Jangan pernah hanya mengandalkan fitur-fitur ini demi keselamatan anak Anda.",
+    "notSubstitute": "Bukan Pengganti Pengawasan Langsung",
+    "notSubstituteText": "BabyCam.io adalah alat pemantau dan BUKAN pengganti pengawasan langsung yang layak terhadap anak-anak, bayi, atau tanggungan. Orang tua dan pengasuh harus selalu memastikan pengawasan fisik yang memadai tetap terjaga terlepas dari penggunaan Layanan ini.",
+    "serviceAvailability": "Ketersediaan Layanan",
+    "serviceAvailabilityText": "Streaming langsung bergantung pada konektivitas internet, kemampuan perangkat, dan infrastruktur pihak ketiga (LiveKit). Kami tidak dapat menjamin waktu aktif 100%. Gangguan layanan dapat terjadi karena masalah jaringan, pemeliharaan, atau keadaan di luar kendali kami.",
+    "thirdParty": "Layanan Pihak Ketiga",
+    "thirdPartyText": "BabyCam.io terintegrasi dengan layanan pihak ketiga termasuk LiveKit (streaming), Stripe, PayPal, PayMongo, dan M-Pesa (pembayaran). Kami tidak bertanggung jawab atas ketersediaan, akurasi, atau keamanan layanan pihak ketiga ini.",
+    "title": "Penafian",
+    "userResponsibility": "Tanggung Jawab Pengguna",
+    "userResponsibilityList": [
+      "Memastikan penggunaan Layanan oleh Anda mematuhi hukum dan peraturan setempat",
+      "Mendapatkan persetujuan dari semua individu yang mungkin direkam atau dipantau",
+      "Menjaga keamanan akun dan kode akses bersama Anda",
+      "Keselamatan fisik dan kesejahteraan setiap individu yang dipantau"
+    ],
+    "userResponsibilityText": "Anda bertanggung jawab penuh atas:"
+  },
+  "flow": {
+    "createCamera": "Buat kamera",
+    "dashboardHint": "Kamera Anda. Nyalakan satu di ponsel dekat bayi Anda, pantau dari mana saja.",
+    "family": "Keluarga",
+    "firstTitle": "Siapkan kamera pertama Anda dalam 3 langkah",
+    "gotLink": "Punya tautan kamera dari seseorang?",
+    "help": "Bantuan",
+    "installShare": "Pasang & bagikan",
+    "moreTools": "Alat lainnya",
+    "nameLabel": "Nama kamera",
+    "nextTip": "Berikutnya: di ponsel dekat bayi Anda, ketuk “Gunakan sebagai kamera”. Lalu ketuk “Bagikan” untuk mengirim kode QR ke siapa pun yang ingin menonton.",
+    "pasteLink": "Tempel tautan di sini",
+    "recordings": "Rekaman",
+    "sharedWithMe": "Dibagikan dengan saya",
+    "sharedWithMeHint": "Kamera yang dibagikan orang tua lain ke akun Anda.",
+    "sleep": "Tidur",
+    "step1": "Beri nama kamera, misalnya “Kamar Bayi”.",
+    "step2": "Di ponsel yang diletakkan dekat bayi Anda, ketuk “Gunakan sebagai kamera”.",
+    "step3": "Ketuk “Bagikan” dan pindai kode QR dengan ponsel yang akan Anda gunakan untuk menonton.",
+    "tapAgainToDelete": "Ketuk lagi untuk menghapus",
+    "useAsCamera": "Gunakan sebagai kamera"
+  },
+  "install": {
+    "androidStep1": "Ketuk menu di kanan atas",
+    "androidStep2": "Ketuk “Instal aplikasi” atau “Tambahkan ke Layar Utama”",
+    "androidStep3": "Ketuk “Instal”. BabyCam akan muncul bersama aplikasi Anda lainnya.",
+    "androidTitle": "Instal dari menu browser Anda",
+    "bannerAction": "Instal",
+    "bannerText": "Instal BabyCam untuk akses sekali ketuk dan notifikasi",
+    "copyInstead": "Salin tautan untuk ditempel di browser Anda",
+    "desktopBody": "Arahkan kamera ponsel Anda ke kode ini untuk membuka BabyCam dan menginstalnya.",
+    "desktopTitle": "Pindai untuk menginstal di ponsel Anda",
+    "done": "Terinstal! Temukan BabyCam di layar utama Anda.",
+    "inAppBody": "Aplikasi seperti Facebook dan Messenger tidak dapat menginstal aplikasi lain. Buka halaman ini di browser ponsel Anda terlebih dahulu — cukup sekali ketuk.",
+    "inAppTitle": "Anda membuka ini di dalam {{app}}",
+    "installNow": "Instal BabyCam",
+    "installedBody": "Buka dari layar utama Anda kapan saja.",
+    "installedTitle": "BabyCam sudah terinstal",
+    "iosInApp1": "Ketuk ••• atau ikon kompas di bagian atas atau bawah layar.",
+    "iosInApp2": "Pilih “Buka di Safari”, lalu kembali ke halaman ini.",
+    "iosOtherBrowser": "Paling baik menggunakan Safari. Di Chrome pada iPhone: ketuk Bagikan, lalu “Tambah ke Layar Utama”.",
+    "iosStep1": "Ketuk tombol Bagikan di bagian bawah Safari"
   }
 }

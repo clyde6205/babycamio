@@ -35,7 +35,9 @@
     "signInLink": "Piesakieties",
     "createOneLink": "Izveidojiet",
     "checkEmail": "Pārbaudiet e-pastu",
-    "checkEmailDesc": "Nosūtījām apstiprinājuma saiti. Apstipriniet e-pastu, lai turpinātu."
+    "checkEmailDesc": "Nosūtījām apstiprinājuma saiti. Apstipriniet e-pastu, lai turpinātu.",
+    "confirmFirst": "Lūdzu, vispirms apstipriniet savu e-pastu",
+    "confirmResent": "Mēs tikko nosūtījām jaunu saiti no hello@babycam.io. Pieskarieties tai, lai apstiprinātu un pieteiktos."
   },
   "dashboard": {
     "myRooms": "Manas istabas",
@@ -54,7 +56,12 @@
     "level": "Līmeņrādis",
     "aiAssistant": "MI asistents",
     "live": "Tiešraide",
-    "offline": "Bezsaistē"
+    "offline": "Bezsaistē",
+    "createRoom": "Izveidot istabu",
+    "noRoomsDesc": "Izveidojiet savu pirmo istabu, lai sāktu uzraudzību",
+    "noRoomsTitle": "Vēl nav nevienas istabas",
+    "roomCodeCopied": "Istabas kods nokopēts",
+    "shareWithViewers": "Kopīgojiet šo ar skatītājiem."
   },
   "camera": {
     "goLive": "Sākt tiešraidi",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD gatavs",
     "readyHd": "Full HD gatavs",
     "readyStandard": "Standarta kvalitāte",
-    "readyLowBandwidth": "Lēna savienojuma režīms"
+    "readyLowBandwidth": "Lēna savienojuma režīms",
+    "activityLevel": "Aktivitātes līmenis:",
+    "autoRecord": "Automātiskā ierakstīšana",
+    "connectFailed": "Nevar izveidot savienojumu ar video serveri. Pārbaudiet Wi-Fi vai mobilos datus — automātiski mēģina vēlreiz…",
+    "motion": "Kustība",
+    "motionDetected": "Pamanīta kustība!",
+    "noMotion": "Nav kustības",
+    "record": "Ierakstīt"
   },
   "viewer": {
     "watching": "SKATĀS",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Kļūda",
-    "copyright": "© {{year}} BabyCam.io™ — Visas tiesības aizsargātas."
+    "copyright": "© {{year}} BabyCam.io™ — Visas tiesības aizsargātas.",
+    "back": "Atpakaļ",
+    "cancel": "Atcelt",
+    "delete": "Dzēst",
+    "loading": "Ielādē...",
+    "retry": "Mēģināt vēlreiz",
+    "save": "Saglabāt"
   },
   "shareHub": {
     "open": "QR kods, WhatsApp un vairāk",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kameras īpašnieks pārtrauca jūsu piekļuvi šai kamerai."
+  },
+  "admin": {
+    "accessDenied": "Piekļuve liegta",
+    "activeNow": "Aktīvs tagad",
+    "backToDashboard": "Atpakaļ uz paneli",
+    "footerConsole": "Dibinātāja konsole",
+    "legalPages": "Juridiskās lapas",
+    "legalPagesDesc": "Pakalpojumu sniegšanas noteikumu, Privātuma politikas un Atrunas lapas ir pieejamas šeit:",
+    "live": "Tiešraide",
+    "noPrivileges": "Jums nav administratora tiesību.",
+    "noRooms": "Nav istabu",
+    "noSubscriptions": "Nav abonementu",
+    "noUsersFound": "Lietotāji nav atrasti",
+    "offline": "Bezsaistē",
+    "owner": "Īpašnieks",
+    "proSubscribers": "Pro abonenti",
+    "rooms": "Istabas",
+    "searchPlaceholder": "Meklēt lietotājus, istabas...",
+    "subscriptions": "Abonementi",
+    "title": "Dibinātāja konsole",
+    "totalRooms": "Kopā istabu",
+    "totalUsers": "Kopā lietotāju",
+    "user": "Lietotājs",
+    "users": "Lietotāji"
+  },
+  "disclaimer": {
+    "contact": "Kontakti",
+    "contactText": "Ja jums ir jautājumi par šo atrunu, sazinieties ar mums:",
+    "importantBanner": "SVARĪGI: Lūdzu, pirms BabyCam.io lietošanas uzmanīgi izlasiet šo atrunu.",
+    "indemnification": "Zaudējumu atlīdzināšana",
+    "indemnificationText": "Jūs piekrītat atlīdzināt zaudējumus un pasargāt BabyCam.io no jebkādām prasībām, zaudējumiem vai izdevumiem, kas rodas no Pakalpojuma lietošanas vai šo noteikumu pārkāpšanas.",
+    "lastUpdated": "Pēdējo reizi atjaunināts:",
+    "limitationLiability": "Atbildības ierobežojums",
+    "limitationLiabilityText": "CIKTĀL TO PIEĻAUJ PIEMĒROJAMIE TIESĪBU AKTI, BABYCAM.IO, TĀ DIBINĀTĀJI, DARBINIEKI UN SAISTĪTIE UZŅĒMUMI NAV ATBILDĪGI PAR JEBKĀDA VEIDA TRAUMĀM, ZAUDĒJUMIEM, PRASĪBĀM VAI BOJĀJUMIEM, KAS RODAS NO PAKALPOJUMA LIETOŠANAS VAI IR SAISTĪTI AR TO.",
+    "noMedical": "Nav medicīnisku vai drošības garantiju",
+    "noMedicalText": "BabyCam.io nesniedz medicīniskus padomus, diagnozes vai drošības garantijas. Tādas funkcijas kā \"raudas noteikšana\" un \"kustības brīdinājumi\" darbojas ar mākslīgā intelekta palīdzību un var radīt viltus trauksmes vai kļūmes. Nekad nepaļaujieties tikai uz šīm funkcijām bērna drošībai.",
+    "notSubstitute": "Neaizstāj uzraudzību",
+    "notSubstituteText": "BabyCam.io ir uzraudzības rīks un NEAIZSTĀJ pienācīgu bērnu, zīdaiņu vai apgādājamo personīgu uzraudzību klātienē. Vecākiem un aprūpētājiem vienmēr ir jānodrošina atbilstoša fiziska uzraudzība neatkarīgi no šī Pakalpojuma izmantošanas.",
+    "serviceAvailability": "Pakalpojuma pieejamība",
+    "serviceAvailabilityText": "Tiešraide ir atkarīga no interneta savienojuma, ierīces iespējām un trešo pušu infrastruktūras (LiveKit). Mēs nevaram garantēt 100% darbības laiku. Pakalpojuma pārtraukumi var rasties tīkla problēmu, uzturēšanas darbu vai no mums neatkarīgu apstākļu dēļ.",
+    "thirdParty": "Trešo pušu pakalpojumi",
+    "thirdPartyText": "BabyCam.io ir integrēts ar trešo pušu pakalpojumiem, tostarp LiveKit (straumēšana), Stripe, PayPal, PayMongo un M-Pesa (maksājumi). Mēs neesam atbildīgi par šo trešo pušu pakalpojumu pieejamību, precizitāti vai drošību.",
+    "title": "Atruna",
+    "userResponsibility": "Lietotāja atbildība",
+    "userResponsibilityList": [
+      "Nodrošināt, ka Pakalpojuma lietošana atbilst vietējiem likumiem un noteikumiem",
+      "Piekrišanas saņemšana no visām personām, kuras var tikt ierakstītas vai uzraudzītas",
+      "Konta un kopīgoto piekļuves kodu drošības uzturēšana",
+      "Jebkuras uzraudzītās personas fiziskā drošība un labklājība"
+    ],
+    "userResponsibilityText": "Jūs esat pilnībā atbildīgs par:"
+  },
+  "flow": {
+    "createCamera": "Izveidot kameru",
+    "dashboardHint": "Jūsu kameras. Ieslēdziet vienu tālrunī pie mazuļa, vērojiet no jebkuras vietas.",
+    "family": "Ģimene",
+    "firstTitle": "Iestatiet savu pirmo kameru 3 soļos",
+    "gotLink": "Vai saņēmāt kameras saiti no kāda?",
+    "help": "Palīdzība",
+    "installShare": "Instalēt un kopīgot",
+    "moreTools": "Vairāk rīku",
+    "nameLabel": "Kameras nosaukums",
+    "nextTip": "Nākamais solis: tālrunī pie mazuļa pieskarieties “Izmantot kā kameru”. Pēc tam pieskarieties “Kopīgot”, lai nosūtītu QR kodu personai, kura skatīsies.",
+    "pasteLink": "Ielīmējiet saiti šeit",
+    "recordings": "Ieraksti",
+    "sharedWithMe": "Kopīgots ar mani",
+    "sharedWithMeHint": "Kameras, kuras citi vecāki ir kopīgojuši ar jūsu kontu.",
+    "sleep": "Miegs",
+    "step1": "Piešķiriet kamerai nosaukumu, piemēram, “Bērnistaba”.",
+    "step2": "Tālrunī, kas atrodas pie mazuļa, pieskarieties “Izmantot kā kameru”.",
+    "step3": "Pieskarieties “Kopīgot” un noskenējiet QR kodu ar tālruni, no kura vērosiet.",
+    "tapAgainToDelete": "Pieskarieties vēlreiz, lai dzēstu",
+    "useAsCamera": "Izmantot kā kameru"
+  },
+  "install": {
+    "androidStep1": "Pieskarieties izvēlnei augšējā labajā stūrī",
+    "androidStep2": "Pieskarieties “Instalēt lietotni” vai “Pievienot sākuma ekrānam”",
+    "androidStep3": "Pieskarieties “Instalēt”. BabyCam parādīsies starp jūsu lietotnēm.",
+    "androidTitle": "Instalējiet no pārlūka izvēlnes",
+    "bannerAction": "Instalēt",
+    "bannerText": "Instalējiet BabyCam ātrai piekļuvei un paziņojumiem",
+    "copyInstead": "Nokopējiet saiti, lai ielīmētu pārlūkā",
+    "desktopBody": "Pavērsiet tālruņa kameru pret šo kodu, lai atvērtu BabyCam un to instalētu.",
+    "desktopTitle": "Noskenējiet, lai instalētu tālrunī",
+    "done": "Instalēts! Atrodiet BabyCam savā sākuma ekrānā.",
+    "inAppBody": "Tādas lietotnes kā Facebook un Messenger nevar instalēt citas lietotnes. Vispirms atveriet šo lapu tālruņa pārlūkā — tas prasa tikai vienu pieskārienu.",
+    "inAppTitle": "Jūs to atvērāt lietotnē {{app}}",
+    "installNow": "Instalēt BabyCam"
   }
 }

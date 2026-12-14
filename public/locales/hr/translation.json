@@ -35,7 +35,9 @@
     "signInLink": "Prijavite se",
     "createOneLink": "Izradite ga",
     "checkEmail": "Provjerite e-poštu",
-    "checkEmailDesc": "Poslali smo vam poveznicu za potvrdu. Potvrdite e-poštu za nastavak."
+    "checkEmailDesc": "Poslali smo vam poveznicu za potvrdu. Potvrdite e-poštu za nastavak.",
+    "confirmFirst": "Prvo potvrdite svoju e-poštu",
+    "confirmResent": "Upravo smo vam poslali novu poveznicu s hello@babycam.io. Dodirnite je za potvrdu i prijavu."
   },
   "dashboard": {
     "myRooms": "Moje sobe",
@@ -54,7 +56,12 @@
     "level": "Libela",
     "aiAssistant": "AI asistent",
     "live": "Uživo",
-    "offline": "Izvan mreže"
+    "offline": "Izvan mreže",
+    "createRoom": "Stvori sobu",
+    "noRoomsDesc": "Stvorite svoju prvu sobu za početak praćenja",
+    "noRoomsTitle": "Još nema soba",
+    "roomCodeCopied": "Kôd sobe kopiran",
+    "shareWithViewers": "Podijelite ovo s gledateljima."
   },
   "camera": {
     "goLive": "Emitiraj uživo",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD spremno",
     "readyHd": "Full HD spremno",
     "readyStandard": "Standardna kvaliteta",
-    "readyLowBandwidth": "Način rada za slabu vezu"
+    "readyLowBandwidth": "Način rada za slabu vezu",
+    "activityLevel": "Razina aktivnosti:",
+    "autoRecord": "Automatsko snimanje",
+    "connectFailed": "Nije moguće povezati se s video poslužiteljem. Provjerite Wi-Fi ili mobilne podatke — ponovni pokušaj u tijeku…",
+    "motion": "Pokret",
+    "motionDetected": "Otkriven pokret!",
+    "noMotion": "Nema pokreta",
+    "record": "Snimaj"
   },
   "viewer": {
     "watching": "GLEDA SE",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Pogreška",
-    "copyright": "© {{year}} BabyCam.io™ — Sva prava pridržana."
+    "copyright": "© {{year}} BabyCam.io™ — Sva prava pridržana.",
+    "back": "Natrag",
+    "cancel": "Odustani",
+    "delete": "Izbriši",
+    "loading": "Učitavanje...",
+    "retry": "Pokušaj ponovno",
+    "save": "Spremi"
   },
   "shareHub": {
     "open": "QR kod, WhatsApp i više",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Vlasnik kamere ukinuo je vaš pristup ovoj kameri."
+  },
+  "admin": {
+    "accessDenied": "Pristup odbijen",
+    "activeNow": "Trenutno aktivno",
+    "backToDashboard": "Natrag na nadzornu ploču",
+    "footerConsole": "Konzola za osnivače",
+    "legalPages": "Pravne stranice",
+    "legalPagesDesc": "Stranice s Uvjetima pružanja usluge, Pravilima privatnosti i Izjavom o odricanju odgovornosti dostupne su na",
+    "live": "Uživo",
+    "noPrivileges": "Nemate administratorske ovlasti.",
+    "noRooms": "Nema soba",
+    "noSubscriptions": "Nema pretplata",
+    "noUsersFound": "Nisu pronađeni korisnici",
+    "offline": "Izvan mreže",
+    "owner": "Vlasnik",
+    "proSubscribers": "Pro pretplatnici",
+    "rooms": "Sobe",
+    "searchPlaceholder": "Pretraži korisnike, sobe...",
+    "subscriptions": "Pretplate",
+    "title": "Konzola za osnivače",
+    "totalRooms": "Ukupno soba",
+    "totalUsers": "Ukupno korisnika",
+    "user": "Korisnik",
+    "users": "Korisnici"
+  },
+  "disclaimer": {
+    "contact": "Kontakt",
+    "contactText": "Ako imate pitanja o ovom odricanju odgovornosti, kontaktirajte nas na",
+    "importantBanner": "VAŽNO: Pažljivo pročitajte ovo odricanje odgovornosti prije korištenja usluge BabyCam.io.",
+    "indemnification": "Obeštećenje",
+    "indemnificationText": "Pristajete obeštetiti i zaštititi BabyCam.io od bilo kakvih zahtjeva, šteta ili troškova koji proizlaze iz vašeg korištenja Usluge ili kršenja ovih uvjeta.",
+    "lastUpdated": "Zadnje ažurirano:",
+    "limitationLiability": "Ograničenje odgovornosti",
+    "limitationLiabilityText": "U MAKSIMALNOJ MJERI DOPUŠTENOJ ZAKONOM, BABYCAM.IO, NJEGOVI OSNIVAČI, ZAPOSLENICI I POVEZANA DRUŠTVA NEĆE BITI ODGOVORNI ZA BILO KAKVU OZLJEDU, GUBITAK, ZAHTJEV ILI ŠTETU BILO KOJE VRSTE KOJA PROIZLAZI IZ ILI JE POVEZANA S VAŠIM KORIŠTENJEM USLUGE.",
+    "noMedical": "Nema medicinskih niti sigurnosnih jamstava",
+    "noMedicalText": "BabyCam.io ne pruža medicinske savjete, dijagnoze niti sigurnosna jamstva. Značajke kao što su \"detekcija plača\" i \"upozorenja na pokret\" potpomognute su umjetnom inteligencijom i mogu proizvesti lažno pozitivne ili lažno negativne rezultate. Nikada se nemojte oslanjati isključivo na ove značajke za sigurnost svog djeteta.",
+    "notSubstitute": "Nije zamjena za nadzor",
+    "notSubstituteText": "BabyCam.io je alat za nadzor i NIJE zamjena za pravilan osobni nadzor djece, dojenčadi ili uzdržavanih osoba. Roditelji i skrbnici uvijek moraju osigurati odgovarajući fizički nadzor bez obzira na korištenje ove Usluge.",
+    "serviceAvailability": "Dostupnost usluge",
+    "serviceAvailabilityText": "Prijenos uživo ovisi o internetskoj vezi, mogućnostima uređaja i infrastrukturi trećih strana (LiveKit). Ne možemo jamčiti 100% dostupnost. Može doći do prekida usluge zbog mrežnih poteškoća, održavanja ili okolnosti izvan naše kontrole.",
+    "thirdParty": "Usluge trećih strana",
+    "thirdPartyText": "BabyCam.io se integrira s uslugama trećih strana uključujući LiveKit (prijenos), Stripe, PayPal, PayMongo i M-Pesa (plaćanja). Nismo odgovorni za dostupnost, točnost ili sigurnost ovih usluga trećih strana.",
+    "title": "Odricanje odgovornosti",
+    "userResponsibility": "Odgovornost korisnika",
+    "userResponsibilityList": [
+      "Osiguravanje da je vaše korištenje Usluge u skladu s lokalnim zakonima i propisima",
+      "Pribavljanje privole od svih osoba koje bi mogle biti snimane ili nadzirane",
+      "Održavanje sigurnosti vašeg računa i podijeljenih pristupnih kodova",
+      "Fizička sigurnost i dobrobit svih osoba koje se nadziru"
+    ],
+    "userResponsibilityText": "Isključivo ste vi odgovorni za:"
+  },
+  "flow": {
+    "createCamera": "Stvori kameru",
+    "dashboardHint": "Vaše kamere. Pokrenite jednu na telefonu uz bebu, gledajte s bilo kojeg mjesta.",
+    "family": "Obitelj",
+    "firstTitle": "Postavite svoju prvu kameru u 3 koraka",
+    "gotLink": "Dobili ste poveznicu za kameru?",
+    "help": "Pomoć",
+    "installShare": "Instaliraj i podijeli",
+    "moreTools": "Više alata",
+    "nameLabel": "Naziv kamere",
+    "nextTip": "Sljedeće: na telefonu uz bebu dodirnite „Koristi kao kameru”. Zatim dodirnite „Podijeli” kako biste poslali QR kôd onome tko će gledati.",
+    "pasteLink": "Zalijepite poveznicu ovdje",
+    "recordings": "Snimke",
+    "sharedWithMe": "Podijeljeno sa mnom",
+    "sharedWithMeHint": "Kamere koje su drugi roditelji podijelili s vašim računom.",
+    "sleep": "Spavanje",
+    "step1": "Dajte kameri naziv, npr. „Dječja soba”.",
+    "step2": "Na telefonu koji ostaje uz bebu dodirnite „Koristi kao kameru”.",
+    "step3": "Dodirnite „Podijeli” i skenirajte QR kôd telefonom s kojeg ćete gledati.",
+    "tapAgainToDelete": "Dodirnite ponovno za brisanje",
+    "useAsCamera": "Koristi kao kameru"
+  },
+  "install": {
+    "androidStep1": "Dodirnite izbornik u gornjem desnom kutu",
+    "androidStep2": "Dodirnite „Instaliraj aplikaciju” ili „Dodaj na početni zaslon”",
+    "androidStep3": "Dodirnite „Instaliraj”. BabyCam će se pojaviti među vašim aplikacijama.",
+    "androidTitle": "Instalirajte iz izbornika preglednika",
+    "bannerAction": "Instaliraj",
+    "bannerText": "Instalirajte BabyCam za pristup jednim dodirom i obavijesti",
+    "copyInstead": "Kopirajte poveznicu za lijepljenje u preglednik",
+    "desktopBody": "Usmjerite kameru telefona prema ovom kodu kako biste otvorili BabyCam i instalirali ga.",
+    "desktopTitle": "Skenirajte za instalaciju na telefon",
+    "done": "Instalirano! Pronađite BabyCam na početnom zaslonu.",
+    "inAppBody": "Aplikacije poput Facebook i Messenger ne mogu instalirati druge aplikacije. Prvo otvorite ovu stranicu u pregledniku telefona — potreban je samo jedan dodir.",
+    "inAppTitle": "Ovo ste otvorili unutar aplikacije {{app}}",
+    "installNow": "Instaliraj BabyCam"
   }
 }

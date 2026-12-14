@@ -35,7 +35,9 @@
     "signInLink": "Kirjaudu",
     "createOneLink": "Luo tili",
     "checkEmail": "Tarkista sähköpostisi",
-    "checkEmailDesc": "Lähetimme vahvistuslinkin. Vahvista sähköpostisi jatkaaksesi."
+    "checkEmailDesc": "Lähetimme vahvistuslinkin. Vahvista sähköpostisi jatkaaksesi.",
+    "confirmFirst": "Vahvista ensin sähköpostiosoitteesi",
+    "confirmResent": "Lähetimme sinulle juuri uuden linkin osoitteesta hello@babycam.io. Napauta sitä vahvistaaksesi ja kirjautuaksesi sisään."
   },
   "dashboard": {
     "myRooms": "Omat huoneet",
@@ -54,7 +56,12 @@
     "level": "Vesivaaka",
     "aiAssistant": "Tekoälyavustaja",
     "live": "Live",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Luo huone",
+    "noRoomsDesc": "Aloita valvonta luomalla ensimmäinen huoneesi",
+    "noRoomsTitle": "Ei huoneita vielä",
+    "roomCodeCopied": "Huonekoodi kopioitu",
+    "shareWithViewers": "Jaa tämä katsojille."
   },
   "camera": {
     "goLive": "Aloita lähetys",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD valmis",
     "readyHd": "Full HD valmis",
     "readyStandard": "Vakiolaatu",
-    "readyLowBandwidth": "Hitaan yhteyden tila"
+    "readyLowBandwidth": "Hitaan yhteyden tila",
+    "activityLevel": "Aktiivisuustaso:",
+    "autoRecord": "Automaattinen tallennus",
+    "connectFailed": "Yhteys videopalvelimeen epäonnistui. Tarkista Wi-Fi tai mobiilidata — yritetään uudelleen automaattisesti…",
+    "motion": "Liike",
+    "motionDetected": "Liikettä havaittu!",
+    "noMotion": "Ei liikettä",
+    "record": "Tallenna"
   },
   "viewer": {
     "watching": "KATSOTAAN",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Virhe",
-    "copyright": "© {{year}} BabyCam.io™ — Kaikki oikeudet pidätetään."
+    "copyright": "© {{year}} BabyCam.io™ — Kaikki oikeudet pidätetään.",
+    "back": "Takaisin",
+    "cancel": "Peruuta",
+    "delete": "Poista",
+    "loading": "Ladataan...",
+    "retry": "Yritä uudelleen",
+    "save": "Tallenna"
   },
   "shareHub": {
     "open": "QR-koodi, WhatsApp ja muut",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kameran omistaja on lopettanut pääsysi tähän kameraan."
+  },
+  "admin": {
+    "accessDenied": "Pääsy estetty",
+    "activeNow": "Aktiivisena nyt",
+    "backToDashboard": "Takaisin ohjauspaneeliin",
+    "footerConsole": "Perustajan konsoli",
+    "legalPages": "Lakisivut",
+    "legalPagesDesc": "Käyttöehdot, tietosuojaseloste ja vastuuvapauslauseke löytyvät osoitteesta",
+    "live": "Live",
+    "noPrivileges": "Sinulla ei ole ylläpitäjän oikeuksia.",
+    "noRooms": "Ei huoneita",
+    "noSubscriptions": "Ei tilauksia",
+    "noUsersFound": "Käyttäjiä ei löytynyt",
+    "offline": "Offline",
+    "owner": "Omistaja",
+    "proSubscribers": "Pro-tilaajat",
+    "rooms": "Huoneet",
+    "searchPlaceholder": "Etsi käyttäjiä, huoneita...",
+    "subscriptions": "Tilaukset",
+    "title": "Perustajan konsoli",
+    "totalRooms": "Huoneita yhteensä",
+    "totalUsers": "Käyttäjiä yhteensä",
+    "user": "Käyttäjä",
+    "users": "Käyttäjät"
+  },
+  "disclaimer": {
+    "contact": "Yhteystiedot",
+    "contactText": "Jos sinulla on kysyttävää tästä vastuuvapauslausekkeesta, ota meihin yhteyttä osoitteessa",
+    "importantBanner": "TÄRKEÄÄ: Lue tämä vastuuvapauslauseke huolellisesti ennen kuin käytät BabyCam.io-palvelua.",
+    "indemnification": "Korvausvelvollisuus",
+    "indemnificationText": "Sitoudut korvaamaan ja pitämään BabyCam.io-palvelun vahingoittumattomana kaikista vaateista, vahingoista tai kuluista, jotka aiheutuvat Palvelun käytöstäsi tai näiden ehtojen rikkomisesta.",
+    "lastUpdated": "Viimeksi päivitetty:",
+    "limitationLiability": "Vastuunrajoitus",
+    "limitationLiabilityText": "SOVELLETTAVAN LAIN SALLIMISSA RAJOISSA BABYCAM.IO, SEN PERUSTAJAT, TYÖNTEKIJÄT JA YHTEISTYÖKUMPPANIT EIVÄT OLE VASTUUSSA MISTÄÄN VAHINGOISTA, MENETYKSISTÄ, VAATEISTA TAI KORVAUKSISTA, JOTKA AIHEUTUVAT PALVELUN KÄYTÖSTÄ TAI LIITTYVÄT SIIHEN.",
+    "noMedical": "Ei lääketieteellisiä tai turvallisuustakuita",
+    "noMedicalText": "BabyCam.io ei tarjoa lääketieteellisiä neuvoja, diagnooseja tai turvallisuustakuita. Ominaisuudet kuten \"itkuntunnistus\" ja \"liikehälytykset\" ovat tekoälyavusteisia, ja ne voivat antaa vääriä hälytyksiä tai jättää tapahtumia havaitsematta. Älä koskaan luota pelkästään näihin ominaisuuksiin lapsesi turvallisuudessa.",
+    "notSubstitute": "Ei korvaa valvontaa",
+    "notSubstituteText": "BabyCam.io on valvontatyökalu, EIKÄ se korvaa lasten, vauvojen tai huollettavien asianmukaista henkilökohtaista valvontaa. Vanhempien ja hoitajien on aina varmistettava asianmukainen fyysinen valvonta tämän Palvelun käytöstä riippumatta.",
+    "serviceAvailability": "Palvelun saatavuus",
+    "serviceAvailabilityText": "Suoratoisto riippuu internetyhteydestä, laitteen ominaisuuksista ja kolmannen osapuolen infrastruktuurista (LiveKit). Emme voi taata 100-prosenttista toiminta-aikaa. Palvelukatkoksia voi esiintyä verkko-ongelmien, huollon tai meistä riippumattomien olosuhteiden vuoksi.",
+    "thirdParty": "Kolmansien osapuolten palvelut",
+    "thirdPartyText": "BabyCam.io integroituu kolmansien osapuolten palveluihin, mukaan lukien LiveKit (suoratoisto), Stripe, PayPal, PayMongo ja M-Pesa (maksut). Emme vastaa näiden kolmansien osapuolten palveluiden saatavuudesta, tarkkuudesta tai turvallisuudesta.",
+    "title": "Vastuuvapauslauseke",
+    "userResponsibility": "Käyttäjän vastuu",
+    "userResponsibilityList": [
+      "Varmistaa, että Palvelun käyttö noudattaa paikallisia lakeja ja määräyksiä",
+      "Hankkia suostumus kaikilta henkilöiltä, joita saatetaan kuvata tai valvoa",
+      "Ylläpitää tilisi ja jaettujen pääsykoodien turvallisuutta",
+      "Kaikkien valvottavien henkilöiden fyysinen turvallisuus ja hyvinvointi"
+    ],
+    "userResponsibilityText": "Olet yksin vastuussa:"
+  },
+  "flow": {
+    "createCamera": "Luo kamera",
+    "dashboardHint": "Kamerasi. Käynnistä kamera vauvan lähellä olevassa puhelimessa, katsele mistä tahansa.",
+    "family": "Perhe",
+    "firstTitle": "Ota ensimmäinen kamera käyttöön 3 vaiheessa",
+    "gotLink": "Saitko kameralinkin joltain?",
+    "help": "Ohje",
+    "installShare": "Asenna ja jaa",
+    "moreTools": "Lisää työkaluja",
+    "nameLabel": "Kameran nimi",
+    "nextTip": "Seuraavaksi: napauta vauvan luo jäävässä puhelimessa ”Käytä kamerana”. Napauta sitten ”Jaa” lähettääksesi QR-koodin katselijalle.",
+    "pasteLink": "Liitä linkki tähän",
+    "recordings": "Tallenteet",
+    "sharedWithMe": "Jaettu minulle",
+    "sharedWithMeHint": "Kamerat, jotka toiset vanhemmat ovat jakaneet tilillesi.",
+    "sleep": "Uni",
+    "step1": "Anna kameralle nimi, esimerkiksi ”Lastenhuone”.",
+    "step2": "Napauta vauvan lähelle jäävässä puhelimessa ”Käytä kamerana”.",
+    "step3": "Napauta ”Jaa” ja skannaa QR-koodi puhelimella, jolla katsot lähetystä.",
+    "tapAgainToDelete": "Napauta uudelleen poistaaksesi",
+    "useAsCamera": "Käytä kamerana"
+  },
+  "install": {
+    "androidStep1": "Napauta oikean yläkulman valikkoa",
+    "androidStep2": "Napauta ”Asenna sovellus” tai ”Lisää aloitusnäyttöön”",
+    "androidStep3": "Napauta ”Asenna”. BabyCam ilmestyy sovellustesi joukkoon.",
+    "androidTitle": "Asenna selaimesi valikosta",
+    "bannerAction": "Asenna",
+    "bannerText": "Asenna BabyCam nopeaa avausta ja hälytyksiä varten",
+    "copyInstead": "Kopioi linkki liittääksesi sen selaimeesi",
+    "desktopBody": "Osoita puhelimen kamera tähän koodiin avataksesi BabyCam-sovelluksen ja asentaaksesi sen.",
+    "desktopTitle": "Skannaa asentaaksesi puhelimeesi",
+    "done": "Asennettu! Löydät BabyCam-sovelluksen aloitusnäytöltäsi.",
+    "inAppBody": "Sovellukset kuten Facebook ja Messenger eivät voi asentaa muita sovelluksia. Avaa tämä sivu ensin puhelimesi selaimessa — se vie vain yhden napautuksen.",
+    "inAppTitle": "Avasit tämän sovelluksessa {{app}}",
+    "installNow": "Asenna BabyCam"
   }
 }

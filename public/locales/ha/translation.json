@@ -35,7 +35,9 @@
     "signInLink": "Shiga",
     "createOneLink": "Ƙirƙiri ɗaya",
     "checkEmail": "Duba imel ɗinka",
-    "checkEmailDesc": "Mun aiko maka da hanyar tabbatarwa. Tabbatar da imel ɗinka don ci gaba."
+    "checkEmailDesc": "Mun aiko maka da hanyar tabbatarwa. Tabbatar da imel ɗinka don ci gaba.",
+    "confirmFirst": "Da fatan za a tabbatar da imel ɗinka tukunna",
+    "confirmResent": "Mun turo maka sabon link ta imel daga hello@babycam.io. Danna shi domin tabbatarwa da shiga."
   },
   "dashboard": {
     "myRooms": "Ɗakuna na",
@@ -54,7 +56,12 @@
     "level": "Matakin daidaito",
     "aiAssistant": "Mataimakin AI",
     "live": "Kai tsaye",
-    "offline": "Ba a haɗa ba"
+    "offline": "Ba a haɗa ba",
+    "createRoom": "Ƙirƙiri Ɗaki",
+    "noRoomsDesc": "Ƙirƙiri ɗakinka na farko don fara sa ido",
+    "noRoomsTitle": "Babu ɗakuna tukunna",
+    "roomCodeCopied": "An kwafi lambar ɗaki",
+    "shareWithViewers": "Raba wannan ga masu kallo."
   },
   "camera": {
     "goLive": "Fara kai tsaye",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD a shirye",
     "readyHd": "Full HD a shirye",
     "readyStandard": "Inganci na yau da kullum",
-    "readyLowBandwidth": "Yanayin intanet mai rauni"
+    "readyLowBandwidth": "Yanayin intanet mai rauni",
+    "activityLevel": "Matsayin motsi:",
+    "autoRecord": "Ɗauka da kanta",
+    "connectFailed": "An kasa haɗawa da uwar garken bidiyo. Bincika Wi-Fi ko data ta waya — ana sake gwadawa da kanta…",
+    "motion": "Motsi",
+    "motionDetected": "An Gano Motsi!",
+    "noMotion": "Babu Motsi",
+    "record": "Ɗauki bidiyo"
   },
   "viewer": {
     "watching": "ANA KALLO",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Kuskure",
-    "copyright": "© {{year}} BabyCam.io™ — Duk haƙƙoƙi an kiyaye su."
+    "copyright": "© {{year}} BabyCam.io™ — Duk haƙƙoƙi an kiyaye su.",
+    "back": "Baya",
+    "cancel": "Soke",
+    "delete": "Goge",
+    "loading": "Yana lodi...",
+    "retry": "Sake gwadawa",
+    "save": "Ajiye"
   },
   "shareHub": {
     "open": "Lambar QR, WhatsApp da sauransu",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Mai kyamarar ya dakatar da damar shigarka zuwa wannan kyamara."
+  },
+  "admin": {
+    "accessDenied": "An Hana Shiga",
+    "activeNow": "Yana Aiki Yanzu",
+    "backToDashboard": "Koma Dashboard",
+    "footerConsole": "Founder's Console",
+    "legalPages": "Shafukan Shari'a",
+    "legalPagesDesc": "Shafukan Sharuddan Sabis, Manufar Tsare Sirri, da Gargadi suna aiki a",
+    "live": "Kai Tsaye",
+    "noPrivileges": "Ba ka da izinin admin.",
+    "noRooms": "Babu ɗakuna",
+    "noSubscriptions": "Babu biyan kuɗi",
+    "noUsersFound": "Ba a sami masu amfani ba",
+    "offline": "Ba a layi",
+    "owner": "Mai shi",
+    "proSubscribers": "Masu Rajistar Pro",
+    "rooms": "Ɗakuna",
+    "searchPlaceholder": "Bincika masu amfani, ɗakuna...",
+    "subscriptions": "Biyan Kuɗi",
+    "title": "Founder's Console",
+    "totalRooms": "Jimillar Ɗakuna",
+    "totalUsers": "Jimillar Masu Amfani",
+    "user": "Mai amfani",
+    "users": "Masu amfani"
+  },
+  "disclaimer": {
+    "contact": "Tuntuɓa",
+    "contactText": "Idan kana da tambayoyi game da wannan gargadi, tuntuɓe mu a",
+    "importantBanner": "MUHIMMI: Da fatan za a karanta wannan gargadi a tsanake kafin amfani da BabyCam.io.",
+    "indemnification": "Biya da Kare Hakkoki",
+    "indemnificationText": "Ka yarda za ka kare da rashin ɗora alhaki a kan BabyCam.io daga duk wani ƙorafi, lahani, ko kuɗaɗen da suka taso sakamakon amfani da Sabis ɗin ko keta waɗannan sharudda.",
+    "lastUpdated": "An sabunta na ƙarshe:",
+    "limitationLiability": "Iyakance Alhaki",
+    "limitationLiabilityText": "IYAKAR YADDA DOKA TA YARDA, BABYCAM.IO, MASU KAFA TA, MA'AIKATA, DA ABOKAN AIKI BA ZA SU ƊAUKI ALHAKIN WANI RAUNI, ASARA, ƘORAFI, KO LALANIN KOWANE IRIN DA YA TASO DAGA KO YAKE DA ALAƘA DA AMFANI DA SABIS ƊIN BA.",
+    "noMedical": "Babu Garanti na Likita ko Tsaro",
+    "noMedicalText": "BabyCam.io ba ta bayar da shawarar likita, binciken rashin lafiya, ko garantin tsaro ba. Ayyuka kamar \"gano kuka\" da \"faɗakarwar motsi\" suna aiki ne da taimakon AI kuma suna iya yin kuskuren ƙararrawa ko rashin gani. Kada ka dogara kawai kan waɗannan abubuwan don tsaron yaronka.",
+    "notSubstitute": "Ba Madadin Kula da Ido da Ido Ba Ne",
+    "notSubstituteText": "BabyCam.io kayan aikin sa ido ne kuma BA madadin kulawar zahiri na yara, jarirai, ko masu buƙatar kulawa ba ne. Dole ne iyaye da masu kula koyaushe su tabbatar da kulawar zahiri a kowane lokaci ba tare da la'akari da amfani da wannan Sabis ba.",
+    "serviceAvailability": "Samuwar Sabis",
+    "serviceAvailabilityText": "Watsa bidiyo kai tsaye ya dogara ne da haɗin intanet, ƙarfin na'ura, da kuma sabar waje (LiveKit). Ba za mu iya ba da garantin cewa zai yi aiki 100% a kowane lokaci ba. Katsewar sabis na iya faruwa saboda matsalolin hanyar sadarwa, gyare-gyare, ko abubuwan da suka fi ƙarfinmu.",
+    "thirdParty": "Ayyukan Wasu (Third-Party)",
+    "thirdPartyText": "BabyCam.io tana haɗa kai da ayyukan waje ciki har da LiveKit (watsa bidiyo), Stripe, PayPal, PayMongo, da M-Pesa (biyan kuɗi). Ba mu da alhakin samuwa, daidaito, ko tsaron waɗannan ayyukan waje.",
+    "title": "Gargadi",
+    "userResponsibility": "Nauyin da ke Kan Mai Amfani",
+    "userResponsibilityList": [
+      "Tabbatar da cewa amfani da Sabis ɗin yana bin dokoki da ƙa'idojin yankinku",
+      "Neman izini daga duk mutanen da za a iya ɗauka ko sa musu ido",
+      "Kare tsaron asusunka da lambobin shiga da aka raba",
+      "Kariyar lafiya da tsaron zahiri na duk mutanen da ake sa wa ido"
+    ],
+    "userResponsibilityText": "Kai kaɗai ne ke da alhakin:"
+  },
+  "flow": {
+    "createCamera": "Ƙirƙiri kyamara",
+    "dashboardHint": "Kyamarorinka. Fara ɗaya a wayar da ke kusa da jaririnka, kalla daga ko'ina.",
+    "family": "Iyali",
+    "firstTitle": "Saita kyamararka ta farko a matakai 3",
+    "gotLink": "Wani ya turo maka link na kyamara?",
+    "help": "Taimako",
+    "installShare": "Sanya & raba",
+    "moreTools": "Ƙarin kayan aiki",
+    "nameLabel": "Sunan kyamara",
+    "nextTip": "Na gaba: a kan wayar da ke kusa da jaririnka, danna “Yi amfani a matsayin kyamara”. Sannan danna “Raba” don tura lambar QR ga duk wanda zai kalla.",
+    "pasteLink": "Manna link ɗin a nan",
+    "recordings": "Bidiyon da aka ɗauka",
+    "sharedWithMe": "Wadanda aka raba da ni",
+    "sharedWithMeHint": "Kyamarorin da wasu iyaye suka raba tare da asusunka.",
+    "sleep": "Barci",
+    "step1": "Sanya wa kyamarar suna, misali “Ɗakin Jariri”.",
+    "step2": "A wayar da za ta zauna kusa da jaririnka, danna “Yi amfani a matsayin kyamara”.",
+    "step3": "Danna “Raba” sannan ka bincika lambar QR da wayar da za ka yi kallo a kai.",
+    "tapAgainToDelete": "Danna kuma domin gogewa",
+    "useAsCamera": "Yi amfani a matsayin kyamara"
+  },
+  "install": {
+    "androidStep1": "Danna menu a saman dama",
+    "androidStep2": "Danna “Install app” ko “Add to Home screen”",
+    "androidStep3": "Danna “Install”. BabyCam zai bayyana tare da manhajojinka.",
+    "androidTitle": "Sanya daga menu na browser ɗinka",
+    "bannerAction": "Sanya",
+    "bannerText": "Sanya BabyCam don buɗewa cikin sauƙi da samun faɗakarwa",
+    "copyInstead": "Kwafi link domin manna a browser ɗinka",
+    "desktopBody": "Nuna kyamarar wayarka a wannan lambar don buɗe BabyCam da shigar da ita.",
+    "desktopTitle": "Duba domin sanyawa a wayarka",
+    "done": "An shigar! Nemo BabyCam a allon wayarka.",
+    "inAppBody": "Manhajoji kamar Facebook da Messenger ba sa iya sanya wasu manhajojin. Fara buɗe wannan shafin a browser ta wayarka tukunna — danna sau ɗaya kawai ake yi.",
+    "inAppTitle": "Ka buɗe wannan a cikin {{app}}",
+    "installNow": "Sanya BabyCam"
   }
 }

@@ -35,7 +35,9 @@
     "signInLink": "Takiuru",
     "createOneLink": "Waihangatia tētahi",
     "checkEmail": "Tirohia tō īmēra",
-    "checkEmailDesc": "Kua tukuna e mātou he hononga manatoko. Whakaūngia tō īmēra kia haere tonu."
+    "checkEmailDesc": "Kua tukuna e mātou he hononga manatoko. Whakaūngia tō īmēra kia haere tonu.",
+    "confirmFirst": "Tēnā whakapūmautia tō īmēra i te tuatahi",
+    "confirmResent": "Kua tukuna he hononga hōu mai i hello@babycam.io ki tō īmēra. Pāwhiritia hei whakapūmau me te takiuru."
   },
   "dashboard": {
     "myRooms": "Aku rūma",
@@ -54,7 +56,12 @@
     "level": "Taumata",
     "aiAssistant": "Kaiāwhina AI",
     "live": "Ora",
-    "offline": "Tuimotu"
+    "offline": "Tuimotu",
+    "createRoom": "Waihanga Rūma",
+    "noRoomsDesc": "Waihangatia tō rūma tuatahi hei tīmata i te tirotiro",
+    "noRoomsTitle": "Kāore anō he rūma",
+    "roomCodeCopied": "Kua tāruatia te waehere rūma",
+    "shareWithViewers": "Tohaina tēnei ki te hunga mātakitaki."
   },
   "camera": {
     "goLive": "Pāho ora",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD kua reri",
     "readyHd": "Full HD kua reri",
     "readyStandard": "Kounga noa",
-    "readyLowBandwidth": "Aratau ipurangi pōturi"
+    "readyLowBandwidth": "Aratau ipurangi pōturi",
+    "activityLevel": "Taumata ngohe:",
+    "autoRecord": "Hopu aunoa",
+    "connectFailed": "Kāore e taea te hono atu ki te tūmau ataata. Tirohia te Wi-Fi, raraunga pūkoro rānei — e ngana aunoa ana anō…",
+    "motion": "Neke",
+    "motionDetected": "Kua kitea he nekehanga!",
+    "noMotion": "Kāore he neke",
+    "record": "Hopu"
   },
   "viewer": {
     "watching": "E MĀTAKITAKI ANA",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Hapa",
-    "copyright": "© {{year}} BabyCam.io™ — Kua rāhuitia ngā mana katoa."
+    "copyright": "© {{year}} BabyCam.io™ — Kua rāhuitia ngā mana katoa.",
+    "back": "Hoki",
+    "cancel": "Whakakore",
+    "delete": "Muku",
+    "loading": "E uta ana...",
+    "retry": "Ngana anō",
+    "save": "Tiaki"
   },
   "shareHub": {
     "open": "Waehere QR, WhatsApp me ētahi atu",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kua whakamutua e te kaipupuri o te kāmera tō urunga ki tēnei kāmera."
+  },
+  "admin": {
+    "accessDenied": "Kua Whakakāhoretia te Urunga",
+    "activeNow": "E hohe ana ināianei",
+    "backToDashboard": "Hoki ki te Papatohu",
+    "footerConsole": "Papatohu a te Kaiwhakarewa",
+    "legalPages": "Ngā Whārangi Ture",
+    "legalPagesDesc": "Kei te wātea ngā whārangi Tikanga Ratonga, Kaupapahere Tūmataiti, me te Whakakāhoretanga i",
+    "live": "Mataora",
+    "noPrivileges": "Kāore ōu motika whakahaere.",
+    "noRooms": "Kāore he rūma",
+    "noSubscriptions": "Kāore he ohaurunga",
+    "noUsersFound": "Kāore he kaiwhakamahi i kitea",
+    "offline": "Tuimotu",
+    "owner": "Kaipupuri",
+    "proSubscribers": "Kaihautū Pro",
+    "rooms": "Ngā Rūma",
+    "searchPlaceholder": "Rapua ngā kaiwhakamahi, ngā rūma...",
+    "subscriptions": "Ngā Ohaurunga",
+    "title": "Papatohu a te Kaiwhakarewa",
+    "totalRooms": "Tapeke Rūma",
+    "totalUsers": "Tapeke Kaiwhakamahi",
+    "user": "Kaiwhakamahi",
+    "users": "Ngā Kaiwhakamahi"
+  },
+  "disclaimer": {
+    "contact": "Whakapā mai",
+    "contactText": "Mehemea he pātai āu mō tēnei whakakāhoretanga, whakapā mai ki",
+    "importantBanner": "HE MEA NUI: Tēnā pānuihia tēnei whakakāhoretanga i mua i te whakamahi i BabyCam.io.",
+    "indemnification": "Te Whakaeatanga",
+    "indemnificationText": "E whakaae ana koe ki te whakaea me te tiaki i BabyCam.io mai i ngā kerēme, ngā pakaru, ngā utu rānei i puta mai i tō whakamahi i te Ratonga, i te takahi rānei i ēnei tikanga.",
+    "lastUpdated": "Whakahoutanga whakamutunga:",
+    "limitationLiability": "Te Whakawhāititanga o te Taunahatanga",
+    "limitationLiabilityText": "KI TE TAUMATA TEITEI E WHAKAAETIA ANA E TE TURE, KĀORE A BABYCAM.IO, ŌNA KAIWHAKAREWA, KAIMAHI, ME ŌNA HOA HANGARAU E WHAI TAUNAHATANGA MŌ TĒTAHI WHARA, NGARO, KERĒME, PAKARU RĀNEI I PUTA MAI I TŌ WHAKAMAHI I TE RATONGA.",
+    "noMedical": "Kāore he Taurangi Hauora, Haumaru Rānei",
+    "noMedicalText": "Kāore a BabyCam.io e whakarato tohutohu hauora, tātaritanga, taurangi haumaru rānei. Ko ngā āhuatanga pēnei i te \"rapu tangi\" me te \"matohi neke\" he mea āwhina e te AI, ā, tērā pea ka puta he hapa. Kaua rawa e whirinaki anake ki ēnei āhuatanga mō te haumaru o tō tamaiti.",
+    "notSubstitute": "Ehara i te Whakakapi mō te Whakahaere Matatika",
+    "notSubstituteText": "He taputapu tirotiro a BabyCam.io, ā, EHARA i te whakakapi mō te tiaki kanohi ki te kanohi o ngā tamariki, pēpi, hunga whirinaki rānei. Me whakarite tonu ngā mātua me ngā kaitiaki kei te tiakina tonutia ā-tinana ahakoa te whakamahi i tēnei Ratonga.",
+    "serviceAvailability": "Te Wāteatanga o te Ratonga",
+    "serviceAvailabilityText": "Ko te rere mataora e whakawhirinaki ana ki te hononga ipurangi, ngā āheinga o te pūrere, me ngā hanganga a te hunga tuatoru (LiveKit). Kāore e taea e mātou te kī taurangi ka mahi 100% i ngā wā katoa. Tērā pea ka motu te ratonga nā ngā raru kupenga, mahi tiaki, āhuatanga rānei kei tua atu i tā mātou e whakahaere ai.",
+    "thirdParty": "Ngā Ratonga Hunga Tuatoru",
+    "thirdPartyText": "Ka hono a BabyCam.io ki ngā ratonga hunga tuatoru tae atu ki a LiveKit (rere ataata), Stripe, PayPal, PayMongo, me M-Pesa (utu). Kāore mātou e haepapa mō te wāteatanga, te tika, te haumarutanga rānei o ēnei ratonga hunga tuatoru.",
+    "title": "Whakakāhoretanga",
+    "userResponsibility": "Haepapa a te Kaiwhakamahi",
+    "userResponsibilityList": [
+      "Te whakarite kia tutuki tō whakamahi i te Ratonga ki ngā ture me ngā whakaritenga ā-rohe",
+      "Te whiwhi whakaaetanga mai i ngā tāngata katoa ka hopukina, ka tirohia rānei",
+      "Te tiaki i te haumarutanga o tō pūkete me ngā waehere uru kua tohaina",
+      "Te haumaru tinana me te waiora o ngā tāngata e tirohia ana"
+    ],
+    "userResponsibilityText": "Kei a koe anake te haepapa mō:"
+  },
+  "flow": {
+    "createCamera": "Waihanga kāmera",
+    "dashboardHint": "Ō kāmera. Tīmatahia tētahi ki te waea e tata ana ki tō pēpi, mātakitaki mai i hea noa iho.",
+    "family": "Whānau",
+    "firstTitle": "Whakaritea tō kāmera tuatahi i ngā hīkoi e 3",
+    "gotLink": "Kua riro he hononga kāmera i a koe?",
+    "help": "Āwhina",
+    "installShare": "Tāuta & tohaina",
+    "moreTools": "Ētahi atu taputapu",
+    "nameLabel": "Ingoa kāmera",
+    "nextTip": "Muri iho: i te waea e tata ana ki tō pēpi, pāwhiritia “Whakamahia hei kāmera”. Kātahi ka pāwhiri “Toha” hei tuku i te waehere QR ki te tangata ka mātakitaki.",
+    "pasteLink": "Pakapokia te hononga ki konei",
+    "recordings": "Ngā hopukanga",
+    "sharedWithMe": "Kua tohaina mai ki ahau",
+    "sharedWithMeHint": "He kāmera i tohaina mai e ētahi atu mātua ki tō pūkete.",
+    "sleep": "Moe",
+    "step1": "Hoatu he ingoa ki te kāmera, pēnei i a “Rūma Pēpi”.",
+    "step2": "I te waea ka noho ki te taha o tō pēpi, pāwhiritia “Whakamahia hei kāmera”.",
+    "step3": "Pāwhiritia “Toha” ka matawai i te waehere QR ki te waea ka mātakitaki ai koe.",
+    "tapAgainToDelete": "Pāwhiri anō hei muku",
+    "useAsCamera": "Whakamahia hei kāmera"
+  },
+  "install": {
+    "androidStep1": "Pāwhiritia te tahua kei runga matau",
+    "androidStep2": "Pāwhiritia “Tāuta taupānga” rānei “Tāpiri ki te Mata Kāinga”",
+    "androidStep3": "Pāwhiritia “Tāuta”. Ka puta a BabyCam ki ō taupānga.",
+    "androidTitle": "Tāutatia mai i te tahua tirotiro",
+    "bannerAction": "Tāuta",
+    "bannerText": "Tāutatia a BabyCam kia tere ai te uru me ngā matohi",
+    "copyInstead": "Tāruatia te hononga hei whakapiri ki tō pūtirotiro",
+    "desktopBody": "Tohua tō kāmera waea ki tēnei waehere hei whakatuwhera i a BabyCam me te tāuta.",
+    "desktopTitle": "Matawaitia hei tāuta ki tō waea",
+    "done": "Kua tāutatia! Kimihia a BabyCam i tō mata kāinga.",
+    "inAppBody": "Kāore e taea e ngā taupānga pēnei i a Facebook me Messenger te tāuta i ētahi atu taupānga. Whakatuwheratia tēnei whārangi ki te pūtirotiro o tō waea i te tuatahi — kotahi noa te pāwhiri.",
+    "inAppTitle": "I whakatuwheratia tēnei e koe i roto i {{app}}",
+    "installNow": "Tāutatia a BabyCam"
   }
 }

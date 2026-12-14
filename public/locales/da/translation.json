@@ -35,7 +35,9 @@
     "signInLink": "Log ind",
     "createOneLink": "Opret en",
     "checkEmail": "Tjek din e-mail",
-    "checkEmailDesc": "Vi har sendt dig et bekræftelseslink. Bekræft din e-mail for at fortsætte."
+    "checkEmailDesc": "Vi har sendt dig et bekræftelseslink. Bekræft din e-mail for at fortsætte.",
+    "confirmFirst": "Bekræft venligst din e-mail først",
+    "confirmResent": "Vi har sendt dig et nyt link fra hello@babycam.io. Tryk på det for at bekræfte og logge ind."
   },
   "dashboard": {
     "myRooms": "Mine rum",
@@ -54,7 +56,12 @@
     "level": "Vaterpas",
     "aiAssistant": "AI-assistent",
     "live": "Live",
-    "offline": "Offline"
+    "offline": "Offline",
+    "createRoom": "Opret rum",
+    "noRoomsDesc": "Opret dit første rum for at starte overvågningen",
+    "noRoomsTitle": "Ingen rum endnu",
+    "roomCodeCopied": "Rumkode kopieret",
+    "shareWithViewers": "Del dette med dem, der skal kigge med."
   },
   "camera": {
     "goLive": "Gå live",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD klar",
     "readyHd": "Full HD klar",
     "readyStandard": "Standardkvalitet",
-    "readyLowBandwidth": "Tilstand for lav båndbredde"
+    "readyLowBandwidth": "Tilstand for lav båndbredde",
+    "activityLevel": "Aktivitetsniveau:",
+    "autoRecord": "Optag automatisk",
+    "connectFailed": "Kan ikke få forbindelse til videoserveren. Tjek Wi-Fi eller mobildata – prøver automatisk igen…",
+    "motion": "Bevægelse",
+    "motionDetected": "Bevægelse registreret!",
+    "noMotion": "Ingen bevægelse",
+    "record": "Optag"
   },
   "viewer": {
     "watching": "SER MED",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Fejl",
-    "copyright": "© {{year}} BabyCam.io™ — Alle rettigheder forbeholdes."
+    "copyright": "© {{year}} BabyCam.io™ — Alle rettigheder forbeholdes.",
+    "back": "Tilbage",
+    "cancel": "Annuller",
+    "delete": "Slet",
+    "loading": "Indlæser...",
+    "retry": "Prøv igen",
+    "save": "Gem"
   },
   "shareHub": {
     "open": "QR-kode, WhatsApp og mere",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Kameraets ejer har afsluttet din adgang til dette kamera."
+  },
+  "admin": {
+    "accessDenied": "Adgang nægtet",
+    "activeNow": "Aktiv nu",
+    "backToDashboard": "Tilbage til oversigten",
+    "footerConsole": "Stifterens kontrolpanel",
+    "legalPages": "Juridiske sider",
+    "legalPagesDesc": "Siderne for servicevilkår, privatlivspolitik og ansvarsfraskrivelse findes på",
+    "live": "Live",
+    "noPrivileges": "Du har ikke administratorrettigheder.",
+    "noRooms": "Ingen rum",
+    "noSubscriptions": "Ingen abonnementer",
+    "noUsersFound": "Ingen brugere fundet",
+    "offline": "Offline",
+    "owner": "Ejer",
+    "proSubscribers": "Pro-abonnenter",
+    "rooms": "Rum",
+    "searchPlaceholder": "Søg efter brugere, rum...",
+    "subscriptions": "Abonnementer",
+    "title": "Stifterens kontrolpanel",
+    "totalRooms": "Rum i alt",
+    "totalUsers": "Brugere i alt",
+    "user": "Bruger",
+    "users": "Brugere"
+  },
+  "disclaimer": {
+    "contact": "Kontakt",
+    "contactText": "Hvis du har spørgsmål til denne ansvarsfraskrivelse, kan du kontakte os på",
+    "importantBanner": "VIGTIGT: Læs venligst denne ansvarsfraskrivelse omhyggeligt, før du bruger BabyCam.io.",
+    "indemnification": "Skadesløsholdelse",
+    "indemnificationText": "Du accepterer at skadesløsholde og friholde BabyCam.io for ethvert krav, skader eller udgifter, der måtte opstå som følge af din brug af tjenesten eller overtrædelse af disse vilkår.",
+    "lastUpdated": "Sidst opdateret:",
+    "limitationLiability": "Ansvarsbegrænsning",
+    "limitationLiabilityText": "I DET MAKSIMALE OMFANG LOVEN TILLADER DET, KAN BABYCAM.IO, DETS GRUNDLÆGGERE, ANSATTE OG TILKNYTTEDE VIRKSOMHEDER IKKE HOLDES ANSVARLIGE FOR NOGEN SKADE, TAB, KRAV ELLER ERSTATNING AF NOGEN ART, DER OPSTÅR SOM FØLGE AF ELLER I FORBINDELSE MED DIN BRUG AF TJENESTEN.",
+    "noMedical": "Ingen medicinske eller sikkerhedsmæssige garantier",
+    "noMedicalText": "BabyCam.io yder ikke medicinsk rådgivning, diagnoser eller sikkerhedsgarantier. Funktioner som f.eks. \"grådregistrering\" og \"bevægelsesadvarsler\" er AI-assisterede og kan give falske positive eller negative resultater. Stol aldrig udelukkende på disse funktioner i forhold til dit barns sikkerhed.",
+    "notSubstitute": "Ikke en erstatning for opsyn",
+    "notSubstituteText": "BabyCam.io er et overvågningsværktøj og er IKKE en erstatning for ordentligt, personligt opsyn med børn, spædbørn eller andre afhængige personer. Forældre og omsorgspersoner skal altid sikre passende fysisk opsyn, uanset brugen af denne tjeneste.",
+    "serviceAvailability": "Tjenestens tilgængelighed",
+    "serviceAvailabilityText": "Livestreaming afhænger af internetforbindelse, enhedens ydeevne og tredjepartsinfrastruktur (LiveKit). Vi kan ikke garantere 100 % oppetid. Tjenesteafbrydelser kan forekomme på grund af netværksproblemer, vedligeholdelse eller omstændigheder uden for vores kontrol.",
+    "thirdParty": "Tredjepartstjenester",
+    "thirdPartyText": "BabyCam.io integrerer med tredjepartstjenester, herunder LiveKit (streaming), Stripe, PayPal, PayMongo og M-Pesa (betalinger). Vi er ikke ansvarlige for tilgængeligheden, nøjagtigheden eller sikkerheden af disse tredjepartstjenester.",
+    "title": "Ansvarsfraskrivelse",
+    "userResponsibility": "Brugerens ansvar",
+    "userResponsibilityList": [
+      "At sikre, at din brug af tjenesten overholder lokale love og regler",
+      "At indhente samtykke fra alle personer, der måtte blive optaget eller overvåget",
+      "At opretholde sikkerheden omkring din konto og delte adgangskoder",
+      "Den fysiske sikkerhed og velfærd for enhver person, der overvåges"
+    ],
+    "userResponsibilityText": "Du er alene ansvarlig for:"
+  },
+  "flow": {
+    "createCamera": "Opret kamera",
+    "dashboardHint": "Dine kameraer. Start et på telefonen ved babyen, og følg med hvor som helst fra.",
+    "family": "Familie",
+    "firstTitle": "Opsæt dit første kamera i 3 trin",
+    "gotLink": "Har du fået et kameralink fra en anden?",
+    "help": "Hjælp",
+    "installShare": "Installer og del",
+    "moreTools": "Flere værktøjer",
+    "nameLabel": "Kameranavn",
+    "nextTip": "Næste trin: Tryk på \"Brug som kamera\" på telefonen ved babyen. Tryk derefter på \"Del\" for at sende QR-koden til den, der skal kigge med.",
+    "pasteLink": "Indsæt linket her",
+    "recordings": "Optagelser",
+    "sharedWithMe": "Delt med mig",
+    "sharedWithMeHint": "Kameraer som andre forældre har delt med din konto.",
+    "sleep": "Søvn",
+    "step1": "Giv kameraet et navn, f.eks. \"Børneværelse\".",
+    "step2": "Tryk på \"Brug som kamera\" på telefonen, der skal stå hos babyen.",
+    "step3": "Tryk på \"Del\", og scan QR-koden med den telefon, du vil kigge med fra.",
+    "tapAgainToDelete": "Tryk igen for at slette",
+    "useAsCamera": "Brug som kamera"
+  },
+  "install": {
+    "androidStep1": "Tryk på menuen øverst til højre",
+    "androidStep2": "Tryk på \"Installer app\" eller \"Føj til startskærm\"",
+    "androidStep3": "Tryk på \"Installer\". BabyCam vises nu blandt dine apps.",
+    "androidTitle": "Installer fra din browsermenu",
+    "bannerAction": "Installer",
+    "bannerText": "Installer BabyCam for hurtig adgang med ét tryk og notifikationer",
+    "copyInstead": "Kopiér link til at indsætte i din browser",
+    "desktopBody": "Ret telefonens kamera mod denne kode for at åbne BabyCam og installere den.",
+    "desktopTitle": "Scan for at installere på din telefon",
+    "done": "Installeret! Find BabyCam på din startskærm.",
+    "inAppBody": "Apps som Facebook og Messenger kan ikke installere andre apps. Åbn denne side i telefonens egen browser først – det tager kun et enkelt tryk.",
+    "inAppTitle": "Du åbnede dette inde i {{app}}",
+    "installNow": "Installer BabyCam"
   }
 }

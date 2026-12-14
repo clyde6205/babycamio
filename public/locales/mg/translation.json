@@ -35,7 +35,9 @@
     "signInLink": "Midira",
     "createOneLink": "Mamorona iray",
     "checkEmail": "Jereo ny mailakao",
-    "checkEmailDesc": "Nandefasanay rohy fanamarinana ianao. Hamarino ny mailakao raha hanohy."
+    "checkEmailDesc": "Nandefasanay rohy fanamarinana ianao. Hamarino ny mailakao raha hanohy.",
+    "confirmFirst": "Hamafiso aloha ny mailakao azafady",
+    "confirmResent": "Nandefasanay rohy vaovao avy amin'ny hello@babycam.io ianao. Tsindrio izany mba hanamafisana sy hidirana."
   },
   "dashboard": {
     "myRooms": "Ny efitranoko",
@@ -54,7 +56,12 @@
     "level": "Fandrefesana fitoviana",
     "aiAssistant": "Mpanampy AI",
     "live": "Mivantana",
-    "offline": "Tsy mifandray"
+    "offline": "Tsy mifandray",
+    "createRoom": "Hamorona efitrano",
+    "noRoomsDesc": "Mamoròna efitrano voalohany hanombohana ny fanaraha-maso",
+    "noRoomsTitle": "Mbola tsy misy efitrano",
+    "roomCodeCopied": "Voakopia ny kaodin'ny efitrano",
+    "shareWithViewers": "Zarao amin'ireo hijery ity."
   },
   "camera": {
     "goLive": "Alefaso mivantana",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD vonona",
     "readyHd": "Full HD vonona",
     "readyStandard": "Kalitao mahazatra",
-    "readyLowBandwidth": "Maody aterineto miadana"
+    "readyLowBandwidth": "Maody aterineto miadana",
+    "activityLevel": "Hetsika:",
+    "autoRecord": "Mandraikitra ho azy",
+    "connectFailed": "Tsy tratra ny lohamilina video. Zahao ny Wi-Fi na ny angon-drakitra finday — manandrana indray ho azy…",
+    "motion": "Hetsika",
+    "motionDetected": "Nisy hetsika tsikaritra!",
+    "noMotion": "Tsy misy hetsika",
+    "record": "Mandraikitra"
   },
   "viewer": {
     "watching": "JERENA",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Hadisoana",
-    "copyright": "© {{year}} BabyCam.io™ — Zo rehetra voatokana."
+    "copyright": "© {{year}} BabyCam.io™ — Zo rehetra voatokana.",
+    "back": "Miverina",
+    "cancel": "Aoka ihany",
+    "delete": "Fafao",
+    "loading": "Eo am-pakana...",
+    "retry": "Andramo indray",
+    "save": "Tehirizo"
   },
   "shareHub": {
     "open": "Kaody QR, WhatsApp sy ny hafa",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Nofoanan'ny tompon'ny fakantsary ny fidiranao amin'ity fakantsary ity."
+  },
+  "admin": {
+    "accessDenied": "Tsy manana alalana",
+    "activeNow": "Mavitrika izao",
+    "backToDashboard": "Hiverina amin'ny solaitrabe",
+    "footerConsole": "Console-n'ny Mpanorina",
+    "legalPages": "Pejy ara-dalàna",
+    "legalPagesDesc": "Azo jerena ao amin'ny pejy ny Fepetra fampiasana, Fitsipika momba ny tsiambaratelo ary Fampitandremana:",
+    "live": "Mivantana",
+    "noPrivileges": "Tsy manana tombontsoa amin'ny maha-mpitantana ianao.",
+    "noRooms": "Tsy misy efitrano",
+    "noSubscriptions": "Tsy misy famandrihana",
+    "noUsersFound": "Tsy misy mpampiasa hita",
+    "offline": "Tsy mifandray",
+    "owner": "Tompony",
+    "proSubscribers": "Mpanjifa Pro",
+    "rooms": "Efitrano",
+    "searchPlaceholder": "Hikaroka mpampiasa, efitrano...",
+    "subscriptions": "Famandrihana",
+    "title": "Console-n'ny Mpanorina",
+    "totalRooms": "Fitambaran'ny efitrano",
+    "totalUsers": "Fitambaran'ny mpampiasa",
+    "user": "Mpampiasa",
+    "users": "Mpampiasa"
+  },
+  "disclaimer": {
+    "contact": "Fifandraisana",
+    "contactText": "Raha manana fanontaniana momba ity fampitandremana ity ianao, mifandraisa aminay ao amin'ny",
+    "importantBanner": "ZAVA-DEHIBE: Vakio tsara ity fampitandremana ity alohan'ny hampiasana ny BabyCam.io.",
+    "indemnification": "Onitra sy andraikitra",
+    "indemnificationText": "Manaiky ianao hanonitra sy tsy hanome tsiny ny BabyCam.io amin'ny fitakiana, fahasimbana, na fandaniana rehetra vokatry ny fampiasanao ny Tolotra na ny fandikana ireto fepetra ireto.",
+    "lastUpdated": "Nohavaozina farany:",
+    "limitationLiability": "Famerana ny andraikitra",
+    "limitationLiabilityText": "ARAKA IZAY EKEN'NY LALÀNA FARA-FAHATSARANY, NY BABYCAM.IO, NY MPANORINA AZY, NY MPIASA SY NY MPIARA-MIASA AMINY DIA TSY TOMPON'ANDRAIKITRA AMIN'NY RATRA, FAHAVEREZANA, FITAKIANA, NA FAHASIMBANA NA INONA NA INONA VOKATRA NA MIFANDRAY AMIN'NY FAMPIASANAO NY TOLOTRA.",
+    "noMedical": "Tsy misy antoka ara-pitsaboana na ara-piarovana",
+    "noMedicalText": "Ny BabyCam.io dia tsy manome torohevitra ara-pitsaboana, fitiliana, na antoka ara-piarovana. Ireo endri-javatra toy ny \"famantarana fitarainana\" sy ny \"fampandrenesana hetsika\" dia ampian'ny AI ary mety hanao diso. Aza miantehitra fotsiny amin'ireo endri-javatra ireo ho an'ny fiarovana ny zanakao.",
+    "notSubstitute": "Tsy mahasolo ny fanaraha-maso mivantana",
+    "notSubstituteText": "Ny BabyCam.io dia fitaovana fanaraha-maso fotsiny ary TSY mahasolo ny fanaraha-maso mivantana araka ny tokony ho izy ny ankizy, ny zaza, na ny olona iandraiketana. Ny ray aman-dreny sy ny mpitaiza dia tsy maintsy miantoka hatrany ny fanaraha-maso ara-batana mifanaraka amin'izany na mampiasa ity Tolotra ity na tsia.",
+    "serviceAvailability": "Fisian'ny tolotra",
+    "serviceAvailabilityText": "Miankina amin'ny fifandraisana Internet, ny fahafahan'ny fitaovana, ary ny fotodrafitrasa an'ny antoko fahatelo (LiveKit) ny fampitana mivantana. Tsy afaka miantoka fisiana 100% izahay. Mety hisy fahatapahan'ny tolotra noho ny olana amin'ny tambajotra, fikojakojana, na toe-javatra tsy voafehinay.",
+    "thirdParty": "Tolotry ny antoko fahatelo",
+    "thirdPartyText": "Mampifandray amin'ny tolotry ny antoko fahatelo ny BabyCam.io, anisan'izany ny LiveKit (fampitana mivantana), Stripe, PayPal, PayMongo, ary M-Pesa (fandoavam-bola). Tsy tompon'andraikitra amin'ny fisiana, ny fahamarinana, na ny fiarovana an'ireo tolotry ny antoko fahatelo ireo izahay.",
+    "title": "Fampitandremana",
+    "userResponsibility": "Andraikitry ny mpampiasa",
+    "userResponsibilityList": [
+      "Fiantohana fa manaraka ny lalàna sy fitsipika eo an-toerana ny fampiasanao ny Tolotra",
+      "Fahazoana alalana avy amin'ireo olona rehetra mety ho voarakitra na harahi-maso",
+      "Fikajiana ny fiarovana ny kaontinao sy ny kaody fidirana nozaraina",
+      "Ny fiarovana ara-batana sy ny fahasalaman'izay olona rehetra harahi-maso"
+    ],
+    "userResponsibilityText": "Ianao irery no tompon'andraikitra amin'ny:"
+  },
+  "flow": {
+    "createCamera": "Mamorona fakan-tsary",
+    "dashboardHint": "Ireo fakan-tsarinao. Alefaso amin'ny finday eo akaikin'ny zanakao ny iray, jereo na aiza na aiza.",
+    "family": "Fianakaviana",
+    "firstTitle": "Amboary amin'ny dingana 3 ny fakan-tsarinao voalohany",
+    "gotLink": "Nahazo rohy fakan-tsary tamin'olona ve ianao?",
+    "help": "Fanampiana",
+    "installShare": "Apetraho & zarao",
+    "moreTools": "Fitaovana hafa",
+    "nameLabel": "Anaran'ny fakan-tsary",
+    "nextTip": "Manaraka: eo amin'ny finday akaikin'ny zanakao, tsindrio ny “Ampiasao ho fakan-tsary”. Avy eo tsindrio ny “Zarao” handefasana ny kaody QR amin'izay hijery.",
+    "pasteLink": "Apetaho eto ny rohy",
+    "recordings": "Horonantsary voarakitra",
+    "sharedWithMe": "Nozaraina tamiko",
+    "sharedWithMeHint": "Fakan-tsary nozaran'ny ray aman-dreny hafa tamin'ny kaontinao.",
+    "sleep": "Torimaso",
+    "step1": "Omeo anarana ny fakan-tsary, ohatra hoe “Efitranon-jaza”.",
+    "step2": "Eo amin'ny finday apetraka eo akaikin'ny zanakao, tsindrio ny “Ampiasao ho fakan-tsary”.",
+    "step3": "Tsindrio ny “Zarao” ary skano amin'ny finday ho entinao mijery ny kaody QR.",
+    "tapAgainToDelete": "Tsindrio indray raha hamafa",
+    "useAsCamera": "Ampiasao ho fakan-tsary"
+  },
+  "install": {
+    "androidStep1": "Tsindrio ny safidy eo an-tampony havanana",
+    "androidStep2": "Tsindrio ny “Hametraka fampiharana” na “Ampio eo amin'ny Efitrano Fandraisana”",
+    "androidStep3": "Tsindrio ny “Hametraka”. Hiseho miaraka amin'ireo fampiharanao ny BabyCam.",
+    "androidTitle": "Apetraho avy amin'ny safidin'ny navigateur-nao",
+    "bannerAction": "Hametraka",
+    "bannerText": "Apetraho ny BabyCam mba hidirana amin'ny tsindry tokana sy hahazoana fampandrenesana",
+    "copyInstead": "Adikao ny rohy mba hapetaka ao amin'ny navigateur-nao",
+    "desktopBody": "Ataovy manatrika ity kaody ity ny fakan-tsarin'ny findainao mba hanokafana sy hametrahana ny BabyCam.",
+    "desktopTitle": "Skano mba hametrahana azy amin'ny findainao",
+    "done": "Voapetraka! Tadiavo eo amin'ny efijery fandraisana ny BabyCam.",
+    "inAppBody": "Tsy afaka mametraka fampiharana hafa ny fampiharana toy ny Facebook sy Messenger. Sokafy ao amin'ny navigateur-n'ny findainao aloha ity pejy ity — tsindry tokana monja.",
+    "inAppTitle": "Nosokafanao tao anatin'ny {{app}} ity",
+    "installNow": "Hametraka ny BabyCam"
   }
 }

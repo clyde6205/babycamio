@@ -35,7 +35,9 @@
     "signInLink": "Banye",
     "createOneLink": "Mepụta otu",
     "checkEmail": "Lelee email gị",
-    "checkEmailDesc": "Anyị ezigara gị njikọ nkwenye. Kwado email gị iji gaa n'ihu."
+    "checkEmailDesc": "Anyị ezigara gị njikọ nkwenye. Kwado email gị iji gaa n'ihu.",
+    "confirmFirst": "Biko buru ụzọ kwado ozi-e gị",
+    "confirmResent": "Anyị ka zitere gị njikọ ọhụrụ site na hello@babycam.io. Kpatụ ya iji kwado ma banye."
   },
   "dashboard": {
     "myRooms": "Ọnụ ụlọ m",
@@ -54,7 +56,12 @@
     "level": "Ọkwa",
     "aiAssistant": "Onye enyemaka AI",
     "live": "Ozugbo",
-    "offline": "Anọghị n'ịntanetị"
+    "offline": "Anọghị n'ịntanetị",
+    "createRoom": "Mepụta ọnụ ụlọ",
+    "noRoomsDesc": "Mepụta ọnụ ụlọ mbụ gị iji malite nlekota",
+    "noRoomsTitle": "Enweghị ọnụ ụlọ ka dị",
+    "roomCodeCopied": "E depụtaghachiri koodu ọnụ ụlọ",
+    "shareWithViewers": "Kekọrịta nke a na ndị na-ekiri."
   },
   "camera": {
     "goLive": "Malite ozugbo",
@@ -76,7 +83,14 @@
     "ready4k": "4K Ultra HD dị njikere",
     "readyHd": "Full HD dị njikere",
     "readyStandard": "Ogo nkịtị",
-    "readyLowBandwidth": "Ọnọdụ ịntanetị dị nwayọ"
+    "readyLowBandwidth": "Ọnọdụ ịntanetị dị nwayọ",
+    "activityLevel": "Ọkwa mmegharị:",
+    "autoRecord": "Dekọọ na akpaghị aka",
+    "connectFailed": "Enweghị ike iru sava vidiyo. Lelee Wi-Fi ma ọ bụ data ekwentị gị — na-anwa ọzọ na akpaghị aka…",
+    "motion": "Mmegharị",
+    "motionDetected": "Achọpụtara mmegharị!",
+    "noMotion": "Enweghị mmegharị",
+    "record": "Dekọọ"
   },
   "viewer": {
     "watching": "A NA-ELE YA",
@@ -180,7 +194,13 @@
   },
   "common": {
     "error": "Njehie",
-    "copyright": "© {{year}} BabyCam.io™ — Edobere ikike niile."
+    "copyright": "© {{year}} BabyCam.io™ — Edobere ikike niile.",
+    "back": "Laghachi",
+    "cancel": "Kagbuo",
+    "delete": "Hichapụ",
+    "loading": "Na-ebudata...",
+    "retry": "Nwaa ọzọ",
+    "save": "Chekwaa"
   },
   "shareHub": {
     "open": "Koodu QR, WhatsApp na ndị ọzọ",
@@ -213,5 +233,93 @@
   },
   "viewerAccess": {
     "ended": "Onye nwe igwefoto akwụsịla nbanye gị na igwefoto a."
+  },
+  "admin": {
+    "accessDenied": "Enweghị ohere ịbanye",
+    "activeNow": "Na-arụ ọrụ ugbu a",
+    "backToDashboard": "Laghachi na Dashboard",
+    "footerConsole": "Kọnsụl Onye Nchoputa",
+    "legalPages": "Ibe Iwu",
+    "legalPagesDesc": "Usoro Ọrụ, Amụma Nzuzo, na ibe Nkwupụta dị ndụ na",
+    "live": "Live",
+    "noPrivileges": "Inweghị ikike onye nchịkwa.",
+    "noRooms": "Enweghị ọnụ ụlọ ọ bụla",
+    "noSubscriptions": "Enweghị ndenye aha ọ bụla",
+    "noUsersFound": "Ahụghị ndị ọrụ ọ bụla",
+    "offline": "Anọghị n'ọrụ",
+    "owner": "Onye nwe",
+    "proSubscribers": "Ndị debanyere aha Pro",
+    "rooms": "Ọnụ ụlọ",
+    "searchPlaceholder": "Chọọ ndị ọrụ, ọnụ ụlọ...",
+    "subscriptions": "Ndenye aha",
+    "title": "Kọnsụl Onye Nchoputa",
+    "totalRooms": "Ọnụ ọgụgụ ọnụ ụlọ niile",
+    "totalUsers": "Ọnụ ọgụgụ ndị ọrụ niile",
+    "user": "Onye ọrụ",
+    "users": "Ndị ọrụ"
+  },
+  "disclaimer": {
+    "contact": "Kpọtụrụ anyị",
+    "contactText": "Ọ bụrụ na ị nwere ajụjụ gbasara nkwupụta a, kpọtụrụ anyị na",
+    "importantBanner": "IHE DỊ MKPÀ: Biko gụọ nkwupụta a nke ọma tupu i jiri BabyCam.io.",
+    "indemnification": "Nkwụghachi ụgwọ",
+    "indemnificationText": "I kwenyere ịkwụghachi ma chebe BabyCam.io pụọ na nkwupụta, mmebi, ma ọ bụ mmefu ọ bụla na-esite na iji Ọrụ ahụ ma ọ bụ mmebi iwu nke usoro ndị a.",
+    "lastUpdated": "Emelitere ikpeazụ:",
+    "limitationLiability": "Mmachi nke Ụgwọ",
+    "limitationLiabilityText": "RUO N'ỤLỌ NKE IWU KWERE, BABYCAM.IO, NDỊ NCHỌPỤTA YA, NDỊ ỌRỤ, NA NDỊ MMETA YA AGAGHỊ EBU ỤGWỌ MAKA MMEBI, MMERỤ AHỤ, NKWUPỤTA, MA Ọ BỤ MFU Ọ BỤLA NA-ESITE N'IJI ỌRỤ A.",
+    "noMedical": "Enweghị Nkwa Ahụike ma ọ bụ Nchekwa",
+    "noMedicalText": "BabyCam.io anaghị enye ndụmọdụ ahụike, nchọpụta ọrịa, ma ọ bụ nkwa nchekwa. Atụmatụ ndị dị ka \"ịchọpụta ákwá\" na \"ọkwa mmegharị\" bụ ndị AI na-enyere aka ma nwee ike mepụta nsonaazụ ụgha. Adala mbà kpamkpam n'atụmatụ ndị a maka nchekwa nwa gị.",
+    "notSubstitute": "Ọ Bụghị Ihe Dochie Anya Nlekọta",
+    "notSubstituteText": "BabyCam.io bụ ngwá ọrụ nlekota ma Ọ BỤGHỊ ihe na-anọchi anya nlekọta mmadụ n'onwe ya maka ụmụaka, ụmụ ọhụrụ, ma ọ bụ ndị na-adabere na ndị ọzọ. Ndị nne na nna na ndị na-elekọta nwa ga-ahụrịrị na a na-enwe nlekọta anụ ahụ kwesịrị ekwesị mgbe niile n'agbanyeghị iji Ọrụ a.",
+    "serviceAvailability": "Ọdịdị Ọrụ",
+    "serviceAvailabilityText": "Mgbasa ozi na-adabere na njikọ ịntanetị, ikike ngwaọrụ, na akụrụngwa ndị ọzọ (LiveKit). Anyị enweghị ike ikwe nkwa na ọ ga-arụ ọrụ 100% oge niile. Nkwụsị ọrụ nwere ike ime n'ihi nsogbu netwọk, mmezi, ma ọ bụ ọnọdụ karịrị ike anyị.",
+    "thirdParty": "Ọrụ Ndị Ọzọ",
+    "thirdPartyText": "BabyCam.io na-ejikọta na ọrụ ndị ọzọ gụnyere LiveKit (mgbasa ozi), Stripe, PayPal, PayMongo, na M-Pesa (ịkwụ ụgwọ). Anyị anaghị ebu ọrụ maka ọdịdị, izi ezi, ma ọ bụ nchekwa nke ọrụ ndị ọzọ a.",
+    "title": "Nkwupụta",
+    "userResponsibility": "Ọrụ Dịịrị Onye Ọrụ",
+    "userResponsibilityList": [
+      "Ihu na iji Ọrụ a na-agbaso iwu na ụkpụrụ obodo gị",
+      "Inweta nkwenye site n'aka ndị niile nwere ike ịdekọ ma ọ bụ nyochaa",
+      "Idobe nchekwa nke akaụntụ gị na koodu ohere ekekọrịtara",
+      "Nchekwa anụ ahụ na ọdịmma nke onye ọ bụla a na-elekọta"
+    ],
+    "userResponsibilityText": "Ọ bụ naanị gị na-ahụ maka:"
+  },
+  "flow": {
+    "createCamera": "Mepụta igwefoto",
+    "dashboardHint": "Igwefoto gị niile. Malite otu na ekwentị dị nso nwa gị, ma na-ekiri site n'ebe ọ bụla.",
+    "family": "Ezinụlọ",
+    "firstTitle": "Hazie igwefoto mbụ gị n'usoro atọ",
+    "gotLink": "Ị nwetara njikọ igwefoto n'aka onye ọzọ?",
+    "help": "Enyemaka",
+    "installShare": "Wụnye ma kesaa",
+    "moreTools": "Ngwá ọrụ ndị ọzọ",
+    "nameLabel": "Aha igwefoto",
+    "nextTip": "Na-esote: na ekwentị dị nso nwa gị, kpatụ “Jiri dị ka igwefoto”. Mgbe ahụ kpatụ “Kekọrịta” iji ziga koodu QR nye onye ọ bụla ga-ekiri ya.",
+    "pasteLink": "Mado njikọ ebe a",
+    "recordings": "Ihe ndekọ",
+    "sharedWithMe": "Kekọrịtara m",
+    "sharedWithMeHint": "Igwefoto ndị nne na nna ndị ọzọ kekọrịtara na akaụntụ gị.",
+    "sleep": "Ụra",
+    "step1": "Nye igwefoto aha, dị ka “Ime ụlọ nwa”.",
+    "step2": "N'ekwentị nke na-anọ nso nwa gị, kpatụ “Jiri dị ka igwefoto”.",
+    "step3": "Kpatụ “Kekọrịta” ma nyochaa koodu QR site na ekwentị ị ga-eji na-ekiri.",
+    "tapAgainToDelete": "Kpatụ ọzọ iji hichapụ",
+    "useAsCamera": "Jiri dị ka igwefoto"
+  },
+  "install": {
+    "androidStep1": "Kpatụ menu dị n'elu aka nri",
+    "androidStep2": "Kpatụ “Wụnye ngwa” ma ọ bụ “Tinye na Ihuenyo mbụ”",
+    "androidStep3": "Kpatụ “Wụnye”. BabyCam ga-apụta na ngwa gị.",
+    "androidTitle": "Wụnye site na menu ihe nchọgharị gị",
+    "bannerAction": "Wụnye",
+    "bannerText": "Wụnye BabyCam maka ohere ịkpatụ otu ugbo na ọkwa ngwa ngwa",
+    "copyInstead": "Detuo njikọ iji mado na ihe nchọgharị gị",
+    "desktopBody": "Tụkwasị igwefoto ekwentị gị na koodu a iji mepee BabyCam ma wụnye ya.",
+    "desktopTitle": "Nyochaa iji wụnye na ekwentị gị",
+    "done": "E wụnyela ya! Chọta BabyCam na ihuenyo mbụ gị.",
+    "inAppBody": "Ngwa dị ka Facebook na Messenger enweghị ike ịwụnye ngwa ndị ọzọ. Buru ụzọ mepee ibe a na ihe nchọgharị ekwentị gị — ọ na-ewe naanị otu mmetụ.",
+    "inAppTitle": "I mepere nke a n'ime {{app}}",
+    "installNow": "Wụnye BabyCam"
   }
 }
