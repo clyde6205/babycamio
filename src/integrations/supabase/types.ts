@@ -627,6 +627,43 @@ export type Database = {
           },
         ]
       }
+      i18n_jobs: {
+        Row: {
+          attempts: number
+          chunk: string
+          error: string | null
+          finished_at: string | null
+          id: number
+          lang: string
+          lang_name: string
+          started_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          chunk: string
+          error?: string | null
+          finished_at?: string | null
+          id?: number
+          lang: string
+          lang_name: string
+          started_at?: string | null
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          chunk?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: number
+          lang?: string
+          lang_name?: string
+          started_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       milestones: {
         Row: {
           achieved_at: string | null
@@ -1364,6 +1401,12 @@ export type Database = {
         }
         Returns: boolean
       }
+      i18n_claim: { Args: Record<PropertyKey, never>; Returns: Json }
+      i18n_finish: {
+        Args: { _error: string; _id: number; _ok: boolean }
+        Returns: undefined
+      }
+      i18n_pump: { Args: Record<PropertyKey, never>; Returns: number }
       is_pro: { Args: { _user_id: string }; Returns: boolean }
       is_room_owner: { Args: { _room_id: string }; Returns: boolean }
       my_storage_usage: {
