@@ -238,6 +238,34 @@ export type Database = {
         }
         Relationships: []
       }
+      confirmation_email_log: {
+        Row: {
+          detail: string | null
+          email: string
+          id: number
+          ok: boolean | null
+          reason: string
+          sent_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          detail?: string | null
+          email: string
+          id?: number
+          ok?: boolean | null
+          reason?: string
+          sent_at?: string
+        }
+        Update: {
+          detail?: string | null
+          email?: string
+          id?: number
+          ok?: boolean | null
+          reason?: string
+          sent_at?: string
+        }
+        Relationships: []
+      }
       engine_issues: {
         Row: {
           auto_fix: string | null
@@ -1219,6 +1247,15 @@ export type Database = {
     Functions: {
       assert_founder: { Args: Record<PropertyKey, never>; Returns: undefined }
       camera_limit: { Args: { _user_id: string }; Returns: number }
+      confirmation_reserve: {
+        Args: { _email: string; _reason?: string }
+        Returns: string
+      }
+      confirmation_result: {
+        Args: { _detail: string; _email: string; _ok: boolean }
+        Returns: undefined
+      }
+      email_send_key: { Args: Record<PropertyKey, never>; Returns: string }
       engine_alert: { Args: { _issue_id: number }; Returns: undefined }
       engine_check_app: { Args: Record<PropertyKey, never>; Returns: Json }
       engine_check_probes: { Args: Record<PropertyKey, never>; Returns: Json }
