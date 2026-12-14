@@ -54,3 +54,13 @@ REVOKE ALL ON FUNCTION public.email_send_key() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.confirmation_reserve(text, text) TO service_role;
 GRANT EXECUTE ON FUNCTION public.confirmation_result(text, boolean, text) TO service_role;
 GRANT EXECUTE ON FUNCTION public.email_send_key() TO service_role;
+
+-- Key that locks founder/engine-only functions (translate-locales).
+DO $$ BEGIN
+ IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name='engine_job_key') THEN
+   PERFORM vault.create_secret(encode(gen_random_bytes(32),'hex'),'engine_job_key');
+ END IF; END $$;
+CREATE OR REPLACE FUNCTION public.engine_job_key() RETURNS text LANGUAGE sql SECURITY DEFINER SET search_path = public, vault
+AS $$ SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name='engine_job_key' LIMIT 1 $$;
+REVOKE ALL ON FUNCTION public.engine_job_key() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.engine_job_key() TO service_role;
