@@ -540,7 +540,7 @@ export const useLiveKit = ({
       preAcquiredStream?.getTracks().forEach(t => t.stop());
 
       if (thisAttempt === connectAttemptRef.current && !intentionalDisconnect.current) {
-        setError(err.message || "Failed to connect");
+        setError(isAccessDenied(err) ? (err.message || i18n.t("viewerAccess.ended")) : i18n.t("camera.connectFailed"));
         if (!isAccessDenied(err)) reportProblem("stream", `Connect failed (${isPublisher ? "camera" : "viewer"}): ${err?.message || err}`, { quality: getNetworkQuality(), conn: getConnectionType() });
         setConnectionState(ConnectionState.Disconnected);
         // A revoked or invalid link will not start working by retrying.

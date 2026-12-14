@@ -72,6 +72,7 @@
     "offline": "离线"
   },
   "camera": {
+    "connectFailed": "无法连接视频服务器。请检查 Wi-Fi 或移动数据——正在自动重试…",
     "goLive": "开始直播",
     "connecting": "连接中...",
     "retry": "重试",

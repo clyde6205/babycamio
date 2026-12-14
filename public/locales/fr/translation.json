@@ -72,6 +72,7 @@
     "offline": "Hors ligne"
   },
   "camera": {
+    "connectFailed": "Impossible de joindre le serveur vidéo. Vérifiez le Wi-Fi ou les données mobiles — nouvelle tentative automatique…",
     "goLive": "Aller en Direct",
     "connecting": "Connexion...",
     "retry": "Réessayer",

@@ -1,4 +1,5 @@
 import ModeSwitch from "@/components/ModeSwitch";
+import { extractViewerKey } from "@/lib/viewer-link";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -172,19 +173,8 @@ const Dashboard = () => {
   };
 
   const handleJoinRoom = () => {
-    const value = joinCode.trim();
-    if (!value) return;
-    let roomKey = value;
-    try {
-      const parsed = new URL(value);
-      if (parsed.origin !== "https://babycam.io" && parsed.origin !== "https://www.babycam.io") return;
-      const match = parsed.pathname.match(/^\/viewer\/([^/]+)\/?$/);
-      if (!match) return;
-      roomKey = decodeURIComponent(match[1]);
-    } catch {
-      // A bare room UUID is also accepted; access codes are not valid viewer credentials.
-    }
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(roomKey)) {
+    const roomKey = extractViewerKey(joinCode);
+    if (!roomKey) {
       toast({ title: "Invalid viewer link", description: "Paste the full private viewer link or room UUID.", variant: "destructive" });
       return;
     }

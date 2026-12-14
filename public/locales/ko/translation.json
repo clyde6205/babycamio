@@ -72,6 +72,7 @@
     "offline": "오프라인"
   },
   "camera": {
+    "connectFailed": "영상 서버에 연결할 수 없습니다. Wi-Fi 또는 모바일 데이터를 확인하세요 — 자동으로 다시 시도 중…",
     "goLive": "라이브 시작",
     "connecting": "연결 중...",
     "retry": "재시도",

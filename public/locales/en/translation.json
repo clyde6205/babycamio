@@ -72,6 +72,7 @@
     "offline": "Offline"
   },
   "camera": {
+    "connectFailed": "Can't reach the video server. Check Wi-Fi or mobile data — retrying automatically…",
     "goLive": "Go Live",
     "connecting": "Connecting...",
     "retry": "Retry",

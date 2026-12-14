@@ -72,6 +72,7 @@
     "offline": "Sin conexión"
   },
   "camera": {
+    "connectFailed": "No se puede conectar con el servidor de video. Revisa el Wi-Fi o los datos móviles; reintentando automáticamente…",
     "goLive": "Ir en Vivo",
     "connecting": "Conectando...",
     "retry": "Reintentar",

@@ -72,6 +72,7 @@
     "offline": "Offline"
   },
   "camera": {
+    "connectFailed": "Videoserver nicht erreichbar. Prüfe WLAN oder mobile Daten – neuer Versuch läuft automatisch…",
     "goLive": "Live Gehen",
     "connecting": "Verbinden...",
     "retry": "Erneut Versuchen",

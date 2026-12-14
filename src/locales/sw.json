@@ -72,6 +72,7 @@
     "offline": "Nje ya mtandao"
   },
   "camera": {
+    "connectFailed": "Imeshindwa kufikia seva ya video. Angalia Wi-Fi au data ya simu — inajaribu tena yenyewe…",
     "goLive": "Anza Moja kwa Moja",
     "connecting": "Inaunganisha...",
     "retry": "Jaribu Tena",
