@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { T } from "@/lib/tx";
 import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -83,7 +84,7 @@ const CameraView = () => {
   useEffect(() => {
     if (authLoading) return;
     if (!userId) {
-      toast({ title: "Sign in required", description: "Only the room owner can broadcast this camera.", variant: "destructive" });
+      toast({ title: T("Sign in required"), description: T("Only the room owner can broadcast this camera."), variant: "destructive" });
       navigate("/login", { replace: true });
     }
   }, [authLoading, userId, navigate, toast]);
@@ -236,13 +237,13 @@ const CameraView = () => {
       const currentUserId = session?.user?.id || userId;
       if (!currentUserId) {
         downloadBlob(blob, `babycam-snapshot-${Date.now()}.jpg`);
-        toast({ title: "Snapshot saved to this phone" });
+        toast({ title: T("Snapshot saved to this phone") });
         return;
       }
       await saveSnapshot(blob, currentUserId, roomName || "");
-      toast({ title: "Snapshot saved", description: `${QUALITY[planTier].label}${isPro ? "" : " — upgrade to Pro for Ultra HD"}` });
+      toast({ title: T("Snapshot saved"), description: `${QUALITY[planTier].label}${isPro ? "" : " — upgrade to Pro for Ultra HD"}` });
     } catch (err: any) {
-      toast({ title: "Snapshot failed", description: err?.message || "Try again", variant: "destructive" });
+      toast({ title: T("Snapshot failed"), description: err?.message || "Try again", variant: "destructive" });
     }
   }, [isPro, planTier, roomName, toast, userId]);
 
@@ -273,7 +274,7 @@ const CameraView = () => {
         const { data: { session } } = await supabase.auth.getSession();
         const currentUserId = session?.user?.id || userId;
         if (!currentUserId) {
-          toast({ title: "Sign in required", description: "Please sign in to save recordings to cloud.", variant: "destructive" });
+          toast({ title: T("Sign in required"), description: T("Please sign in to save recordings to cloud."), variant: "destructive" });
           return;
         }
 
@@ -281,14 +282,14 @@ const CameraView = () => {
         const { data: usageData } = await supabase.from("recordings").select("file_size_bytes").eq("user_id", currentUserId);
         const currentUsage = (usageData || []).reduce((sum, recording) => sum + (recording.file_size_bytes || 0), 0);
         if (currentUsage + blob.size > storageLimitBytes) {
-          toast({ title: "Cloud storage full", description: `Limit reached (${sizeMB} MB). Delete old recordings or upgrade.`, variant: "destructive" });
+          toast({ title: T("Cloud storage full"), description: `Limit reached (${sizeMB} MB). Delete old recordings or upgrade.`, variant: "destructive" });
           return;
         }
 
-        toast({ title: "Uploading recording…", description: `${sizeMB} MB to cloud` });
+        toast({ title: T("Uploading recording…"), description: `${sizeMB} MB to cloud` });
         const { error: uploadError } = await supabase.storage.from("recordings").upload(filePath, blob, { contentType: mimeType, upsert: false });
         if (uploadError) {
-          toast({ title: "Upload failed", description: `Error: ${uploadError.message}. Check your connection.`, variant: "destructive" });
+          toast({ title: T("Upload failed"), description: `Error: ${uploadError.message}. Check your connection.`, variant: "destructive" });
           return;
         }
 
@@ -302,7 +303,7 @@ const CameraView = () => {
           mime_type: mimeType,
           trigger_type: "motion",
         });
-        toast({ title: "Recording saved", description: `${sizeMB} MB uploaded to cloud` });
+        toast({ title: T("Recording saved"), description: `${sizeMB} MB uploaded to cloud` });
       };
       recorder.start(1000);
       mediaRecorderRef.current = recorder;
@@ -333,7 +334,7 @@ const CameraView = () => {
       return;
     }
     if (!isOnline) {
-      toast({ title: "No internet", description: "Recordings require internet to save to cloud.", variant: "destructive" });
+      toast({ title: T("No internet"), description: T("Recordings require internet to save to cloud."), variant: "destructive" });
       return;
     }
     startRecording();
@@ -376,7 +377,7 @@ const CameraView = () => {
       } catch (error) {
         const message = error instanceof Error ? error.message : "Unexpected error";
         console.error("[CameraShare] Could not create private viewer link:", message);
-        toast({ title: "Could not create viewer link", description: message, variant: "destructive" });
+        toast({ title: T("Could not create viewer link"), description: message, variant: "destructive" });
         return null;
       }
     })();
@@ -446,7 +447,7 @@ const CameraView = () => {
 
   const openShare = async () => {
     if (!roomId || !userId) {
-      toast({ title: "Camera not ready", description: roomLookupError || "The private viewer link is still being prepared.", variant: "destructive" });
+      toast({ title: T("Camera not ready"), description: roomLookupError || "The private viewer link is still being prepared.", variant: "destructive" });
       return;
     }
     const token = await createViewerLink();
@@ -468,23 +469,23 @@ const CameraView = () => {
         <ShareHub open={showShareQR} onOpenChange={setShowShareQR} url={viewerUrl} title={friendlyName} owner={{ roomId, userId, roomName: roomName || "" }} />
       )}
       <header className="relative z-10 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent px-4 py-3">
-        <button onClick={handleDisconnect} className="touch-target flex items-center gap-2" aria-label="End camera"><ArrowLeft className="h-5 w-5" /></button>
+        <button onClick={handleDisconnect} className="touch-target flex items-center gap-2" aria-label={T("End camera")}><ArrowLeft className="h-5 w-5" /></button>
         <div className="flex items-center gap-3">
           {isConnected && (
             <>
               <div className="flex items-center gap-1.5 rounded-full bg-red-600/90 px-3 py-1">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
-                <span className="text-xs font-bold">LIVE</span>
+                <span className="text-xs font-bold">{T("LIVE")}</span>
                 <span className="text-xs tabular-nums">{formatTime(elapsedTime)}</span>
               </div>
               {motionEnabled && isMotionDetected && (
                 <div className="flex animate-pulse items-center gap-1.5 rounded-full bg-orange-500/90 px-3 py-1">
-                  <Activity className="h-3 w-3" /><span className="text-xs font-bold">MOTION</span>
+                  <Activity className="h-3 w-3" /><span className="text-xs font-bold">{T("MOTION")}</span>
                 </div>
               )}
               {isRecording && (
                 <div className="flex items-center gap-1.5 rounded-full bg-red-500/90 px-3 py-1">
-                  <Circle className="h-3 w-3 animate-pulse fill-current" /><span className="text-xs font-bold">REC</span>
+                  <Circle className="h-3 w-3 animate-pulse fill-current" /><span className="text-xs font-bold">{T("REC")}</span>
                   <span className="text-xs tabular-nums">{formatTime(recordingTimeLeft)}</span>
                 </div>
               )}
@@ -510,7 +511,7 @@ const CameraView = () => {
         )}
         {isConnected && motionEnabled && !isRecording && (
           <div className="absolute right-3 top-5 z-10 rounded-lg bg-black/60 px-2.5 py-1.5 backdrop-blur-sm">
-            <p className="text-[10px] uppercase tracking-wider text-white/60">Auto-record</p>
+            <p className="text-[10px] uppercase tracking-wider text-white/60">{T("Auto-record")}</p>
             <p className="text-sm font-bold">{recordingDurationMin} min</p>
           </div>
         )}
@@ -536,7 +537,7 @@ const CameraView = () => {
             <Button size="lg" onClick={async () => {
               if (error) { retry(); return; }
               if (!roomId) {
-                toast({ title: "Camera unavailable", description: roomLookupError || "Camera room is still loading.", variant: "destructive" });
+                toast({ title: T("Camera unavailable"), description: roomLookupError || "Camera room is still loading.", variant: "destructive" });
                 return;
               }
               try {
@@ -567,7 +568,7 @@ const CameraView = () => {
         {cameraActive && !isConnected && !isReconnecting && (
           <div className="absolute bottom-20 left-0 right-0 z-20 flex justify-center px-4">
             <div className="w-full max-w-xs rounded-xl bg-black/70 px-4 py-3 text-center backdrop-blur-sm">
-              {isConnecting && <div className="flex items-center justify-center gap-2 text-white"><Loader2 className="h-4 w-4 animate-spin" /><span className="text-sm">Connecting to stream server…</span></div>}
+              {isConnecting && <div className="flex items-center justify-center gap-2 text-white"><Loader2 className="h-4 w-4 animate-spin" /><span className="text-sm">{T("Connecting to stream server…")}</span></div>}
               {error && (
                 <div className="text-center">
                   <p className="mb-2 text-sm text-red-300">{error}</p>
@@ -576,7 +577,7 @@ const CameraView = () => {
                   </Button>
                 </div>
               )}
-              {!isConnecting && !error && <p className="text-sm text-yellow-300">Camera active — waiting for stream…</p>}
+              {!isConnecting && !error && <p className="text-sm text-yellow-300">{T("Camera active — waiting for stream…")}</p>}
             </div>
           </div>
         )}
@@ -615,13 +616,13 @@ const CameraView = () => {
               </div>
               <span className="text-[10px] opacity-60">{isRecording ? `REC ${formatTime(recordingTimeLeft)}` : "Record"}</span>
             </button>
-            <button onClick={takeSnapshot} className="touch-target flex flex-col items-center gap-1.5" aria-label="Snapshot">
+            <button onClick={takeSnapshot} className="touch-target flex flex-col items-center gap-1.5" aria-label={T("Snapshot")}>
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15"><CameraIcon className="h-5 w-5" /></div>
               <span className="text-[10px] opacity-60">{isPro ? "Photo HD+" : "Photo"}</span>
             </button>
             <button onClick={openShare} className="touch-target flex flex-col items-center gap-1.5">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/80"><QrCode className="h-5 w-5" /></div>
-              <span className="text-[10px] opacity-60">Share</span>
+              <span className="text-[10px] opacity-60">{T("Share")}</span>
             </button>
             <button onClick={handleDisconnect} className="touch-target flex flex-col items-center gap-1.5">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-red-600 shadow-lg shadow-red-600/30"><VideoOff className="h-6 w-6" /></div>

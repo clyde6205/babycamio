@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { T } from "@/lib/tx";
 import { Music, Pause, Play, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -154,7 +155,7 @@ const LullabyPlayer = ({ room, isConnected }: LullabyPlayerProps) => {
       {expanded && (
         <div className="absolute bottom-28 left-4 right-4 rounded-2xl bg-black/95 backdrop-blur-xl border border-white/10 p-4 z-50">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold">🎵 Soothing Sounds</h3>
+            <h3 className="text-sm font-bold">{T("🎵 Soothing Sounds")}</h3>
             {playing && (
               <Button size="sm" variant="ghost" onClick={stopSound} className="h-7 text-xs text-red-400">
                 <Pause className="h-3 w-3 mr-1" /> Stop

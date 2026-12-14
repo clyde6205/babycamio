@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { T } from "@/lib/tx";
 import { useTranslation } from "react-i18next";
 import { QRCodeCanvas } from "qrcode.react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -47,18 +48,18 @@ const ShareSheet = ({ open, onOpenChange, url, title, message, roomName, roomId 
   const sendQr = async () => {
     try {
       const shared = await shareImage(await getQr(), fileName, text, url);
-      if (!shared) toast({ title: "QR code saved", description: "Your phone saved the picture — attach it in WhatsApp or any chat." });
+      if (!shared) toast({ title: T("QR code saved"), description: T("Your phone saved the picture — attach it in WhatsApp or any chat.") });
     } catch (e: any) {
-      toast({ title: "Couldn't share the QR code", description: e?.message, variant: "destructive" });
+      toast({ title: T("Couldn't share the QR code"), description: e?.message, variant: "destructive" });
     }
   };
 
   const saveQr = async () => {
     try {
       const result = await saveFile(await getQr(), fileName);
-      if (result.ok) toast({ title: "QR code saved", description: `Saved to ${result.where}.` });
+      if (result.ok) toast({ title: T("QR code saved"), description: `Saved to ${result.where}.` });
     } catch (e: any) {
-      toast({ title: "Couldn't save the QR code", description: e?.message, variant: "destructive" });
+      toast({ title: T("Couldn't save the QR code"), description: e?.message, variant: "destructive" });
     }
   };
 
@@ -69,13 +70,13 @@ const ShareSheet = ({ open, onOpenChange, url, title, message, roomName, roomId 
   const more = async () => { if (!(await shareLink("BabyCam.io", text, url))) copy(); };
 
   const channels: Record<ShareChannel, { label: string; icon: typeof MessageCircle; tone: string; go: () => void }> = {
-    whatsapp: { label: "WhatsApp", icon: MessageCircle, tone: "bg-[#25D366]", go: () => openExternal(whatsappUrl(full, phone)) },
-    messenger: { label: "Messenger", icon: MessageCircle, tone: "bg-[#0084FF]", go: () => openExternal(messengerUrl(url)) },
-    viber: { label: "Viber", icon: Phone, tone: "bg-[#7360F2]", go: () => openExternal(viberUrl(full)) },
-    telegram: { label: "Telegram", icon: Send, tone: "bg-[#229ED9]", go: () => openExternal(telegramUrl(url, text)) },
-    line: { label: "LINE", icon: MessageSquare, tone: "bg-[#06C755]", go: () => openExternal(lineUrl(full)) },
-    sms: { label: "SMS", icon: MessageSquare, tone: "bg-accent", go: () => openExternal(smsUrl(full, phone)) },
-    facebook: { label: "Facebook", icon: Facebook, tone: "bg-[#1877F2]", go: () => openExternal(facebookUrl(url)) },
+    whatsapp: { label: T("WhatsApp"), icon: MessageCircle, tone: "bg-[#25D366]", go: () => openExternal(whatsappUrl(full, phone)) },
+    messenger: { label: T("Messenger"), icon: MessageCircle, tone: "bg-[#0084FF]", go: () => openExternal(messengerUrl(url)) },
+    viber: { label: T("Viber"), icon: Phone, tone: "bg-[#7360F2]", go: () => openExternal(viberUrl(full)) },
+    telegram: { label: T("Telegram"), icon: Send, tone: "bg-[#229ED9]", go: () => openExternal(telegramUrl(url, text)) },
+    line: { label: T("LINE"), icon: MessageSquare, tone: "bg-[#06C755]", go: () => openExternal(lineUrl(full)) },
+    sms: { label: T("SMS"), icon: MessageSquare, tone: "bg-accent", go: () => openExternal(smsUrl(full, phone)) },
+    facebook: { label: T("Facebook"), icon: Facebook, tone: "bg-[#1877F2]", go: () => openExternal(facebookUrl(url)) },
     x: { label: "X", icon: AtSign, tone: "bg-black", go: () => openExternal(xUrl(url, text)) },
     vk: { label: "VK", icon: Users, tone: "bg-[#0077FF]", go: () => openExternal(vkUrl(url, `BabyCam.io — ${title}`)) },
     email: { label: t("shareHub.email"), icon: Mail, tone: "bg-muted-foreground", go: () => openExternal(mailUrl(email.trim(), `BabyCam.io — ${title}`, `${text}\n\n${url}`)) },
@@ -93,7 +94,7 @@ const ShareSheet = ({ open, onOpenChange, url, title, message, roomName, roomId 
 
         {/* 1. QR code first */}
         <div className="flex flex-col items-center gap-3 rounded-xl border bg-card p-4">
-          <div ref={qrWrap} className="rounded-lg bg-white p-2" aria-label="QR code">
+          <div ref={qrWrap} className="rounded-lg bg-white p-2" aria-label={T("QR code")}>
             <QRCodeCanvas value={url} size={200} level="H" marginSize={1} />
           </div>
           <div className="grid w-full grid-cols-2 gap-2">

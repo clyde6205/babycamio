@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { QRCodeSVG } from "qrcode.react";
@@ -38,7 +39,7 @@ const InstallApp = () => {
   return (
     <div className="min-h-[100dvh] brand-gradient text-primary-foreground">
       <header className="flex items-center gap-3 px-5 py-4">
-        <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/"))} className="touch-target" aria-label="Back">
+        <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/"))} className="touch-target" aria-label={T("Back")}>
           <ArrowLeft className="h-5 w-5" />
         </button>
         <span className="text-lg font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>

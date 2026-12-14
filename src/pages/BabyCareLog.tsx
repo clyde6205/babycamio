@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAutoAuth } from "@/hooks/use-auto-auth";
@@ -96,9 +97,9 @@ const BabyCareLog = () => {
       notes: notes || null,
     });
     if (error) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: T("Error"), description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "Logged ✓" });
+      toast({ title: T("Logged ✓") });
       setShowAdd(false);
       setSubtype("");
       setValue("");
@@ -135,7 +136,7 @@ const BabyCareLog = () => {
         <button onClick={() => navigate("/dashboard")} className="touch-target">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="text-lg font-bold">Baby Care Log</h1>
+        <h1 className="text-lg font-bold">{T("Baby Care Log")}</h1>
         <Button size="sm" className="ml-auto touch-target" onClick={() => setShowAdd(!showAdd)}>
           <Plus className="h-4 w-4 mr-1" /> Log
         </Button>
@@ -184,7 +185,7 @@ const BabyCareLog = () => {
             <div className="flex gap-2">
               {logType === "feeding" && (
                 <Input
-                  placeholder="Amount (ml/oz)"
+                  placeholder={T("Amount (ml/oz)")}
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                   className="flex-1"
@@ -192,7 +193,7 @@ const BabyCareLog = () => {
               )}
               {logType === "feeding" && (
                 <Input
-                  placeholder="Duration (min)"
+                  placeholder={T("Duration (min)")}
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
                   type="number"
@@ -201,7 +202,7 @@ const BabyCareLog = () => {
               )}
               {logType === "temperature" && (
                 <Input
-                  placeholder="Temperature (°F/°C)"
+                  placeholder={T("Temperature (°F/°C)")}
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                   className="flex-1"
@@ -210,7 +211,7 @@ const BabyCareLog = () => {
             </div>
 
             <Input
-              placeholder="Notes (optional)"
+              placeholder={T("Notes (optional)")}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
             />
@@ -250,8 +251,8 @@ const BabyCareLog = () => {
         ) : logs.length === 0 ? (
           <div className="text-center py-16">
             <Baby className="h-12 w-12 mx-auto text-muted-foreground/30 mb-3" />
-            <p className="font-semibold">No entries yet</p>
-            <p className="text-sm text-muted-foreground">Start logging feedings, diapers, and more</p>
+            <p className="font-semibold">{T("No entries yet")}</p>
+            <p className="text-sm text-muted-foreground">{T("Start logging feedings, diapers, and more")}</p>
           </div>
         ) : (
           <div className="space-y-2">

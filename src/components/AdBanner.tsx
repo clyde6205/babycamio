@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { T } from "@/lib/tx";
 import { useAdMob } from "@/hooks/use-admob";
 
 interface AdBannerProps { className?: string }
@@ -17,7 +18,7 @@ const AdBanner = ({ className }: AdBannerProps) => {
   return (
     <div className={`bg-muted/50 border-t px-4 py-3 text-center ${className || ""}`}>
       <p className="text-xs text-muted-foreground">
-        Ad-supported · <a href="/pricing" className="text-primary font-medium">Upgrade to remove ads</a>
+        Ad-supported · <a href="/pricing" className="text-primary font-medium">{T("Upgrade to remove ads")}</a>
       </p>
     </div>
   );

@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,16 +65,16 @@ const Diagnostics = () => {
     const connInfo = getConnectionInfo();
 
     const initial: DiagResult[] = [
-      { label: "Network Status", value: connInfo.online ? "Online" : "Offline", status: connInfo.online ? "pass" : "fail" },
-      { label: "Connection Type", value: connInfo.type, status: "pass" },
-      { label: "Effective Type", value: connInfo.effectiveType, status: connInfo.effectiveType === "4g" ? "pass" : connInfo.effectiveType === "3g" ? "pass" : "fail" },
-      { label: "Downlink (Mbps)", value: String(connInfo.downlink), status: typeof connInfo.downlink === "number" && connInfo.downlink >= 1 ? "pass" : "fail" },
-      { label: "RTT (ms)", value: String(connInfo.rtt), status: typeof connInfo.rtt === "number" && connInfo.rtt <= 200 ? "pass" : "fail" },
-      { label: "Data Saver", value: connInfo.saveData ? "Enabled" : "Disabled", status: connInfo.saveData ? "fail" : "pass", detail: connInfo.saveData ? "Data saver may limit streaming quality" : "" },
-      { label: "Edge Function", value: "Testing…", status: "running" },
-      { label: "LiveKit Token", value: "Testing…", status: "running" },
-      { label: "WebSocket", value: "Testing…", status: "running" },
-      { label: "Latency (Edge)", value: "Testing…", status: "running" },
+      { label: T("Network Status"), value: connInfo.online ? "Online" : "Offline", status: connInfo.online ? "pass" : "fail" },
+      { label: T("Connection Type"), value: connInfo.type, status: "pass" },
+      { label: T("Effective Type"), value: connInfo.effectiveType, status: connInfo.effectiveType === "4g" ? "pass" : connInfo.effectiveType === "3g" ? "pass" : "fail" },
+      { label: T("Downlink (Mbps)"), value: String(connInfo.downlink), status: typeof connInfo.downlink === "number" && connInfo.downlink >= 1 ? "pass" : "fail" },
+      { label: T("RTT (ms)"), value: String(connInfo.rtt), status: typeof connInfo.rtt === "number" && connInfo.rtt <= 200 ? "pass" : "fail" },
+      { label: T("Data Saver"), value: connInfo.saveData ? "Enabled" : "Disabled", status: connInfo.saveData ? "fail" : "pass", detail: connInfo.saveData ? "Data saver may limit streaming quality" : "" },
+      { label: T("Edge Function"), value: "Testing…", status: "running" },
+      { label: T("LiveKit Token"), value: "Testing…", status: "running" },
+      { label: T("WebSocket"), value: "Testing…", status: "running" },
+      { label: T("Latency (Edge)"), value: "Testing…", status: "running" },
     ];
     setResults(initial);
 
@@ -229,8 +230,8 @@ const Diagnostics = () => {
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div className="flex-1">
-          <h1 className="text-lg font-bold">Connection Diagnostics</h1>
-          <p className="text-xs text-muted-foreground">Debug worldwide connectivity</p>
+          <h1 className="text-lg font-bold">{T("Connection Diagnostics")}</h1>
+          <p className="text-xs text-muted-foreground">{T("Debug worldwide connectivity")}</p>
         </div>
         <Button size="sm" onClick={runDiagnostics} disabled={isRunning}>
           {isRunning ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
@@ -248,7 +249,7 @@ const Diagnostics = () => {
           </CardHeader>
           <CardContent>
             {results.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Press "Run Tests" to start diagnostics</p>
+              <p className="text-sm text-muted-foreground">{T("Press \"Run Tests\" to start diagnostics")}</p>
             ) : (
               <div className="space-y-2">
                 {results.map((r) => (
@@ -279,7 +280,7 @@ const Diagnostics = () => {
           </CardHeader>
           <CardContent>
             {iceCandidates.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Run tests to gather ICE candidates</p>
+              <p className="text-sm text-muted-foreground">{T("Run tests to gather ICE candidates")}</p>
             ) : (
               <div className="space-y-1 max-h-60 overflow-auto">
                 {iceCandidates.map((c, i) => (

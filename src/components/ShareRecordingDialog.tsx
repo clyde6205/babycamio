@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { T } from "@/lib/tx";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -60,7 +61,7 @@ const ShareRecordingDialog = ({ recordingId, recordingName, filePath }: ShareRec
     navigator.clipboard.writeText(shareLink);
     setLinkCopied(true);
     setTimeout(() => setLinkCopied(false), 2000);
-    toast({ title: "Link copied!", description: "Share this link with family & friends. Expires in 7 days." });
+    toast({ title: T("Link copied!"), description: T("Share this link with family & friends. Expires in 7 days.") });
   };
 
   const shareViaEmail = async () => {
@@ -84,7 +85,7 @@ const ShareRecordingDialog = ({ recordingId, recordingName, filePath }: ShareRec
 
       setEmail("");
       toast({
-        title: "Email share opened",
+        title: T("Email share opened"),
         description: `Share link prepared for ${email.trim()}`,
       });
     } catch (err: any) {
@@ -158,7 +159,7 @@ const ShareRecordingDialog = ({ recordingId, recordingName, filePath }: ShareRec
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="family@example.com"
+                placeholder={T("family@example.com")}
                 onKeyDown={(e) => e.key === "Enter" && shareViaEmail()}
               />
               <Button onClick={shareViaEmail} disabled={sharing || !email.trim()} size="sm">

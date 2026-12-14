@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAutoAuth } from "@/hooks/use-auto-auth";
@@ -45,7 +46,7 @@ const ReferralPage = () => {
     navigator.clipboard.writeText(referralCode);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-    toast({ title: "Referral code copied!" });
+    toast({ title: T("Referral code copied!") });
   };
 
   const shareCode = async () => {
@@ -53,14 +54,14 @@ const ReferralPage = () => {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "BabyCam.io - Free Baby Monitor",
+          title: T("BabyCam.io - Free Baby Monitor"),
           text: `Try BabyCam.io — turn any phone into a baby monitor. Sign up with my invite and we both get 1 month Pro free!`,
           url: link,
         });
       } catch { /* user cancelled the share sheet */ }
     } else {
       navigator.clipboard.writeText(link);
-      toast({ title: "Invite link copied!" });
+      toast({ title: T("Invite link copied!") });
     }
   };
 
@@ -70,7 +71,7 @@ const ReferralPage = () => {
     <div className="min-h-[100dvh] bg-background text-foreground">
       <header className="flex items-center gap-3 px-4 py-3 border-b border-border">
         <button onClick={() => navigate("/dashboard")} className="touch-target"><ArrowLeft className="h-5 w-5" /></button>
-        <h1 className="text-lg font-bold flex items-center gap-2"><Gift className="h-5 w-5 text-yellow-400" /> Refer & Earn</h1>
+        <h1 className="text-lg font-bold flex items-center gap-2"><Gift className="h-5 w-5 text-yellow-400" /> {T("Refer & Earn")}</h1>
       </header>
 
       {loading ? (
@@ -80,12 +81,12 @@ const ReferralPage = () => {
           {/* Hero */}
           <Card className="p-6 bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20 text-center">
             <Gift className="h-16 w-16 mx-auto text-yellow-400 mb-4" />
-            <h2 className="text-xl font-bold mb-2">Invite Parents, Earn Pro!</h2>
+            <h2 className="text-xl font-bold mb-2">{T("Invite Parents, Earn Pro!")}</h2>
             <p className="text-sm text-muted-foreground mb-4">
               Share your invite link. When a parent signs up with it, you BOTH get 1 month of Pro free — instantly!
             </p>
             <div className="rounded-xl bg-background border-2 border-dashed border-primary/30 p-4 mb-4">
-              <p className="text-xs text-muted-foreground mb-1">Your Referral Code</p>
+              <p className="text-xs text-muted-foreground mb-1">{T("Your Referral Code")}</p>
               <p className="text-2xl font-bold font-mono tracking-wider text-primary">{referralCode}</p>
             </div>
             <div className="flex gap-2">
@@ -104,28 +105,28 @@ const ReferralPage = () => {
             <Card className="p-3 text-center">
               <Users className="h-5 w-5 mx-auto text-primary mb-1" />
               <p className="text-lg font-bold">{referrals.length}</p>
-              <p className="text-[10px] text-muted-foreground">Invited</p>
+              <p className="text-[10px] text-muted-foreground">{T("Invited")}</p>
             </Card>
             <Card className="p-3 text-center">
               <Check className="h-5 w-5 mx-auto text-green-400 mb-1" />
               <p className="text-lg font-bold">{completedReferrals}</p>
-              <p className="text-[10px] text-muted-foreground">Completed</p>
+              <p className="text-[10px] text-muted-foreground">{T("Completed")}</p>
             </Card>
             <Card className="p-3 text-center">
               <Crown className="h-5 w-5 mx-auto text-yellow-400 mb-1" />
               <p className="text-lg font-bold">{completedReferrals}</p>
-              <p className="text-[10px] text-muted-foreground">Months Earned</p>
+              <p className="text-[10px] text-muted-foreground">{T("Months Earned")}</p>
             </Card>
           </div>
 
           {/* How it works */}
           <Card className="p-4">
-            <h3 className="font-semibold mb-3">How It Works</h3>
+            <h3 className="font-semibold mb-3">{T("How It Works")}</h3>
             <div className="space-y-3">
               {[
-                { step: "1", title: "Share your link", desc: "Send your invite link on Facebook, WhatsApp or SMS" },
-                { step: "2", title: "They sign up", desc: "They create an account from your link" },
-                { step: "3", title: "Both earn Pro!", desc: "You both get 1 month of Pro instantly 🎉" },
+                { step: "1", title: T("Share your link"), desc: T("Send your invite link on Facebook, WhatsApp or SMS") },
+                { step: "2", title: T("They sign up"), desc: T("They create an account from your link") },
+                { step: "3", title: T("Both earn Pro!"), desc: T("You both get 1 month of Pro instantly 🎉") },
               ].map((item) => (
                 <div key={item.step} className="flex items-start gap-3">
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-bold">

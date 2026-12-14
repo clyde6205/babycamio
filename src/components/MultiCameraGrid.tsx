@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { T } from "@/lib/tx";
 import { Card } from "@/components/ui/card";
 import { Cctv, Eye, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -52,7 +53,7 @@ const MultiCameraGrid = ({ rooms }: MultiCameraGridProps) => {
     <Card className="mb-4 border-primary/20 bg-primary/5 p-4">
       <div className="mb-3 flex items-center gap-2">
         <Users className="h-5 w-5 text-primary" />
-        <h3 className="font-semibold">Multi-Camera View</h3>
+        <h3 className="font-semibold">{T("Multi-Camera View")}</h3>
         <span className="ml-auto text-xs text-muted-foreground">{totalActive} live</span>
       </div>
       <div className={`grid gap-2 ${totalActive <= 4 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`}>
@@ -64,12 +65,12 @@ const MultiCameraGrid = ({ rooms }: MultiCameraGridProps) => {
           >
             <div className="absolute left-1 top-1 z-10 flex items-center gap-1 rounded-full bg-green-600/80 px-2 py-0.5">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
-              <span className="text-[8px] font-bold text-white">LIVE</span>
+              <span className="text-[8px] font-bold text-white">{T("LIVE")}</span>
             </div>
             {item.type === "cctv" && (
               <div className="absolute right-1 top-1 z-10 flex items-center gap-1 rounded-full bg-primary/80 px-2 py-0.5">
                 <Cctv className="h-2 w-2 text-white" />
-                <span className="text-[8px] font-bold text-white">CCTV</span>
+                <span className="text-[8px] font-bold text-white">{T("CCTV")}</span>
               </div>
             )}
             {item.type === "cctv" && (item.protocol === "mjpeg" || item.protocol === "http") ? (
@@ -89,7 +90,7 @@ const MultiCameraGrid = ({ rooms }: MultiCameraGridProps) => {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-center text-xs text-muted-foreground">Tap any camera to view full screen</p>
+      <p className="mt-2 text-center text-xs text-muted-foreground">{T("Tap any camera to view full screen")}</p>
     </Card>
   );
 };

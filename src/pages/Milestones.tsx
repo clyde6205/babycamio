@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAutoAuth } from "@/hooks/use-auto-auth";
@@ -8,26 +9,26 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Star, Check, Loader2, Baby, Calendar } from "lucide-react";
 
-const MILESTONE_LIST = [
-  { key: "first_smile", emoji: "😊", label: "First Smile", month: "1-2" },
-  { key: "holds_head", emoji: "💪", label: "Holds Head Up", month: "2-4" },
-  { key: "first_laugh", emoji: "😂", label: "First Laugh", month: "3-4" },
-  { key: "rolls_over", emoji: "🔄", label: "Rolls Over", month: "4-6" },
-  { key: "sits_up", emoji: "🪑", label: "Sits Up Alone", month: "5-7" },
-  { key: "first_tooth", emoji: "🦷", label: "First Tooth", month: "5-10" },
-  { key: "first_food", emoji: "🥣", label: "First Solid Food", month: "4-6" },
-  { key: "crawls", emoji: "🐛", label: "Crawls", month: "6-10" },
-  { key: "stands", emoji: "🧍", label: "Stands with Support", month: "8-12" },
-  { key: "first_word", emoji: "🗣️", label: "First Word", month: "9-14" },
-  { key: "waves_bye", emoji: "👋", label: "Waves Bye-Bye", month: "9-12" },
-  { key: "claps_hands", emoji: "👏", label: "Claps Hands", month: "9-12" },
-  { key: "first_steps", emoji: "🚶", label: "First Steps", month: "9-15" },
-  { key: "walks_alone", emoji: "🏃", label: "Walks Independently", month: "12-18" },
-  { key: "first_run", emoji: "💨", label: "First Run", month: "18-24" },
-  { key: "uses_spoon", emoji: "🥄", label: "Uses Spoon", month: "12-18" },
-  { key: "stacks_blocks", emoji: "🧱", label: "Stacks Blocks", month: "12-18" },
-  { key: "two_word_phrases", emoji: "💬", label: "Two-Word Phrases", month: "18-24" },
-  { key: "potty_trained", emoji: "🚽", label: "Potty Trained", month: "24-36" },
+const MILESTONE_LIST = () => [
+  { key: "first_smile", emoji: "😊", label: T("First Smile"), month: "1-2" },
+  { key: "holds_head", emoji: "💪", label: T("Holds Head Up"), month: "2-4" },
+  { key: "first_laugh", emoji: "😂", label: T("First Laugh"), month: "3-4" },
+  { key: "rolls_over", emoji: "🔄", label: T("Rolls Over"), month: "4-6" },
+  { key: "sits_up", emoji: "🪑", label: T("Sits Up Alone"), month: "5-7" },
+  { key: "first_tooth", emoji: "🦷", label: T("First Tooth"), month: "5-10" },
+  { key: "first_food", emoji: "🥣", label: T("First Solid Food"), month: "4-6" },
+  { key: "crawls", emoji: "🐛", label: T("Crawls"), month: "6-10" },
+  { key: "stands", emoji: "🧍", label: T("Stands with Support"), month: "8-12" },
+  { key: "first_word", emoji: "🗣️", label: T("First Word"), month: "9-14" },
+  { key: "waves_bye", emoji: "👋", label: T("Waves Bye-Bye"), month: "9-12" },
+  { key: "claps_hands", emoji: "👏", label: T("Claps Hands"), month: "9-12" },
+  { key: "first_steps", emoji: "🚶", label: T("First Steps"), month: "9-15" },
+  { key: "walks_alone", emoji: "🏃", label: T("Walks Independently"), month: "12-18" },
+  { key: "first_run", emoji: "💨", label: T("First Run"), month: "18-24" },
+  { key: "uses_spoon", emoji: "🥄", label: T("Uses Spoon"), month: "12-18" },
+  { key: "stacks_blocks", emoji: "🧱", label: T("Stacks Blocks"), month: "12-18" },
+  { key: "two_word_phrases", emoji: "💬", label: T("Two-Word Phrases"), month: "18-24" },
+  { key: "potty_trained", emoji: "🚽", label: T("Potty Trained"), month: "24-36" },
 ];
 
 const Milestones = () => {
@@ -82,7 +83,7 @@ const Milestones = () => {
       setBabyId(data.id);
       toast({ title: `${babyName} added! 🎉` });
     }
-    if (error) toast({ title: "Error", description: error.message, variant: "destructive" });
+    if (error) toast({ title: T("Error"), description: error.message, variant: "destructive" });
     setCreatingBaby(false);
   };
 
@@ -107,7 +108,7 @@ const Milestones = () => {
   };
 
   const achievedCount = Object.keys(achieved).length;
-  const progress = Math.round((achievedCount / MILESTONE_LIST.length) * 100);
+  const progress = Math.round((achievedCount / MILESTONE_LIST().length) * 100);
 
   // Calculate baby age in months
   const babyAgeMonths = babyDob
@@ -120,7 +121,7 @@ const Milestones = () => {
         <button onClick={() => navigate("/dashboard")} className="touch-target">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="text-lg font-bold">Milestones</h1>
+        <h1 className="text-lg font-bold">{T("Milestones")}</h1>
         {babyAgeMonths !== null && (
           <span className="ml-auto text-xs text-muted-foreground">{babyAgeMonths} months old</span>
         )}
@@ -134,9 +135,9 @@ const Milestones = () => {
         ) : !babyId ? (
           <Card className="p-6 text-center space-y-4">
             <Baby className="h-12 w-12 mx-auto text-primary" />
-            <h2 className="text-lg font-bold">Add Your Baby</h2>
-            <p className="text-sm text-muted-foreground">Track developmental milestones for your little one</p>
-            <Input placeholder="Baby's name" value={babyName} onChange={(e) => setBabyName(e.target.value)} />
+            <h2 className="text-lg font-bold">{T("Add Your Baby")}</h2>
+            <p className="text-sm text-muted-foreground">{T("Track developmental milestones for your little one")}</p>
+            <Input placeholder={T("Baby's name")} value={babyName} onChange={(e) => setBabyName(e.target.value)} />
             <Input type="date" value={babyDob} onChange={(e) => setBabyDob(e.target.value)} />
             <Button onClick={createBaby} disabled={creatingBaby || !babyName.trim()} className="w-full touch-target">
               {creatingBaby ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Baby className="h-4 w-4 mr-2" />}
@@ -149,7 +150,7 @@ const Milestones = () => {
             <Card className="p-4 bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-bold">{babyName}'s Progress</span>
-                <span className="text-sm font-bold text-primary">{achievedCount}/{MILESTONE_LIST.length}</span>
+                <span className="text-sm font-bold text-primary">{achievedCount}/{MILESTONE_LIST().length}</span>
               </div>
               <div className="h-3 w-full rounded-full bg-muted overflow-hidden">
                 <div
@@ -162,7 +163,7 @@ const Milestones = () => {
 
             {/* Milestone list */}
             <div className="space-y-2">
-              {MILESTONE_LIST.map((ms) => {
+              {MILESTONE_LIST().map((ms) => {
                 const isAchieved = !!achieved[ms.key];
                 const isExpected = babyAgeMonths !== null && parseInt(ms.month.split("-")[0]) <= babyAgeMonths;
                 return (

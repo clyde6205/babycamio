@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { supabase } from "@/integrations/supabase/client";
@@ -44,20 +45,20 @@ const Troubleshoot = () => {
   return (
     <div className="min-h-screen bg-background">
       <header className="flex items-center gap-3 border-b border-border px-4 py-3">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/dashboard")} aria-label="Back"><ArrowLeft className="h-5 w-5" /></Button>
-        <h1 className="text-lg font-semibold">Help & support</h1>
+        <Button variant="ghost" size="icon" onClick={() => navigate("/dashboard")} aria-label={T("Back")}><ArrowLeft className="h-5 w-5" /></Button>
+        <h1 className="text-lg font-semibold">{T("Help & support")}</h1>
       </header>
       <main className="mx-auto max-w-2xl space-y-4 p-4">
         <p className="text-sm text-muted-foreground">
           Did someone watching your camera see an error? Paste what their screen said and our AI helper will explain why and how to fix it.
         </p>
         <Card className="space-y-3 p-4">
-          <label className="text-sm font-medium" htmlFor="err">Error message</label>
+          <label className="text-sm font-medium" htmlFor="err">{T("Error message")}</label>
           <Textarea id="err" rows={7} maxLength={6000} value={error} onChange={(e) => setError(e.target.value)}
-            placeholder="Paste the error text here…" />
-          <label className="text-sm font-medium" htmlFor="ctx">How did they open the link? (optional)</label>
+            placeholder={T("Paste the error text here…")} />
+          <label className="text-sm font-medium" htmlFor="ctx">{T("How did they open the link? (optional)")}</label>
           <Input id="ctx" maxLength={500} value={context} onChange={(e) => setContext(e.target.value)}
-            placeholder="e.g. tapped it in WhatsApp on a Samsung phone" />
+            placeholder={T("e.g. tapped it in WhatsApp on a Samsung phone")} />
           <Button className="w-full" disabled={loading || error.trim().length < 3} onClick={run}>
             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wrench className="mr-2 h-4 w-4" />}
             {loading ? "Checking…" : "Explain & fix"}
@@ -70,11 +71,11 @@ const Troubleshoot = () => {
           </Card>
         )}
         <Card className="space-y-3 p-4">
-          <div className="flex items-center gap-2 font-medium"><LifeBuoy className="h-4 w-4 text-primary" />Support &amp; suggestions</div>
+          <div className="flex items-center gap-2 font-medium"><LifeBuoy className="h-4 w-4 text-primary" />{T("Support & suggestions")}</div>
           <p className="text-sm text-muted-foreground">
             Problems, questions and ideas go straight to the founder's inbox. Or email <a className="font-medium underline" href={`mailto:${supportEmail}?subject=BabyCam.io%20support`}>{supportEmail}</a>.
           </p>
-          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Message type">
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={T("Message type")}>
             {([["user_report", "Problem / question"], ["suggestion", "Suggestion / idea"]] as const).map(([value, label]) => (
               <button key={value} type="button" role="radio" aria-checked={kind === value} onClick={() => setKind(value)}
                 className={`h-10 rounded-lg border text-sm font-medium ${kind === value ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground"}`}>
@@ -83,7 +84,7 @@ const Troubleshoot = () => {
             ))}
           </div>
           <Textarea rows={4} maxLength={2000} value={report} onChange={(e) => { setReport(e.target.value); setSent(false); }} placeholder={kind === "suggestion" ? "What would make BabyCam better for you?" : "Describe the problem…"} />
-          <Input maxLength={200} value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Your email or WhatsApp (optional, so we can reply)" />
+          <Input maxLength={200} value={contact} onChange={(e) => setContact(e.target.value)} placeholder={T("Your email or WhatsApp (optional, so we can reply)")} />
           <Button className="w-full" variant="secondary" disabled={report.trim().length < 5} onClick={sendReport}>
             <Send className="mr-2 h-4 w-4" />{kind === "suggestion" ? "Send suggestion" : "Send to support"}
           </Button>

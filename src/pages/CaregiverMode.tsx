@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAutoAuth } from "@/hooks/use-auto-auth";
@@ -21,10 +22,10 @@ interface CaregiverAccess {
   created_at: string;
 }
 
-const ACCESS_LEVELS = [
-  { value: "view", label: "View Only", icon: Eye, desc: "Can watch the camera feed" },
-  { value: "view_talk", label: "View + Talk", icon: Mic, desc: "Can watch and use talkback" },
-  { value: "full", label: "Full Access", icon: Shield, desc: "Full access to all features" },
+const ACCESS_LEVELS = () => [
+  { value: "view", label: T("View Only"), icon: Eye, desc: T("Can watch the camera feed") },
+  { value: "view_talk", label: T("View + Talk"), icon: Mic, desc: T("Can watch and use talkback") },
+  { value: "full", label: T("Full Access"), icon: Shield, desc: T("Full access to all features") },
 ];
 
 const CaregiverMode = () => {
@@ -69,9 +70,9 @@ const CaregiverMode = () => {
     });
 
     if (error) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: T("Error"), description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "Caregiver added ✓", description: `Access expires in ${expiresHours}h` });
+      toast({ title: T("Caregiver added ✓"), description: `Access expires in ${expiresHours}h` });
       setShowAdd(false);
       setEmail("");
       setName("");
@@ -85,7 +86,7 @@ const CaregiverMode = () => {
   const removeCaregiver = async (id: string) => {
     await supabase.from("caregiver_access").delete().eq("id", id);
     setCaregivers((prev) => prev.filter((c) => c.id !== id));
-    toast({ title: "Access removed" });
+    toast({ title: T("Access removed") });
   };
 
   const isExpired = (expiresAt: string) => new Date(expiresAt) < new Date();
@@ -106,7 +107,7 @@ const CaregiverMode = () => {
         <button onClick={() => navigate("/dashboard")} className="touch-target">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="text-lg font-bold">Caregiver Mode</h1>
+        <h1 className="text-lg font-bold">{T("Caregiver Mode")}</h1>
         <Button size="sm" className="ml-auto touch-target" onClick={() => setShowAdd(!showAdd)}>
           <UserPlus className="h-4 w-4 mr-1" /> Add
         </Button>
@@ -122,12 +123,12 @@ const CaregiverMode = () => {
 
         {showAdd && (
           <Card className="p-4 space-y-3 border-primary/30">
-            <Input placeholder="Caregiver's email" value={email} onChange={(e) => setEmail(e.target.value)} type="email" />
-            <Input placeholder="Name (optional)" value={name} onChange={(e) => setName(e.target.value)} />
+            <Input placeholder={T("Caregiver's email")} value={email} onChange={(e) => setEmail(e.target.value)} type="email" />
+            <Input placeholder={T("Name (optional)")} value={name} onChange={(e) => setName(e.target.value)} />
 
             <div className="space-y-2">
-              <p className="text-xs font-semibold">Access Level</p>
-              {ACCESS_LEVELS.map((level) => (
+              <p className="text-xs font-semibold">{T("Access Level")}</p>
+              {ACCESS_LEVELS().map((level) => (
                 <button
                   key={level.value}
                   onClick={() => setAccessLevel(level.value)}
@@ -145,7 +146,7 @@ const CaregiverMode = () => {
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs font-semibold">Expires after</p>
+              <p className="text-xs font-semibold">{T("Expires after")}</p>
               <div className="flex gap-2">
                 {[4, 8, 12, 24, 48].map((h) => (
                   <button
@@ -175,8 +176,8 @@ const CaregiverMode = () => {
         ) : caregivers.length === 0 ? (
           <div className="text-center py-16">
             <Users className="h-12 w-12 mx-auto text-muted-foreground/30 mb-3" />
-            <p className="font-semibold">No caregivers added</p>
-            <p className="text-sm text-muted-foreground">Add a babysitter or family member for temporary access</p>
+            <p className="font-semibold">{T("No caregivers added")}</p>
+            <p className="text-sm text-muted-foreground">{T("Add a babysitter or family member for temporary access")}</p>
           </div>
         ) : (
           <div className="space-y-2">

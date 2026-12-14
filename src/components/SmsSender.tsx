@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { T } from "@/lib/tx";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +23,7 @@ const SmsSender = ({ defaultMessage, label = "Send via SMS (Worldwide)" }: SmsSe
 
   const sendSms = async () => {
     if (!phone.trim()) {
-      toast({ title: "Phone number required", description: "Include country code, e.g. +1234567890", variant: "destructive" });
+      toast({ title: T("Phone number required"), description: T("Include country code, e.g. +1234567890"), variant: "destructive" });
       return;
     }
 
@@ -34,7 +35,7 @@ const SmsSender = ({ defaultMessage, label = "Send via SMS (Worldwide)" }: SmsSe
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        toast({ title: "Not logged in", description: "Please log in first", variant: "destructive" });
+        toast({ title: T("Not logged in"), description: T("Please log in first"), variant: "destructive" });
         setSending(false);
         return;
       }
@@ -47,18 +48,18 @@ const SmsSender = ({ defaultMessage, label = "Send via SMS (Worldwide)" }: SmsSe
       if (data?.error) throw new Error(data.error);
 
       setSent(true);
-      toast({ title: "SMS Sent! ✓", description: `Message sent to ${cleanPhone}` });
+      toast({ title: T("SMS Sent! ✓"), description: `Message sent to ${cleanPhone}` });
       setTimeout(() => setSent(false), 3000);
     } catch (err: any) {
       const msg = err.message || "Failed to send SMS";
       if (msg.includes("not configured") || msg.includes("credentials")) {
         toast({
-          title: "Twilio not configured",
-          description: "Go to Settings → Twilio SMS to add your Account SID, Auth Token, and Phone Number.",
+          title: T("Twilio not configured"),
+          description: T("Go to Settings → Twilio SMS to add your Account SID, Auth Token, and Phone Number."),
           variant: "destructive",
         });
       } else {
-        toast({ title: "SMS Failed", description: msg, variant: "destructive" });
+        toast({ title: T("SMS Failed"), description: msg, variant: "destructive" });
       }
     } finally {
       setSending(false);
@@ -93,11 +94,11 @@ const SmsSender = ({ defaultMessage, label = "Send via SMS (Worldwide)" }: SmsSe
           variant={sent ? "secondary" : "default"}
         >
           {sending ? (
-            <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Sending...</>
+            <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> {T("Sending...")}</>
           ) : sent ? (
-            <><CheckCircle2 className="h-4 w-4 mr-1.5" /> Sent!</>
+            <><CheckCircle2 className="h-4 w-4 mr-1.5" /> {T("Sent!")}</>
           ) : (
-            <><Send className="h-4 w-4 mr-1.5" /> Send SMS</>
+            <><Send className="h-4 w-4 mr-1.5" /> {T("Send SMS")}</>
           )}
         </Button>
         {/* Also offer local SMS fallback */}

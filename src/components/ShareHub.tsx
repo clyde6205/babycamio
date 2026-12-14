@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { T } from "@/lib/tx";
 import { useTranslation } from "react-i18next";
 import { QRCodeCanvas } from "qrcode.react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -182,13 +183,13 @@ const ShareHub = ({ open, onOpenChange, title, url: fixedUrl, owner, message, he
   };
 
   const channels: Record<ShareChannel, { label: string; icon: typeof MessageCircle; tone: string; go: () => void }> = {
-    whatsapp: { label: "WhatsApp", icon: MessageCircle, tone: "bg-[#25D366]", go: () => openExternal(whatsappUrl(full, phone)) },
-    messenger: { label: "Messenger", icon: MessageCircle, tone: "bg-[#0084FF]", go: () => void messenger() },
-    viber: { label: "Viber", icon: Phone, tone: "bg-[#7360F2]", go: () => openExternal(viberUrl(full)) },
-    telegram: { label: "Telegram", icon: Send, tone: "bg-[#229ED9]", go: () => url && openExternal(telegramUrl(url, text)) },
-    line: { label: "LINE", icon: MessageSquare, tone: "bg-[#06C755]", go: () => openExternal(lineUrl(full)) },
-    sms: { label: "SMS", icon: MessageSquare, tone: "bg-slate-500", go: () => openExternal(smsUrl(full, phone)) },
-    facebook: { label: "Facebook", icon: Facebook, tone: "bg-[#1877F2]", go: () => url && openExternal(facebookUrl(url)) },
+    whatsapp: { label: T("WhatsApp"), icon: MessageCircle, tone: "bg-[#25D366]", go: () => openExternal(whatsappUrl(full, phone)) },
+    messenger: { label: T("Messenger"), icon: MessageCircle, tone: "bg-[#0084FF]", go: () => void messenger() },
+    viber: { label: T("Viber"), icon: Phone, tone: "bg-[#7360F2]", go: () => openExternal(viberUrl(full)) },
+    telegram: { label: T("Telegram"), icon: Send, tone: "bg-[#229ED9]", go: () => url && openExternal(telegramUrl(url, text)) },
+    line: { label: T("LINE"), icon: MessageSquare, tone: "bg-[#06C755]", go: () => openExternal(lineUrl(full)) },
+    sms: { label: T("SMS"), icon: MessageSquare, tone: "bg-slate-500", go: () => openExternal(smsUrl(full, phone)) },
+    facebook: { label: T("Facebook"), icon: Facebook, tone: "bg-[#1877F2]", go: () => url && openExternal(facebookUrl(url)) },
     x: { label: "X", icon: AtSign, tone: "bg-black", go: () => url && openExternal(xUrl(url, text)) },
     vk: { label: "VK", icon: Users, tone: "bg-[#0077FF]", go: () => url && openExternal(vkUrl(url, `BabyCam.io — ${title}`)) },
     email: { label: t("shareHub.email"), icon: Mail, tone: "bg-slate-600", go: () => openExternal(mailUrl(email.trim(), `BabyCam.io — ${title}`, `${text}\n\n${url}`)) },
@@ -346,8 +347,8 @@ const ShareHub = ({ open, onOpenChange, title, url: fixedUrl, owner, message, he
           <div className="space-y-2 pb-1 pt-2">
             <div className="flex gap-2">
               <Input inputMode="tel" placeholder={t("shareHub.phonePlaceholder")} value={phone} onChange={(e) => setPhone(e.target.value)} />
-              <Button variant="secondary" disabled={!url} onClick={() => openExternal(whatsappUrl(full, phone))} aria-label="WhatsApp"><MessageCircle className="h-4 w-4" /></Button>
-              <Button variant="secondary" disabled={!url} onClick={() => openExternal(smsUrl(full, phone))} aria-label="SMS"><MessageSquare className="h-4 w-4" /></Button>
+              <Button variant="secondary" disabled={!url} onClick={() => openExternal(whatsappUrl(full, phone))} aria-label={T("WhatsApp")}><MessageCircle className="h-4 w-4" /></Button>
+              <Button variant="secondary" disabled={!url} onClick={() => openExternal(smsUrl(full, phone))} aria-label={T("SMS")}><MessageSquare className="h-4 w-4" /></Button>
             </div>
             <div className="flex gap-2">
               <Input type="email" placeholder={t("shareHub.emailPlaceholder")} value={email} onChange={(e) => setEmail(e.target.value)} />

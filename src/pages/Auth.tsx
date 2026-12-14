@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -112,7 +113,7 @@ const Auth = ({ mode }: AuthProps) => {
             )}
             <div className="space-y-2">
               <Label htmlFor="email" className="text-primary-foreground/80">{t("auth.email")}</Label>
-              <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
+              <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={T("you@example.com")} required className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password" className="text-primary-foreground/80">{t("auth.password")}</Label>

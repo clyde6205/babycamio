@@ -1,4 +1,5 @@
 import { Video, Mail, Facebook, Instagram, Twitter } from "lucide-react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 
 // ── Editable social links — update usernames/URLs here ──

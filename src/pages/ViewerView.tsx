@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { T } from "@/lib/tx";
 import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -248,7 +249,7 @@ const ViewerView = () => {
       if (stream && audioTracks.length > 0) audioTracks.forEach((track) => stream!.addTrack(track.clone()));
     }
     if (!stream || stream.getTracks().length === 0) {
-      toast({ title: "Cannot record", description: "No video stream available yet.", variant: "destructive" });
+      toast({ title: T("Cannot record"), description: T("No video stream available yet."), variant: "destructive" });
       return;
     }
 
@@ -270,7 +271,7 @@ const ViewerView = () => {
         anchor.download = fileName;
         anchor.click();
         URL.revokeObjectURL(url);
-        toast({ title: "Recording saved", description: `${sizeMB} MB downloaded to your device` });
+        toast({ title: T("Recording saved"), description: `${sizeMB} MB downloaded to your device` });
       };
       recorder.start(1000);
       mediaRecorderRef.current = recorder;
@@ -278,10 +279,10 @@ const ViewerView = () => {
       setRecordingTimeLeft(VIEWER_RECORD_DURATION);
       countdownRef.current = window.setInterval(() => setRecordingTimeLeft((previous) => previous <= 1 ? 0 : previous - 1), 1000);
       recordingTimerRef.current = window.setTimeout(() => stopViewerRecording(), VIEWER_RECORD_DURATION * 1000);
-      toast({ title: "Recording started", description: "Tap again to stop" });
+      toast({ title: T("Recording started"), description: T("Tap again to stop") });
     } catch (err) {
       console.error("[ViewerRecord] Failed:", err);
-      toast({ title: "Recording failed", description: "Your device may not support recording.", variant: "destructive" });
+      toast({ title: T("Recording failed"), description: T("Your device may not support recording."), variant: "destructive" });
     }
   }, [isRecording, stopViewerRecording, toast]);
 
@@ -292,9 +293,9 @@ const ViewerView = () => {
       const tier = videoEl.videoHeight > 720 ? "pro" : "free";
       const blob = await captureSnapshot(videoEl, tier);
       downloadBlob(blob, `babycam-snapshot-${new Date().toISOString().replace(/[:.]/g, "-")}.jpg`);
-      toast({ title: "Snapshot saved", description: `${videoEl.videoWidth}×${videoEl.videoHeight}` });
+      toast({ title: T("Snapshot saved"), description: `${videoEl.videoWidth}×${videoEl.videoHeight}` });
     } catch (err: any) {
-      toast({ title: "Snapshot failed", description: err?.message || "Try again", variant: "destructive" });
+      toast({ title: T("Snapshot failed"), description: err?.message || "Try again", variant: "destructive" });
     }
   }, [toast]);
 
@@ -341,7 +342,7 @@ const ViewerView = () => {
           <div className="pointer-events-auto flex animate-bounce items-center gap-3 rounded-2xl bg-orange-500/95 px-6 py-4 shadow-2xl shadow-orange-500/40">
             <Activity className="h-8 w-8 animate-pulse text-white" />
             <div>
-              <p className="text-lg font-bold text-white">Motion Detected!</p>
+              <p className="text-lg font-bold text-white">{T("Motion Detected!")}</p>
               <p className="text-sm text-white/80">Activity level: {motionLevel.toFixed(1)}%</p>
             </div>
           </div>
@@ -355,7 +356,7 @@ const ViewerView = () => {
             <Baby className="h-8 w-8 animate-pulse text-white" />
             <div>
               <p className="text-lg font-bold text-white">Baby {cryAlert === "crying" ? "is Crying!" : "is Fussing"}</p>
-              <p className="text-sm text-white/80">Check on your little one</p>
+              <p className="text-sm text-white/80">{T("Check on your little one")}</p>
             </div>
           </div>
         </div>
@@ -379,7 +380,7 @@ const ViewerView = () => {
       )}
 
       <header className="relative z-10 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent px-4 py-3">
-        <button onClick={handleDisconnect} className="touch-target flex items-center gap-2" aria-label="Leave viewer"><ArrowLeft className="h-5 w-5" /></button>
+        <button onClick={handleDisconnect} className="touch-target flex items-center gap-2" aria-label={T("Leave viewer")}><ArrowLeft className="h-5 w-5" /></button>
         <div className="flex items-center gap-2">
           {isConnected && hasRemoteVideo && (
             <div className="flex items-center gap-1.5 rounded-full bg-green-600/80 px-3 py-1">
@@ -388,7 +389,7 @@ const ViewerView = () => {
           )}
           {motionAlert && (
             <div className="flex animate-pulse items-center gap-1.5 rounded-full bg-orange-500/90 px-3 py-1">
-              <Activity className="h-3 w-3" /><span className="text-xs font-bold">MOTION</span>
+              <Activity className="h-3 w-3" /><span className="text-xs font-bold">{T("MOTION")}</span>
             </div>
           )}
           {isReconnecting && (
@@ -436,7 +437,7 @@ const ViewerView = () => {
             <Loader2 className="h-12 w-12 animate-spin text-[hsl(213,80%,70%)]" />
             <div className="text-center">
               <h2 className="mb-1 text-xl font-bold capitalize">{friendlyName}</h2>
-              <p className="text-sm text-white/50">Connecting to camera…</p>
+              <p className="text-sm text-white/50">{T("Connecting to camera…")}</p>
             </div>
             {error && (
               <div className="max-w-sm rounded-lg bg-red-500/20 px-4 py-2 text-center">
@@ -453,7 +454,7 @@ const ViewerView = () => {
             <Loader2 className="h-12 w-12 animate-spin text-[hsl(213,80%,70%)]" />
             <div className="text-center">
               <h2 className="mb-1 text-xl font-bold capitalize">{friendlyName}</h2>
-              <p className="text-sm text-white/50">Connecting to camera…</p>
+              <p className="text-sm text-white/50">{T("Connecting to camera…")}</p>
             </div>
           </div>
         )}
@@ -462,9 +463,9 @@ const ViewerView = () => {
       {isConnected && (
         <div className="safe-bottom bg-gradient-to-t from-black/90 to-transparent px-4 pb-4 pt-6 sm:px-6">
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <button onClick={takeViewerSnapshot} className="touch-target flex flex-col items-center gap-1.5" aria-label="Snapshot">
+            <button onClick={takeViewerSnapshot} className="touch-target flex flex-col items-center gap-1.5" aria-label={T("Snapshot")}>
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15"><CameraIcon className="h-5 w-5" /></div>
-              <span className="text-[10px] opacity-60">Photo</span>
+              <span className="text-[10px] opacity-60">{T("Photo")}</span>
             </button>
             <button onClick={handleViewerRecord} className="touch-target flex flex-col items-center gap-1.5">
               <div className={`flex h-12 w-12 items-center justify-center rounded-full ${isRecording ? "animate-pulse bg-red-600" : "bg-white/15"}`}>

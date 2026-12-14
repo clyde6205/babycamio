@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { T } from "@/lib/tx";
 import { Wifi, WifiOff, AlertTriangle } from "lucide-react";
 import { ConnectionState } from "livekit-client";
 
@@ -93,7 +94,7 @@ const ConnectionStatus = ({ connectionState, onDisconnectAlarm }: ConnectionStat
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
         </span>
-        <span className="text-[10px] font-bold text-green-400 uppercase tracking-wider">Live</span>
+        <span className="text-[10px] font-bold text-green-400 uppercase tracking-wider">{T("Live")}</span>
       </div>
     );
   }
@@ -102,7 +103,7 @@ const ConnectionStatus = ({ connectionState, onDisconnectAlarm }: ConnectionStat
     return (
       <div className="flex items-center gap-1.5 rounded-full bg-yellow-500/20 border border-yellow-500/30 px-2.5 py-1 animate-pulse">
         <Wifi className="h-3 w-3 text-yellow-400" />
-        <span className="text-[10px] font-bold text-yellow-400 uppercase tracking-wider">Reconnecting</span>
+        <span className="text-[10px] font-bold text-yellow-400 uppercase tracking-wider">{T("Reconnecting")}</span>
       </div>
     );
   }
@@ -114,7 +115,7 @@ const ConnectionStatus = ({ connectionState, onDisconnectAlarm }: ConnectionStat
         className="flex items-center gap-1.5 rounded-full bg-red-500/30 border border-red-500/50 px-3 py-1.5 animate-pulse"
       >
         <AlertTriangle className="h-4 w-4 text-red-400" />
-        <span className="text-xs font-bold text-red-400">DISCONNECTED — Tap to silence</span>
+        <span className="text-xs font-bold text-red-400">{T("DISCONNECTED — Tap to silence")}</span>
       </button>
     );
   }
@@ -122,7 +123,7 @@ const ConnectionStatus = ({ connectionState, onDisconnectAlarm }: ConnectionStat
   return (
     <div className="flex items-center gap-1.5 rounded-full bg-red-500/20 border border-red-500/30 px-2.5 py-1">
       <WifiOff className="h-3 w-3 text-red-400" />
-      <span className="text-[10px] font-bold text-red-400 uppercase tracking-wider">Offline</span>
+      <span className="text-[10px] font-bold text-red-400 uppercase tracking-wider">{T("Offline")}</span>
     </div>
   );
 };

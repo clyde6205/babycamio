@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -90,7 +91,7 @@ const SleepAnalytics = () => {
         <button onClick={() => navigate("/dashboard")} className="touch-target">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="text-lg font-bold">Sleep Analytics</h1>
+        <h1 className="text-lg font-bold">{T("Sleep Analytics")}</h1>
         <div className="ml-auto flex gap-1">
           {[3, 7, 14, 30].map((d) => (
             <Button key={d} size="sm" variant={selectedDays === d ? "default" : "ghost"} className="h-7 text-xs" onClick={() => setSelectedDays(d)}>
@@ -112,22 +113,22 @@ const SleepAnalytics = () => {
             <Card className="p-4 text-center">
               <Moon className="h-6 w-6 mx-auto text-indigo-400 mb-1" />
               <p className="text-2xl font-bold">{stats.nightQuiet}</p>
-              <p className="text-xs text-muted-foreground">Quiet Night Periods</p>
+              <p className="text-xs text-muted-foreground">{T("Quiet Night Periods")}</p>
             </Card>
             <Card className="p-4 text-center">
               <Activity className="h-6 w-6 mx-auto text-orange-400 mb-1" />
               <p className="text-2xl font-bold">{stats.motionEvents}</p>
-              <p className="text-xs text-muted-foreground">Motion Events</p>
+              <p className="text-xs text-muted-foreground">{T("Motion Events")}</p>
             </Card>
             <Card className="p-4 text-center">
               <Baby className="h-6 w-6 mx-auto text-red-400 mb-1" />
               <p className="text-2xl font-bold">{stats.cryEvents}</p>
-              <p className="text-xs text-muted-foreground">Cry Detections</p>
+              <p className="text-xs text-muted-foreground">{T("Cry Detections")}</p>
             </Card>
             <Card className="p-4 text-center">
               <TrendingUp className="h-6 w-6 mx-auto text-green-400 mb-1" />
               <p className="text-2xl font-bold">{stats.totalEvents}</p>
-              <p className="text-xs text-muted-foreground">Total Events</p>
+              <p className="text-xs text-muted-foreground">{T("Total Events")}</p>
             </Card>
           </div>
 
@@ -175,7 +176,7 @@ const SleepAnalytics = () => {
           </Card>
 
           <Card className="p-4 bg-primary/5 border-primary/20">
-            <h3 className="text-sm font-bold mb-1">💡 Sleep Tips</h3>
+            <h3 className="text-sm font-bold mb-1">{T("💡 Sleep Tips")}</h3>
             <p className="text-xs text-muted-foreground">
               Consistent bedtime routines help babies sleep better. Fewer motion events at night indicates deeper sleep. Track trends over 7+ days for meaningful insights.
             </p>

@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { T } from "@/lib/tx";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -41,11 +42,11 @@ const Pricing = () => {
     supabase.functions.invoke("create-checkout", { body: { provider: "paypal", action: "capture", orderId } })
       .then(({ data, error }) => {
         if (error || data?.error) throw new Error(data?.message || data?.error || error?.message);
-        toast({ title: "Welcome to Pro! 🎉", description: "Your payment went through. Ultra HD and no ads are on now." });
+        toast({ title: T("Welcome to Pro! 🎉"), description: T("Your payment went through. Ultra HD and no ads are on now.") });
         window.history.replaceState({}, "", "/pricing");
         window.setTimeout(() => window.location.assign("/dashboard?payment=success"), 1200);
       })
-      .catch((err: Error) => toast({ title: "Payment not finished", description: err.message || "Please try again or contact support.", variant: "destructive" }))
+      .catch((err: Error) => toast({ title: T("Payment not finished"), description: err.message || "Please try again or contact support.", variant: "destructive" }))
       .finally(() => setFinishing(false));
   }, [toast]);
 
@@ -68,7 +69,7 @@ const Pricing = () => {
       else throw new Error("The payment provider did not return a checkout link.");
     } catch (err: any) {
       toast({
-        title: "Payment unavailable",
+        title: T("Payment unavailable"),
         description: err.message || "This payment method is not configured yet.",
         variant: "destructive",
       });
@@ -81,7 +82,7 @@ const Pricing = () => {
     <div className="min-h-screen brand-gradient text-primary-foreground">
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
         <div className="flex min-w-0 items-center gap-3">
-          <button onClick={() => navigate(-1)} className="touch-target flex items-center justify-center" aria-label="Go back">
+          <button onClick={() => navigate(-1)} className="touch-target flex items-center justify-center" aria-label={T("Go back")}>
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="flex min-w-0 items-center gap-2">
@@ -146,7 +147,7 @@ const Pricing = () => {
                   <>
                     <span className="text-4xl font-extrabold">$99</span>
                     <span className="text-primary-foreground/50">{t("pricing.year")}</span>
-                    <span className="ml-2 rounded-full bg-green-500/20 px-2 py-0.5 text-xs font-bold text-green-400">Save about 25%</span>
+                    <span className="ml-2 rounded-full bg-green-500/20 px-2 py-0.5 text-xs font-bold text-green-400">{T("Save about 25%")}</span>
                   </>
                 )}
               </div>
@@ -183,9 +184,9 @@ const Pricing = () => {
                 {(() => {
                   const peso = billingCycle === "annual" ? methods.php_annual : methods.php_monthly;
                   const options = [
-                    methods.stripe && { id: "stripe", label: "Card · Apple Pay · Google Pay", note: t("pricing.global") },
+                    methods.stripe && { id: "stripe", label: T("Card · Apple Pay · Google Pay"), note: t("pricing.global") },
                     methods.paypal && { id: "paypal", label: "PayPal", note: t("pricing.global") },
-                    methods.paymongo && { id: "paymongo", label: "GCash · Maya · GrabPay · QR Ph", note: peso ? `₱${peso.toLocaleString()} · Philippines` : "Philippines", ph: true },
+                    methods.paymongo && { id: "paymongo", label: T("GCash · Maya · GrabPay · QR Ph"), note: peso ? `₱${peso.toLocaleString()} · Philippines` : "Philippines", ph: true },
                   ].filter(Boolean) as { id: string; label: string; note: string; ph?: boolean }[];
                   if (inPhilippines) options.sort((a, b) => Number(Boolean(b.ph)) - Number(Boolean(a.ph)));
                   return options.map((option) => (
@@ -201,7 +202,7 @@ const Pricing = () => {
                     </Button>
                   ));
                 })()}
-                {finishing && <p className="text-sm text-primary-foreground/70">Finishing your PayPal payment…</p>}
+                {finishing && <p className="text-sm text-primary-foreground/70">{T("Finishing your PayPal payment…")}</p>}
                 <Button
                   className="touch-target w-full justify-between bg-gradient-to-r from-blue-600/30 to-indigo-600/30 font-medium text-primary-foreground ring-1 ring-blue-400/30 hover:from-blue-600/40 hover:to-indigo-600/40"
                   onClick={() => handleSubscribe("bitpay")}
@@ -225,17 +226,17 @@ const Pricing = () => {
                 Business & Daycare
                 <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-bold uppercase">Teams</span>
               </h3>
-              <p className="mt-0.5 text-sm text-primary-foreground/50">For daycares, nurseries, nannies and care homes</p>
+              <p className="mt-0.5 text-sm text-primary-foreground/50">{T("For daycares, nurseries, nannies and care homes")}</p>
               <ul className="mt-2 space-y-1">
-                {["Multi-camera management", "Staff access controls", "Private viewing links", "Recordings and alerts", "Priority onboarding"].map((feature) => (
+                {[T("Multi-camera management"), T("Staff access controls"), T("Private viewing links"), T("Recordings and alerts"), T("Priority onboarding")].map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-xs text-primary-foreground/60"><Check className="h-3 w-3 text-primary" /> {feature}</li>
                 ))}
               </ul>
             </div>
             <div className="shrink-0 text-center sm:text-right">
-              <div className="mb-2"><span className="text-3xl font-extrabold">Custom</span></div>
+              <div className="mb-2"><span className="text-3xl font-extrabold">{T("Custom")}</span></div>
               <Button asChild className="touch-target w-full px-6 sm:w-auto">
-                <a href="mailto:ceo@babycam.io?subject=BabyCam.io%20Business%20%26%20Daycare%20plan">Contact sales</a>
+                <a href="mailto:ceo@babycam.io?subject=BabyCam.io%20Business%20%26%20Daycare%20plan">{T("Contact sales")}</a>
               </Button>
             </div>
           </div>
@@ -243,9 +244,9 @@ const Pricing = () => {
 
         <div className="mt-12 grid grid-cols-1 gap-4 text-center min-[430px]:grid-cols-3">
           {[
-            { icon: Shield, label: "Signed payment webhooks" },
-            { icon: LockKeyhole, label: "Private viewer links" },
-            { icon: Clock, label: "Cancel anytime" },
+            { icon: Shield, label: T("Signed payment webhooks") },
+            { icon: LockKeyhole, label: T("Private viewer links") },
+            { icon: Clock, label: T("Cancel anytime") },
           ].map(({ icon: Icon, label }) => (
             <div key={label} className="flex min-h-16 flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3">
               <Icon className="h-6 w-6 text-[hsl(var(--brand-blue-light))]" />

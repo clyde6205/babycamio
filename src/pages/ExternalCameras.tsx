@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAutoAuth } from "@/hooks/use-auto-auth";
@@ -61,11 +62,11 @@ interface ExternalCamera {
   created_at: string;
 }
 
-const PROTOCOL_OPTIONS = [
-  { value: "mjpeg", label: "MJPEG Stream", desc: "Most IP cameras support this" },
-  { value: "hls", label: "HLS (m3u8)", desc: "Modern cameras & NVR systems" },
-  { value: "http", label: "HTTP Snapshot", desc: "Single image URL, auto-refreshed" },
-  { value: "rtsp", label: "RTSP (via relay)", desc: "Requires local relay to HLS/MJPEG" },
+const PROTOCOL_OPTIONS = () => [
+  { value: "mjpeg", label: T("MJPEG Stream"), desc: T("Most IP cameras support this") },
+  { value: "hls", label: T("HLS (m3u8)"), desc: T("Modern cameras & NVR systems") },
+  { value: "http", label: T("HTTP Snapshot"), desc: T("Single image URL, auto-refreshed") },
+  { value: "rtsp", label: T("RTSP (via relay)"), desc: T("Requires local relay to HLS/MJPEG") },
 ];
 
 /* ─── Stream health checker ─── */
@@ -190,7 +191,7 @@ const StreamViewer = ({
     return (
       <div className={`flex flex-col items-center justify-center ${heightClass} bg-muted/30 rounded-lg gap-2`}>
         <WifiOff className="h-6 w-6 text-muted-foreground" />
-        <p className="text-sm text-muted-foreground">Stream unavailable</p>
+        <p className="text-sm text-muted-foreground">{T("Stream unavailable")}</p>
         <Button size="sm" variant="outline" onClick={() => setRetryKey((k) => k + 1)}>
           <RefreshCw className="h-3 w-3 mr-1" /> Retry
         </Button>
@@ -317,7 +318,7 @@ const FullscreenViewer = ({
 
   const takeSnapshot = async () => {
     if (!userId) {
-      toast({ title: "Sign in required", description: "Log in to save snapshots.", variant: "destructive" });
+      toast({ title: T("Sign in required"), description: T("Log in to save snapshots."), variant: "destructive" });
       return;
     }
 
@@ -344,7 +345,7 @@ const FullscreenViewer = ({
 
     const blob = await captureAndSave();
     if (!blob) {
-      toast({ title: "Snapshot failed", description: "Could not capture frame from stream.", variant: "destructive" });
+      toast({ title: T("Snapshot failed"), description: T("Could not capture frame from stream."), variant: "destructive" });
       return;
     }
 
@@ -360,18 +361,18 @@ const FullscreenViewer = ({
       .eq("user_id", userId);
     const currentUsage = (usageData || []).reduce((sum, r) => sum + (r.file_size_bytes || 0), 0);
     if (currentUsage + blob.size > storageLimitBytes) {
-      toast({ title: "Storage full", description: "Delete old recordings or upgrade.", variant: "destructive" });
+      toast({ title: T("Storage full"), description: T("Delete old recordings or upgrade."), variant: "destructive" });
       return;
     }
 
-    toast({ title: "Saving snapshot…", description: `${sizeMB} MB` });
+    toast({ title: T("Saving snapshot…"), description: `${sizeMB} MB` });
 
     const { error: uploadError } = await supabase.storage
       .from("recordings")
       .upload(filePath, blob, { contentType: "image/jpeg", upsert: false });
 
     if (uploadError) {
-      toast({ title: "Upload failed", description: uploadError.message, variant: "destructive" });
+      toast({ title: T("Upload failed"), description: uploadError.message, variant: "destructive" });
       return;
     }
 
@@ -385,7 +386,7 @@ const FullscreenViewer = ({
       trigger_type: "snapshot",
     });
 
-    toast({ title: "Snapshot saved ☁️", description: `${sizeMB} MB uploaded` });
+    toast({ title: T("Snapshot saved ☁️"), description: `${sizeMB} MB uploaded` });
   };
 
   return (
@@ -398,7 +399,7 @@ const FullscreenViewer = ({
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 rounded-full bg-green-600/80 px-3 py-1">
             <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-            <span className="text-xs font-bold text-white">LIVE</span>
+            <span className="text-xs font-bold text-white">{T("LIVE")}</span>
           </div>
           <span className="text-xs text-white/60 uppercase tracking-wider">{camera.protocol}</span>
         </div>
@@ -419,19 +420,19 @@ const FullscreenViewer = ({
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
               <Camera className="h-5 w-5 text-white" />
             </div>
-            <span className="text-[10px] text-white/60">Snapshot</span>
+            <span className="text-[10px] text-white/60">{T("Snapshot")}</span>
           </button>
           <button onClick={toggleNativeFullscreen} className="touch-target flex flex-col items-center gap-1.5">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
               {isNativeFullscreen ? <Minimize2 className="h-5 w-5 text-white" /> : <Maximize2 className="h-5 w-5 text-white" />}
             </div>
-            <span className="text-[10px] text-white/60">Fullscreen</span>
+            <span className="text-[10px] text-white/60">{T("Fullscreen")}</span>
           </button>
           <button onClick={onClose} className="touch-target flex flex-col items-center gap-1.5">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600 shadow-lg shadow-red-600/30">
               <X className="h-5 w-5 text-white" />
             </div>
-            <span className="text-[10px] text-white/60">Close</span>
+            <span className="text-[10px] text-white/60">{T("Close")}</span>
           </button>
         </div>
         <div className="mt-3 text-center">
@@ -476,17 +477,17 @@ const CameraCard = ({
               {status === "online" ? (
                 <div className="flex items-center gap-1 rounded-full bg-green-600/80 px-2 py-0.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                  <span className="text-[8px] font-bold text-white">LIVE</span>
+                  <span className="text-[8px] font-bold text-white">{T("LIVE")}</span>
                 </div>
               ) : status === "checking" ? (
                 <div className="flex items-center gap-1 rounded-full bg-yellow-600/80 px-2 py-0.5">
                   <Loader2 className="h-2 w-2 text-white animate-spin" />
-                  <span className="text-[8px] font-bold text-white">CHECKING</span>
+                  <span className="text-[8px] font-bold text-white">{T("CHECKING")}</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1 rounded-full bg-red-600/80 px-2 py-0.5">
                   <WifiOff className="h-2 w-2 text-white" />
-                  <span className="text-[8px] font-bold text-white">OFFLINE</span>
+                  <span className="text-[8px] font-bold text-white">{T("OFFLINE")}</span>
                 </div>
               )}
             </div>
@@ -494,7 +495,7 @@ const CameraCard = ({
             <div className="absolute bottom-2 right-2">
               <div className="flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5">
                 <Maximize2 className="h-2.5 w-2.5 text-white/70" />
-                <span className="text-[8px] text-white/70">Tap to view</span>
+                <span className="text-[8px] text-white/70">{T("Tap to view")}</span>
               </div>
             </div>
           </div>
@@ -591,7 +592,7 @@ const ExternalCameras = () => {
         }).eq("id", editingCamera.id);
 
         if (error) throw error;
-        toast({ title: "Camera updated" });
+        toast({ title: T("Camera updated") });
       } else {
         // Create a room entry for the external camera
         const roomSlug = "cctv-" + name.trim().toLowerCase().replace(/\s+/g, "-") + "-" + Date.now().toString(36);
@@ -614,14 +615,14 @@ const ExternalCameras = () => {
         });
 
         if (error) throw error;
-        toast({ title: "Camera added" });
+        toast({ title: T("Camera added") });
       }
 
       resetForm();
       setDialogOpen(false);
       await fetchCameras();
     } catch (err: any) {
-      toast({ title: "Error", description: err.message, variant: "destructive" });
+      toast({ title: T("Error"), description: err.message, variant: "destructive" });
     }
     setSaving(false);
   };
@@ -648,7 +649,7 @@ const ExternalCameras = () => {
       await supabase.from("rooms").delete().eq("id", cam.room_id);
     }
     setCameras((prev) => prev.filter((c) => c.id !== cam.id));
-    toast({ title: "Camera removed" });
+    toast({ title: T("Camera removed") });
   };
 
   const startEdit = (cam: ExternalCamera) => {
@@ -673,7 +674,7 @@ const ExternalCameras = () => {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <Cctv className="h-5 w-5 text-primary" />
-          <span className="font-bold">External Cameras</span>
+          <span className="font-bold">{T("External Cameras")}</span>
           {cameras.length > 0 && (
             <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
               {cameras.filter(c => c.is_active).length}/{cameras.length} active
@@ -693,11 +694,11 @@ const ExternalCameras = () => {
             <div className="space-y-4 mt-2">
               <div>
                 <Label>Camera Name</Label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Front Door, Nursery CCTV, Office..." />
+                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder={T("Front Door, Nursery CCTV, Office...")} />
               </div>
               <div>
                 <Label>Stream URL</Label>
-                <Input value={streamUrl} onChange={(e) => setStreamUrl(e.target.value)} placeholder="http://192.168.1.100:8080/video" />
+                <Input value={streamUrl} onChange={(e) => setStreamUrl(e.target.value)} placeholder={T("http://192.168.1.100:8080/video")} />
                 <p className="text-xs text-muted-foreground mt-1">
                   Find this in your camera's web interface or manual
                 </p>
@@ -709,7 +710,7 @@ const ExternalCameras = () => {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {PROTOCOL_OPTIONS.map((p) => (
+                    {PROTOCOL_OPTIONS().map((p) => (
                       <SelectItem key={p.value} value={p.value}>
                         <span className="font-medium">{p.label}</span>
                         <span className="text-xs text-muted-foreground ml-2">— {p.desc}</span>
@@ -720,11 +721,11 @@ const ExternalCameras = () => {
               </div>
               <div>
                 <Label>Notes (optional)</Label>
-                <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Location, brand, model, login details..." rows={2} />
+                <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={T("Location, brand, model, login details...")} rows={2} />
               </div>
               <Button onClick={addCamera} disabled={saving || !name.trim() || !streamUrl.trim()} className="w-full">
                 {saving ? <Loader2 className="h-4 w-4 animate-spin mr-1" /> : editingCamera ? <Check className="h-4 w-4 mr-1" /> : <Plus className="h-4 w-4 mr-1" />}
-                {editingCamera ? "Save Changes" : "Add Camera"}
+                {editingCamera ? T("Save Changes") : T("Add Camera")}
               </Button>
             </div>
           </DialogContent>
@@ -737,15 +738,15 @@ const ExternalCameras = () => {
           <div className="flex gap-3 items-start">
             <Info className="h-5 w-5 text-primary mt-0.5 shrink-0" />
             <div className="text-sm text-muted-foreground">
-              <p className="font-medium text-foreground mb-1">Connect your existing CCTV or IP cameras</p>
+              <p className="font-medium text-foreground mb-1">{T("Connect your existing CCTV or IP cameras")}</p>
               <p className="mb-2">
                 External cameras integrate fully — <strong>share with viewers</strong>, take <strong>snapshots saved to cloud</strong>,
                 view <strong>fullscreen</strong>, and appear in your <strong>multi-camera grid</strong>.
               </p>
               <p>
                 Supports <strong>MJPEG</strong>, <strong>HLS (m3u8)</strong>, and <strong>HTTP snapshot</strong> streams directly. For <strong>RTSP</strong> cameras, use a local relay like{" "}
-                <a href="https://github.com/bluenviron/mediamtx" target="_blank" rel="noopener" className="text-primary underline">mediamtx</a> or{" "}
-                <a href="https://github.com/AlexxIT/go2rtc" target="_blank" rel="noopener" className="text-primary underline">go2rtc</a> to convert to HLS/MJPEG.
+                <a href="https://github.com/bluenviron/mediamtx" target="_blank" rel="noopener" className="text-primary underline">{T("mediamtx")}</a> or{" "}
+                <a href="https://github.com/AlexxIT/go2rtc" target="_blank" rel="noopener" className="text-primary underline">{T("go2rtc")}</a> to convert to HLS/MJPEG.
               </p>
             </div>
           </div>
@@ -758,8 +759,8 @@ const ExternalCameras = () => {
         ) : cameras.length === 0 ? (
           <div className="rounded-xl border-2 border-dashed p-12 text-center">
             <Cctv className="mx-auto mb-3 h-12 w-12 text-muted-foreground/40" />
-            <h3 className="mb-1 text-lg font-semibold">No external cameras</h3>
-            <p className="mb-4 text-sm text-muted-foreground">Connect your CCTV, IP cameras, or NVR to monitor from here.</p>
+            <h3 className="mb-1 text-lg font-semibold">{T("No external cameras")}</h3>
+            <p className="mb-4 text-sm text-muted-foreground">{T("Connect your CCTV, IP cameras, or NVR to monitor from here.")}</p>
             <Button onClick={() => setDialogOpen(true)}>
               <Plus className="h-4 w-4 mr-1" /> Add Camera
             </Button>

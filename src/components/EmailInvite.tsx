@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { T } from "@/lib/tx";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -73,7 +74,7 @@ const EmailInvite = ({ roomName, roomId: knownRoomId }: { roomName: string; room
       if (error) throw new Error(error.message);
       if (data?.error) {
         if (data.code === "exists") {
-          toast({ title: "Already invited", description: "Use the Resend button next to their email below." });
+          toast({ title: T("Already invited"), description: T("Use the Resend button next to their email below.") });
         } else {
           throw new Error(data.error);
         }
@@ -89,7 +90,7 @@ const EmailInvite = ({ roomName, roomId: knownRoomId }: { roomName: string; room
       }
       await load();
     } catch (e: unknown) {
-      toast({ title: "Couldn't send the invitation", description: e instanceof Error ? e.message : "Unexpected invitation error", variant: "destructive" });
+      toast({ title: T("Couldn't send the invitation"), description: e instanceof Error ? e.message : "Unexpected invitation error", variant: "destructive" });
     } finally {
       setSending(false);
       setResendingId(null);
@@ -101,12 +102,12 @@ const EmailInvite = ({ roomName, roomId: knownRoomId }: { roomName: string; room
     try {
       const { disconnected } = await revokeAccess("invitation", inv.id);
       toast({
-        title: "Invitation cancelled",
+        title: T("Invitation cancelled"),
         description: disconnected > 0 ? `The link is blocked and ${disconnected} viewer(s) were disconnected.` : "The link no longer works.",
       });
       await load();
     } catch (e: unknown) {
-      toast({ title: "Couldn't cancel the invitation", description: e instanceof Error ? e.message : "Unexpected error", variant: "destructive" });
+      toast({ title: T("Couldn't cancel the invitation"), description: e instanceof Error ? e.message : "Unexpected error", variant: "destructive" });
     } finally {
       setRevokingId(null);
     }
@@ -123,7 +124,7 @@ const EmailInvite = ({ roomName, roomId: knownRoomId }: { roomName: string; room
       <div className="flex gap-2">
         <Input
           type="email"
-          placeholder="their@email.com"
+          placeholder={T("their@email.com")}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && send()}

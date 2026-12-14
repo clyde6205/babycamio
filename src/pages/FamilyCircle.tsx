@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAutoAuth } from "@/hooks/use-auto-auth";
@@ -61,7 +62,7 @@ const FamilyCircle = () => {
   const addViewer = async () => {
     if (!selectedRoom || !user) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      toast({ title: "Valid email required", description: "Enter the family member's email address.", variant: "destructive" });
+      toast({ title: T("Valid email required"), description: T("Enter the family member's email address."), variant: "destructive" });
       return;
     }
     setAdding(true);
@@ -76,12 +77,12 @@ const FamilyCircle = () => {
     }).select("id, room_id, shared_with_email, is_active, access_code").single();
 
     if (error || !created) {
-      toast({ title: "Failed to add", description: error?.message || "Could not create a private viewer link.", variant: "destructive" });
+      toast({ title: T("Failed to add"), description: error?.message || "Could not create a private viewer link.", variant: "destructive" });
     } else {
       const room = rooms.find((r) => r.id === selectedRoom);
       setViewers((prev) => [{ ...created, room_name: room?.room_name || "" }, ...prev]);
       setEmail("");
-      toast({ title: "Private viewer link created", description: "Share the link with " + normalizedEmail + ". You can revoke it at any time." });
+      toast({ title: T("Private viewer link created"), description: T("Share the link with ") + normalizedEmail + ". You can revoke it at any time." });
 
       const cameraName = (room?.room_name || "my baby camera").replace(/-[a-z0-9]+$/, "").replace(/-/g, " ");
       const opened = await shareLink(
@@ -90,7 +91,7 @@ const FamilyCircle = () => {
         privateLink,
       );
       if (!opened && (await copyText(privateLink))) {
-        toast({ title: "Link copied", description: `Paste it into a message to ${normalizedEmail}.` });
+        toast({ title: T("Link copied"), description: `Paste it into a message to ${normalizedEmail}.` });
       }
     }
     setAdding(false);
@@ -101,11 +102,11 @@ const FamilyCircle = () => {
       const { disconnected } = await revokeAccess("share", id);
       setViewers((prev) => prev.map((viewer) => viewer.id === id ? { ...viewer, is_active: false } : viewer));
       toast({
-        title: "Access revoked",
+        title: T("Access revoked"),
         description: disconnected > 0 ? `Their live view was closed (${disconnected} device${disconnected === 1 ? "" : "s"}).` : "Their link no longer works.",
       });
     } catch (error: unknown) {
-      toast({ title: "Could not revoke access", description: error instanceof Error ? error.message : "Unexpected error", variant: "destructive" });
+      toast({ title: T("Could not revoke access"), description: error instanceof Error ? error.message : "Unexpected error", variant: "destructive" });
     }
   };
 
@@ -114,7 +115,7 @@ const FamilyCircle = () => {
       setCopiedId(viewer.id);
       window.setTimeout(() => setCopiedId(null), 2000);
     } else {
-      toast({ title: "Copy unavailable", description: "Copy is unavailable on this device.", variant: "destructive" });
+      toast({ title: T("Copy unavailable"), description: T("Copy is unavailable on this device."), variant: "destructive" });
     }
   };
 
@@ -124,7 +125,7 @@ const FamilyCircle = () => {
     <div className="min-h-[100dvh] bg-background text-foreground">
       <header className="flex items-center gap-3 px-4 py-3 border-b border-border">
         <button onClick={() => navigate("/dashboard")} className="touch-target"><ArrowLeft className="h-5 w-5" /></button>
-        <h1 className="text-lg font-bold flex items-center gap-2"><Heart className="h-5 w-5 text-red-400" /> Family Circle</h1>
+        <h1 className="text-lg font-bold flex items-center gap-2"><Heart className="h-5 w-5 text-red-400" /> {T("Family Circle")}</h1>
         <span className="ml-auto text-sm text-muted-foreground">{viewers.filter((v) => v.is_active).length} active</span>
       </header>
 
@@ -149,7 +150,7 @@ const FamilyCircle = () => {
               </select>
             )}
             <div className="flex gap-2">
-              <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="grandma@email.com" type="email" className="flex-1" />
+              <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={T("grandma@email.com")} type="email" className="flex-1" />
               <Button onClick={addViewer} disabled={adding}>
                 {adding ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />}
               </Button>
@@ -168,8 +169,8 @@ const FamilyCircle = () => {
         ) : viewers.length === 0 ? (
           <div className="text-center py-10">
             <Users className="h-16 w-16 mx-auto text-muted-foreground/30 mb-4" />
-            <h2 className="text-lg font-semibold">No family members yet</h2>
-            <p className="text-sm text-muted-foreground mt-1">Invite grandparents, aunts, uncles, or friends to watch your baby</p>
+            <h2 className="text-lg font-semibold">{T("No family members yet")}</h2>
+            <p className="text-sm text-muted-foreground mt-1">{T("Invite grandparents, aunts, uncles, or friends to watch your baby")}</p>
           </div>
         ) : (
           viewers.map((v) => (
@@ -186,10 +187,10 @@ const FamilyCircle = () => {
                 <div className="flex items-center gap-1">
                   {v.is_active && (
                     <>
-                      <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => void copyViewerLink(v)} aria-label="Copy private viewer link">
+                      <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => void copyViewerLink(v)} aria-label={T("Copy private viewer link")}>
                         {copiedId === v.id ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
                       </Button>
-                      <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => void removeViewer(v.id)} aria-label="Revoke viewer access">
+                      <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" onClick={() => void removeViewer(v.id)} aria-label={T("Revoke viewer access")}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </>

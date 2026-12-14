@@ -1,4 +1,5 @@
 import ModeSwitch from "@/components/ModeSwitch";
+import { T } from "@/lib/tx";
 import { extractViewerKey } from "@/lib/viewer-link";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -106,7 +107,7 @@ const Dashboard = () => {
     const label = newRoomName.trim().replace(/\s+/g, " ");
     if (!label) return;
     if (!user) {
-      toast({ title: "Sign in required", description: "Create an account before starting a camera.", variant: "destructive" });
+      toast({ title: T("Sign in required"), description: T("Create an account before starting a camera."), variant: "destructive" });
       navigate("/login");
       return;
     }
@@ -175,7 +176,7 @@ const Dashboard = () => {
   const handleJoinRoom = () => {
     const roomKey = extractViewerKey(joinCode);
     if (!roomKey) {
-      toast({ title: "Invalid viewer link", description: "Paste the full private viewer link or room UUID.", variant: "destructive" });
+      toast({ title: T("Invalid viewer link"), description: T("Paste the full private viewer link or room UUID."), variant: "destructive" });
       return;
     }
     navigate(`/viewer/${encodeURIComponent(roomKey)}`);
@@ -202,13 +203,13 @@ const Dashboard = () => {
         <main className="flex flex-1 items-center justify-center px-5 py-10">
           <Card className="w-full max-w-md p-6 text-center">
             <Video className="mx-auto mb-4 h-12 w-12 text-primary" />
-            <h1 className="text-2xl font-bold">Sign in to manage cameras</h1>
+            <h1 className="text-2xl font-bold">{T("Sign in to manage cameras")}</h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Camera ownership, recordings, alerts, and settings require an account. Shared viewers can still use the private link sent by the owner.
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <Button onClick={() => navigate("/login")} className="touch-target">Sign in</Button>
-              <Button variant="outline" onClick={() => navigate("/signup")} className="touch-target">Create account</Button>
+              <Button onClick={() => navigate("/login")} className="touch-target">{T("Sign in")}</Button>
+              <Button variant="outline" onClick={() => navigate("/signup")} className="touch-target">{T("Create account")}</Button>
             </div>
           </Card>
         </main>
@@ -237,7 +238,7 @@ const Dashboard = () => {
           <Button variant="ghost" size="icon" onClick={() => navigate("/settings")} className="touch-target" title={t("settings.title")}>
             <Settings className="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="icon" onClick={handleLogout} className="touch-target" title="Sign out">
+          <Button variant="ghost" size="icon" onClick={handleLogout} className="touch-target" title={T("Sign out")}>
             <LogOut className="h-4 w-4" />
           </Button>
         </div>
@@ -317,7 +318,7 @@ const Dashboard = () => {
                     type="button"
                     onClick={() => void deleteRoom(room.id)}
                     className={`flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs ${pendingDelete === room.id ? "bg-destructive text-destructive-foreground" : "text-muted-foreground hover:text-destructive"}`}
-                    aria-label="Delete room"
+                    aria-label={T("Delete room")}
                   >
                     <Trash2 className="h-4 w-4" />
                     {pendingDelete === room.id && t("flow.tapAgainToDelete")}

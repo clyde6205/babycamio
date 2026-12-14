@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -103,9 +104,9 @@ const Settings = () => {
           motion_sensitivity: motionSensitivity,
         }, { onConflict: "user_id" });
       if (error) throw error;
-      toast({ title: "Camera settings saved", description: `Recording: ${clampedDuration} min, Motion: ${motionEnabled ? "On" : "Off"}` });
+      toast({ title: T("Camera settings saved"), description: `Recording: ${clampedDuration} min, Motion: ${motionEnabled ? "On" : "Off"}` });
     } catch (err: unknown) {
-      toast({ title: "Error", description: err instanceof Error ? err.message : "Unexpected settings error", variant: "destructive" });
+      toast({ title: T("Error"), description: err instanceof Error ? err.message : "Unexpected settings error", variant: "destructive" });
     } finally { setSavingCamera(false); }
   };
 
@@ -199,23 +200,23 @@ const Settings = () => {
             <div className="flex items-center gap-3">
               <Activity className="h-5 w-5 text-orange-500" />
               <div>
-                <h3 className="font-semibold">Motion Detection & Recording</h3>
-                <p className="text-xs text-muted-foreground">Configure auto-recording when motion is detected</p>
+                <h3 className="font-semibold">{T("Motion Detection & Recording")}</h3>
+                <p className="text-xs text-muted-foreground">{T("Configure auto-recording when motion is detected")}</p>
               </div>
             </div>
           </div>
           <div className="p-4 space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <Label className="text-sm font-medium">Motion Detection</Label>
-                <p className="text-xs text-muted-foreground">Automatically detect movement</p>
+                <Label className="text-sm font-medium">{T("Motion Detection")}</Label>
+                <p className="text-xs text-muted-foreground">{T("Automatically detect movement")}</p>
               </div>
               <Switch checked={motionEnabled} onCheckedChange={setMotionEnabled} />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-sm font-medium">Recording Duration</Label>
+                <Label className="text-sm font-medium">{T("Recording Duration")}</Label>
                 <span className="text-sm font-bold text-primary">{recordingDuration} min</span>
               </div>
               <Slider
@@ -233,7 +234,7 @@ const Settings = () => {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label className="text-sm font-medium">Motion Sensitivity</Label>
+                <Label className="text-sm font-medium">{T("Motion Sensitivity")}</Label>
                 <span className="text-sm font-bold text-primary">
                   {motionSensitivity <= 10 ? "Very High" : motionSensitivity <= 20 ? "High" : motionSensitivity <= 35 ? "Medium" : motionSensitivity <= 50 ? "Low" : "Very Low"}
                 </span>

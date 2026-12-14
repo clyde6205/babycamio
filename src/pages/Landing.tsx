@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { T } from "@/lib/tx";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Shield, Video, Wifi, WifiOff, Volume2, Bell, Download, CheckCircle2, Globe, Copy, Smartphone, Zap, Eye, LockKeyhole } from "lucide-react";
@@ -14,17 +15,17 @@ import ModeSwitch from "@/components/ModeSwitch";
 import { useSessionRole } from "@/hooks/use-session-role";
 const APP_URL = "https://babycam.io";
 
-const TRUST_BADGES = [
-  { icon: LockKeyhole, label: "Private viewer links" },
-  { icon: Shield, label: "Signed payment webhooks" },
-  { icon: Globe, label: "Works worldwide" },
-  { icon: CheckCircle2, label: "Owner-controlled sharing" },
+const TRUST_BADGES = () => [
+  { icon: LockKeyhole, label: T("Private viewer links") },
+  { icon: Shield, label: T("Signed payment webhooks") },
+  { icon: Globe, label: T("Works worldwide") },
+  { icon: CheckCircle2, label: T("Owner-controlled sharing") },
 ];
 
-const HOW_IT_WORKS = [
-  { icon: Download, step: "1", title: "Install the App", desc: "Scan the QR code or visit babycam.io — installs in seconds, no app store needed." },
-  { icon: Video, step: "2", title: "Point Your Camera", desc: "Place your phone near your baby's crib and tap 'Start Camera'. That's it." },
-  { icon: Eye, step: "3", title: "Monitor From Anywhere", desc: "Watch live from any device — your partner's phone, tablet, or computer." },
+const HOW_IT_WORKS = () => [
+  { icon: Download, step: "1", title: T("Install the App"), desc: T("Scan the QR code or visit babycam.io — installs in seconds, no app store needed.") },
+  { icon: Video, step: "2", title: T("Point Your Camera"), desc: T("Place your phone near your baby's crib and tap 'Start Camera'. That's it.") },
+  { icon: Eye, step: "3", title: T("Monitor From Anywhere"), desc: T("Watch live from any device — your partner's phone, tablet, or computer.") },
 ];
 
 const Landing = () => {
@@ -90,7 +91,7 @@ const Landing = () => {
           <div className="mb-8 overflow-hidden rounded-2xl shadow-2xl">
             <img
               src={heroImage}
-              alt="BabyCam.io monitoring on phones and tablets"
+              alt={T("BabyCam.io monitoring on phones and tablets")}
               className="h-auto w-full"
               width={1456}
               height={816}
@@ -135,7 +136,7 @@ const Landing = () => {
               <div className="space-y-3 text-center md:text-left">
                 <div className="flex items-center justify-center gap-2 md:justify-start">
                   <Smartphone className="h-5 w-5 text-[hsl(var(--brand-blue-light))]" />
-                  <h3 className="text-xl font-bold">Install on Your Phone</h3>
+                  <h3 className="text-xl font-bold">{T("Install on Your Phone")}</h3>
                 </div>
                 <p className="max-w-sm text-sm text-primary-foreground/60">
                   Scan this QR code with your phone camera to open BabyCam.io, then install it as an app.
@@ -170,8 +171,8 @@ const Landing = () => {
       {/* Launch Video — DO NOT MODIFY THIS SECTION */}
       <section className="px-5 py-12 md:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="mb-2 text-2xl font-bold md:text-3xl">See BabyCam.io in Action</h2>
-          <p className="mb-6 text-sm text-primary-foreground/50">Watch how easy it is to set up and start monitoring</p>
+          <h2 className="mb-2 text-2xl font-bold md:text-3xl">{T("See BabyCam.io in Action")}</h2>
+          <p className="mb-6 text-sm text-primary-foreground/50">{T("Watch how easy it is to set up and start monitoring")}</p>
           <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
             <video className="h-auto w-full" controls autoPlay muted loop playsInline preload="metadata" poster={heroImage}>
               <source src="/videos/babycam-launch.mp4" type="video/mp4" />
@@ -184,7 +185,7 @@ const Landing = () => {
       <AnimateOnScroll>
         <section className="px-5 py-6 md:px-8">
           <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-4 md:gap-8">
-            {TRUST_BADGES.map((badge) => (
+            {TRUST_BADGES().map((badge) => (
               <div key={badge.label} className="flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-primary-foreground/60">
                 <badge.icon className="h-4 w-4 text-green-400" />
                 {badge.label}
@@ -197,10 +198,10 @@ const Landing = () => {
       <AnimateOnScroll>
         <section className="px-5 py-12 md:px-8 md:py-20">
           <div className="mx-auto max-w-5xl">
-            <h2 className="mb-2 text-center text-2xl font-bold md:text-3xl">How It Works</h2>
-            <p className="mb-10 text-center text-sm text-primary-foreground/50">Up and running in under 60 seconds — no hardware required</p>
+            <h2 className="mb-2 text-center text-2xl font-bold md:text-3xl">{T("How It Works")}</h2>
+            <p className="mb-10 text-center text-sm text-primary-foreground/50">{T("Up and running in under 60 seconds — no hardware required")}</p>
             <div className="grid gap-6 md:grid-cols-3">
-              {HOW_IT_WORKS.map((item, index) => (
+              {HOW_IT_WORKS().map((item, index) => (
                 <AnimateOnScroll key={item.step} delay={index * 0.15}>
                   <div className="relative rounded-xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
                     <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[hsl(var(--brand-blue))] text-white">
@@ -220,16 +221,16 @@ const Landing = () => {
       <AnimateOnScroll>
         <section className="px-5 py-12 md:px-8 md:py-20">
           <div className="mx-auto max-w-5xl">
-            <h2 className="mb-2 text-center text-2xl font-bold md:text-3xl">Powerful Features</h2>
-            <p className="mb-10 text-center text-sm text-primary-foreground/50">Everything you need in a baby monitor</p>
+            <h2 className="mb-2 text-center text-2xl font-bold md:text-3xl">{T("Powerful Features")}</h2>
+            <p className="mb-10 text-center text-sm text-primary-foreground/50">{T("Everything you need in a baby monitor")}</p>
             <div className="grid gap-4 md:grid-cols-3 md:gap-6">
               {[
                 { icon: Wifi, title: t("landing.multiNetwork"), desc: t("landing.multiNetworkDesc") },
                 { icon: WifiOff, title: t("landing.audioFallback"), desc: t("landing.audioFallbackDesc") },
-                { icon: Shield, title: "Private live access", desc: "Viewer links use unguessable room identifiers, while streaming access is checked by the server." },
+                { icon: Shield, title: T("Private live access"), desc: T("Viewer links use unguessable room identifiers, while streaming access is checked by the server.") },
                 { icon: Volume2, title: t("landing.twoWayAudio"), desc: t("landing.twoWayAudioDesc") },
                 { icon: Bell, title: t("landing.smartAlerts"), desc: t("landing.smartAlertsDesc") },
-                { icon: Video, title: "HD live streaming", desc: "Adaptive video quality helps the stream stay usable on changing networks." },
+                { icon: Video, title: T("HD live streaming"), desc: T("Adaptive video quality helps the stream stay usable on changing networks.") },
               ].map((feature, index) => (
                 <AnimateOnScroll key={feature.title} delay={index * 0.08}>
                   <div className="rounded-xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-colors hover:bg-white/10">
@@ -247,14 +248,14 @@ const Landing = () => {
       <AnimateOnScroll>
         <section className="px-5 py-12 md:px-8">
           <div className="mx-auto max-w-3xl">
-            <h2 className="mb-2 text-center text-2xl font-bold md:text-3xl">Simple, Transparent Pricing</h2>
-            <p className="mb-8 text-center text-sm text-primary-foreground/50">Start free, upgrade when you're ready</p>
+            <h2 className="mb-2 text-center text-2xl font-bold md:text-3xl">{T("Simple, Transparent Pricing")}</h2>
+            <p className="mb-8 text-center text-sm text-primary-foreground/50">{T("Start free, upgrade when you're ready")}</p>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
                 <h3 className="mb-1 text-lg font-bold">Free</h3>
-                <p className="mb-4 text-3xl font-extrabold">$0 <span className="text-sm font-normal text-primary-foreground/50">forever</span></p>
+                <p className="mb-4 text-3xl font-extrabold">$0 <span className="text-sm font-normal text-primary-foreground/50">{T("forever")}</span></p>
                 <ul className="space-y-2 text-sm text-primary-foreground/70">
-                  {["1 camera room", "HD 720p streaming", "Motion alerts", "Audio fallback", "Ad-supported"].map((item) => (
+                  {[T("1 camera room"), T("HD 720p streaming"), T("Motion alerts"), T("Audio fallback"), T("Ad-supported")].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />
                       {item}
@@ -270,9 +271,9 @@ const Landing = () => {
                   MOST POPULAR
                 </div>
                 <h3 className="mb-1 text-lg font-bold">Pro</h3>
-                <p className="mb-4 text-3xl font-extrabold">$10.97<span className="text-sm font-normal text-primary-foreground/50">/month</span></p>
+                <p className="mb-4 text-3xl font-extrabold">$10.97<span className="text-sm font-normal text-primary-foreground/50">{T("/month")}</span></p>
                 <ul className="space-y-2 text-sm text-primary-foreground/70">
-                  {["Unlimited camera rooms", "Ultra HD (up to 4K) video", "High-resolution recordings & photos", "AI cry detection", "Two-way audio", "No ads", "Multi-viewer sharing"].map((item) => (
+                  {[T("Unlimited camera rooms"), T("Ultra HD (up to 4K) video"), T("High-resolution recordings & photos"), T("AI cry detection"), T("Two-way audio"), T("No ads"), T("Multi-viewer sharing")].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <Zap className="h-4 w-4 shrink-0 text-[hsl(var(--brand-blue-light))]" />
                       {item}
@@ -291,8 +292,8 @@ const Landing = () => {
       <AnimateOnScroll>
         <section className="px-5 py-12 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mb-3 text-2xl font-bold md:text-3xl">Start Monitoring in Under 60 Seconds</h2>
-            <p className="mb-6 text-sm text-primary-foreground/50">No hardware needed. Just your phone and a private viewer link.</p>
+            <h2 className="mb-3 text-2xl font-bold md:text-3xl">{T("Start Monitoring in Under 60 Seconds")}</h2>
+            <p className="mb-6 text-sm text-primary-foreground/50">{T("No hardware needed. Just your phone and a private viewer link.")}</p>
             <Button size="lg" className="touch-target bg-[hsl(var(--brand-blue))] px-10 text-base font-semibold text-white hover:bg-[hsl(var(--brand-blue-light))]" onClick={() => navigate("/signup")}>
               {t("landing.startFree")}
             </Button>

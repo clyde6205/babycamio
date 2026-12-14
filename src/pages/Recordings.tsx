@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import { T } from "@/lib/tx";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,7 +65,7 @@ const Recordings = () => {
     if (playingId === rec.id) { setPlayingId(null); setVideoUrl(null); return; }
     const { data } = await supabase.storage.from("recordings").createSignedUrl(rec.file_path, 3600);
     if (data?.signedUrl) { setVideoUrl(data.signedUrl); setPlayingId(rec.id); }
-    else toast({ title: "Failed to load recording", description: "The file may have been deleted from cloud storage.", variant: "destructive" });
+    else toast({ title: T("Failed to load recording"), description: T("The file may have been deleted from cloud storage."), variant: "destructive" });
   };
 
   const downloadRecording = async (rec: Recording) => {
@@ -74,19 +75,19 @@ const Recordings = () => {
       a.href = data.signedUrl;
       a.download = rec.file_path.split("/").pop() || "recording";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      toast({ title: "Downloading…" });
+      toast({ title: T("Downloading…") });
     } else {
-      toast({ title: "Download failed", variant: "destructive" });
+      toast({ title: T("Download failed"), variant: "destructive" });
     }
   };
 
   const deleteRecording = async (rec: Recording) => {
     const { error: storageErr } = await supabase.storage.from("recordings").remove([rec.file_path]);
-    if (storageErr) { toast({ title: "Delete failed", variant: "destructive" }); return; }
+    if (storageErr) { toast({ title: T("Delete failed"), variant: "destructive" }); return; }
     await supabase.from("recordings").delete().eq("id", rec.id);
     setRecordings((prev) => prev.filter((r) => r.id !== rec.id));
     if (playingId === rec.id) { setPlayingId(null); setVideoUrl(null); }
-    toast({ title: "Recording deleted" });
+    toast({ title: T("Recording deleted") });
   };
 
   const formatSize = (bytes: number) => {
@@ -107,7 +108,7 @@ const Recordings = () => {
         <button onClick={() => navigate("/dashboard")} className="touch-target">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="text-lg font-bold">Recordings</h1>
+        <h1 className="text-lg font-bold">{T("Recordings")}</h1>
         <span className="ml-auto text-sm text-muted-foreground">{recordings.length} clips</span>
       </header>
 
@@ -117,7 +118,7 @@ const Recordings = () => {
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <HardDrive className="h-4 w-4 text-primary" />
-              <span className="text-sm font-semibold">Cloud Storage</span>
+              <span className="text-sm font-semibold">{T("Cloud Storage")}</span>
             </div>
             <span className="text-xs font-medium text-muted-foreground">
               {isPro ? "Pro" : "Free"} Plan
@@ -140,7 +141,7 @@ const Recordings = () => {
               </Button>
             )}
             {usagePercent >= 90 && isPro && (
-              <span className="text-xs text-destructive font-medium">Almost full</span>
+              <span className="text-xs text-destructive font-medium">{T("Almost full")}</span>
             )}
           </div>
           {usagePercent >= 100 && (
@@ -154,7 +155,7 @@ const Recordings = () => {
       {playingId && videoUrl && (
         <div className="bg-black mt-3">
           {recordings.find((r) => r.id === playingId)?.mime_type?.startsWith("image/")
-            ? <img src={videoUrl} alt="Snapshot" className="w-full max-h-[60vh] object-contain" />
+            ? <img src={videoUrl} alt={T("Snapshot")} className="w-full max-h-[60vh] object-contain" />
             : <video src={videoUrl} controls autoPlay className="w-full max-h-[40vh] object-contain" />}
         </div>
       )}
@@ -167,7 +168,7 @@ const Recordings = () => {
         ) : recordings.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <Film className="h-16 w-16 text-muted-foreground/40 mb-4" />
-            <h2 className="text-lg font-semibold">No recordings yet</h2>
+            <h2 className="text-lg font-semibold">{T("No recordings yet")}</h2>
             <p className="text-sm text-muted-foreground mt-1">
               Motion-triggered recordings will appear here
             </p>
@@ -211,7 +212,7 @@ const Recordings = () => {
                       variant="outline"
                       className="h-9 w-9"
                       onClick={() => downloadRecording(rec)}
-                      title="Download"
+                      title={T("Download")}
                     >
                       <Download className="h-4 w-4" />
                     </Button>

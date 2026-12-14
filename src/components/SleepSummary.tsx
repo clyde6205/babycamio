@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { T } from "@/lib/tx";
 import { Moon, Sun, Baby, Activity, TrendingDown, TrendingUp, Share2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -55,7 +56,7 @@ const SleepSummary = ({ events, dateLabel }: SleepSummaryProps) => {
   const handleShare = async () => {
     const text = `🌙 Sleep Report ${dateLabel || "Today"}\n\nSleep Score: ${summary.score}/100 (${summary.grade})\nQuiet Hours: ~${summary.quietHoursEstimate.toFixed(1)}h\nNight Disturbances: ${summary.totalNightEvents}\nCry Events: ${summary.nightCry}\n\nTracked with BabyCam.io 📱`;
     if (navigator.share) {
-      await navigator.share({ title: "Sleep Report", text });
+      await navigator.share({ title: T("Sleep Report"), text });
     } else {
       await navigator.clipboard.writeText(text);
     }
@@ -66,7 +67,7 @@ const SleepSummary = ({ events, dateLabel }: SleepSummaryProps) => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Moon className="h-5 w-5 text-indigo-400" />
-          <h3 className="text-sm font-bold">Sleep Summary</h3>
+          <h3 className="text-sm font-bold">{T("Sleep Summary")}</h3>
           {dateLabel && <span className="text-xs text-muted-foreground">· {dateLabel}</span>}
         </div>
         <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={handleShare}>
