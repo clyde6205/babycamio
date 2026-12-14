@@ -28,6 +28,8 @@
     "disclaimer": "अस्वीकरण"
   },
   "auth": {
+    "confirmFirst": "कृपया पहले अपना ईमेल पुष्टि करें",
+    "confirmResent": "हमने hello@babycam.io से आपको नया लिंक भेजा है। पुष्टि करने और साइन इन करने के लिए उस पर टैप करें।",
     "createAccount": "अकाउंट बनाएं",
     "welcomeBack": "वापस स्वागत है",
     "startMonitoring": "मिनटों में मॉनिटरिंग शुरू करें",

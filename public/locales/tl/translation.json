@@ -28,6 +28,8 @@
     "disclaimer": "Paalala"
   },
   "auth": {
+    "confirmFirst": "Kumpirmahin muna ang email mo",
+    "confirmResent": "Nagpadala kami ng bagong link mula sa hello@babycam.io. I-tap ito para kumpirmahin at mag-sign in.",
     "createAccount": "Gumawa ng account",
     "welcomeBack": "Maligayang pagbabalik",
     "startMonitoring": "Magsimulang mag-monitor sa ilang minuto",

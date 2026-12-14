@@ -28,6 +28,8 @@
     "disclaimer": "면책조항"
   },
   "auth": {
+    "confirmFirst": "먼저 이메일을 확인해 주세요",
+    "confirmResent": "hello@babycam.io에서 새 링크를 보냈습니다. 눌러서 확인하고 로그인하세요.",
     "createAccount": "계정 만들기",
     "welcomeBack": "다시 오신 것을 환영합니다",
     "startMonitoring": "몇 분 안에 모니터링 시작",

@@ -17,12 +17,20 @@ interface AuthProps {
 
 const Auth = ({ mode }: AuthProps) => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const sendConfirmation = async (address: string, reason: string) => {
+    try {
+      await supabase.functions.invoke("send-confirmation", { body: { email: address, lang: i18n.language, reason } });
+    } catch {
+      /* the built-in email is still sent as a fallback */
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,10 +57,16 @@ const Auth = ({ mode }: AuthProps) => {
         if (data.session) {
           navigate("/dashboard");
         } else {
+          void sendConfirmation(email, "signup");
           toast({ title: t("auth.checkEmail"), description: t("auth.checkEmailDesc") });
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error && /not confirmed/i.test(error.message)) {
+          await sendConfirmation(email, "login");
+          toast({ title: t("auth.confirmFirst"), description: t("auth.confirmResent") });
+          return;
+        }
         if (error) throw error;
         navigate("/dashboard");
       }

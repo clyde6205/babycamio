@@ -28,6 +28,8 @@
     "disclaimer": "Avertissement"
   },
   "auth": {
+    "confirmFirst": "Confirmez d'abord votre e-mail",
+    "confirmResent": "Nous venons de vous envoyer un nouveau lien depuis hello@babycam.io. Touchez-le pour confirmer et vous connecter.",
     "createAccount": "Créez votre compte",
     "welcomeBack": "Bienvenue",
     "startMonitoring": "Commencez la surveillance en minutes",

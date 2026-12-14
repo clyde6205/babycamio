@@ -28,6 +28,8 @@
     "disclaimer": "Kanusho"
   },
   "auth": {
+    "confirmFirst": "Tafadhali thibitisha barua pepe yako kwanza",
+    "confirmResent": "Tumekutumia kiungo kipya kutoka hello@babycam.io. Kiguse ili kuthibitisha na kuingia.",
     "createAccount": "Unda akaunti yako",
     "welcomeBack": "Karibu tena",
     "startMonitoring": "Anza kufuatilia kwa dakika",

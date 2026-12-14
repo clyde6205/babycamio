@@ -28,6 +28,8 @@
     "disclaimer": "免责声明"
   },
   "auth": {
+    "confirmFirst": "请先确认您的邮箱",
+    "confirmResent": "我们刚从 hello@babycam.io 给您发送了新链接。点击即可确认并登录。",
     "createAccount": "创建账户",
     "welcomeBack": "欢迎回来",
     "startMonitoring": "几分钟内开始监控",

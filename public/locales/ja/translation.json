@@ -28,6 +28,8 @@
     "disclaimer": "免責事項"
   },
   "auth": {
+    "confirmFirst": "先にメールアドレスを確認してください",
+    "confirmResent": "hello@babycam.io から新しいリンクを送りました。タップして確認し、ログインしてください。",
     "createAccount": "アカウントを作成",
     "welcomeBack": "おかえりなさい",
     "startMonitoring": "数分で監視を開始",

@@ -48,3 +48,6 @@ verify_jwt = false
 
 [functions.payments-setup]
 verify_jwt = true
+
+[functions.send-confirmation]
+verify_jwt = false
