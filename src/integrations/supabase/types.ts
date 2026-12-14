@@ -1247,6 +1247,10 @@ export type Database = {
     Functions: {
       assert_founder: { Args: Record<PropertyKey, never>; Returns: undefined }
       camera_limit: { Args: { _user_id: string }; Returns: number }
+      confirmation_bulk_step: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       confirmation_reserve: {
         Args: { _email: string; _reason?: string }
         Returns: string
@@ -1274,6 +1278,7 @@ export type Database = {
         }
         Returns: number
       }
+      engine_job_key: { Args: Record<PropertyKey, never>; Returns: string }
       engine_launch_probes: {
         Args: Record<PropertyKey, never>
         Returns: number
