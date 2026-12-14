@@ -1,6 +1,6 @@
 // Founder/engine tool: fills missing app phrases in every language with the Lovable AI gateway.
 // Locked: the caller must send x-job-key equal to the Vault secret "engine_job_key".
-//   { action: "next" }   → takes one queued job (language + part 1-3) from i18n_jobs, translates the
+//   { action: "next" }   → takes one queued job (language + part 1-6) from i18n_jobs, translates the
 //                          English phrases that language is missing on babycam.io, checks them,
 //                          saves i18n-out/<lang>/<part>.json
 //   { action: "bundle" } → merges every finished file into i18n-out/all.json
@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
   if (!job || !job.id) return json({ ok: true, idle: true });
 
   try {
-    const src = await missingPart(job.lang, Number(String(job.chunk).replace(/\D/g, "")) || 1, 3);
+    const src = await missingPart(job.lang, Number(String(job.chunk).replace(/\D/g, "")) || 1, 6);
     if (!Object.keys(src).length) {
       await admin.rpc("i18n_finish", { _id: job.id, _ok: true, _error: null });
       return json({ ok: true, lang: job.lang, chunk: job.chunk, translated: 0 });
