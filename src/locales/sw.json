@@ -415,5 +415,12 @@
     "bannerText": "Sakinisha BabyCam ufungue kwa mguso mmoja na upate arifa",
     "bannerAction": "Sakinisha",
     "notNow": "Si sasa"
+  },
+  "mode": {
+    "app": "Kamera zangu",
+    "admin": "Msimamizi",
+    "switchLabel": "Badilisha kati ya programu na msimamizi",
+    "openApp": "Fungua kamera zangu",
+    "welcomeBack": "Karibu tena! Unataka kwenda wapi?"
   }
 }

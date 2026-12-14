@@ -10,6 +10,8 @@ import CopyrightFooter from "@/components/CopyrightFooter";
 import { AnimateOnScroll } from "@/hooks/use-scroll-animate";
 
 import InstallBanner from "@/components/InstallBanner";
+import ModeSwitch from "@/components/ModeSwitch";
+import { useSessionRole } from "@/hooks/use-session-role";
 const APP_URL = "https://babycam.io";
 
 const TRUST_BADGES = [
@@ -28,6 +30,7 @@ const HOW_IT_WORKS = [
 const Landing = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { user, isAdmin } = useSessionRole();
 
   return (
     <div className="min-h-screen brand-gradient text-primary-foreground">
@@ -43,14 +46,44 @@ const Landing = () => {
           <Button variant="ghost" size="sm" className="touch-target text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground" onClick={() => navigate("/pricing")}>
             {t("landing.pricing")}
           </Button>
-          <Button variant="ghost" size="sm" className="touch-target text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground" onClick={() => navigate("/login")}>
-            {t("landing.login")}
-          </Button>
-          <Button size="sm" className="touch-target bg-[hsl(var(--brand-blue))] text-white hover:bg-[hsl(var(--brand-blue-light))]" onClick={() => navigate("/signup")}>
-            {t("landing.getStarted")}
-          </Button>
+          {user ? (
+            isAdmin ? (
+              <ModeSwitch isAdmin variant="light" />
+            ) : (
+              <Button size="sm" className="touch-target bg-[hsl(var(--brand-blue))] text-white hover:bg-[hsl(var(--brand-blue-light))]" onClick={() => navigate("/dashboard")} data-testid="open-app">
+                <Video className="mr-1 h-4 w-4" /> {t("mode.openApp")}
+              </Button>
+            )
+          ) : (
+            <>
+              <Button variant="ghost" size="sm" className="touch-target text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground" onClick={() => navigate("/login")}>
+                {t("landing.login")}
+              </Button>
+              <Button size="sm" className="touch-target bg-[hsl(var(--brand-blue))] text-white hover:bg-[hsl(var(--brand-blue-light))]" onClick={() => navigate("/signup")}>
+                {t("landing.getStarted")}
+              </Button>
+            </>
+          )}
         </div>
       </header>
+
+      {user && (
+        <section className="px-5 pt-2 md:px-8" data-testid="welcome-back">
+          <div className="mx-auto max-w-5xl rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur-sm">
+            <p className="mb-3 text-sm text-primary-foreground/80">{t("mode.welcomeBack")}</p>
+            <div className={`grid gap-3 ${isAdmin ? "grid-cols-2" : "grid-cols-1"}`}>
+              <Button size="lg" className="touch-target h-14 bg-[hsl(var(--brand-blue))] text-base font-semibold text-white hover:bg-[hsl(var(--brand-blue-light))]" onClick={() => navigate("/dashboard")} data-testid="home-open-app">
+                <Video className="mr-2 h-5 w-5" /> {t("mode.app")}
+              </Button>
+              {isAdmin && (
+                <Button size="lg" className="touch-target h-14 bg-gradient-to-r from-amber-400 to-orange-500 text-base font-bold text-slate-950 hover:opacity-90" onClick={() => navigate("/admin")} data-testid="home-open-admin">
+                  <Shield className="mr-2 h-5 w-5" /> {t("mode.admin")}
+                </Button>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="px-5 pb-6 pt-8 md:px-8 md:pt-16">
         <div className="mx-auto max-w-5xl">

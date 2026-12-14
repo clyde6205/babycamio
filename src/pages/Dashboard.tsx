@@ -1,3 +1,4 @@
+import ModeSwitch from "@/components/ModeSwitch";
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -243,11 +244,6 @@ const Dashboard = () => {
               <Crown className="mr-1 h-4 w-4" /> <span className="hidden xs:inline">{t("dashboard.upgrade")}</span><span className="xs:hidden">Pro</span>
             </Button>
           )}
-          {isAdmin && (
-            <Button size="sm" onClick={() => navigate("/admin")} className="touch-target bg-gradient-to-r from-amber-400 to-orange-500 font-bold text-slate-950 shadow-lg shadow-orange-500/30 hover:opacity-90">
-              <Shield className="mr-1 h-4 w-4" /> Admin
-            </Button>
-          )}
           <Button variant="ghost" size="icon" onClick={() => navigate("/settings")} className="touch-target" title={t("settings.title")}>
             <Settings className="h-4 w-4" />
           </Button>
@@ -258,6 +254,11 @@ const Dashboard = () => {
       </header>
 
       <main className="mx-auto max-w-2xl px-4 pb-28 pt-5 animate-in fade-in duration-300 sm:px-5">
+        {isAdmin && (
+          <div className="mb-4 flex justify-center">
+            <ModeSwitch isAdmin />
+          </div>
+        )}
         <div className="mb-5 flex items-end justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-bold">{t("dashboard.myRooms")}</h1>

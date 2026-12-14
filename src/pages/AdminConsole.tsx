@@ -1,3 +1,4 @@
+import ModeSwitch from "@/components/ModeSwitch";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -178,15 +179,18 @@ const AdminConsole = () => {
         <button onClick={() => navigate("/dashboard")} className="touch-target flex items-center justify-center">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <div className="flex items-center gap-2">
-          <Shield className="h-6 w-6 text-primary" />
-          <span className="text-lg font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+        <div className="flex min-w-0 items-center gap-2">
+          <Shield className="h-6 w-6 shrink-0 text-primary" />
+          <span className="truncate text-lg font-bold" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
             {t("admin.title")}
           </span>
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-5 py-6">
+        <div className="mb-5 flex justify-center">
+          <ModeSwitch isAdmin />
+        </div>
         {/* Stats */}
         <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
           {[

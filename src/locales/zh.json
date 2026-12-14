@@ -415,5 +415,12 @@
     "bannerText": "安装 BabyCam，一键打开并接收提醒",
     "bannerAction": "安装",
     "notNow": "以后再说"
+  },
+  "mode": {
+    "app": "我的摄像头",
+    "admin": "管理",
+    "switchLabel": "在应用和管理之间切换",
+    "openApp": "打开我的摄像头",
+    "welcomeBack": "欢迎回来！你想去哪里？"
   }
 }

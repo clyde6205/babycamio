@@ -415,5 +415,12 @@
     "bannerText": "Installez BabyCam pour l’ouvrir d’un toucher et recevoir les alertes",
     "bannerAction": "Installer",
     "notNow": "Plus tard"
+  },
+  "mode": {
+    "app": "Mes caméras",
+    "admin": "Admin",
+    "switchLabel": "Basculer entre l'app et l'admin",
+    "openApp": "Ouvrir mes caméras",
+    "welcomeBack": "Bon retour ! Où voulez-vous aller ?"
   }
 }

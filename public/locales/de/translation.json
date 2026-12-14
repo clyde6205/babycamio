@@ -462,5 +462,12 @@
     "bannerText": "Installiere BabyCam für Zugriff mit einem Tipp und Alarme",
     "bannerAction": "Installieren",
     "notNow": "Nicht jetzt"
+  },
+  "mode": {
+    "app": "Meine Kameras",
+    "admin": "Admin",
+    "switchLabel": "Zwischen App und Admin wechseln",
+    "openApp": "Meine Kameras öffnen",
+    "welcomeBack": "Willkommen zurück! Wohin möchtest du?"
   }
 }

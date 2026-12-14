@@ -462,5 +462,12 @@
     "bannerText": "BabyCam을 설치하고 한 번에 열고 알림 받기",
     "bannerAction": "설치",
     "notNow": "나중에"
+  },
+  "mode": {
+    "app": "내 카메라",
+    "admin": "관리자",
+    "switchLabel": "앱과 관리자 전환",
+    "openApp": "내 카메라 열기",
+    "welcomeBack": "다시 오신 것을 환영합니다! 어디로 갈까요?"
   }
 }

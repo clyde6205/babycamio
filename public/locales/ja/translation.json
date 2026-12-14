@@ -462,5 +462,12 @@
     "bannerText": "BabyCamをインストールしてワンタップで起動・通知を受け取る",
     "bannerAction": "インストール",
     "notNow": "あとで"
+  },
+  "mode": {
+    "app": "マイカメラ",
+    "admin": "管理",
+    "switchLabel": "アプリと管理を切り替え",
+    "openApp": "マイカメラを開く",
+    "welcomeBack": "おかえりなさい！どこへ行きますか？"
   }
 }

@@ -462,5 +462,12 @@
     "bannerText": "I-install ang BabyCam para mabuksan sa isang tap at makatanggap ng alerto",
     "bannerAction": "I-install",
     "notNow": "Mamaya na"
+  },
+  "mode": {
+    "app": "Mga camera ko",
+    "admin": "Admin",
+    "switchLabel": "Lumipat sa app o admin",
+    "openApp": "Buksan ang mga camera ko",
+    "welcomeBack": "Maligayang pagbabalik! Saan mo gustong pumunta?"
   }
 }

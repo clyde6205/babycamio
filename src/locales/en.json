@@ -415,5 +415,12 @@
     "bannerText": "Install BabyCam for one-tap access and alerts",
     "bannerAction": "Install",
     "notNow": "Not now"
+  },
+  "mode": {
+    "app": "My cameras",
+    "admin": "Admin",
+    "switchLabel": "Switch between app and admin",
+    "openApp": "Open my cameras",
+    "welcomeBack": "Welcome back! Where do you want to go?"
   }
 }
