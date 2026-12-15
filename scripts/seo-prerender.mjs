@@ -65,7 +65,7 @@ const page = (lang) => {
         "@type": "SoftwareApplication", name: "BabyCam.io", applicationCategory: "LifestyleApplication",
         operatingSystem: "Android, iOS, Windows, macOS, Web", url: urlFor(lang), description: desc, inLanguage: hreflangOf(lang),
         offers: [{ "@type": "Offer", price: "0", priceCurrency: "USD", name: p("free") }],
-        image: `${SITE}/og-image.png`,
+        image: `${SITE}/og-image.jpg`,
       },
       { "@type": "Organization", name: "BabyCam.io", url: SITE, logo: `${SITE}/app-icon-512.png`, email: "ceo@babycam.io" },
     ],
@@ -81,18 +81,20 @@ const page = (lang) => {
     ${alternates}
     <meta name="theme-color" content="#0a1628">
     <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/app-icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="${urlFor(lang)}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(desc)}">
-    <meta property="og:image" content="${SITE}/og-image.png">
+    <meta property="og:image" content="${SITE}/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:locale" content="${esc(hreflangOf(lang).replace("-", "_"))}">
     <meta property="og:site_name" content="BabyCam.io">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${esc(title)}">
     <meta name="twitter:description" content="${esc(desc)}">
-    <meta name="twitter:image" content="${SITE}/og-image.png">
+    <meta name="twitter:image" content="${SITE}/og-image.jpg">
     <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
     <style>
       *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:#0a1628;color:#eef3ff;line-height:1.5}
