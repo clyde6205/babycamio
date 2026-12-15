@@ -425,5 +425,28 @@
     "switchLabel": "Переключение между приложением и админкой",
     "openApp": "Открыть мои камеры",
     "welcomeBack": "С возвращением! Куда хотите перейти?"
+  },
+  "txt": {
+    "back_to_sign_in_16hh1k1": "Вернуться ко входу",
+    "check_your_email_1t8lmji": "Проверьте почту",
+    "code_from_the_email_923ojv": "Код из письма",
+    "could_not_send_the_code_try_again_kqkljq": "Не удалось отправить код. Попробуйте ещё раз.",
+    "enter_it_and_choose_a_new_password_1mgivgq": "Введите его и выберите новый пароль.",
+    "enter_the_email_you_signed_up_with_1e5k7r4": "Введите почту, с которой вы регистрировались.",
+    "enter_your_email_and_we_ll_send_you_a_6_r45p2z": "Введите почту, и мы пришлём 6-значный код, чтобы выбрать новый пароль.",
+    "forgot_password_1ibz3z6": "Забыли пароль?",
+    "hide_password_1uuv6be": "Скрыть пароль",
+    "if_an_account_uses_this_email_we_sent_a_1apb1wk": "Если аккаунт с этой почтой существует, мы отправили на неё 6-значный код.",
+    "new_password_p5slxi": "Новый пароль",
+    "password_changed_9ihtaw": "Пароль изменён",
+    "repeat_new_password_2mprbl": "Повторите новый пароль",
+    "save_new_password_1wx8buv": "Сохранить новый пароль",
+    "send_a_new_code_141ill": "Отправить новый код",
+    "send_me_a_code_1cfout9": "Пришлите мне код",
+    "show_password_1p08qzd": "Показать пароль",
+    "that_code_is_wrong_or_has_expired_ask_fo_1bb41yr": "Код неверный или истёк. Запросите новый.",
+    "the_two_passwords_do_not_match_1f4v27z": "Пароли не совпадают.",
+    "we_sent_a_6_digit_code_to_r696o": "Мы отправили 6-значный код на",
+    "you_re_signed_in_with_your_new_password_1c05vml": "Вы вошли с новым паролем."
   }
 }

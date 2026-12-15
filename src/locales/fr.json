@@ -425,5 +425,28 @@
     "switchLabel": "Basculer entre l'app et l'admin",
     "openApp": "Ouvrir mes caméras",
     "welcomeBack": "Bon retour ! Où voulez-vous aller ?"
+  },
+  "txt": {
+    "back_to_sign_in_16hh1k1": "Retour à la connexion",
+    "check_your_email_1t8lmji": "Consultez vos e-mails",
+    "code_from_the_email_923ojv": "Code reçu par e-mail",
+    "could_not_send_the_code_try_again_kqkljq": "Impossible d'envoyer le code. Réessayez.",
+    "enter_it_and_choose_a_new_password_1mgivgq": "Saisissez-le et choisissez un nouveau mot de passe.",
+    "enter_the_email_you_signed_up_with_1e5k7r4": "Saisissez l'e-mail utilisé à l'inscription.",
+    "enter_your_email_and_we_ll_send_you_a_6_r45p2z": "Saisissez votre e-mail et nous vous enverrons un code à 6 chiffres pour choisir un nouveau mot de passe.",
+    "forgot_password_1ibz3z6": "Mot de passe oublié ?",
+    "hide_password_1uuv6be": "Masquer le mot de passe",
+    "if_an_account_uses_this_email_we_sent_a_1apb1wk": "Si un compte utilise cet e-mail, nous lui avons envoyé un code à 6 chiffres.",
+    "new_password_p5slxi": "Nouveau mot de passe",
+    "password_changed_9ihtaw": "Mot de passe modifié",
+    "repeat_new_password_2mprbl": "Répétez le nouveau mot de passe",
+    "save_new_password_1wx8buv": "Enregistrer le nouveau mot de passe",
+    "send_a_new_code_141ill": "Envoyer un nouveau code",
+    "send_me_a_code_1cfout9": "Envoyez-moi un code",
+    "show_password_1p08qzd": "Afficher le mot de passe",
+    "that_code_is_wrong_or_has_expired_ask_fo_1bb41yr": "Ce code est incorrect ou a expiré. Demandez-en un nouveau.",
+    "the_two_passwords_do_not_match_1f4v27z": "Les deux mots de passe ne correspondent pas.",
+    "we_sent_a_6_digit_code_to_r696o": "Nous avons envoyé un code à 6 chiffres à",
+    "you_re_signed_in_with_your_new_password_1c05vml": "Vous êtes connecté avec votre nouveau mot de passe."
   }
 }

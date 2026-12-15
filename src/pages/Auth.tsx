@@ -24,6 +24,53 @@ const Auth = ({ mode }: AuthProps) => {
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(false);
+  // "Forgot password?": null = normal sign-in, "email" = ask for the email, "code" = enter code + new password.
+  const [reset, setReset] = useState<null | "email" | "code">(null);
+  const [code, setCode] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const sendResetCode = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      toast({ title: t("common.error"), description: T("Enter the email you signed up with."), variant: "destructive" });
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error } = await supabase.functions.invoke("password-reset", { body: { email: email.trim(), lang: i18n.language } });
+      if (error) throw error;
+      setReset("code");
+      toast({ title: T("Check your email"), description: T("If an account uses this email, we sent a 6-digit code to it.") });
+    } catch (err: any) {
+      toast({ title: t("common.error"), description: err.message || T("Could not send the code. Try again."), variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const confirmReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword !== confirmPassword) {
+      toast({ title: t("common.error"), description: T("The two passwords do not match."), variant: "destructive" });
+      return;
+    }
+    setLoading(true);
+    try {
+      const problem = await validateNewPassword(newPassword);
+      if (problem) throw new Error(problem);
+      const { error: otpError } = await supabase.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code.trim(), type: "recovery" });
+      if (otpError) throw new Error(T("That code is wrong or has expired. Ask for a new one."));
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      toast({ title: T("Password changed"), description: T("You're signed in with your new password.") });
+      navigate("/dashboard");
+    } catch (err: any) {
+      toast({ title: t("common.error"), description: err.message || "Something went wrong", variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const sendConfirmation = async (address: string, reason: string) => {
     try {
@@ -104,7 +151,45 @@ const Auth = ({ mode }: AuthProps) => {
             {mode === "signup" ? t("auth.startMonitoring") : t("auth.signInDashboard")}
           </p>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          {reset === "email" && (
+            <form onSubmit={sendResetCode} className="space-y-4">
+              <p className="text-sm text-primary-foreground/80">{T("Enter your email and we'll send you a 6-digit code to choose a new password.")}</p>
+              <div className="space-y-2">
+                <Label htmlFor="reset-email" className="text-primary-foreground/80">{t("auth.email")}</Label>
+                <Input id="reset-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={T("you@example.com")} required className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
+              </div>
+              <Button type="submit" disabled={loading} className="w-full bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white font-semibold touch-target">
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {T("Send me a code")}
+              </Button>
+              <button type="button" onClick={() => setReset(null)} className="w-full text-sm text-[hsl(var(--brand-blue-light))] underline touch-target">{T("Back to sign in")}</button>
+            </form>
+          )}
+          {reset === "code" && (
+            <form onSubmit={confirmReset} className="space-y-4">
+              <p className="text-sm text-primary-foreground/80">{T("We sent a 6-digit code to")} <strong>{email.trim()}</strong>. {T("Enter it and choose a new password.")}</p>
+              <div className="space-y-2">
+                <Label htmlFor="reset-code" className="text-primary-foreground/80">{T("Code from the email")}</Label>
+                <Input id="reset-code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={(e) => setCode(e.target.value.replace(/\s/g, ""))} placeholder="123456" required className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target tracking-widest" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="new-password" className="text-primary-foreground/80">{T("New password")}</Label>
+                <Input id="new-password" type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} minLength={MIN_PASSWORD_LENGTH} required className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="confirm-password" className="text-primary-foreground/80">{T("Repeat new password")}</Label>
+                <Input id="confirm-password" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={MIN_PASSWORD_LENGTH} required className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
+              </div>
+              <Button type="submit" disabled={loading} className="w-full bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white font-semibold touch-target">
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {T("Save new password")}
+              </Button>
+              <button type="button" disabled={loading} onClick={() => void sendResetCode()} className="w-full text-sm text-[hsl(var(--brand-blue-light))] underline touch-target">{T("Send a new code")}</button>
+              <button type="button" onClick={() => setReset(null)} className="w-full text-sm text-primary-foreground/60 underline touch-target">{T("Back to sign in")}</button>
+            </form>
+          )}
+
+          {!reset && <form onSubmit={handleSubmit} className="space-y-4">
             {mode === "signup" && (
               <div className="space-y-2">
                 <Label htmlFor="name" className="text-primary-foreground/80">{t("auth.displayName")}</Label>
@@ -119,14 +204,21 @@ const Auth = ({ mode }: AuthProps) => {
               <Label htmlFor="password" className="text-primary-foreground/80">{t("auth.password")}</Label>
               <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required minLength={mode === "signup" ? MIN_PASSWORD_LENGTH : 6} autoComplete={mode === "signup" ? "new-password" : "current-password"} className="border-white/20 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/40 focus:border-[hsl(var(--brand-blue))] touch-target" />
             </div>
+            {mode === "login" && (
+              <div className="text-right">
+                <button type="button" onClick={() => setReset("email")} className="text-sm text-[hsl(var(--brand-blue-light))] underline touch-target">
+                  {T("Forgot password?")}
+                </button>
+              </div>
+            )}
 
             <Button type="submit" disabled={loading} className="w-full bg-[hsl(var(--brand-blue))] hover:bg-[hsl(var(--brand-blue-light))] text-white font-semibold touch-target">
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {mode === "signup" ? t("auth.createBtn") : t("auth.signInBtn")}
             </Button>
-          </form>
+          </form>}
 
-          <p className="mt-6 text-center text-sm text-primary-foreground/50">
+          {!reset && <p className="mt-6 text-center text-sm text-primary-foreground/50">
             {mode === "signup" ? (
               <>
                 {t("auth.alreadyHaveAccount")}{" "}
@@ -142,7 +234,7 @@ const Auth = ({ mode }: AuthProps) => {
                 </button>
               </>
             )}
-          </p>
+          </p>}
         </div>
       </div>
       <CopyrightFooter variant="light" showLinks={false} />
