@@ -10,6 +10,10 @@ Private baby-camera monitoring built with React, TypeScript, Vite, Tailwind CSS,
 - Supabase stores account, room, recording, invitation, subscription, and settings data behind row-level security.
 - LiveKit tokens are issued only after the edge function verifies room ownership, shared access, or a private viewer UUID.
 
+## Production
+
+See [docs/OPERATIONS.md](docs/OPERATIONS.md): hosting, release steps, keys and scheduled jobs.
+
 ## Local development
 
 Requirements:
