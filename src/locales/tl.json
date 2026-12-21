@@ -447,6 +447,7 @@
     "that_code_is_wrong_or_has_expired_ask_fo_1bb41yr": "Mali o expired na ang code na iyan. Humingi ng bago.",
     "the_two_passwords_do_not_match_1f4v27z": "Hindi magkapareho ang dalawang password.",
     "we_sent_a_6_digit_code_to_r696o": "Nagpadala kami ng 6-digit na code sa",
-    "you_re_signed_in_with_your_new_password_1c05vml": "Naka-sign in ka na gamit ang bagong password mo."
+    "you_re_signed_in_with_your_new_password_1c05vml": "Naka-sign in ka na gamit ang bagong password mo.",
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Hindi namin maabot ang mga server ng BabyCam.io ngayon. Pakisuri ang iyong koneksyon sa internet at subukang muli pagkalipas ng ilang minuto."
   }
 }

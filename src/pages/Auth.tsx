@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { T } from "@/lib/tx";
+import { authErrorMessage, isServerUnreachable } from "@/lib/authError";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -43,7 +44,7 @@ const Auth = ({ mode }: AuthProps) => {
       setReset("code");
       toast({ title: T("Check your email"), description: T("If an account uses this email, we sent a 6-digit code to it.") });
     } catch (err: any) {
-      toast({ title: t("common.error"), description: err.message || T("Could not send the code. Try again."), variant: "destructive" });
+      toast({ title: t("common.error"), description: isServerUnreachable(err) || err?.message ? authErrorMessage(err) : T("Could not send the code. Try again."), variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -66,7 +67,7 @@ const Auth = ({ mode }: AuthProps) => {
       toast({ title: T("Password changed"), description: T("You're signed in with your new password.") });
       navigate("/dashboard");
     } catch (err: any) {
-      toast({ title: t("common.error"), description: err.message || "Something went wrong", variant: "destructive" });
+      toast({ title: t("common.error"), description: authErrorMessage(err), variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -119,7 +120,7 @@ const Auth = ({ mode }: AuthProps) => {
         navigate("/dashboard");
       }
     } catch (err: any) {
-      toast({ title: t("common.error"), description: err.message || "Something went wrong", variant: "destructive" });
+      toast({ title: t("common.error"), description: authErrorMessage(err), variant: "destructive" });
     } finally {
       setLoading(false);
     }

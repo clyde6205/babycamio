@@ -447,6 +447,7 @@
     "that_code_is_wrong_or_has_expired_ask_fo_1bb41yr": "الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزًا جديدًا.",
     "the_two_passwords_do_not_match_1f4v27z": "كلمتا المرور غير متطابقتين.",
     "we_sent_a_6_digit_code_to_r696o": "أرسلنا رمزًا من 6 أرقام إلى",
-    "you_re_signed_in_with_your_new_password_1c05vml": "تم تسجيل دخولك بكلمة المرور الجديدة."
+    "you_re_signed_in_with_your_new_password_1c05vml": "تم تسجيل دخولك بكلمة المرور الجديدة.",
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "لا يمكننا الوصول إلى خوادم BabyCam.io الآن. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى بعد بضع دقائق."
   }
 }

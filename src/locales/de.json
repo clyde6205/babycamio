@@ -447,6 +447,7 @@
     "that_code_is_wrong_or_has_expired_ask_fo_1bb41yr": "Dieser Code ist falsch oder abgelaufen. Fordere einen neuen an.",
     "the_two_passwords_do_not_match_1f4v27z": "Die beiden Passwörter stimmen nicht überein.",
     "we_sent_a_6_digit_code_to_r696o": "Wir haben einen 6-stelligen Code gesendet an",
-    "you_re_signed_in_with_your_new_password_1c05vml": "Du bist mit deinem neuen Passwort angemeldet."
+    "you_re_signed_in_with_your_new_password_1c05vml": "Du bist mit deinem neuen Passwort angemeldet.",
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Wir können die BabyCam.io-Server gerade nicht erreichen. Bitte prüfe deine Internetverbindung und versuche es in ein paar Minuten erneut."
   }
 }
