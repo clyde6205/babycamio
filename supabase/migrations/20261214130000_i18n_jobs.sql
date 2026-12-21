@@ -25,7 +25,7 @@ BEGIN
   IF n = 0 THEN PERFORM cron.unschedule('i18n-pump'); RETURN 0; END IF;
   SELECT decrypted_secret INTO k FROM vault.decrypted_secrets WHERE name='engine_job_key';
   FOR i IN 1..4 LOOP
-    PERFORM net.http_post(url:='https://ztzplsvrmtvdjykxffyj.supabase.co/functions/v1/translate-locales',
+    PERFORM net.http_post(url:='https://vuomcmimoufowgwgmsbb.supabase.co/functions/v1/translate-locales',
       headers:=jsonb_build_object('Content-Type','application/json','x-job-key',k),
       body:='{"action":"next"}'::jsonb, timeout_milliseconds:=150000);
   END LOOP;

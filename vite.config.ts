@@ -8,13 +8,13 @@ import { VitePWA } from "vite-plugin-pwa";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  // Public browser config for the production BabyCam backend (Lovable Cloud, which holds
-  // all real users, rooms and recordings). These two values are designed to be public
+  // Public browser config for the production BabyCam backend (the owner's own Supabase
+  // project "babycamio"; moved off Lovable Cloud in Dec 2026). These two values are designed to be public
   // (access is enforced by Supabase RLS), and keeping them as a last-resort fallback
   // guarantees a hosted build (Lovable, Vercel, Android) can never again ship the
   // "BabyCam.io is not configured" screen to real users.
-  const DEFAULT_SUPABASE_URL = "https://ztzplsvrmtvdjykxffyj.supabase.co";
-  const DEFAULT_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0enBsc3ZybXR2ZGp5a3hmZnlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2MjM1NDQsImV4cCI6MjA4NzE5OTU0NH0.IHJYKn1iTsbdyiBcW6wC0AlqUalp3AF23tezz6rw3OY";
+  const DEFAULT_SUPABASE_URL = "https://vuomcmimoufowgwgmsbb.supabase.co";
+  const DEFAULT_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ1b21jbWltb3Vmb3dnd2dtc2JiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MTQ4NDUsImV4cCI6MjExMTA5MDg0NX0._-sQ_80u6Wtw3BWR5tUA1Op6qqKFwlDqVwcA7-d64RA";
 
   const explicitUrl = env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || "";
   const explicitKey = env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "";

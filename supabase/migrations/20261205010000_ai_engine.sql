@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS public.engine_settings (
   autofix boolean NOT NULL DEFAULT true,
   instant_alerts boolean NOT NULL DEFAULT true,
   site_url text NOT NULL DEFAULT 'https://babycam.io',
-  api_url text NOT NULL DEFAULT 'https://ztzplsvrmtvdjykxffyj.supabase.co',
+  api_url text NOT NULL DEFAULT 'https://vuomcmimoufowgwgmsbb.supabase.co',
   api_key text NOT NULL DEFAULT 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0enBsc3ZybXR2ZGp5a3hmZnlqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2MjM1NDQsImV4cCI6MjA4NzE5OTU0NH0.IHJYKn1iTsbdyiBcW6wC0AlqUalp3AF23tezz6rw3OY',
   languages text[] NOT NULL DEFAULT ARRAY['af','am','ar','as','az','be','bg','bn','bs','ca','ceb','ckb','cs','cy','da','de','el','en','eo','es','et','eu','fa','fi','fr','fy','ga','gd','gl','gu','ha','haw','he','hi','hil','hr','ht','hu','hy','id','ig','ilo','is','it','ja','jv','ka','kk','km','kn','ko','ku','ky','lb','lo','lt','lv','mg','mi','mk','ml','mn','mr','ms','mt','my','nb','ne','nl','ny','om','or','pa','pl','ps','pt','qu','ro','ru','rw','sd','si','sk','sl','sm','sn','so','sq','sr','st','su','sv','sw','ta','te','tg','th','ti','tk','tl','tr','tt','ug','uk','ur','uz','vi','xh','yi','yo','zh','zh-Hant','zu'],
   updated_at timestamptz NOT NULL DEFAULT now()
