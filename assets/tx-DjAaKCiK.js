@@ -1,1 +1,0 @@
-import{k as e}from"./index-B5l7UJML.js";function t(e){let t=5381;for(let n=0;n<e.length;n++)t=(t*33^e.charCodeAt(n))>>>0;return`txt.${e.toLowerCase().replace(/[^a-z0-9]+/g,`_`).replace(/^_+|_+$/g,``).slice(0,40).replace(/_+$/g,``)||`x`}_${t.toString(36)}`}function n(n,r){return e.t(t(n),{defaultValue:n,...r})}export{n as t};
