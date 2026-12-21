@@ -831,6 +831,7 @@
     "that_code_is_wrong_or_has_expired_ask_fo_1bb41yr": "Esse código está errado ou expirou. Peça um novo.",
     "the_two_passwords_do_not_match_1f4v27z": "As duas senhas não são iguais.",
     "we_sent_a_6_digit_code_to_r696o": "Enviamos um código de 6 dígitos para",
-    "you_re_signed_in_with_your_new_password_1c05vml": "Você entrou com sua nova senha."
+    "you_re_signed_in_with_your_new_password_1c05vml": "Você entrou com sua nova senha.",
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Não conseguimos acessar os servidores do BabyCam.io agora. Verifique sua conexão com a internet e tente novamente em alguns minutos."
   }
 }

@@ -831,6 +831,7 @@
     "that_code_is_wrong_or_has_expired_ask_fo_1bb41yr": "Код неверный или истёк. Запросите новый.",
     "the_two_passwords_do_not_match_1f4v27z": "Пароли не совпадают.",
     "we_sent_a_6_digit_code_to_r696o": "Мы отправили 6-значный код на",
-    "you_re_signed_in_with_your_new_password_1c05vml": "Вы вошли с новым паролем."
+    "you_re_signed_in_with_your_new_password_1c05vml": "Вы вошли с новым паролем.",
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Сейчас не удаётся связаться с серверами BabyCam.io. Проверьте подключение к интернету и попробуйте снова через несколько минут."
   }
 }
