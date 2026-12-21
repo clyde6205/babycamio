@@ -1,8 +1,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { createResponsesCall } from "../_shared/responses.ts";
+import { aiKey, chatText } from "../_shared/ai.ts";
 
-const cors = { ...corsHeaders, "Access-Control-Expose-Headers": "X-Lovable-AIG-Run-ID" };
+const cors = { ...corsHeaders };
 const json = (d: unknown, status = 200) =>
   new Response(JSON.stringify(d), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
@@ -29,19 +29,18 @@ Deno.serve(async (req) => {
     const context = String(body.context || "").trim().slice(0, 500);
     if (error.length < 3) return json({ error: "Please paste the error message." }, 400);
 
-    const apiKey = Deno.env.get("LOVABLE_API_KEY");
+    const apiKey = await aiKey();
     if (!apiKey) return json({ error: "AI is not configured." }, 500);
 
-    const call = createResponsesCall(
-      req,
-      { baseURL: "https://ai.gateway.lovable.dev/v1", apiKey, model: "openai/gpt-6-astra" },
-      [
-        { role: "system", content: SYSTEM },
-        { role: "user", content: `How the receiver opened the link / device: ${context || "unknown"}\n\nError text:\n${error}` },
-      ],
-    );
     try {
-      const text = await call.result.text;
+      const text = await chatText(apiKey, {
+        messages: [
+          { role: "system", content: SYSTEM },
+          { role: "user", content: `How the receiver opened the link / device: ${context || "unknown"}\n\nError text:\n${error}` },
+        ],
+        max_tokens: 1500,
+        temperature: 0.2,
+      });
       if (!text.trim()) return json({ error: "The AI couldn't produce an answer for this error." }, 502);
       return json({ answer: text });
     } catch (e: unknown) {
@@ -52,9 +51,7 @@ Deno.serve(async (req) => {
       const statusValue = record.statusCode ?? nested.statusCode;
       const status = typeof statusValue === "number" ? statusValue : 500;
       if (status === 429) return json({ error: "Too many requests right now. Please wait a minute and try again." }, 429);
-      if (status === 402) return json({ error: "AI credits have run out. Add credits in workspace billing to keep using this." }, 402);
-      if (status === 403) return json({ error: "AI access is blocked for this workspace." }, 403);
-      console.error("gateway error", status, record.message);
+      console.error("ai error", status, record.message);
       return json({ error: "The AI service had a problem. Please try again shortly." }, status >= 500 ? 502 : status);
     }
   } catch (e: unknown) {

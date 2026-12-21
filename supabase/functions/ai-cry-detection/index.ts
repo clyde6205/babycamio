@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { aiKey, chatText } from "../_shared/ai.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -13,15 +14,15 @@ serve(async (req) => {
   try {
     const { audioLevel, motionLevel, roomName, timestamp } = await req.json();
 
-    const lovableApiKey = Deno.env.get("LOVABLE_API_KEY");
-    if (!lovableApiKey) {
+    const key = await aiKey();
+    if (!key) {
       return new Response(JSON.stringify({ error: "AI not configured" }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    // Use Lovable AI to analyze the audio pattern
+    // Ask BabyCam AI to classify the sound pattern
     const prompt = `You are a baby cry detection AI. Based on these sensor readings from a baby monitor, classify the sound:
 - Audio level: ${audioLevel} (0-100 scale)
 - Motion level: ${motionLevel}% pixel change
@@ -37,25 +38,11 @@ Rules:
 
 Respond with ONLY a JSON object: {"classification": "crying|fussing|babbling|sleeping|moving", "confidence": 0.0-1.0, "recommendation": "short advice"}`;
 
-    const response = await fetch("https://api.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${lovableApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash-lite",
-        messages: [{ role: "user", content: prompt }],
-        max_tokens: 200,
-      }),
+    const content = await chatText(key, {
+      messages: [{ role: "user", content: prompt }],
+      max_tokens: 200,
+      temperature: 0.1,
     });
-
-    if (!response.ok) {
-      throw new Error(`AI request failed: ${response.status}`);
-    }
-
-    const aiResult = await response.json();
-    const content = aiResult.choices?.[0]?.message?.content || "";
 
     // Parse the JSON response
     let classification;

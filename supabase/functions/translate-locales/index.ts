@@ -1,4 +1,4 @@
-// Founder/engine tool: fills missing app phrases in every language with the Lovable AI gateway.
+// Founder/engine tool: fills missing app phrases in every language with BabyCam AI (Cloudflare Workers AI).
 // Locked: the caller must send x-job-key equal to the Vault secret "engine_job_key".
 //   { action: "next" }   → takes one queued job (language + part 1-6) from i18n_jobs, translates the
 //                          English phrases that language is missing on babycam.io, checks them,
@@ -6,6 +6,7 @@
 //   { action: "bundle" } → merges every finished file into i18n-out/all.json
 // deno-lint-ignore-file no-explicit-any
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { aiKey, chatText } from "../_shared/ai.ts";
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -52,7 +53,7 @@ function check(src: Record<string, any>, out: any) {
   return { good, bad };
 }
 
-async function translate(key: string, lang: string, langName: string, strings: Record<string, any>, model: string) {
+async function translate(key: string, lang: string, langName: string, strings: Record<string, any>, _model: string) {
   const system = [
     `You are a professional app localizer. Translate the JSON values from English into ${langName} (language code ${lang}).`,
     "The app is BabyCam.io: it turns phones into a live baby camera and a viewer for parents.",
@@ -60,18 +61,12 @@ async function translate(key: string, lang: string, langName: string, strings: R
     "A value that is a list must stay a list with exactly the same number of items. Use natural, short, friendly wording a parent would understand, written in the language's normal script.",
     "Legal text must keep its full meaning. Return ONLY a JSON object with the same keys.",
   ].join(" ");
-  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model,
-      response_format: { type: "json_object" },
-      messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(strings) }],
-    }),
+  const text = await chatText(key, {
+    response_format: { type: "json_object" },
+    max_tokens: 4096,
+    temperature: 0.2,
+    messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(strings) }],
   });
-  if (!res.ok) throw new Error(`gateway ${res.status} ${(await res.text()).slice(0, 200)}`);
-  const out = await res.json();
-  const text: string = out?.choices?.[0]?.message?.content ?? "";
   return JSON.parse(text.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""));
 }
 
@@ -101,8 +96,8 @@ Deno.serve(async (req) => {
     return json({ ok: !error, languages: Object.keys(all).length, error: error?.message });
   }
 
-  const ai = Deno.env.get("LOVABLE_API_KEY");
-  if (!ai) return json({ error: "LOVABLE_API_KEY missing" }, 500);
+  const ai = await aiKey();
+  if (!ai) return json({ error: "AI_API_KEY missing" }, 500);
   const { data: job } = await admin.rpc("i18n_claim");
   if (!job || !job.id) return json({ ok: true, idle: true });
 
