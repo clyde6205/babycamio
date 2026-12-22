@@ -60,6 +60,12 @@ const AdminConsole = () => {
   const [roles, setRoles] = useState<{ user_id: string; role: string }[]>([]);
   const [authUsers, setAuthUsers] = useState<{ id: string; email: string; last_sign_in_at: string | null; confirmed: boolean; banned: boolean }[]>([]);
   const [reloadKey, setReloadKey] = useState(0);
+  const [tab, setTab] = useState("command");
+  // Number cards open the list behind them: switch tab and bring the tabs into view.
+  const openTab = (next: string) => {
+    setTab(next);
+    requestAnimationFrame(() => document.getElementById("admin-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   const { user: autoUser, loading: authLoading } = useAutoAuth();
 
@@ -194,17 +200,20 @@ const AdminConsole = () => {
         {/* Stats */}
         <div className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
-            { label: t("admin.totalUsers"), value: stats.users, icon: Users },
-            { label: t("admin.totalRooms"), value: stats.rooms, icon: MonitorPlay },
-            { label: t("admin.activeNow"), value: stats.activeRooms, icon: Video },
-            { label: t("admin.proSubscribers"), value: stats.proUsers, icon: CreditCard },
-          ].map(({ label, value, icon: Icon }) => (
-            <Card key={label} className="p-4">
-              <div className="flex items-center gap-2 mb-1">
-                <Icon className="h-4 w-4 text-primary" />
-                <span className="text-xs text-muted-foreground uppercase tracking-wider">{label}</span>
-              </div>
-              <p className="text-2xl font-bold">{value}</p>
+            { label: t("admin.totalUsers"), value: stats.users, icon: Users, to: "users" },
+            { label: t("admin.totalRooms"), value: stats.rooms, icon: MonitorPlay, to: "rooms" },
+            { label: t("admin.activeNow"), value: stats.activeRooms, icon: Video, to: "rooms" },
+            { label: t("admin.proSubscribers"), value: stats.proUsers, icon: CreditCard, to: "subs" },
+          ].map(({ label, value, icon: Icon, to }) => (
+            <Card key={label} className="p-0">
+              <button type="button" onClick={() => openTab(to)} data-testid={`stat-${to}`} className="w-full rounded-lg p-4 text-left transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div className="flex items-center gap-2 mb-1">
+                  <Icon className="h-4 w-4 text-primary" />
+                  <span className="text-xs text-muted-foreground uppercase tracking-wider">{label}</span>
+                  <span aria-hidden className="ml-auto text-muted-foreground">›</span>
+                </div>
+                <p className="text-2xl font-bold">{value}</p>
+              </button>
             </Card>
           ))}
         </div>
@@ -215,8 +224,8 @@ const AdminConsole = () => {
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("admin.searchPlaceholder")} className="pl-10" />
         </div>
 
-        <Tabs defaultValue="command">
-          <TabsList className="mb-4 flex h-auto flex-wrap">
+        <Tabs value={tab} onValueChange={setTab}>
+          <TabsList id="admin-tabs" className="mb-4 flex h-auto flex-wrap scroll-mt-4">
             <TabsTrigger value="command"><Activity className="h-3.5 w-3.5 mr-1" /> Command Center</TabsTrigger>
             <TabsTrigger value="engine" data-testid="engine-tab">🚂 AI Engine</TabsTrigger>
             <TabsTrigger value="payments" data-testid="payments-tab">💳 Payments</TabsTrigger>
@@ -237,7 +246,7 @@ const AdminConsole = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="command"><CommandCenter /></TabsContent>
+          <TabsContent value="command"><CommandCenter onOpenTab={openTab} /></TabsContent>
           <TabsContent value="engine"><AIEngine /></TabsContent>
           <TabsContent value="payments"><PaymentsPanel /></TabsContent>
 

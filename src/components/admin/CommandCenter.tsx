@@ -46,16 +46,30 @@ const ago = (iso: string | null) => {
   return `${Math.floor(s / 86400)}d ago`;
 };
 
-const Tile = ({ icon: Icon, label, value, sub, tone = "text-primary" }: { icon: typeof Users; label: string; value: string | number; sub?: string; tone?: string }) => (
-  <Card className="p-4">
-    <div className="mb-1 flex items-center gap-2">
-      <Icon className={`h-4 w-4 ${tone}`} />
-      <span className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</span>
-    </div>
-    <p className="text-2xl font-bold tabular-nums">{value}</p>
-    {sub && <p className="mt-0.5 text-xs text-muted-foreground">{sub}</p>}
-  </Card>
-);
+type TileProps = { icon: typeof Users; label: string; value: string | number; sub?: string; tone?: string; onClick?: () => void };
+
+/** A number card. With onClick it opens the list behind the number. */
+const Tile = ({ icon: Icon, label, value, sub, tone = "text-primary", onClick }: TileProps) => {
+  const body = (
+    <>
+      <div className="mb-1 flex items-center gap-2">
+        <Icon className={`h-4 w-4 ${tone}`} />
+        <span className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</span>
+        {onClick && <span aria-hidden className="ml-auto text-muted-foreground">›</span>}
+      </div>
+      <p className="text-2xl font-bold tabular-nums">{value}</p>
+      {sub && <p className="mt-0.5 text-xs text-muted-foreground">{sub}</p>}
+    </>
+  );
+  if (!onClick) return <Card className="p-4">{body}</Card>;
+  return (
+    <Card className="p-0">
+      <button type="button" onClick={onClick} data-testid={`tile-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="h-full w-full rounded-lg p-4 text-left transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        {body}
+      </button>
+    </Card>
+  );
+};
 
 const BucketList = ({ title, icon: Icon, rows }: { title: string; icon: typeof Users; rows: Bucket[] }) => {
   const max = Math.max(1, ...rows.map((r) => r.n));
@@ -86,7 +100,9 @@ const QUICK_LINKS = [
   { label: "GitHub repo", href: "https://github.com/clyde6205/babycamio" },
 ];
 
-const CommandCenter = () => {
+type AdminTab = "users" | "rooms" | "subs" | "referrals" | "payments";
+
+const CommandCenter = ({ onOpenTab }: { onOpenTab?: (tab: AdminTab) => void } = {}) => {
   const { toast } = useToast();
   const [m, setM] = useState<Metrics | null>(null);
   const [users, setUsers] = useState<UserRow[]>([]);
@@ -124,6 +140,7 @@ const CommandCenter = () => {
   };
 
   const chart = useMemo(() => (m?.signups_by_day || []).map((d) => ({ day: d.day.slice(5), n: d.n })), [m]);
+  const showCustomers = () => document.getElementById("cc-customers")?.scrollIntoView({ behavior: "smooth", block: "start" });
   const conversion = m && m.users_total ? ((m.pro_active / m.users_total) * 100).toFixed(1) : "0";
 
   if (loading) return <div className="flex justify-center py-16"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
@@ -145,16 +162,16 @@ const CommandCenter = () => {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
         <Tile icon={Activity} label="Online now" value={m.online_now} sub="app open, last 5 min" tone="text-green-500" />
-        <Tile icon={Radio} label="Cameras live" value={m.cameras_live} sub={`${m.cameras_seen_24h} seen in 24h`} tone="text-red-500" />
-        <Tile icon={Users} label="Users" value={m.users_total} sub={`+${m.users_24h} today · +${m.users_7d} 7d · +${m.users_30d} 30d`} />
-        <Tile icon={Users} label="Active" value={m.active_7d} sub={`${m.active_24h} in 24h · 7-day actives`} />
-        <Tile icon={Crown} label="Pro" value={m.pro_active} sub={`${conversion}% conversion`} tone="text-amber-500" />
-        <Tile icon={DollarSign} label="Revenue 30d" value={fmtMoney(m.revenue_30d)} sub={`all-time ${fmtMoney(m.revenue_all)}`} tone="text-emerald-500" />
-        <Tile icon={Camera} label="Rooms" value={m.rooms_total} sub={`+${m.rooms_7d} in 7d`} />
+        <Tile onClick={() => onOpenTab?.("rooms")} icon={Radio} label="Cameras live" value={m.cameras_live} sub={`${m.cameras_seen_24h} seen in 24h`} tone="text-red-500" />
+        <Tile onClick={showCustomers} icon={Users} label="Accounts" value={m.users_total} sub={`+${m.users_24h} today · +${m.users_7d} 7d · +${m.users_30d} 30d`} />
+        <Tile onClick={showCustomers} icon={Users} label="Active" value={m.active_7d} sub={`${m.active_24h} in 24h · 7-day actives`} />
+        <Tile onClick={() => onOpenTab?.("subs")} icon={Crown} label="Pro" value={m.pro_active} sub={`${conversion}% conversion`} tone="text-amber-500" />
+        <Tile onClick={() => onOpenTab?.("payments")} icon={DollarSign} label="Revenue 30d" value={fmtMoney(m.revenue_30d)} sub={`all-time ${fmtMoney(m.revenue_all)}`} tone="text-emerald-500" />
+        <Tile onClick={() => onOpenTab?.("rooms")} icon={Camera} label="Rooms" value={m.rooms_total} sub={`+${m.rooms_7d} in 7d`} />
         <Tile icon={HardDrive} label="Cloud storage" value={fmtBytes(m.storage_bytes)} sub={`${m.recordings_total} files · ${m.snapshots_total} snapshots`} />
         <Tile icon={Share2} label="Active shares" value={m.shares_active} sub={`${m.invitations_30d} invites 30d`} />
-        <Tile icon={MailWarning} label="Unconfirmed" value={m.unconfirmed} sub="signed up, email not confirmed" tone="text-orange-500" />
-        <Tile icon={Rocket} label="Referrals pending" value={m.referrals_pending} />
+        <Tile onClick={showCustomers} icon={MailWarning} label="Unconfirmed" value={m.unconfirmed} sub="signed up, email not confirmed" tone="text-orange-500" />
+        <Tile onClick={() => onOpenTab?.("referrals")} icon={Rocket} label="Referrals pending" value={m.referrals_pending} />
         <Tile icon={ShieldCheck} label="Pro sources" value={Object.keys(m.pro_by_provider || {}).length ? Object.entries(m.pro_by_provider || {}).map(([k, v]) => `${k}:${v}`).join(" ") : "—"} />
       </div>
 
@@ -195,7 +212,7 @@ const CommandCenter = () => {
         )}
       </Card>
 
-      <Card className="p-4">
+      <Card className="p-4" id="cc-customers">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <div className="text-sm font-semibold">Customers ({users.length})</div>
           <div className="relative ml-auto w-full sm:w-72">
