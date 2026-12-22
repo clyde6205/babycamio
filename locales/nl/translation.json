@@ -24,7 +24,8 @@
     "copyright": "© {{year}} BabyCam.io™ — Alle rechten voorbehouden.",
     "terms": "Servicevoorwaarden",
     "privacy": "Privacybeleid",
-    "disclaimer": "Disclaimer"
+    "disclaimer": "Disclaimer",
+    "startFree": "Start 60-dagen gratis proefperiode"
   },
   "auth": {
     "createAccount": "Maak je account aan",
@@ -199,7 +200,10 @@
     "mpesa": "M-Pesa",
     "global": "Wereldwijd",
     "philippines": "Filipijnen",
-    "africaRegions": "Kenia, Tanzania, Afrika"
+    "africaRegions": "Kenia, Tanzania, Afrika",
+    "adSupported": "60 dagen gratis, met advertenties — vervolgens upgraden naar Pro",
+    "free": "Gratis Proefperiode",
+    "getStartedFree": "Start 60-dagen gratis proefperiode"
   },
   "settings": {
     "title": "Instellingen",
@@ -744,7 +748,40 @@
     "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "We kunnen de BabyCam.io-servers nu niet bereiken. Controleer uw internetverbinding en probeer het over een paar minuten opnieuw.",
     "this_email_is_already_registered_sign_in_7uj60p": "Dit e-mailadres is al geregistreerd. Meld je aan met je wachtwoord, of tik op Wachtwoord vergeten om een code per e-mail te ontvangen.",
     "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "Deze aanmeldlink is verlopen of al gebruikt. Meld je aan met je wachtwoord, of gebruik Wachtwoord vergeten.",
-    "you_already_have_an_account_180rlsk": "Je hebt al een account"
+    "you_already_have_an_account_180rlsk": "Je hebt al een account",
+    "11_eligibility_and_age_1q8per2": "11. Gebruikersrecht en Leeftijd",
+    "12_cameras_consent_and_local_laws_1fqfma7": "12. Camera's, Toestemming en Lokale Wetten",
+    "13_trademarks_and_intellectual_property_286agp": "13. Merkrechten en Intellectuele Eigendom",
+    "14_ending_your_account_19ak38x": "14. Account Beëindigen",
+    "15_support_and_suggestions_1hzef6c": "15. Ondersteuning en Suggesties",
+    "16_free_trial_60_days_1x6iy6q": "16. Gratis Proefperiode (60 Dagen)",
+    "accounts_are_for_adults_aged_18_or_older_wcww7k": "Accounts zijn voor volwassenen van 18 jaar of ouder. Als u denkt dat een kind een account heeft aangemaakt, stuur dan een e-mail naar ceo@babycam.io en wij zullen het verwijderen.",
+    "and_375fym": "en",
+    "babycam_io_the_babycam_name_and_logo_and_ne6l5z": "BabyCam.io™, de naam en het logo van BabyCam, en het ontwerp en de software van de app behoren toe aan BabyCam.io en zijn beschermd door merkrecht, auteursrecht en andere wetten. U mag ze niet kopiëren, doorverkopen of opnieuw gebruiken zonder schriftelijke toestemming. De video's en foto's die u opneemt, blijven van u.",
+    "by_creating_an_account_you_confirm_you_a_19xn10f": "Door een account aan te maken, bevestigt u dat u ten minste 18 jaar oud bent (of de meerderjarige leeftijd waar u woont) en gaat u akkoord met de",
+    "every_new_account_starts_with_a_free_tri_zi1zww": "Elk nieuw account begint met een gratis proefperiode van 60 dagen, geteld vanaf de dag dat u zich aanmeldt. Tijdens de proefperiode kunt u BabyCam.io gratis gebruiken. Proefaccounts tonen advertenties en hebben de beperkingen van het gratis plan.",
+    "for_60_days_bks0k7": "voor 60 dagen",
+    "for_help_feedback_or_ideas_email_ceo_bab_11h24bc": "Voor hulp, feedback of ideeën, stuur een e-mail naar ceo@babycam.io. Wij reageren zo snel mogelijk.",
+    "free_for_60_days_then_pro_is_required_62jdty": "Gratis voor 60 dagen, daarna is Pro vereist",
+    "free_trial_accounts_may_see_ads_from_goo_8zpeyk": "Gratis-proefaccounts kunnen advertenties van Google AdSense zien. Google en haar partners kunnen cookies gebruiken om deze advertenties te tonen en te meten; zie hoe Google gegevens gebruikt op policies.google.com/technologies/ads. Pro-accounts zien geen advertenties.",
+    "free_trial_count_days_left_1apct9a": "Gratis proef: {{count}} dagen over",
+    "guides_16q9230": "Gidsen",
+    "new_accounts_get_a_60_day_free_trial_aft_1mcj8tq": "Nieuwe accounts krijgen een gratis proef van 60 dagen; daarna is Pro nodig om BabyCam.io te blijven gebruiken.",
+    "only_place_cameras_where_you_have_the_ri_r9f5it": "Plak camera's alleen op plaatsen waar je het recht hebt om dat te doen, en volg de wetten over opnemen en privacy waar je woont. Waar de wet dit vereist, vertel andere volwassenen in de kamer, zoals kinderverzorgers, familieleden of gasten, dat er een camera aan staat. Gebruik BabyCam.io nooit voor verborgen surveillance van volwassenen, in badkamers, of op plaatsen waar mensen privacy verwachten.",
+    "paste_it_into_a_viber_chat_1aa8pzg": "Plak het in een Viber-gesprek.",
+    "privacy_policy_ot76bn": "Privacybeleid",
+    "terms_of_service_1nx66rw": "Algemene voorwaarden",
+    "the_app_shows_how_many_days_of_your_tria_1rsqwe6": "De app toont hoeveel dagen van je proefperiode er nog over zijn. De gratis proef is alleen voor nieuwe accounts; het openen van extra accounts om meer gratis tijd te krijgen is niet toegestaan. Waar dit gedeelte afwijkt van sectie 6, geldt dit gedeelte.",
+    "try_it_free_for_60_days_then_upgrade_to_ap1930": "Probeer het 60 dagen gratis, dan upgrade je naar Pro",
+    "upgrade_14srw6t": "Upgrade",
+    "upgrade_to_pro_19xgnyb": "Upgrade naar Pro",
+    "upgrade_to_pro_before_date_to_keep_using_5smsjd": "Upgrade naar Pro voor {{date}} om BabyCam.io te blijven gebruiken.",
+    "we_do_not_delete_your_account_or_recordi_jj8mal": "We verwijderen je account of opnames niet alleen omdat de proefperiode is geëindigd. Je kunt op elk moment upgraden om verder te gaan waar je was gebleven, of e-mail ceo@babycam.io om je account en gegevens te laten verwijderen.",
+    "when_the_60_days_end_your_account_is_loc_9pec4f": "Wanneer de 60 dagen eindigen, wordt je account geblokkeerd tenzij je naar Pro hebt geüpgraded. Terwijl het geblokkeerd is, kun je nog steeds inloggen, je plan bekijken, upgraden en deze voorwaarden lezen, maar camera's, live bekijken en delen stoppen met werken, ook voor familieleden die je camera's bekijken.",
+    "you_can_ask_us_to_delete_your_account_an_6dezpn": "Je kunt ons vragen om je account en gegevens te verwijderen door een e-mail te sturen naar ceo@babycam.io. We kunnen accounts die deze voorwaarden of de wet overtreden, opschorten of sluiten.",
+    "you_must_be_at_least_18_years_old_or_the_1v5u2ia": "Je moet minimaal 18 jaar oud zijn, of de leeftijd van meerderjarigheid waar je woont als dat hoger is, om een account aan te maken of een abonnement te kopen. BabyCam.io is gemaakt voor ouders, voogden en verzorgers. Kinderen kunnen op camera verschijnen, maar ze mogen geen account hebben.",
+    "your_60_day_free_trial_of_babycam_io_is_1domzgi": "Je 60-daagse gratis proef van BabyCam.io is afgelopen. Upgrade naar Pro om je camera's, live video en delen te blijven gebruiken. Je account en opnames worden bewaard, zodat je precies kunt verdergaan waar je was gebleven.",
+    "your_free_trial_has_ended_22cfbq": "Je gratis proefperiode is afgelopen"
   },
   "disclaimer": {
     "contact": "Contact",

@@ -24,7 +24,8 @@
     "copyright": "© {{year}} BabyCam.io™ — Toate drepturile rezervate.",
     "terms": "Termeni și condiții",
     "privacy": "Politica de confidențialitate",
-    "disclaimer": "Avertisment"
+    "disclaimer": "Avertisment",
+    "startFree": "Începeți perioada de încercare gratuită de 60 de zile"
   },
   "auth": {
     "createAccount": "Creează-ți contul",
@@ -199,7 +200,10 @@
     "mpesa": "M-Pesa",
     "global": "Global",
     "philippines": "Filipine",
-    "africaRegions": "Kenya, Tanzania, Africa"
+    "africaRegions": "Kenya, Tanzania, Africa",
+    "adSupported": "60 de zile gratuite, cu reclame — apoi actualizați la Pro",
+    "free": "Perioadă de încercare gratuită",
+    "getStartedFree": "Începeți perioada de încercare gratuită de 60 de zile"
   },
   "settings": {
     "title": "Setări",
@@ -744,7 +748,40 @@
     "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Nu putem contacta serverele BabyCam.io în acest moment. Verificați conexiunea la internet și încercați din nou după câțiva minute.",
     "this_email_is_already_registered_sign_in_7uj60p": "Această adresă de email este deja înregistrată. Conectează-te cu parola ta, sau apasă pe Uitată parola pentru a primi un cod prin email.",
     "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "Acest link de conectare a expirat sau a fost deja utilizat. Conectează-te cu parola ta, sau folosește Uitată parola.",
-    "you_already_have_an_account_180rlsk": "Ai deja un cont"
+    "you_already_have_an_account_180rlsk": "Ai deja un cont",
+    "11_eligibility_and_age_1q8per2": "11. Eligibilitate și vârstă",
+    "12_cameras_consent_and_local_laws_1fqfma7": "12. Camere, Consimțământ și Legi Locale",
+    "13_trademarks_and_intellectual_property_286agp": "13. Mărci și Proprietate Intelectuală",
+    "14_ending_your_account_19ak38x": "14. Închiderea Contului",
+    "15_support_and_suggestions_1hzef6c": "15. Suport și Sugestii",
+    "16_free_trial_60_days_1x6iy6q": "16. Perioadă de încercare gratuită (60 de zile)",
+    "accounts_are_for_adults_aged_18_or_older_wcww7k": "Conturile sunt pentru adulți cu vârsta de 18 ani sau mai mari. Dacă credeți că un copil a creat un cont, trimiteți un email la ceo@babycam.io și îl vom șterge.",
+    "and_375fym": "și",
+    "babycam_io_the_babycam_name_and_logo_and_ne6l5z": "BabyCam.io™, numele și logo-ul BabyCam, precum și designul și software-ul aplicației aparțin BabyCam.io și sunt protejate de legile privind marcile înregistrate, drepturile de autor și alte legi. Nu puteți copia, revinde sau reutiliza aceste elemente fără permisiunea scrisă. Videoclipurile și fotografiile pe care le înregistrați rămân ale dumneavoastră.",
+    "by_creating_an_account_you_confirm_you_a_19xn10f": "Prin crearea unui cont, confirmați că aveți cel puțin 18 ani (sau vârsta majoratului în locul în care locuiți) și acceptați",
+    "every_new_account_starts_with_a_free_tri_zi1zww": "Fiecare cont nou începe cu o perioadă de încercare gratuită de 60 de zile, numărată de la ziua înregistrării. În timpul perioadei de încercare, puteți utiliza BabyCam.io fără costuri. Conturile de încercare afișează reclame și au limitările planului gratuit.",
+    "for_60_days_bks0k7": "pentru 60 de zile",
+    "for_help_feedback_or_ideas_email_ceo_bab_11h24bc": "Pentru ajutor, feedback sau idei, trimiteți un email la ceo@babycam.io. Răspundem cât mai curând posibil.",
+    "free_for_60_days_then_pro_is_required_62jdty": "Gratuit pentru 60 de zile, apoi este necesar Pro",
+    "free_trial_accounts_may_see_ads_from_goo_8zpeyk": "Conturile de încercare gratuită pot vedea reclame de la Google AdSense. Google și partenerii săi pot folosi cookie-uri pentru a afișa și măsura aceste reclame; vezi cum folosește Google datele la policies.google.com/technologies/ads. Conturile Pro nu văd reclame.",
+    "free_trial_count_days_left_1apct9a": "Încercare gratuită: {{count}} zile rămase",
+    "guides_16q9230": "Ghiduri",
+    "new_accounts_get_a_60_day_free_trial_aft_1mcj8tq": "Nouă conturi primesc o încercare gratuită de 60 de zile; după aceea, Pro este necesar pentru a continua să folosești BabyCam.io.",
+    "only_place_cameras_where_you_have_the_ri_r9f5it": "Plasează camerele doar acolo unde ai dreptul să faci asta și respectă legile de înregistrare și confidențialitate din locuința ta. Acolo unde legea cere, spune altor adulți din cameră, cum ar fi nanițe, rude sau oaspeți, că o cameră este pornită. Nu folosi BabyCam.io pentru supraveghere ascunsă a adulților, în băi sau în locuri unde oamenii se așteaptă la confidențialitate.",
+    "paste_it_into_a_viber_chat_1aa8pzg": "Lipestește-l într-o conversație Viber.",
+    "privacy_policy_ot76bn": "Politica de confidențialitate",
+    "terms_of_service_1nx66rw": "Termeni și condiții",
+    "the_app_shows_how_many_days_of_your_tria_1rsqwe6": "Aplicația arată câte zile de încercare gratuită mai ai. Încercarea gratuită este doar pentru conturile noi; deschiderea de conturi suplimentare pentru a obține mai mult timp gratuit nu este permisă. Acest paragraf are prioritate față de secțiunea 6.",
+    "try_it_free_for_60_days_then_upgrade_to_ap1930": "Încearcă gratuit timp de 60 de zile, apoi treci la Pro",
+    "upgrade_14srw6t": "Actualizează",
+    "upgrade_to_pro_19xgnyb": "Actualizează la Pro",
+    "upgrade_to_pro_before_date_to_keep_using_5smsjd": "Actualizează la Pro înainte de {{date}} pentru a continua să folosești BabyCam.io.",
+    "we_do_not_delete_your_account_or_recordi_jj8mal": "Nu ștergem contul sau înregistrările doar pentru că încercarea s-a terminat. Poți actualiza oricând pentru a continua de unde ai rămas, sau trimite un email la ceo@babycam.io pentru a șterge contul și datele tale.",
+    "when_the_60_days_end_your_account_is_loc_9pec4f": "Când se termină cele 60 de zile, contul tău este blocat dacă nu ai actualizat la Pro. În timp ce este blocat, poți să te autentifici, să vezi planul tău, să actualizezi și să citești aceste termene, dar camerele, vizualizarea live și partajarea nu mai funcționează, nici pentru membrii familiei care urmăresc camerele tale.",
+    "you_can_ask_us_to_delete_your_account_an_6dezpn": "Poți să ne ceri să ștergem contul și datele tale oricând prin email la ceo@babycam.io. Putem suspenda sau închide conturile care încalcă aceste termene sau legea.",
+    "you_must_be_at_least_18_years_old_or_the_1v5u2ia": "Trebuie să ai cel puțin 18 ani, sau vârsta majoratului legal din locuința ta dacă este mai mare, pentru a crea un cont sau a cumpăra o abonare. BabyCam.io este făcut pentru părinți, tutori și îngrijitori. Copiii pot apărea pe cameră, dar nu pot avea un cont.",
+    "your_60_day_free_trial_of_babycam_io_is_1domzgi": "Încercarea ta gratuită de 60 de zile pentru BabyCam.io s-a terminat. Actualizează la Pro pentru a continua să folosești camerele, videoclipurile live și partajarea. Contul și înregistrările tale sunt păstrate, așa că poți să continui de unde ai rămas.",
+    "your_free_trial_has_ended_22cfbq": "A trialul gratuit s-a încheiat"
   },
   "disclaimer": {
     "contact": "Contact",

@@ -24,7 +24,8 @@
     "hdStreaming": "הזרמת HD",
     "hdStreamingDesc": "הזרמת קצב ביטים מתאימה — HD כאשר הרוחב הספקטרלי מאפשר, אמין כאשר לא.",
     "privacy": "מדיניות פרטיות",
-    "terms": "תנאי שימוש"
+    "terms": "תנאי שימוש",
+    "startFree": "התחל ניסיון חינם של 60 ימים"
   },
   "auth": {
     "createAccount": "יצירת חשבון",
@@ -199,7 +200,10 @@
     "enterprise": "ניטור דרג חברה",
     "philippines": "פיליפינים",
     "save26": "חסכון של 26%",
-    "support247": "תמיכה 24/7"
+    "support247": "תמיכה 24/7",
+    "adSupported": "60 יום חינם עם פרסומות — אחר כך עברו ל-Pro",
+    "free": "ניסיון חינם",
+    "getStartedFree": "התחל ניסיון חינם של 60 יום"
   },
   "settings": {
     "title": "הגדרות",
@@ -771,7 +775,40 @@
     "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "אנחנו לא יכולים להגיע לשרתי BabyCam.io כעת. אנא בדוק את חיבור האינטרנט שלך ונסי שוב לאחר כמה דקות.",
     "this_email_is_already_registered_sign_in_7uj60p": "האימייל הזה כבר רשום. התחבר עם הסיסמה שלך, או לחץ על Forgot password לקבלת קוד בדוא\"ל.",
     "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "הקישור להתחברות פג תוקף או כבר שימש. התחבר עם הסיסמה שלך, או השתמש ב-Forgot password.",
-    "you_already_have_an_account_180rlsk": "יש לך כבר חשבון"
+    "you_already_have_an_account_180rlsk": "יש לך כבר חשבון",
+    "11_eligibility_and_age_1q8per2": "11. זכאות וגיל",
+    "12_cameras_consent_and_local_laws_1fqfma7": "12. מצלמות, הסכמה וחוקים מקומיים",
+    "13_trademarks_and_intellectual_property_286agp": "13. סימני מסחר ורכוש אינטלקטואלי",
+    "14_ending_your_account_19ak38x": "14. סגירת החשבון שלך",
+    "15_support_and_suggestions_1hzef6c": "15. תמיכה וצעדים",
+    "16_free_trial_60_days_1x6iy6q": "16. ניסיון חינם (60 יום)",
+    "accounts_are_for_adults_aged_18_or_older_wcww7k": "חשבונות מיועדים למבוגרים בגיל 18 ומעלה. אם אתם חושבים שילד פתח חשבון, שלחו דוא\"ל ל- ceo@babycam.io ונמחק אותו.",
+    "and_375fym": "ו",
+    "babycam_io_the_babycam_name_and_logo_and_ne6l5z": "BabyCam.io™, שם ולווגו של BabyCam, ועיצוב התוכנה והאפליקציה שייכים ל-BabyCam.io ומתוקנים בחוקי סימני מסחר, זכויות יוצרים ואחרים. לא תוכלו לשכפל, למכור או להשתמש בהם ללא אישור כתוב. סרטונים ותמונות שצילמתם נשארים שלכם.",
+    "by_creating_an_account_you_confirm_you_a_19xn10f": "על ידי פתיחת חשבון, אתם מאשרים שאתם בני 18 לפחות (או הגיל המינימלי שם שאתם גרים) ומתחייבים ל-",
+    "every_new_account_starts_with_a_free_tri_zi1zww": "כל חשבון חדש מתחיל בניסיון חינם של 60 יום, מנויום מהתאריך שבו התרשמתם. במהלך הניסיון תוכלו להשתמש ב-BabyCam.io ללא תשלום. חשבונות ניסיון מראים פרסומות ויש להם הגבלות תוכנית חינם.",
+    "for_60_days_bks0k7": "ל-60 ימים",
+    "for_help_feedback_or_ideas_email_ceo_bab_11h24bc": "לעזרה, חזרה או רעיונות, שלחו דוא\"ל ל- ceo@babycam.io. אנחנו עונים כמה שיותר מהר.",
+    "free_for_60_days_then_pro_is_required_62jdty": "חינם ל-60 ימים, אחר כך Pro נדרש",
+    "free_trial_accounts_may_see_ads_from_goo_8zpeyk": "חשבונות ניסיון חינם עשויים לראות פרסומות מאת Google AdSense. Google ושותפיה עשויים להשתמש בעוגיות כדי להציג ולמדוד פרסומות אלה; ראו כיצד Google משתמשת בנתונים ב- policies.google.com/technologies/ads. חשבונות Pro לא רואים פרסומות.",
+    "free_trial_count_days_left_1apct9a": "ניסיון חינם: {{count}} ימים נותרו",
+    "guides_16q9230": "מדריכים",
+    "new_accounts_get_a_60_day_free_trial_aft_1mcj8tq": "חשבונות חדשים מקבלים ניסיון חינם של 60 ימים; לאחר מכן, Pro נדרש כדי להמשיך להשתמש ב-BabyCam.io.",
+    "only_place_cameras_where_you_have_the_ri_r9f5it": "השתמשו במצלמות רק במקומות בהם יש לכם זכות לעשות זאת, ולתת עדיפות לחוקי ההקלטה והפרטיות שם שאתם גרים. שם שבו החוק דורש זאת, הודיעו לאנשים בוגרים בחדר, כגון מטפלות, קרובים או אורחים, שמצלמה פעילה. אל תשתמשו ב-BabyCam.io להסתרת מעקב אחר בוגרים, בחדרי שירותים או במקומות בהם אנשים מצפים לפרטיות.",
+    "paste_it_into_a_viber_chat_1aa8pzg": "הדבקו זאת בשיחת Viber.",
+    "privacy_policy_ot76bn": "מדיניות פרטיות",
+    "terms_of_service_1nx66rw": "תנאי שירות",
+    "the_app_shows_how_many_days_of_your_tria_1rsqwe6": "האפליקציה מראה כמה ימים של הניסיון שלכם נותרו. הניסיון החינם הוא רק לחשבונות חדשים; פתיחת חשבונות נוספים כדי לקבל זמן חינם נוסף אינה מותרת. שם שבו סעיף זה שונה מסעיף 6, זהו הסעיף שיש להחיל.",
+    "try_it_free_for_60_days_then_upgrade_to_ap1930": "נסו חינם 60 ימים, אחר כך עברו ל-Pro",
+    "upgrade_14srw6t": "עבורו ל-Pro",
+    "upgrade_to_pro_19xgnyb": "עבורו ל-Pro",
+    "upgrade_to_pro_before_date_to_keep_using_5smsjd": "עבורו ל-Pro לפני {{date}} כדי להמשיך להשתמש ב-BabyCam.io.",
+    "we_do_not_delete_your_account_or_recordi_jj8mal": "אנחנו לא מחקים את החשבון או ההקלטות רק כי הניסיון הסתיים. אתם יכולים לעבור ל-Pro בכל עת כדי להמשיך מהנקודה שבה עצרתם, או לשלוח מייל ל- ceo@babycam.io כדי למחוק את החשבון והנתונים שלכם.",
+    "when_the_60_days_end_your_account_is_loc_9pec4f": "כאשר 60 הימים מסתיימים, החשבון שלכם נעול אם לא עברתם ל-Pro. בעוד הוא נעול, אתם עדיין יכולים להתחבר, לראות את התוכנית שלכם, לעבור ל-Pro ולקרא את התנאים האלה, אך המצלמות, הצפייה חייה ושיתוף הפסקים לעבוד, גם עבור חברי המשפחה שצופים במצלמות שלכם.",
+    "you_can_ask_us_to_delete_your_account_an_6dezpn": "אתם יכולים לבקש ממנו למחוק את החשבון והנתונים שלכם בכל עת באמצעות שליחת מייל ל- ceo@babycam.io. אנחנו עשויים להפסיק או לסגור חשבונות שופרים את התנאים האלה או את החוק.",
+    "you_must_be_at_least_18_years_old_or_the_1v5u2ia": "עליכם להיות לפחות 18 שנים או גיל ההגדרה החוקית שם שאתם גרים אם זה גבוה יותר, כדי ליצור חשבון או לקנות מנוי. BabyCam.io מיועד להורים, אפוטרופוסים ומדריכים. ילדים עשויים להופיע במצלמה, אך הם לא יכולים להחזיק בחשבון.",
+    "your_60_day_free_trial_of_babycam_io_is_1domzgi": "ניסיון החינם של 60 הימים של BabyCam.io הסתיים. עבורו ל-Pro כדי להמשיך להשתמש במצלמות, וידאו חי ושיתוף. החשבון וההקלטות שלכם נשמרים, כך שתוכלו להמשיך מהנקודה שבה עצרתם.",
+    "your_free_trial_has_ended_22cfbq": "הניסיון החינמי שלך הסתיים"
   },
   "privacy": {
     "changes": "10. שינויים",
