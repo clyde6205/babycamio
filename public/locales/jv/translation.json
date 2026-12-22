@@ -24,7 +24,8 @@
     "hdStreaming": "Streaming HD",
     "hdStreamingDesc": "Streaming bitrate adaptif — HD ketika lebar pita memungkinkan, handal ketika tidak.",
     "privacy": "Kebijakan Privasi",
-    "terms": "Syarat dan Ketentuan"
+    "terms": "Syarat dan Ketentuan",
+    "startFree": "Mulai Uji Coba Gratis 60 Hari"
   },
   "auth": {
     "createAccount": "Gawe akun sampeyan",
@@ -199,7 +200,10 @@
     "enterprise": "Pemantauan Tingkat Perusahaan",
     "philippines": "Filipina",
     "save26": "Hemat 26%",
-    "support247": "Dukungan 24/7"
+    "support247": "Dukungan 24/7",
+    "adSupported": "60 hari gratis, dengan iklan — kemudian naik ke Pro",
+    "free": "Uji Coba Gratis",
+    "getStartedFree": "Mulai uji coba gratis 60 hari"
   },
   "settings": {
     "title": "Setelan",
@@ -771,7 +775,40 @@
     "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Kami nggak bisa nyambung ke server BabyCam.io sekarang. Periksa koneksi internetmu dan coba lagi nanti beberapa menit.",
     "this_email_is_already_registered_sign_in_7uj60p": "Email ini sudah terdaftar. Masuk dengan kata sandi Anda, atau klik Lupa kata sandi untuk mendapatkan kode melalui email.",
     "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "Tautan masuk ini sudah kadaluarsa atau sudah digunakan. Masuk dengan kata sandi Anda, atau gunakan Lupa kata sandi.",
-    "you_already_have_an_account_180rlsk": "Kamu sudah punya akun"
+    "you_already_have_an_account_180rlsk": "Kamu sudah punya akun",
+    "11_eligibility_and_age_1q8per2": "11. Kelayakan dan Usia",
+    "12_cameras_consent_and_local_laws_1fqfma7": "12. Kamera, Persetujuan dan Hukum Lokal",
+    "13_trademarks_and_intellectual_property_286agp": "13. Merek Dagang dan Hak Kekayaan Intelektual",
+    "14_ending_your_account_19ak38x": "14. Menutup Akun Anda",
+    "15_support_and_suggestions_1hzef6c": "15. Dukungan dan Saran",
+    "16_free_trial_60_days_1x6iy6q": "16. Uji Coba Gratis (60 Hari)",
+    "accounts_are_for_adults_aged_18_or_older_wcww7k": "Akun untuk orang dewasa berusia 18 tahun atau lebih. Jika Anda yakin anak membuat akun, kirim email ke ceo@babycam.io dan kami akan menghapusnya.",
+    "and_375fym": "dan",
+    "babycam_io_the_babycam_name_and_logo_and_ne6l5z": "BabyCam.io™, nama dan logo BabyCam, serta desain dan perangkat lunak aplikasi ini milik BabyCam.io dan dilindungi oleh merek dagang, hak cipta, dan hukum lainnya. Anda tidak boleh menyalin, menjual kembali, atau menggunakan ulang mereka tanpa izin tertulis. Video dan gambar yang Anda rekam tetap milik Anda.",
+    "by_creating_an_account_you_confirm_you_a_19xn10f": "Dengan membuat akun, Anda mengonfirmasi bahwa Anda setidaknya berusia 18 tahun (atau usia dewasa di tempat tinggal Anda) dan setuju dengan",
+    "every_new_account_starts_with_a_free_tri_zi1zww": "Setiap akun baru dimulai dengan uji coba gratis selama 60 hari, dihitung dari hari Anda mendaftar. Selama uji coba, Anda dapat menggunakan BabyCam.io tanpa biaya. Akun uji coba menampilkan iklan dan memiliki batasan rencana gratis.",
+    "for_60_days_bks0k7": "selama 60 hari",
+    "for_help_feedback_or_ideas_email_ceo_bab_11h24bc": "Untuk bantuan, ulasan, atau ide, kirim email ke ceo@babycam.io. Kami akan membalas secepat mungkin.",
+    "free_for_60_days_then_pro_is_required_62jdty": "Gratis selama 60 hari, kemudian Pro diperlukan",
+    "free_trial_accounts_may_see_ads_from_goo_8zpeyk": "Akun percobaan gratis bisa nampak iklan dari Google AdSense. Google lan saking partner bisa nggoak cookie kanggo nampak lan ngukur iklan iku; lihat kanggo tau Google nggoak data di policies.google.com/technologies/ads. Akun Pro ora nampak iklan.",
+    "free_trial_count_days_left_1apct9a": "Percobaan gratis: {{count}} hari tlaga",
+    "guides_16q9230": "Panduan",
+    "new_accounts_get_a_60_day_free_trial_aft_1mcj8tq": "Akun baru dapet percobaan gratis 60 hari; sesudah itu, Pro wajib kanggo lanjut pake BabyCam.io.",
+    "only_place_cameras_where_you_have_the_ri_r9f5it": "Nembak kamera di tempat kowe berhak, lan ikuti aturan rekaman lan privasi di mana kowe tinggal. Di mana aturan wajib, kabari orang dewasa di ruangan, misalnya nanny, kerabat, atau tamu, kanggo tau kamera nyala. Jangan pake BabyCam.io kanggo surveil orang dewasa secara sembunyi, di kamar mandi, atau di tempat orang ngira privasi.",
+    "paste_it_into_a_viber_chat_1aa8pzg": "Tempel di obrolan Viber.",
+    "privacy_policy_ot76bn": "Kebijakan Privasi",
+    "terms_of_service_1nx66rw": "Syarat dan Ketentuan",
+    "the_app_shows_how_many_days_of_your_tria_1rsqwe6": "Aplikasi nampak berapa hari percobaan kowe tlaga. Percobaan gratis kanggo akun baru doang; buka akun tambahan kanggo dapet waktu gratis ora diperbolehkan. Di bagian ini kalo beda sama bagian 6, bagian ini yang berlaku.",
+    "try_it_free_for_60_days_then_upgrade_to_ap1930": "Coba gratis 60 hari, sesudah itu naik ke Pro",
+    "upgrade_14srw6t": "Naik ke Pro",
+    "upgrade_to_pro_19xgnyb": "Naik ke Pro",
+    "upgrade_to_pro_before_date_to_keep_using_5smsjd": "Naik ke Pro sebelum {{date}} kanggo lanjut pake BabyCam.io.",
+    "we_do_not_delete_your_account_or_recordi_jj8mal": "Kami ora hapus akun lan rekaman kowe kanggo alasan percobaan udah berakhir. Kowe bisa naik ke Pro kapan aja kanggo lanjut dari mana kowe tinggal, atau email ceo@babycam.io kanggo hapus akun lan data kowe.",
+    "when_the_60_days_end_your_account_is_loc_9pec4f": "Kalo 60 hari udah berakhir, akun kowe dikunci kalo ora naik ke Pro. Kalo dikunci, kowe bisa lanjut sign in, lihat plan, naik ke Pro, lan baca syarat-syarat ini, tapi kamera, live viewing lan sharing ora bisa dipake, juga kanggo anggota keluarga kanggo nonton kamera kowe.",
+    "you_can_ask_us_to_delete_your_account_an_6dezpn": "Kowe bisa minta kami hapus akun lan data kowe kapan aja kanggo email ceo@babycam.io. Kami bisa suspend lan tutup akun kanggo pelanggaran syarat-syarat atau aturan.",
+    "you_must_be_at_least_18_years_old_or_the_1v5u2ia": "Kowe wajib setidaknya 18 tahun, atau usia dewasa hukum di mana kowe tinggal kalo lebih tinggi, kanggo buka akun lan beli langganan. BabyCam.io buat orang tua, wali, lan pengasuh. Anak bisa muncul di kamera, tapi ora bisa punya akun.",
+    "your_60_day_free_trial_of_babycam_io_is_1domzgi": "Percobaan gratis 60 hari kowe di BabyCam.io udah berakhir. Naik ke Pro kanggo lanjut pake kamera, video live lan sharing. Akun lan rekaman kowe disimpen, jadi kowe bisa lanjut dari mana kowe tinggal.",
+    "your_free_trial_has_ended_22cfbq": "Trial gratis kowe udah kanggo"
   },
   "privacy": {
     "changes": "10. Perubahan",

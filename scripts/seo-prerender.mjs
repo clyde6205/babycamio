@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROUTES, routeShell, shareShell } from "./route-seo.mjs";
 import { GUIDES, guidePage, guidesIndex } from "./guides.mjs";
+import { installHowTo } from "./install-howto.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIST = path.join(ROOT, "dist");
@@ -57,6 +58,7 @@ const page = (lang) => {
   const freeFeatures = (dict[lang]?.pricing?.freeFeatures || en.pricing.freeFeatures).slice(0, 5);
   const proFeatures = (dict[lang]?.pricing?.proFeatures || en.pricing.proFeatures).slice(0, 7);
   const app = (p2) => `/${p2}?lng=${encodeURIComponent(lang)}`;
+  const howTo = installHowTo(lang === "en" ? en.install : dict[lang]?.install, hreflangOf(lang), urlFor(lang));
   const langLinks = langs.map((c) => `<a href="${c === "en" ? "/" : `/${c}/`}" hreflang="${hreflangOf(c)}" lang="${c}"${c === lang ? ' aria-current="page"' : ""}>${esc(names[c]?.name || c)}</a>`).join(" ");
   const ld = {
     "@context": "https://schema.org",
@@ -78,6 +80,7 @@ const page = (lang) => {
         contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: "ceo@babycam.io", availableLanguage: ["English", "Filipino", "Spanish"] }],
         sameAs: ["https://facebook.com/babycam.io", "https://instagram.com/babycam.io", "https://x.com/babycamio"],
       },
+      ...(howTo ? [howTo.ld] : []),
     ],
   };
   return `<!doctype html>
@@ -118,6 +121,7 @@ const page = (lang) => {
       .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0}
       .card{background:#11223d;border:1px solid #1e3a63;border-radius:14px;padding:16px}.card h2,.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:#b8c7e3;font-size:15px}
       .plans ul{margin:8px 0 0;padding-inline-start:18px;color:#c7d6f2}.note{font-size:13px;color:#8aa0c4;text-align:center;margin:24px 0}
+      .install{text-align:center;margin:28px 0}.install h2{margin:0 0 6px}.install .grid{text-align:start;margin:16px 0}.install ol{margin:8px 0 0;padding-inline-start:20px;color:#c7d6f2}
       .langs{font-size:13px;line-height:2;color:#8aa0c4}.langs a{margin-inline-end:10px;white-space:nowrap}
       footer{border-top:1px solid #1e3a63;margin-top:28px;padding-top:16px;font-size:13px;color:#8aa0c4}
     </style>
@@ -144,6 +148,7 @@ const page = (lang) => {
         <div class="card"><h3>${esc(p("free"))}</h3><p>${esc(p("adSupported"))}</p><ul>${freeFeatures.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
         <div class="card"><h3>${esc(p("pro"))} ⭐</h3><p>${esc(p("noAdsEver"))}</p><ul>${proFeatures.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
       </section>
+      ${howTo ? howTo.html.replace("</section>", `<div class="cta"><a class="btn primary" href="${app("install")}">📲 ${esc(installLabel)}</a></div>\n      </section>`) : ""}
       <div class="cta"><a class="btn primary" href="${app("signup")}">${esc(p("getStartedFree"))}</a></div>
       <p class="note">${esc(t("disclaimerBanner"))}</p>
       <footer>
