@@ -27,6 +27,19 @@ const COPY: Record<string, Copy> = {
   hi: { subject: "आपका BabyCam.io पासवर्ड रीसेट कोड", body: "नया पासवर्ड चुनने के लिए यह कोड BabyCam.io में डालें। यह 1 घंटे तक काम करता है।", ignore: "आपने अनुरोध नहीं किया? इस ईमेल को अनदेखा करें; आपका पासवर्ड नहीं बदलेगा।" },
 };
 
+// Sent when someone asks for a reset code for an address that has no BabyCam.io account. It goes only
+// to that address, so it reveals nothing to the person who typed it, and it stops the "no code arrived" dead end.
+type NoAccount = { subject: string; body: string; button: string };
+const NO_ACCOUNT: Record<string, NoAccount> = {
+  en: { subject: "No BabyCam.io account uses this email", body: "Someone (probably you) asked for a BabyCam.io password reset code for this email, but no account uses it. Accounts from before 21 December 2026 were not carried over, so please create a new free account.", button: "Create a free account" },
+  es: { subject: "Ninguna cuenta de BabyCam.io usa este correo", body: "Alguien (probablemente tú) pidió un código para restablecer la contraseña de BabyCam.io con este correo, pero ninguna cuenta lo usa. Las cuentas anteriores al 21 de diciembre de 2026 no se conservaron; crea una cuenta gratis nueva.", button: "Crear una cuenta gratis" },
+  fr: { subject: "Aucun compte BabyCam.io n'utilise cet e-mail", body: "Quelqu'un (sans doute vous) a demandé un code de réinitialisation BabyCam.io pour cet e-mail, mais aucun compte ne l'utilise. Les comptes d'avant le 21 décembre 2026 n'ont pas été conservés : créez un nouveau compte gratuit.", button: "Créer un compte gratuit" },
+  pt: { subject: "Nenhuma conta BabyCam.io usa este e-mail", body: "Alguém (provavelmente você) pediu um código para redefinir a senha do BabyCam.io com este e-mail, mas nenhuma conta o usa. As contas anteriores a 21 de dezembro de 2026 não foram mantidas; crie uma nova conta grátis.", button: "Criar conta grátis" },
+  de: { subject: "Kein BabyCam.io-Konto nutzt diese E-Mail", body: "Jemand (vermutlich du) hat für diese E-Mail einen BabyCam.io-Code zum Zurücksetzen angefordert, aber kein Konto nutzt sie. Konten von vor dem 21. Dezember 2026 wurden nicht übernommen; bitte erstelle ein neues kostenloses Konto.", button: "Kostenloses Konto erstellen" },
+  tl: { subject: "Walang BabyCam.io account na gumagamit ng email na ito", body: "May humiling (malamang ikaw) ng code para i-reset ang password sa BabyCam.io para sa email na ito, pero walang account na gumagamit nito. Hindi nailipat ang mga account bago ang 21 Disyembre 2026, kaya gumawa ng bagong libreng account.", button: "Gumawa ng libreng account" },
+  hi: { subject: "इस ईमेल से कोई BabyCam.io खाता नहीं है", body: "किसी ने (शायद आपने) इस ईमेल के लिए BabyCam.io पासवर्ड रीसेट कोड माँगा, पर इस ईमेल से कोई खाता नहीं है। 21 दिसंबर 2026 से पहले के खाते नहीं लाए गए, इसलिए कृपया नया मुफ़्त खाता बनाएँ।", button: "मुफ़्त खाता बनाएँ" },
+};
+
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function render(copy: Copy, code: string) {
@@ -69,10 +82,29 @@ Deno.serve(async (req) => {
 
   const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({ type: "recovery", email });
   const code = (linkData as any)?.properties?.email_otp;
-  if (linkError || !code) return json({ ok: true }); // no such account: say nothing
-
   const { data: key } = await admin.rpc("email_send_key");
   if (!key) return log(false, "no resend key");
+
+  if (linkError || !code) {
+    // No such account: tell the address owner (only them) instead of sending nothing.
+    const na = NO_ACCOUNT[lang] ?? NO_ACCOUNT.en;
+    const signup = "https://babycam.io/signup";
+    const html = `<!doctype html><html><body style="margin:0;background:#f3f6fb;font-family:Arial,Helvetica,sans-serif;color:#0a1628">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" style="max-width:480px;background:#ffffff;border-radius:14px;padding:28px" cellpadding="0" cellspacing="0">
+<tr><td style="font-size:22px;font-weight:bold;padding-bottom:18px">Baby<span style="color:#2563eb">Cam</span>.io</td></tr>
+<tr><td style="font-size:16px;line-height:1.5;padding-bottom:22px">${esc(na.body)}</td></tr>
+<tr><td align="center" style="padding-bottom:22px"><a href="${signup}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:10px">${esc(na.button)}</a></td></tr>
+<tr><td style="font-size:13px;color:#5b6b82;line-height:1.5">BabyCam.io · ${REPLY_TO}</td></tr>
+</table></td></tr></table></body></html>`;
+    const text = `${na.body}\n\n${na.button}: ${signup}\n\nBabyCam.io · ${REPLY_TO}`;
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: FROM, to: [email], reply_to: REPLY_TO, subject: na.subject, html, text }),
+    });
+    return log(r.ok, `no-account ${r.status} ${(await r.text()).slice(0, 180)}`);
+  }
 
   const copy = COPY[lang] ?? COPY.en;
   const { html, text } = render(copy, String(code));

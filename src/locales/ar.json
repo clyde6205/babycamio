@@ -448,6 +448,9 @@
     "the_two_passwords_do_not_match_1f4v27z": "كلمتا المرور غير متطابقتين.",
     "we_sent_a_6_digit_code_to_r696o": "أرسلنا رمزًا من 6 أرقام إلى",
     "you_re_signed_in_with_your_new_password_1c05vml": "تم تسجيل دخولك بكلمة المرور الجديدة.",
-    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "لا يمكننا الوصول إلى خوادم BabyCam.io الآن. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى بعد بضع دقائق."
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "لا يمكننا الوصول إلى خوادم BabyCam.io الآن. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى بعد بضع دقائق.",
+    "this_email_is_already_registered_sign_in_7uj60p": "هذا البريد مسجّل بالفعل. سجّل الدخول بكلمة المرور، أو اضغط «نسيت كلمة المرور» لتصلك رمز عبر البريد.",
+    "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "انتهت صلاحية رابط تسجيل الدخول هذا أو استُخدم من قبل. سجّل الدخول بكلمة المرور، أو استخدم «نسيت كلمة المرور».",
+    "you_already_have_an_account_180rlsk": "لديك حساب بالفعل"
   }
 }

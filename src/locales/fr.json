@@ -448,6 +448,9 @@
     "the_two_passwords_do_not_match_1f4v27z": "Les deux mots de passe ne correspondent pas.",
     "we_sent_a_6_digit_code_to_r696o": "Nous avons envoyé un code à 6 chiffres à",
     "you_re_signed_in_with_your_new_password_1c05vml": "Vous êtes connecté avec votre nouveau mot de passe.",
-    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Impossible de joindre les serveurs de BabyCam.io pour le moment. Vérifiez votre connexion internet et réessayez dans quelques minutes."
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Impossible de joindre les serveurs de BabyCam.io pour le moment. Vérifiez votre connexion internet et réessayez dans quelques minutes.",
+    "this_email_is_already_registered_sign_in_7uj60p": "Cet e-mail est déjà inscrit. Connectez-vous avec votre mot de passe, ou touchez Mot de passe oublié pour recevoir un code par e-mail.",
+    "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "Ce lien de connexion a expiré ou a déjà été utilisé. Connectez-vous avec votre mot de passe, ou utilisez Mot de passe oublié.",
+    "you_already_have_an_account_180rlsk": "Vous avez déjà un compte"
   }
 }

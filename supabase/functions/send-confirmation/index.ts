@@ -79,8 +79,12 @@ Deno.serve(async (req) => {
     email,
     options: { redirectTo: `${SITE}/dashboard` },
   });
-  const link = (linkData as any)?.properties?.action_link;
-  if (linkError || !link) return finish(false, `link: ${linkError?.message ?? "no link"}`);
+  // Link straight to babycam.io with the hashed token; the app verifies it in the browser. This does
+  // not depend on the auth server's Site URL / redirect list, and mail scanners that pre-open links
+  // cannot spend the one-time token.
+  const hashed = (linkData as any)?.properties?.hashed_token;
+  if (linkError || !hashed) return finish(false, `link: ${linkError?.message ?? "no link"}`);
+  const link = `${SITE}/login?token_hash=${encodeURIComponent(String(hashed))}&type=magiclink`;
 
   const { data: key } = await admin.rpc("email_send_key");
   if (!key) return finish(false, "no resend key");

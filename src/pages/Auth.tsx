@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { T } from "@/lib/tx";
 import { authErrorMessage, isServerUnreachable } from "@/lib/authError";
 import { useNavigate } from "react-router-dom";
@@ -30,6 +30,31 @@ const Auth = ({ mode }: AuthProps) => {
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+
+  // Sign-in links in our own emails point at babycam.io/login?token_hash=…&type=… (not at the
+  // auth server), so they never bounce to a wrong Site URL and mail scanners that open links
+  // cannot use up the one-time token: it is only spent here, in the browser.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tokenHash = params.get("token_hash");
+    const type = params.get("type");
+    if (!tokenHash || !type || !["magiclink", "signup", "email", "invite"].includes(type)) return;
+    let cancelled = false;
+    setLoading(true);
+    (async () => {
+      const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: type as "magiclink" | "signup" | "email" | "invite" });
+      if (cancelled) return;
+      setLoading(false);
+      window.history.replaceState(null, "", window.location.pathname);
+      if (error) {
+        toast({ title: t("common.error"), description: T("This sign-in link has expired or was already used. Sign in with your password, or use Forgot password."), variant: "destructive" });
+        return;
+      }
+      navigate("/dashboard");
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const sendResetCode = async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -103,6 +128,13 @@ const Auth = ({ mode }: AuthProps) => {
           options: { data: { display_name: displayName }, emailRedirectTo: `${window.location.origin}/dashboard` },
         });
         if (error) throw error;
+        // Supabase answers a sign-up for an email that already has an account with a user that has no
+        // identities, and sends nothing. Say so instead of "check your email".
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          toast({ title: T("You already have an account"), description: T("This email is already registered. Sign in with your password, or tap Forgot password to get a code by email.") });
+          navigate("/login");
+          return;
+        }
         if (data.session) {
           navigate("/dashboard");
         } else {
