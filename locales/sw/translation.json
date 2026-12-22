@@ -832,6 +832,9 @@
     "the_two_passwords_do_not_match_1f4v27z": "Manenosiri mawili hayalingani.",
     "we_sent_a_6_digit_code_to_r696o": "Tumetuma msimbo wa tarakimu 6 kwa",
     "you_re_signed_in_with_your_new_password_1c05vml": "Umeingia kwa nenosiri lako jipya.",
-    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Hatuwezi kufikia seva za BabyCam.io kwa sasa. Tafadhali angalia muunganisho wako wa intaneti na ujaribu tena baada ya dakika chache."
+    "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Hatuwezi kufikia seva za BabyCam.io kwa sasa. Tafadhali angalia muunganisho wako wa intaneti na ujaribu tena baada ya dakika chache.",
+    "this_email_is_already_registered_sign_in_7uj60p": "Barua pepe hii tayari imesajiliwa. Ingia kwa nenosiri lako, au gusa Umesahau nenosiri ili upate msimbo kwa barua pepe.",
+    "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "Kiungo hiki cha kuingia kimeisha muda au kimeshatumika. Ingia kwa nenosiri lako, au tumia Umesahau nenosiri.",
+    "you_already_have_an_account_180rlsk": "Tayari una akaunti"
   }
 }
