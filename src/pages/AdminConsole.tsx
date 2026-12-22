@@ -433,6 +433,13 @@ const AdminConsole = () => {
                         : <Button size="sm" variant="outline" onClick={() => adminAction({ action: "set_plan", userId: p.user_id, plan: "pro", months: 12 }, "Pro granted (12 months)")}>Give Pro 12mo</Button>}
                       <Button size="sm" variant="outline" onClick={() => adminAction({ action: "set_admin", userId: p.user_id, grant: !admin }, admin ? "Admin removed" : "Admin granted")}>{admin ? "Remove admin" : "Make admin"}</Button>
                       <Button size="sm" variant={au?.banned ? "outline" : "destructive"} onClick={() => adminAction({ action: "set_banned", userId: p.user_id, banned: !au?.banned }, au?.banned ? "User unbanned" : "User banned")}>{au?.banned ? "Unban" : "Ban"}</Button>
+                      {!admin && (
+                        <Button size="sm" variant="destructive" onClick={() => {
+                          if (window.confirm(`Delete the account ${au?.email || p.user_id} permanently? Their cameras, recordings and settings are deleted too. This cannot be undone.`)) {
+                            void adminAction({ action: "delete_user", userId: p.user_id }, "Account deleted");
+                          }
+                        }}>Delete account</Button>
+                      )}
                     </div>
                   </Card>
                 );

@@ -128,6 +128,18 @@ serve(async (req) => {
       return json({ success: true });
     }
 
+    if (body.action === "delete_user") {
+      // Founder-only: permanently delete an account (its rows go with it through ON DELETE CASCADE).
+      // Never yourself and never another admin; remove their admin role first.
+      const userId = typeof body.userId === "string" ? body.userId : "";
+      if (!userId || userId === user.id) return json({ error: "Invalid input" }, 400);
+      const { data: targetRoles } = await supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin");
+      if (targetRoles && targetRoles.length > 0) return json({ error: "Remove this person's admin role first" }, 400);
+      const { error } = await supabase.auth.admin.deleteUser(userId);
+      if (error) throw error;
+      return json({ success: true });
+    }
+
     if (body.action === "set_room_active") {
       const roomId = typeof body.roomId === "string" ? body.roomId : "";
       const active = body.active === true;
