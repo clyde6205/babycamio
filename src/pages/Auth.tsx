@@ -122,25 +122,22 @@ const Auth = ({ mode }: AuthProps) => {
         if ((cfg?.setting_value as any)?.signups_enabled === false) throw new Error("New sign-ups are paused right now. Please try again later.");
         const passwordProblem = await validateNewPassword(password);
         if (passwordProblem) throw new Error(passwordProblem);
-        const { error, data } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { data: { display_name: displayName }, emailRedirectTo: `${window.location.origin}/dashboard` },
+        // The account is created by our create-account function, which sends the confirmation email
+        // from babycam.io itself; Supabase's built-in mailer (a few emails an hour) is not involved.
+        const { data, error } = await supabase.functions.invoke("create-account", {
+          body: { email: email.trim(), password, displayName, lang: i18n.language },
         });
-        if (error) throw error;
-        // Supabase answers a sign-up for an email that already has an account with a user that has no
-        // identities, and sends nothing. Say so instead of "check your email".
-        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        if (error) {
+          let message = error.message;
+          try { message = (await (error as any).context?.json())?.error ?? message; } catch { /* keep message */ }
+          throw new Error(message);
+        }
+        if (data?.status === "exists") {
           toast({ title: T("You already have an account"), description: T("This email is already registered. Sign in with your password, or tap Forgot password to get a code by email.") });
           navigate("/login");
           return;
         }
-        if (data.session) {
-          navigate("/dashboard");
-        } else {
-          void sendConfirmation(email, "signup");
-          toast({ title: t("auth.checkEmail"), description: t("auth.checkEmailDesc") });
-        }
+        toast({ title: t("auth.checkEmail"), description: t("auth.checkEmailDesc") });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error && /not confirmed/i.test(error.message)) {
