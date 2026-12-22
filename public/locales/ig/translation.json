@@ -6,7 +6,6 @@
     "heroTitle": "Nlekọta nwa ọhụrụ nke ọkachamara",
     "heroTitleSub": "Maka njikọ ọ bụla",
     "heroDesc": "Vidiyo ozugbo dị elu n'ogo ọkachamara site na Wi-Fi, data ekwentị ma ọ bụ netwọk mpaghara. Emezigharịrị maka ngwaọrụ Android n'ụwa niile — ọbụna n'ịntanetị dị nwayọ.",
-    "startFree": "Malite nlekọta n'efu",
     "signIn": "Banye",
     "multiNetwork": "Ọtụtụ netwọk",
     "multiNetworkDesc": "Na-agbanwe n'enweghị nkwụsị n'etiti Wi-Fi, data ekwentị na njikọ mpaghara. Na-arụ ọrụ na 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Ọnụ ahịa dị mfe ma doo anya",
     "subtitle": "Họrọ atụmatụ kwesịrị ezinụlọ gị",
-    "free": "N'efu",
-    "adSupported": "Nlekọta nwere mgbasa ozi",
     "month": "/ọnwa",
     "pro": "Pro",
     "noAdsEver": "Enweghị mgbasa ozi, atụmatụ pụrụ iche",
@@ -153,7 +150,6 @@
     "annual": "Kwa afọ",
     "mostPopular": "KACHASỊ ỊMARA",
     "currentPlan": "Atụmatụ ugbu a",
-    "getStartedFree": "Malite n'efu",
     "activeProSub": "✓ Ndebanye aha Pro na-arụ ọrụ",
     "choosePayment": "Họrọ ụzọ ịkwụ ụgwọ",
     "freeFeatures": [

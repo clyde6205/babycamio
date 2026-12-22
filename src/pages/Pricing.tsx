@@ -111,11 +111,11 @@ const Pricing = () => {
               <p className="text-sm text-primary-foreground/50">{t("pricing.adSupported")}</p>
               <div className="mt-4">
                 <span className="text-4xl font-extrabold">$0</span>
-                <span className="text-primary-foreground/50">{t("pricing.month")}</span>
+                <span className="text-primary-foreground/50"> {T("for 60 days")}</span>
               </div>
             </div>
             <ul className="mb-8 space-y-3">
-              {(t("pricing.freeFeatures", { returnObjects: true }) as string[]).map((feature, index) => (
+              {[T("Free for 60 days, then Pro is required"), ...(t("pricing.freeFeatures", { returnObjects: true }) as string[])].map((feature, index) => (
                 <li key={index} className="flex items-center gap-2 text-sm">
                   <Check className="h-4 w-4 shrink-0 text-[hsl(var(--brand-blue-light))]" /> {feature}
                 </li>

@@ -6,7 +6,6 @@
     "heroTitle": "Monitoratge professional del nadó",
     "heroTitleSub": "Fet per a qualsevol connexió",
     "heroDesc": "Vídeo en directe de qualitat professional per Wi-Fi, dades mòbils o xarxa local. Optimitzat per a dispositius Android de tot el món, fins i tot amb poca amplada de banda.",
-    "startFree": "Comença a vigilar gratis",
     "signIn": "Inicia la sessió",
     "multiNetwork": "Multixarxa",
     "multiNetworkDesc": "Canvia sense talls entre Wi-Fi, dades mòbils i connexió local. Funciona amb 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Preus senzills i transparents",
     "subtitle": "Tria el pla adequat per a la teva família",
-    "free": "Gratis",
-    "adSupported": "Monitoratge amb anuncis",
     "month": "/mes",
     "pro": "Pro",
     "noAdsEver": "Sense anuncis, funcions prèmium",
@@ -153,7 +150,6 @@
     "annual": "Anual",
     "mostPopular": "EL MÉS POPULAR",
     "currentPlan": "Pla actual",
-    "getStartedFree": "Comença gratis",
     "activeProSub": "✓ Subscripció Pro activa",
     "choosePayment": "Tria la forma de pagament",
     "freeFeatures": [

@@ -6,7 +6,6 @@
     "heroTitle": "Ilaalinta ilmaha ee xirfadeed",
     "heroTitleSub": "Loogu talagalay xiriir kasta",
     "heroDesc": "Muuqaal toos ah oo tayo xirfadeed leh oo ku shaqeeya Wi-Fi, xogta mobilka ama shabakad maxalli ah. Loogu habeeyay aaladaha Android adduunka oo dhan — xitaa internet daciif ah.",
-    "startFree": "Bilow ilaalin bilaash ah",
     "signIn": "Gal",
     "multiNetwork": "Shabakado badan",
     "multiNetworkDesc": "Si aan kala go' lahayn ugu wareegta Wi-Fi, xogta mobilka iyo xiriirka maxalliga ah. Wuxuu ku shaqeeyaa 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Qiimo fudud oo cad",
     "subtitle": "Dooro qorshaha ku habboon qoyskaaga",
-    "free": "Bilaash",
-    "adSupported": "Ilaalin xayeysiis leh",
     "month": "/bishii",
     "pro": "Pro",
     "noAdsEver": "Xayeysiis la'aan, astaamo gaar ah",
@@ -139,7 +136,6 @@
     "annual": "Sanadle",
     "mostPopular": "UGU CAANSAN",
     "currentPlan": "Qorshaha hadda",
-    "getStartedFree": "Bilow bilaash",
     "activeProSub": "✓ Rukummo Pro oo firfircoon",
     "choosePayment": "Dooro habka lacag bixinta",
     "freeFeatures": [

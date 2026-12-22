@@ -6,7 +6,6 @@
     "heroTitle": "Ammattitason vauvavahti",
     "heroTitleSub": "Toimii millä tahansa yhteydellä",
     "heroDesc": "Ammattitason live-video Wi-Fin, mobiilidatan tai lähiverkon kautta. Optimoitu Android-laitteille kaikkialla maailmassa — myös hitaalla yhteydellä.",
-    "startFree": "Aloita ilmaiseksi",
     "signIn": "Kirjaudu",
     "multiNetwork": "Useat verkot",
     "multiNetworkDesc": "Vaihtaa saumattomasti Wi-Fin, mobiilidatan ja lähiyhteyden välillä. Toimii 2G/3G/4G/5G-verkoissa.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Selkeät ja yksinkertaiset hinnat",
     "subtitle": "Valitse perheellesi sopiva paketti",
-    "free": "Ilmainen",
-    "adSupported": "Seuranta mainoksilla",
     "month": "/kk",
     "pro": "Pro",
     "noAdsEver": "Ei mainoksia, premium-ominaisuudet",
@@ -153,7 +150,6 @@
     "annual": "Vuosittain",
     "mostPopular": "SUOSITUIN",
     "currentPlan": "Nykyinen paketti",
-    "getStartedFree": "Aloita ilmaiseksi",
     "activeProSub": "✓ Aktiivinen Pro-tilaus",
     "choosePayment": "Valitse maksutapa",
     "freeFeatures": [

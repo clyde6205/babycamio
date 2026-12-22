@@ -6,7 +6,6 @@
     "heroTitle": "Too'annoo daa'imaa ogummaa qabu",
     "heroTitleSub": "Walqunnamtii kamiif hojjetame",
     "heroDesc": "Viidiyoo kallattii qulqullina ogummaa qabu Wi-Fi, daataa moobaayilaa ykn neetwoorkii naannoo irratti. Meeshaalee Android addunyaa guutuu keessaa ta'aniif mijeeffame — interneetii suuta deemu irrattillee.",
-    "startFree": "Bilisaan too'achuu jalqabi",
     "signIn": "Seeni",
     "multiNetwork": "Neetwoorkii hedduu",
     "multiNetworkDesc": "Wi-Fi, daataa moobaayilaa fi walqunnamtii naannoo gidduutti osoo hin addaan citin jijjiirama. 2G/3G/4G/5G irratti hojjeta.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Gatii salphaa fi ifa",
     "subtitle": "Karoora maatii keetiif ta'u filadhu",
-    "free": "Bilisa",
-    "adSupported": "Too'annoo beeksisa waliin",
     "month": "/ji'a",
     "pro": "Pro",
     "noAdsEver": "Beeksisa malee, amaloota addaa",
@@ -139,7 +136,6 @@
     "annual": "Waggaan",
     "mostPopular": "BAAY'EE BEEKAMAA",
     "currentPlan": "Karoora ammaa",
-    "getStartedFree": "Bilisaan jalqabi",
     "activeProSub": "✓ Galmee Pro hojii irra jiru",
     "choosePayment": "Mala kaffaltii filadhu",
     "freeFeatures": [

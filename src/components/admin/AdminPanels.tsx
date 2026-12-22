@@ -52,8 +52,8 @@ export const AdsPanel = () => {
   const set = (p: Partial<AdsSettings>) => setValue((v) => ({ ...v, ...p }));
   return (
     <Card className="p-5">
-      <h3 className="font-semibold mb-1">Ads Control (AdMob)</h3>
-      <p className="text-xs text-muted-foreground mb-3">Ads show only to Free users. Pro users never see ads.</p>
+      <h3 className="font-semibold mb-1">Ads Control (AdMob app + AdSense website)</h3>
+      <p className="text-xs text-muted-foreground mb-3">Ads show only to free-trial users. Pro users never see ads.</p>
       <Row label="Ads enabled (master switch)"><Switch checked={a.enabled} onCheckedChange={(v) => set({ enabled: v })} /></Row>
       <Row label="Banner ads"><Switch checked={a.banner_enabled} onCheckedChange={(v) => set({ banner_enabled: v })} /></Row>
       <Row label="Banner position">
@@ -73,6 +73,15 @@ export const AdsPanel = () => {
         <Input value={a.banner_unit_id} onChange={(e) => set({ banner_unit_id: e.target.value.trim() })} />
         <Label>Full-screen ad unit ID</Label>
         <Input value={a.interstitial_unit_id} onChange={(e) => set({ interstitial_unit_id: e.target.value.trim() })} />
+      </div>
+      <div className="space-y-2 border-t pt-4 mt-4">
+        <h4 className="font-semibold">Website ads (Google AdSense)</h4>
+        <p className="text-xs text-muted-foreground">Shown on babycam.io to free-trial users only. Find your publisher ID in AdSense → Account → Account information.</p>
+        <Label>AdSense publisher ID</Label>
+        <Input placeholder="ca-pub-1234567890123456" value={a.adsense_client} onChange={(e) => set({ adsense_client: e.target.value.trim() })} />
+        {a.adsense_client && !/^ca-pub-\d{10,20}$/.test(a.adsense_client) && <p className="text-xs text-destructive">That doesn't look like a publisher ID (ca-pub- followed by digits).</p>}
+        <Label>Ad unit (slot) ID — optional</Label>
+        <Input placeholder="1234567890" value={a.adsense_slot} onChange={(e) => set({ adsense_slot: e.target.value.replace(/\D/g, "") })} />
       </div>
       <SaveBtn onClick={save} saving={saving} />
     </Card>
@@ -102,6 +111,7 @@ export const AppConfigPanel = () => {
       </div>
       <Row label="Max cameras — Free"><Input type="number" min={1} className="w-20" value={c.free_max_cameras} onChange={(e) => set({ free_max_cameras: parseInt(e.target.value) || 1 })} /></Row>
       <Row label="Support email" hint="Shown to users for help and problem reports"><Input type="email" className="w-56" value={c.support_email} onChange={(e) => set({ support_email: e.target.value.trim() })} /></Row>
+      <Row label="Free trial length (days)" hint="Counted from sign-up. After it, accounts without Pro are locked until they upgrade."><Input type="number" min={1} max={365} className="w-20" value={c.free_trial_days ?? 60} onChange={(e) => set({ free_trial_days: Math.max(1, parseInt(e.target.value) || 60) })} /></Row>
       <Row label="Max cameras — Pro"><Input type="number" min={1} className="w-20" value={c.pro_max_cameras} onChange={(e) => set({ pro_max_cameras: parseInt(e.target.value) || 1 })} /></Row>
       <SaveBtn onClick={save} saving={saving} />
     </Card>

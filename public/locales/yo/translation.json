@@ -6,7 +6,6 @@
     "heroTitle": "Àbójútó ọmọ ọwọ́ ti amọ̀ṣẹ́dunjú",
     "heroTitleSub": "Fún gbogbo ìsopọ̀",
     "heroDesc": "Fídíò tààrà tó ga ní ìpele amọ̀ṣẹ́dunjú lórí Wi-Fi, dátà alágbèéká tàbí nẹ́tíwọ̀ọ̀kì àdúgbò. A ṣe é fún àwọn ẹ̀rọ Android kárí ayé — kódà pẹ̀lú ìntánẹ́ẹ̀tì aláìlágbára.",
-    "startFree": "Bẹ̀rẹ̀ àbójútó lọ́fẹ̀ẹ́",
     "signIn": "Wọlé",
     "multiNetwork": "Ọ̀pọ̀ nẹ́tíwọ̀ọ̀kì",
     "multiNetworkDesc": "Ó ń yípadà láìdáwọ́dúró láàrin Wi-Fi, dátà alágbèéká àti ìsopọ̀ àdúgbò. Ó ń ṣiṣẹ́ lórí 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Iye owó tó rọrùn tó sì ṣe kedere",
     "subtitle": "Yan ètò tó tọ́ fún ẹbí rẹ",
-    "free": "Ọ̀fẹ́",
-    "adSupported": "Àbójútó pẹ̀lú ìpolówó",
     "month": "/oṣù",
     "pro": "Pro",
     "noAdsEver": "Kò sí ìpolówó, àwọn ẹ̀yà àkànṣe",
@@ -139,7 +136,6 @@
     "annual": "Lọ́dọọdún",
     "mostPopular": "TÓ GBAJÚMỌ̀ JÙ",
     "currentPlan": "Ètò lọ́wọ́lọ́wọ́",
-    "getStartedFree": "Bẹ̀rẹ̀ lọ́fẹ̀ẹ́",
     "activeProSub": "✓ Ìforúkọsílẹ̀ Pro tó ń ṣiṣẹ́",
     "choosePayment": "Yan ọ̀nà ìsanwó",
     "freeFeatures": [

@@ -6,7 +6,6 @@
     "heroTitle": "Kugenzura umwana mu buryo bw'umwuga",
     "heroTitleSub": "Bikorera ku murongo uwo ari wo wose",
     "heroDesc": "Amashusho ataziguye y'ubwiza bw'umwuga akoresheje Wi-Fi, interineti ya telefoni cyangwa umuyoboro w'aho uri. Byateguriwe ibikoresho bya Android ku isi yose — no kuri interineti igenda buhoro.",
-    "startFree": "Tangira kugenzura ku buntu",
     "signIn": "Injira",
     "multiNetwork": "Imiyoboro myinshi",
     "multiNetworkDesc": "Ihindura nta guhagarara hagati ya Wi-Fi, interineti ya telefoni n'umuyoboro w'aho uri. Ikora kuri 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Ibiciro byoroshye kandi bisobanutse",
     "subtitle": "Hitamo gahunda ikwiriye umuryango wawe",
-    "free": "Ubuntu",
-    "adSupported": "Kugenzura hamwe n'amatangazo",
     "month": "/ukwezi",
     "pro": "Pro",
     "noAdsEver": "Nta matangazo, ibintu byihariye",
@@ -139,7 +136,6 @@
     "annual": "Buri mwaka",
     "mostPopular": "IKUNZWE CYANE",
     "currentPlan": "Gahunda iriho",
-    "getStartedFree": "Tangira ku buntu",
     "activeProSub": "✓ Kwiyandikisha kwa Pro gukora",
     "choosePayment": "Hitamo uburyo bwo kwishyura",
     "freeFeatures": [

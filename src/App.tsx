@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import { RTL_LANGUAGES } from "@/i18n";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import AppGate from "@/components/AppGate";
+import TrialGate from "@/components/TrialGate";
 import { usePresence } from "@/hooks/use-presence";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -118,6 +119,7 @@ const App = () => {
           <Suspense fallback={<PageLoader />}>
             <AppGate>
             <RouteTransition>
+            <TrialGate>
             <Routes>
               <Route path="/" element={<SafePage scope="Landing"><Landing /></SafePage>} />
               <Route path="/login" element={<SafePage scope="Auth"><Auth mode="login" /></SafePage>} />
@@ -153,6 +155,7 @@ const App = () => {
               <Route path="/get" element={<Navigate to="/install" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </TrialGate>
             </RouteTransition>
             </AppGate>
           </Suspense>

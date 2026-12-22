@@ -6,7 +6,6 @@
     "heroTitle": "Te tirotiro pēpi ā-ngaio",
     "heroTitleSub": "Mō ngā hononga katoa",
     "heroDesc": "He ataata ora kounga ngaio mā te Wi-Fi, raraunga waea pūkoro, whatunga ā-rohe rānei. Kua whakaraupapahia mō ngā pūrere Android puta noa i te ao — ahakoa he pōturi te ipurangi.",
-    "startFree": "Tīmata koreutu",
     "signIn": "Takiuru",
     "multiNetwork": "Ngā whatunga maha",
     "multiNetworkDesc": "Ka huri māmā i waenga i te Wi-Fi, te raraunga pūkoro me te hononga ā-rohe. Ka mahi i runga i te 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Ngā utu māmā, mārama hoki",
     "subtitle": "Kōwhiria te mahere tika mō tō whānau",
-    "free": "Koreutu",
-    "adSupported": "Tirotiro me ngā pānui",
     "month": "/marama",
     "pro": "Pro",
     "noAdsEver": "Kāore he pānui, ngā āhuatanga motuhake",
@@ -153,7 +150,6 @@
     "annual": "Ia tau",
     "mostPopular": "TINO RONGONUI",
     "currentPlan": "Mahere o nāianei",
-    "getStartedFree": "Tīmata koreutu",
     "activeProSub": "✓ Ohaurunga Pro hohe",
     "choosePayment": "Kōwhiria te tikanga utu",
     "freeFeatures": [

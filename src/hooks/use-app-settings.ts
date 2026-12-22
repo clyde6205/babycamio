@@ -10,6 +10,10 @@ export interface AdsSettings {
   interstitial_unit_id: string;
   interstitial_every_n_views: number;
   banner_position: "top" | "bottom";
+  /** Google AdSense publisher ID for the website, e.g. ca-pub-1234567890123456. Empty = no web ads. */
+  adsense_client: string;
+  /** Optional AdSense ad unit (slot) ID for the banner; empty = responsive auto ad. */
+  adsense_slot: string;
 }
 
 export interface AppConfig {
@@ -22,6 +26,8 @@ export interface AppConfig {
   pro_max_cameras: number;
   min_app_version: string;
   support_email: string;
+  /** Length of the free trial in days, counted from sign-up (default 60). */
+  free_trial_days?: number;
 }
 
 export const DEFAULT_ADS: AdsSettings = {
@@ -29,6 +35,7 @@ export const DEFAULT_ADS: AdsSettings = {
   banner_unit_id: "ca-app-pub-3940256099942544/6300978111",
   interstitial_unit_id: "ca-app-pub-3940256099942544/1033173712",
   interstitial_every_n_views: 5, banner_position: "bottom",
+  adsense_client: "", adsense_slot: "",
 };
 
 export const DEFAULT_CONFIG: AppConfig = {

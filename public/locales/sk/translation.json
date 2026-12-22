@@ -6,7 +6,6 @@
     "heroTitle": "Profesionálne sledovanie bábätka",
     "heroTitleSub": "Pre každé pripojenie",
     "heroDesc": "Živé video v profesionálnej kvalite cez Wi-Fi, mobilné dáta alebo miestnu sieť. Optimalizované pre zariadenia s Androidom na celom svete — aj pri slabom signáli.",
-    "startFree": "Začať sledovať zadarmo",
     "signIn": "Prihlásiť sa",
     "multiNetwork": "Viac sietí",
     "multiNetworkDesc": "Plynule prepína medzi Wi-Fi, mobilnými dátami a miestnym pripojením. Funguje v 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Jednoduché a prehľadné ceny",
     "subtitle": "Vyberte si plán pre svoju rodinu",
-    "free": "Zadarmo",
-    "adSupported": "Sledovanie s reklamami",
     "month": "/mes.",
     "pro": "Pro",
     "noAdsEver": "Bez reklám, prémiové funkcie",
@@ -139,7 +136,6 @@
     "annual": "Ročne",
     "mostPopular": "NAJOBĽÚBENEJŠÍ",
     "currentPlan": "Aktuálny plán",
-    "getStartedFree": "Začať zadarmo",
     "activeProSub": "✓ Aktívne predplatné Pro",
     "choosePayment": "Vyberte spôsob platby",
     "freeFeatures": [

@@ -6,7 +6,6 @@
     "heroTitle": "Profesionali kūdikio stebėsena",
     "heroTitleSub": "Tinka bet kokiam ryšiui",
     "heroDesc": "Profesionalios kokybės tiesioginis vaizdas per Wi-Fi, mobiliuosius duomenis ar vietinį tinklą. Optimizuota Android įrenginiams visame pasaulyje — net esant lėtam ryšiui.",
-    "startFree": "Pradėti stebėti nemokamai",
     "signIn": "Prisijungti",
     "multiNetwork": "Keli tinklai",
     "multiNetworkDesc": "Sklandžiai persijungia tarp Wi-Fi, mobiliųjų duomenų ir vietinio ryšio. Veikia 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Paprastos, aiškios kainos",
     "subtitle": "Pasirinkite planą savo šeimai",
-    "free": "Nemokamai",
-    "adSupported": "Stebėsena su reklamomis",
     "month": "/mėn.",
     "pro": "Pro",
     "noAdsEver": "Be reklamų, papildomos funkcijos",
@@ -153,7 +150,6 @@
     "annual": "Kasmet",
     "mostPopular": "POPULIARIAUSIAS",
     "currentPlan": "Dabartinis planas",
-    "getStartedFree": "Pradėti nemokamai",
     "activeProSub": "✓ Aktyvi Pro prenumerata",
     "choosePayment": "Pasirinkite mokėjimo būdą",
     "freeFeatures": [

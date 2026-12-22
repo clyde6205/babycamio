@@ -6,7 +6,6 @@
     "heroTitle": "Siveyans pwofesyonèl pou ti bebe",
     "heroTitleSub": "Pou nenpòt koneksyon",
     "heroDesc": "Videyo an dirèk ak kalite pwofesyonèl atravè Wi-Fi, done mobil oswa rezo lokal. Optimize pou aparèy Android toupatou nan mond lan — menm lè entènèt la ralanti.",
-    "startFree": "Kòmanse siveye gratis",
     "signIn": "Konekte",
     "multiNetwork": "Plizyè rezo",
     "multiNetworkDesc": "Chanje san rete ant Wi-Fi, done mobil ak koneksyon lokal. Mache sou 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Pri senp ak klè",
     "subtitle": "Chwazi plan ki bon pou fanmi w",
-    "free": "Gratis",
-    "adSupported": "Siveyans ak piblisite",
     "month": "/mwa",
     "pro": "Pro",
     "noAdsEver": "San piblisite, fonksyon premium",
@@ -153,7 +150,6 @@
     "annual": "Chak ane",
     "mostPopular": "PI POPILÈ",
     "currentPlan": "Plan aktyèl",
-    "getStartedFree": "Kòmanse gratis",
     "activeProSub": "✓ Abònman Pro aktif",
     "choosePayment": "Chwazi mwayen peman",
     "freeFeatures": [

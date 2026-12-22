@@ -6,7 +6,6 @@
     "heroTitle": "ሙያዊ የሕፃን ክትትል",
     "heroTitleSub": "ለማንኛውም ግንኙነት የተሰራ",
     "heroDesc": "በWi-Fi፣ በሞባይል ዳታ ወይም በአካባቢ ኔትወርክ ሙያዊ ጥራት ያለው የቀጥታ ቪዲዮ። በዓለም ዙሪያ ላሉ የAndroid መሣሪያዎች የተመቻቸ — በዝቅተኛ ፍጥነትም ቢሆን።",
-    "startFree": "በነጻ ክትትል ጀምር",
     "signIn": "ግባ",
     "multiNetwork": "ብዙ ኔትወርኮች",
     "multiNetworkDesc": "በWi-Fi፣ በሞባይል ዳታ እና በአካባቢ ግንኙነት መካከል ያለ መቆራረጥ ይቀያየራል። በ2G/3G/4G/5G ይሰራል።",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "ቀላል እና ግልጽ ዋጋዎች",
     "subtitle": "ለቤተሰብዎ ትክክለኛውን ዕቅድ ይምረጡ",
-    "free": "ነጻ",
-    "adSupported": "ከማስታወቂያ ጋር ክትትል",
     "month": "/ወር",
     "pro": "Pro",
     "noAdsEver": "ማስታወቂያ የለም፣ ፕሪሚየም ባህሪያት",
@@ -153,7 +150,6 @@
     "annual": "ዓመታዊ",
     "mostPopular": "በጣም ተወዳጅ",
     "currentPlan": "የአሁኑ ዕቅድ",
-    "getStartedFree": "በነጻ ጀምር",
     "activeProSub": "✓ ንቁ የPro ምዝገባ",
     "choosePayment": "የክፍያ ዘዴ ይምረጡ",
     "freeFeatures": [

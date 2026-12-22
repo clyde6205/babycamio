@@ -165,6 +165,17 @@ serve(async (req) => {
       return json({ error: "Use a current viewer link from the camera owner" }, 403);
     }
 
+    // Free trial: once the camera owner's trial has ended without Pro, live video stops for them and their viewers.
+    const { data: access } = await supabase.rpc("access_status", { _user_id: room!.owner_id });
+    if ((access as any)?.locked) {
+      return json({
+        error: isPublisher
+          ? "Your free trial has ended. Upgrade to Pro to keep using BabyCam.io."
+          : "This camera's owner needs to upgrade to BabyCam Pro to keep sharing live video.",
+        code: "trial_ended",
+      }, 403);
+    }
+
     // Function secrets first; otherwise the keys stored in Supabase Vault (read by the service role only).
     let apiKey = Deno.env.get("LIVEKIT_API_KEY");
     let apiSecret = Deno.env.get("LIVEKIT_API_SECRET");

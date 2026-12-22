@@ -6,7 +6,6 @@
     "heroTitle": "Professionaalne beebimonitor",
     "heroTitleSub": "Toimib iga ühendusega",
     "heroDesc": "Professionaalse kvaliteediga otsevideo Wi-Fi, mobiilse andmeside või kohtvõrgu kaudu. Optimeeritud Android-seadmetele üle maailma — ka aeglase ühendusega.",
-    "startFree": "Alusta tasuta",
     "signIn": "Logi sisse",
     "multiNetwork": "Mitu võrku",
     "multiNetworkDesc": "Lülitub sujuvalt Wi-Fi, mobiilse andmeside ja kohaliku ühenduse vahel. Töötab 2G/3G/4G/5G-s.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Lihtsad ja selged hinnad",
     "subtitle": "Vali oma perele sobiv pakett",
-    "free": "Tasuta",
-    "adSupported": "Jälgimine reklaamidega",
     "month": "/kuu",
     "pro": "Pro",
     "noAdsEver": "Reklaamideta, lisavõimalused",
@@ -153,7 +150,6 @@
     "annual": "Aastapõhine",
     "mostPopular": "POPULAARSEIM",
     "currentPlan": "Praegune pakett",
-    "getStartedFree": "Alusta tasuta",
     "activeProSub": "✓ Aktiivne Pro tellimus",
     "choosePayment": "Vali makseviis",
     "freeFeatures": [

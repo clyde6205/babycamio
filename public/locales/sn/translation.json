@@ -6,7 +6,6 @@
     "heroTitle": "Kuchengetedza mwana zvehunyanzvi",
     "heroTitleSub": "Kwekubatana kupi zvako",
     "heroDesc": "Vhidhiyo yakananga yemhando yepamusoro kuburikidza neWi-Fi, data yefoni kana network yemunharaunda. Yakagadzirirwa midziyo yeAndroid pasi rose — kunyange internet ichinonoka.",
-    "startFree": "Tanga mahara",
     "signIn": "Pinda",
     "multiNetwork": "Ma network akawanda",
     "multiNetworkDesc": "Inochinja isingamire pakati peWi-Fi, data yefoni nekubatana kwemunharaunda. Inoshanda pa2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Mitengo yakareruka uye yakajeka",
     "subtitle": "Sarudza chirongwa chakakodzera mhuri yako",
-    "free": "Mahara",
-    "adSupported": "Kuchengetedza kune zvishambadzo",
     "month": "/mwedzi",
     "pro": "Pro",
     "noAdsEver": "Hapana zvishambadzo, zvinhu zvakakosha",
@@ -139,7 +136,6 @@
     "annual": "Pagore",
     "mostPopular": "ZVINONYANYA KUDIWA",
     "currentPlan": "Chirongwa chazvino",
-    "getStartedFree": "Tanga mahara",
     "activeProSub": "✓ Kunyoresa kwePro kuri kushanda",
     "choosePayment": "Sarudza nzira yekubhadhara",
     "freeFeatures": [

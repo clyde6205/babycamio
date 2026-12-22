@@ -6,7 +6,6 @@
     "heroTitle": "ሞያዊ ምክትታል ህጻን",
     "heroTitleSub": "ንዝኾነ ርክብ ዝተሰርሐ",
     "heroDesc": "ብWi-Fi፣ ሞባይል ዳታ ወይ ከባቢያዊ መርበብ ሞያዊ ብቕዓት ዘለዎ ቀጥታ ቪድዮ። ንAndroid መሳርሒታት ኣብ መላእ ዓለም ዝተመሓየሸ — ኣብ ደሓን ዘይኮነ ኢንተርነት እውን።",
-    "startFree": "ብነጻ ምክትታል ጀምር",
     "signIn": "እቶ",
     "multiNetwork": "ብዙሕ መርበብ",
     "multiNetworkDesc": "ኣብ መንጎ Wi-Fi፣ ሞባይል ዳታን ከባቢያዊ ርክብን ብዘይ ምቁራጽ ይቕየር። ኣብ 2G/3G/4G/5G ይሰርሕ።",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "ቀሊልን ንጹርን ዋጋታት",
     "subtitle": "ንስድራኹም ዝሰማማዕ መደብ ምረጹ",
-    "free": "ነጻ",
-    "adSupported": "ምስ መወዓውዒ ምክትታል",
     "month": "/ወርሒ",
     "pro": "Pro",
     "noAdsEver": "መወዓውዒ የለን፣ ፍሉያት ባህርያት",
@@ -139,7 +136,6 @@
     "annual": "ዓመታዊ",
     "mostPopular": "ዝያዳ ፍሉጥ",
     "currentPlan": "ናይ ሕጂ መደብ",
-    "getStartedFree": "ብነጻ ጀምር",
     "activeProSub": "✓ ንጡፍ ምዝገባ Pro",
     "choosePayment": "ኣገባብ ክፍሊት ምረጹ",
     "freeFeatures": [

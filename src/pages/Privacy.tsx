@@ -53,6 +53,7 @@ const Privacy = () => {
 
         <h2>{t("privacy.cookies")}</h2>
         <p>{t("privacy.cookiesText")}</p>
+        <p>{T("Free-trial accounts may see ads from Google AdSense. Google and its partners may use cookies to show and measure these ads; see how Google uses data at policies.google.com/technologies/ads. Pro accounts do not see ads.")}</p>
 
         <h2>{t("privacy.childrensPrivacy")}</h2>
         <p>{t("privacy.childrensPrivacyText")}</p>

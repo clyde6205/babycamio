@@ -249,13 +249,13 @@ const Landing = () => {
         <section className="px-5 py-12 md:px-8">
           <div className="mx-auto max-w-3xl">
             <h2 className="mb-2 text-center text-2xl font-bold md:text-3xl">{T("Simple, Transparent Pricing")}</h2>
-            <p className="mb-8 text-center text-sm text-primary-foreground/50">{T("Start free, upgrade when you're ready")}</p>
+            <p className="mb-8 text-center text-sm text-primary-foreground/50">{T("Try it free for 60 days, then upgrade to Pro")}</p>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                <h3 className="mb-1 text-lg font-bold">Free</h3>
-                <p className="mb-4 text-3xl font-extrabold">$0 <span className="text-sm font-normal text-primary-foreground/50">{T("forever")}</span></p>
+                <h3 className="mb-1 text-lg font-bold">{t("pricing.free")}</h3>
+                <p className="mb-4 text-3xl font-extrabold">$0 <span className="text-sm font-normal text-primary-foreground/50">{T("for 60 days")}</span></p>
                 <ul className="space-y-2 text-sm text-primary-foreground/70">
-                  {[T("1 camera room"), T("HD 720p streaming"), T("Motion alerts"), T("Audio fallback"), T("Ad-supported")].map((item) => (
+                  {[T("Free for 60 days, then Pro is required"), T("1 camera room"), T("HD 720p streaming"), T("Motion alerts"), T("Ad-supported")].map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />
                       {item}
@@ -263,7 +263,7 @@ const Landing = () => {
                   ))}
                 </ul>
                 <Button className="mt-6 w-full bg-white/10 text-primary-foreground hover:bg-white/20" onClick={() => navigate("/signup")}>
-                  Get Started Free
+                  {t("pricing.getStartedFree")}
                 </Button>
               </div>
               <div className="relative rounded-xl border-2 border-[hsl(var(--brand-blue))] bg-white/5 p-6 backdrop-blur-sm">

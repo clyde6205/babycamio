@@ -6,7 +6,6 @@
     "heroTitle": "Profesionāla mazuļa uzraudzība",
     "heroTitleSub": "Der jebkuram savienojumam",
     "heroDesc": "Profesionālas kvalitātes tiešraides video caur Wi-Fi, mobilajiem datiem vai lokālo tīklu. Optimizēts Android ierīcēm visā pasaulē — arī lēnā savienojumā.",
-    "startFree": "Sākt uzraudzību bez maksas",
     "signIn": "Pieteikties",
     "multiNetwork": "Vairāki tīkli",
     "multiNetworkDesc": "Nevainojami pārslēdzas starp Wi-Fi, mobilajiem datiem un lokālo savienojumu. Darbojas 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Vienkāršas, skaidras cenas",
     "subtitle": "Izvēlieties plānu savai ģimenei",
-    "free": "Bez maksas",
-    "adSupported": "Uzraudzība ar reklāmām",
     "month": "/mēn.",
     "pro": "Pro",
     "noAdsEver": "Bez reklāmām, papildu iespējas",
@@ -153,7 +150,6 @@
     "annual": "Ik gadu",
     "mostPopular": "POPULĀRĀKAIS",
     "currentPlan": "Pašreizējais plāns",
-    "getStartedFree": "Sākt bez maksas",
     "activeProSub": "✓ Aktīvs Pro abonements",
     "choosePayment": "Izvēlieties maksājuma veidu",
     "freeFeatures": [

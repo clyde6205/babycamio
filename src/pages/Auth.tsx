@@ -251,7 +251,8 @@ const Auth = ({ mode }: AuthProps) => {
                 {T("By creating an account, you confirm you are at least 18 (or the age of majority where you live) and agree to the")}{" "}
                 <button type="button" onClick={() => navigate("/terms")} className="underline">{T("Terms of Service")}</button>{" "}
                 {T("and")}{" "}
-                <button type="button" onClick={() => navigate("/privacy")} className="underline">{T("Privacy Policy")}</button>.
+                <button type="button" onClick={() => navigate("/privacy")} className="underline">{T("Privacy Policy")}</button>.{" "}
+                {T("New accounts get a 60-day free trial; after that, Pro is required to keep using BabyCam.io.")}
               </p>
             )}
           </form>}

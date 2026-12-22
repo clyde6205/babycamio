@@ -70,6 +70,12 @@ const Terms = () => {
 
         <h2>{T("15. Support and Suggestions")}</h2>
         <p>{T("For help, feedback or ideas, email ceo@babycam.io. We reply as soon as we can.")}</p>
+
+        <h2 id="free-trial">{T("16. Free Trial (60 Days)")}</h2>
+        <p>{T("Every new account starts with a free trial of 60 days, counted from the day you sign up. During the trial you can use BabyCam.io at no cost. Trial accounts show ads and have the free-plan limits.")}</p>
+        <p>{T("When the 60 days end, your account is locked unless you have upgraded to Pro. While it is locked you can still sign in, see your plan, upgrade and read these terms, but cameras, live viewing and sharing stop working, also for family members who watch your cameras.")}</p>
+        <p>{T("We do not delete your account or recordings just because the trial ended. You can upgrade at any time to continue where you left off, or email ceo@babycam.io to have your account and data deleted.")}</p>
+        <p>{T("The app shows how many days of your trial are left. The free trial is for new accounts only; opening extra accounts to get more free time is not allowed. Where this section differs from section 6, this section applies.")}</p>
       </main>
 
       <footer className="border-t px-5 py-6 text-center text-xs text-muted-foreground">

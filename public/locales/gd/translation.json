@@ -6,7 +6,6 @@
     "heroTitle": "Sùil-chumail proifeiseanta air leanabh",
     "heroTitleSub": "Airson gach ceangal",
     "heroDesc": "Bhidio beò de chàileachd phroifeiseanta thar Wi-Fi, dàta mobile no lìonra ionadail. Air a leasachadh airson uidheaman Android air feadh an t-saoghail — fiù 's le eadar-lìon slaodach.",
-    "startFree": "Tòisich an-asgaidh",
     "signIn": "Clàraich a-steach",
     "multiNetwork": "Iomadh lìonra",
     "multiNetworkDesc": "Ag atharrachadh gun bhriseadh eadar Wi-Fi, dàta mobile is ceangal ionadail. Ag obair air 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Prìsean sìmplidh, soilleir",
     "subtitle": "Tagh am plana ceart dha do theaghlach",
-    "free": "An-asgaidh",
-    "adSupported": "Sùil-chumail le sanasan",
     "month": "/mìos",
     "pro": "Pro",
     "noAdsEver": "Gun sanasan, feartan sònraichte",
@@ -139,7 +136,6 @@
     "annual": "Gach bliadhna",
     "mostPopular": "AS MÒR-CHÒRDTE",
     "currentPlan": "Am plana làithreach",
-    "getStartedFree": "Tòisich an-asgaidh",
     "activeProSub": "✓ Fo-sgrìobhadh Pro gnìomhach",
     "choosePayment": "Tagh dòigh-pàighidh",
     "freeFeatures": [

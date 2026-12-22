@@ -6,7 +6,6 @@
     "heroTitle": "Professionele babamonitering",
     "heroTitleSub": "Gebou vir elke verbinding",
     "heroDesc": "Regstreekse video van professionele gehalte oor Wi-Fi, mobiele data of plaaslike netwerke. Geoptimaliseer vir Android-toestelle wêreldwyd — selfs met lae bandwydte.",
-    "startFree": "Begin gratis monitering",
     "signIn": "Teken in",
     "multiNetwork": "Veelvuldige netwerke",
     "multiNetworkDesc": "Skakel naatloos tussen Wi-Fi, mobiele data en plaaslike verbindings. Werk op 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Eenvoudige, deursigtige pryse",
     "subtitle": "Kies die regte plan vir jou gesin",
-    "free": "Gratis",
-    "adSupported": "Monitering met advertensies",
     "month": "/maand",
     "pro": "Pro",
     "noAdsEver": "Geen advertensies, premie-funksies",
@@ -153,7 +150,6 @@
     "annual": "Jaarliks",
     "mostPopular": "MEES GEWILD",
     "currentPlan": "Huidige plan",
-    "getStartedFree": "Begin gratis",
     "activeProSub": "✓ Aktiewe Pro-intekening",
     "choosePayment": "Kies betaalmetode",
     "freeFeatures": [

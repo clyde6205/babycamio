@@ -6,7 +6,6 @@
     "heroTitle": "Ukuqapha ingane okochwepheshe",
     "heroTitleSub": "Kwenzelwe noma yiluphi uxhumano",
     "heroDesc": "Ividiyo ebukhoma yekhwalithi yochwepheshe nge-Wi-Fi, idatha yeselula noma inethiwekhi yasendaweni. Ilungiselelwe amadivayisi e-Android emhlabeni wonke — ngisho ne-inthanethi ehamba kancane.",
-    "startFree": "Qala ukuqapha mahhala",
     "signIn": "Ngena",
     "multiNetwork": "Amanethiwekhi amaningi",
     "multiNetworkDesc": "Ishintsha ngaphandle kokuphazamiseka phakathi kwe-Wi-Fi, idatha yeselula noxhumano lwasendaweni. Isebenza ku-2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Amanani alula futhi acacile",
     "subtitle": "Khetha uhlelo olufanele umndeni wakho",
-    "free": "Mahhala",
-    "adSupported": "Ukuqapha okunezikhangiso",
     "month": "/inyanga",
     "pro": "Pro",
     "noAdsEver": "Azikho izikhangiso, izici ezikhethekile",
@@ -139,7 +136,6 @@
     "annual": "Minyakazonke",
     "mostPopular": "OKUTHANDWA KAKHULU",
     "currentPlan": "Uhlelo lwamanje",
-    "getStartedFree": "Qala mahhala",
     "activeProSub": "✓ Ukubhalisa kwe-Pro okusebenzayo",
     "choosePayment": "Khetha indlela yokukhokha",
     "freeFeatures": [

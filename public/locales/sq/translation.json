@@ -6,7 +6,6 @@
     "heroTitle": "Monitorim profesional i foshnjës",
     "heroTitleSub": "I ndërtuar për çdo lidhje",
     "heroDesc": "Video drejtpërdrejt me cilësi profesionale përmes Wi-Fi, të dhënave celulare ose rrjetit lokal. I optimizuar për pajisje Android në mbarë botën — edhe me internet të dobët.",
-    "startFree": "Fillo monitorimin falas",
     "signIn": "Hyr",
     "multiNetwork": "Shumë rrjete",
     "multiNetworkDesc": "Kalon pa ndërprerje mes Wi-Fi, të dhënave celulare dhe lidhjes lokale. Funksionon në 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Çmime të thjeshta dhe transparente",
     "subtitle": "Zgjidhni planin e duhur për familjen tuaj",
-    "free": "Falas",
-    "adSupported": "Monitorim me reklama",
     "month": "/muaj",
     "pro": "Pro",
     "noAdsEver": "Pa reklama, veçori premium",
@@ -139,7 +136,6 @@
     "annual": "Vjetore",
     "mostPopular": "MË I POPULLARIZUARI",
     "currentPlan": "Plani aktual",
-    "getStartedFree": "Fillo falas",
     "activeProSub": "✓ Abonim Pro aktiv",
     "choosePayment": "Zgjidhni mënyrën e pagesës",
     "freeFeatures": [

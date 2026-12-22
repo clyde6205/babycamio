@@ -6,7 +6,6 @@
     "heroTitle": "Fagleg barnavöktun",
     "heroTitleSub": "Fyrir allar tengingar",
     "heroDesc": "Bein útsending í faglegum gæðum yfir Wi-Fi, farsímagögn eða staðarnet. Hannað fyrir Android-tæki um allan heim — líka á hægri tengingu.",
-    "startFree": "Byrjaðu ókeypis",
     "signIn": "Innskráning",
     "multiNetwork": "Mörg net",
     "multiNetworkDesc": "Skiptir hnökralaust á milli Wi-Fi, farsímagagna og staðartengingar. Virkar á 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Einföld og skýr verð",
     "subtitle": "Veldu rétta áskrift fyrir fjölskylduna",
-    "free": "Ókeypis",
-    "adSupported": "Vöktun með auglýsingum",
     "month": "/mán.",
     "pro": "Pro",
     "noAdsEver": "Engar auglýsingar, aukaeiginleikar",
@@ -153,7 +150,6 @@
     "annual": "Árlega",
     "mostPopular": "VINSÆLAST",
     "currentPlan": "Núverandi áskrift",
-    "getStartedFree": "Byrja ókeypis",
     "activeProSub": "✓ Virk Pro áskrift",
     "choosePayment": "Veldu greiðslumáta",
     "freeFeatures": [

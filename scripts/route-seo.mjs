@@ -9,19 +9,19 @@ export const ROUTES = [
     path: "pricing",
     title: "Pricing — Free & Pro Baby Monitor Plans | BabyCam.io",
     description:
-      "Start free with 1 camera room and live video, or go Pro for unlimited rooms, no ads, AI cry detection and two-way audio. Pay by card, PayPal, GCash or Maya.",
+      "Try BabyCam free for 60 days, then go Pro for unlimited rooms, no ads, AI cry detection and two-way audio. Pay by card or PayPal.",
   },
   {
     path: "install",
-    title: "Install the BabyCam App — Free Baby Monitor for Any Phone | BabyCam.io",
+    title: "Install the BabyCam App — Baby Monitor for Any Phone | BabyCam.io",
     description:
-      "Install BabyCam free in seconds from your browser — no app store needed. Works on iPhone, Android and computers, over Wi-Fi or mobile data.",
+      "Install BabyCam in seconds from your browser — no app store needed. 60-day free trial. Works on iPhone, Android and computers.",
   },
   {
     path: "signup",
     title: "Create Your Free Account — Turn Any Phone into a Baby Monitor | BabyCam.io",
     description:
-      "Sign up free and turn a spare phone into a live baby monitor with video, cry and motion alerts. Watch from any phone, tablet or computer.",
+      "Start a 60-day free trial and turn a spare phone into a live baby monitor with video, cry and motion alerts. Watch from any phone or computer.",
   },
   { path: "terms", title: "Terms of Service | BabyCam.io", description: "The terms for using BabyCam.io, the phone-based baby monitor." },
   { path: "privacy", title: "Privacy Policy | BabyCam.io", description: "How BabyCam.io handles your account, video streams and personal data." },

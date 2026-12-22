@@ -1,4 +1,5 @@
 import ModeSwitch from "@/components/ModeSwitch";
+import TrialBanner from "@/components/TrialBanner";
 import { T } from "@/lib/tx";
 import { extractViewerKey } from "@/lib/viewer-link";
 import { useCallback, useEffect, useState } from "react";
@@ -245,6 +246,7 @@ const Dashboard = () => {
       </header>
 
       <main className="mx-auto max-w-2xl px-4 pb-28 pt-5 animate-in fade-in duration-300 sm:px-5">
+        <TrialBanner />
         {isAdmin && (
           <div className="mb-4 flex justify-center">
             <ModeSwitch isAdmin />

@@ -6,7 +6,6 @@
     "heroTitle": "Ngawaskeun orok sacara profésional",
     "heroTitleSub": "Pikeun sagala sambungan",
     "heroDesc": "Video langsung kualitas profésional ngaliwatan Wi-Fi, data sélulér atawa jaringan lokal. Dioptimalkeun pikeun alat Android di sakuliah dunya — sanajan internétna lambat.",
-    "startFree": "Mimitian ngawaskeun gratis",
     "signIn": "Asup",
     "multiNetwork": "Rupa-rupa jaringan",
     "multiNetworkDesc": "Gentos tanpa reureuhan antara Wi-Fi, data sélulér jeung sambungan lokal. Jalan dina 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Harga basajan jeung jelas",
     "subtitle": "Pilih pakét nu cocog pikeun kulawarga",
-    "free": "Gratis",
-    "adSupported": "Pangawasan jeung iklan",
     "month": "/bulan",
     "pro": "Pro",
     "noAdsEver": "Tanpa iklan, fitur prémium",
@@ -139,7 +136,6 @@
     "annual": "Taunan",
     "mostPopular": "PANGPOPULÉRNA",
     "currentPlan": "Pakét ayeuna",
-    "getStartedFree": "Mimitian gratis",
     "activeProSub": "✓ Langganan Pro aktip",
     "choosePayment": "Pilih cara mayar",
     "freeFeatures": [

@@ -6,7 +6,6 @@
     "heroTitle": "Profesionální hlídání miminka",
     "heroTitleSub": "Pro každé připojení",
     "heroDesc": "Živé video v profesionální kvalitě přes Wi-Fi, mobilní data nebo místní síť. Optimalizováno pro zařízení s Androidem po celém světě — i při slabém signálu.",
-    "startFree": "Začít hlídat zdarma",
     "signIn": "Přihlásit se",
     "multiNetwork": "Více sítí",
     "multiNetworkDesc": "Plynule přepíná mezi Wi-Fi, mobilními daty a místním připojením. Funguje ve 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Jednoduché a průhledné ceny",
     "subtitle": "Vyberte si tarif pro svou rodinu",
-    "free": "Zdarma",
-    "adSupported": "Hlídání s reklamami",
     "month": "/měsíc",
     "pro": "Pro",
     "noAdsEver": "Bez reklam, prémiové funkce",
@@ -153,7 +150,6 @@
     "annual": "Ročně",
     "mostPopular": "NEJOBLÍBENĚJŠÍ",
     "currentPlan": "Aktuální tarif",
-    "getStartedFree": "Začít zdarma",
     "activeProSub": "✓ Aktivní předplatné Pro",
     "choosePayment": "Vyberte způsob platby",
     "freeFeatures": [

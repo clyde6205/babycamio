@@ -6,7 +6,6 @@
     "heroTitle": "Profesia beba gardado",
     "heroTitleSub": "Por ĉiu konekto",
     "heroDesc": "Profesikvalita viva video per Wi-Fi, poŝtelefonaj datumoj aŭ loka reto. Optimumigita por Android-aparatoj tutmonde — eĉ kun malalta bendolarĝo.",
-    "startFree": "Komenci senpage",
     "signIn": "Ensaluti",
     "multiNetwork": "Pluraj retoj",
     "multiNetworkDesc": "Glate ŝanĝas inter Wi-Fi, poŝtelefonaj datumoj kaj loka konekto. Funkcias per 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Simplaj, travideblaj prezoj",
     "subtitle": "Elektu la ĝustan planon por via familio",
-    "free": "Senpaga",
-    "adSupported": "Gardado kun reklamoj",
     "month": "/monato",
     "pro": "Pro",
     "noAdsEver": "Sen reklamoj, superaj funkcioj",
@@ -139,7 +136,6 @@
     "annual": "Jare",
     "mostPopular": "PLEJ POPULARA",
     "currentPlan": "Nuna plano",
-    "getStartedFree": "Komenci senpage",
     "activeProSub": "✓ Aktiva Pro-abono",
     "choosePayment": "Elektu pagmanieron",
     "freeFeatures": [

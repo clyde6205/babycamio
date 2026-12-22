@@ -6,7 +6,6 @@
     "heroTitle": "Professionell Puppelchersiwwung",
     "heroTitleSub": "Fir all Verbindung gemaach",
     "heroDesc": "Live-Video a professioneller Qualitéit iwwer WLAN, mobil Daten oder lokaalt Netz. Optiméiert fir Android-Apparater weltwäit — och bei schwaacher Verbindung.",
-    "startFree": "Gratis ufänken",
     "signIn": "Aloggen",
     "multiNetwork": "Méi Netzer",
     "multiNetworkDesc": "Wiesselt ouni Ënnerbriechung tëscht WLAN, mobilen Daten a lokaler Verbindung. Leeft op 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Einfach a kloer Präisser",
     "subtitle": "Wielt de richtege Plang fir Är Famill",
-    "free": "Gratis",
-    "adSupported": "Iwwerwaachung mat Reklammen",
     "month": "/Mount",
     "pro": "Pro",
     "noAdsEver": "Keng Reklammen, Premium-Funktiounen",
@@ -153,7 +150,6 @@
     "annual": "All Joer",
     "mostPopular": "AM BELÉIFTSTEN",
     "currentPlan": "Aktuelle Plang",
-    "getStartedFree": "Gratis ufänken",
     "activeProSub": "✓ Aktive Pro-Abonnement",
     "choosePayment": "Bezuelmethod wielen",
     "freeFeatures": [
