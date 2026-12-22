@@ -6,7 +6,6 @@
     "heroTitle": "Kuyang'anira mwana mwaukatswiri",
     "heroTitleSub": "Kwa kulumikizana kulikonse",
     "heroDesc": "Kanema wamoyo wapamwamba kudzera pa Wi-Fi, data ya foni kapena netiweki ya kwanuko. Wakonzedwa bwino pa zida za Android padziko lonse — ngakhale intaneti ikuyenda pang'onopang'ono.",
-    "startFree": "Yambani kwaulere",
     "signIn": "Lowani",
     "multiNetwork": "Ma netiweki ambiri",
     "multiNetworkDesc": "Amasinthana mosadodometsedwa pakati pa Wi-Fi, data ya foni ndi kulumikizana kwanuko. Amagwira ntchito pa 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Mitengo yosavuta komanso yomveka",
     "subtitle": "Sankhani dongosolo loyenera banja lanu",
-    "free": "Kwaulere",
-    "adSupported": "Kuyang'anira ndi zotsatsa",
     "month": "/mwezi",
     "pro": "Pro",
     "noAdsEver": "Palibe zotsatsa, zinthu zapadera",
@@ -139,7 +136,6 @@
     "annual": "Chaka chilichonse",
     "mostPopular": "ZOTCHUKA KWAMBIRI",
     "currentPlan": "Dongosolo lapano",
-    "getStartedFree": "Yambani kwaulere",
     "activeProSub": "✓ Kulembetsa kwa Pro kogwira ntchito",
     "choosePayment": "Sankhani njira yolipirira",
     "freeFeatures": [

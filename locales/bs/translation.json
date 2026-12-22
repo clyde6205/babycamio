@@ -6,7 +6,6 @@
     "heroTitle": "Profesionalni nadzor bebe",
     "heroTitleSub": "Za svaku vezu",
     "heroDesc": "Video uživo profesionalnog kvaliteta preko Wi-Fi-ja, mobilnih podataka ili lokalne mreže. Optimizovano za Android uređaje širom svijeta — čak i pri slaboj vezi.",
-    "startFree": "Započnite besplatno",
     "signIn": "Prijava",
     "multiNetwork": "Više mreža",
     "multiNetworkDesc": "Glatko prelazi između Wi-Fi-ja, mobilnih podataka i lokalne veze. Radi na 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Jednostavne, jasne cijene",
     "subtitle": "Odaberite pravi plan za svoju porodicu",
-    "free": "Besplatno",
-    "adSupported": "Nadzor s reklamama",
     "month": "/mj.",
     "pro": "Pro",
     "noAdsEver": "Bez reklama, premium funkcije",
@@ -153,7 +150,6 @@
     "annual": "Godišnje",
     "mostPopular": "NAJPOPULARNIJE",
     "currentPlan": "Trenutni plan",
-    "getStartedFree": "Započni besplatno",
     "activeProSub": "✓ Aktivna Pro pretplata",
     "choosePayment": "Odaberite način plaćanja",
     "freeFeatures": [

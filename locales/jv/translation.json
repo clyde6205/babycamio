@@ -6,7 +6,6 @@
     "heroTitle": "Ngawasi bayi kanthi profesional",
     "heroTitleSub": "Kanggo saben sambungan",
     "heroDesc": "Video langsung kualitas profesional liwat Wi-Fi, data seluler utawa jaringan lokal. Dioptimalake kanggo piranti Android ing saindenging donya — sanajan internet alon.",
-    "startFree": "Miwiti ngawasi gratis",
     "signIn": "Mlebu",
     "multiNetwork": "Akeh jaringan",
     "multiNetworkDesc": "Ganti tanpa kendhat antarane Wi-Fi, data seluler lan sambungan lokal. Bisa ing 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Rega prasaja lan cetha",
     "subtitle": "Pilih paket sing pas kanggo kulawarga",
-    "free": "Gratis",
-    "adSupported": "Pengawasan nganggo iklan",
     "month": "/sasi",
     "pro": "Pro",
     "noAdsEver": "Tanpa iklan, fitur premium",
@@ -153,7 +150,6 @@
     "annual": "Saben taun",
     "mostPopular": "PALING POPULER",
     "currentPlan": "Paket saiki",
-    "getStartedFree": "Miwiti gratis",
     "activeProSub": "✓ Langganan Pro aktif",
     "choosePayment": "Pilih cara mbayar",
     "freeFeatures": [

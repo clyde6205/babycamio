@@ -6,7 +6,6 @@
     "heroTitle": "專業嬰兒監看",
     "heroTitleSub": "適用各種網路連線",
     "heroDesc": "透過 Wi-Fi、行動數據或區域網路觀看專業畫質的即時影像。針對全球 Android 裝置最佳化 — 網速慢也能用。",
-    "startFree": "免費開始監看",
     "signIn": "登入",
     "multiNetwork": "多網路切換",
     "multiNetworkDesc": "在 Wi-Fi、行動數據與區域連線之間無縫切換。支援 2G/3G/4G/5G。",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "簡單透明的價格",
     "subtitle": "為你的家庭選擇合適方案",
-    "free": "免費",
-    "adSupported": "含廣告的監看",
     "month": "/月",
     "pro": "Pro",
     "noAdsEver": "無廣告，進階功能",
@@ -139,7 +136,6 @@
     "annual": "按年",
     "mostPopular": "最受歡迎",
     "currentPlan": "目前方案",
-    "getStartedFree": "免費開始",
     "activeProSub": "✓ Pro 訂閱生效中",
     "choosePayment": "選擇付款方式",
     "freeFeatures": [

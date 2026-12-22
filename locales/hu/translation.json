@@ -6,7 +6,6 @@
     "heroTitle": "Profi babafigyelés",
     "heroTitleSub": "Minden kapcsolathoz",
     "heroDesc": "Profi minőségű élő videó Wi-Fi-n, mobilneten vagy helyi hálózaton. Androidos eszközökre optimalizálva világszerte — gyenge kapcsolaton is.",
-    "startFree": "Ingyenes figyelés indítása",
     "signIn": "Bejelentkezés",
     "multiNetwork": "Több hálózat",
     "multiNetworkDesc": "Zökkenőmentesen vált a Wi-Fi, a mobilnet és a helyi kapcsolat között. Működik 2G/3G/4G/5G-n.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Egyszerű, átlátható árak",
     "subtitle": "Válassza ki a családjához illő csomagot",
-    "free": "Ingyenes",
-    "adSupported": "Figyelés reklámokkal",
     "month": "/hó",
     "pro": "Pro",
     "noAdsEver": "Reklámmentes, prémium funkciók",
@@ -153,7 +150,6 @@
     "annual": "Éves",
     "mostPopular": "LEGNÉPSZERŰBB",
     "currentPlan": "Jelenlegi csomag",
-    "getStartedFree": "Ingyenes kezdés",
     "activeProSub": "✓ Aktív Pro-előfizetés",
     "choosePayment": "Fizetési mód kiválasztása",
     "freeFeatures": [

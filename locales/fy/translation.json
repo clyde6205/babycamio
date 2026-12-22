@@ -6,7 +6,6 @@
     "heroTitle": "Profesjonele poppebewaking",
     "heroTitleSub": "Foar elke ferbining",
     "heroDesc": "Live fideo yn profesjonele kwaliteit fia wifi, mobile data of in lokaal netwurk. Optimalisearre foar Android-apparaten oer de hiele wrâld — ek by in stadige ferbining.",
-    "startFree": "Begjin fergees",
     "signIn": "Oanmelde",
     "multiNetwork": "Meardere netwurken",
     "multiNetworkDesc": "Wikselet sûnder ûnderbrekking tusken wifi, mobile data en lokale ferbining. Wurket op 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Ienfâldige, dúdlike prizen",
     "subtitle": "Kies it goede abonnemint foar jo famylje",
-    "free": "Fergees",
-    "adSupported": "Bewaking mei advertinsjes",
     "month": "/moanne",
     "pro": "Pro",
     "noAdsEver": "Gjin advertinsjes, premiumfunksjes",
@@ -139,7 +136,6 @@
     "annual": "Jierliks",
     "mostPopular": "MEAST POPULÊR",
     "currentPlan": "Hjoeddeistich abonnemint",
-    "getStartedFree": "Fergees begjinne",
     "activeProSub": "✓ Aktyf Pro-abonnemint",
     "choosePayment": "Kies in betelmetoade",
     "freeFeatures": [

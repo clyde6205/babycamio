@@ -6,7 +6,6 @@
     "heroTitle": "Ka nānā pēpē ʻoihana",
     "heroTitleSub": "No nā pilina a pau",
     "heroDesc": "Wikiō ola maikaʻi ʻoihana ma o ka Wi-Fi, ka ʻikepili kelepona, a i ʻole ka pūnaewele kūloko. Hoʻoponopono ʻia no nā mīkini Android a puni ka honua — ʻoiai lohi ka pūnaewele.",
-    "startFree": "E hoʻomaka manuahi",
     "signIn": "Komo",
     "multiNetwork": "Nā pūnaewele he nui",
     "multiNetworkDesc": "Hoʻololi me ka ʻole o ke kāpae ma waena o ka Wi-Fi, ka ʻikepili kelepona a me ka pilina kūloko. Holo ma 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Nā kumukūʻai maʻalahi a maopopo",
     "subtitle": "E koho i ka papahana kūpono no kou ʻohana",
-    "free": "Manuahi",
-    "adSupported": "Nānā me nā hoʻolaha kūʻai",
     "month": "/mahina",
     "pro": "Pro",
     "noAdsEver": "ʻAʻohe hoʻolaha kūʻai, nā hiʻohiʻona kūikawā",
@@ -139,7 +136,6 @@
     "annual": "Ma ka makahiki",
     "mostPopular": "KAULANA LOA",
     "currentPlan": "Papahana o kēia manawa",
-    "getStartedFree": "E hoʻomaka manuahi",
     "activeProSub": "✓ Kāinoa Pro e hana nei",
     "choosePayment": "E koho i ke ala uku",
     "freeFeatures": [

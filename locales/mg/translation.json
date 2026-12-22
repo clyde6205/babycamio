@@ -6,7 +6,6 @@
     "heroTitle": "Fanaraha-maso zaza matihanina",
     "heroTitleSub": "Natao ho an'ny fifandraisana rehetra",
     "heroDesc": "Horonan-tsary mivantana kalitao matihanina amin'ny Wi-Fi, data finday na tambajotra eo an-toerana. Natao ho an'ny fitaovana Android maneran-tany — na dia miadana aza ny aterineto.",
-    "startFree": "Manomboka maimaim-poana",
     "signIn": "Hiditra",
     "multiNetwork": "Tambajotra maro",
     "multiNetworkDesc": "Mifamadika tsy misy fiatoana eo amin'ny Wi-Fi, data finday ary fifandraisana eo an-toerana. Mandeha amin'ny 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Vidiny tsotra sy mazava",
     "subtitle": "Safidio ny drafitra mety amin'ny fianakavianao",
-    "free": "Maimaim-poana",
-    "adSupported": "Fanaraha-maso misy dokam-barotra",
     "month": "/volana",
     "pro": "Pro",
     "noAdsEver": "Tsy misy dokam-barotra, endri-javatra manokana",
@@ -153,7 +150,6 @@
     "annual": "Isan-taona",
     "mostPopular": "MALAZA INDRINDRA",
     "currentPlan": "Drafitra ankehitriny",
-    "getStartedFree": "Manomboka maimaim-poana",
     "activeProSub": "✓ Famandrihana Pro mavitrika",
     "choosePayment": "Safidio ny fomba fandoavana",
     "freeFeatures": [

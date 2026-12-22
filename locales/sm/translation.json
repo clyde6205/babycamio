@@ -6,7 +6,6 @@
     "heroTitle": "Mataituina o pepe faapolofesa",
     "heroTitleSub": "Mo soʻo se fesoʻotaʻiga",
     "heroDesc": "Vitiō tuusaʻo e lelei faapolofesa e ala i le Wi-Fi, faamatalaga feaveaʻi poʻo le fesoʻotaʻiga faalotoifale. Ua faalelei mo masini Android i le lalolagi atoa — e oʻo lava i le initaneti tuai.",
-    "startFree": "Amata fua",
     "signIn": "Ulufale",
     "multiNetwork": "Tele fesoʻotaʻiga",
     "multiNetworkDesc": "E fesuiaʻi e aunoa ma se motusia i le va o le Wi-Fi, faamatalaga feaveaʻi ma le fesoʻotaʻiga faalotoifale. E galue i le 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Tau faigofie ma manino",
     "subtitle": "Filifili le fuafuaga talafeagai mo lou aiga",
-    "free": "Fua",
-    "adSupported": "Mataituina ma faasalalauga",
     "month": "/masina",
     "pro": "Pro",
     "noAdsEver": "Leai ni faasalalauga, uiga faapitoa",
@@ -139,7 +136,6 @@
     "annual": "Tausaga taʻitasi",
     "mostPopular": "SILI ONA LAUILOA",
     "currentPlan": "Fuafuaga o iai nei",
-    "getStartedFree": "Amata fua",
     "activeProSub": "✓ Saofaga Pro o loʻo galue",
     "choosePayment": "Filifili le auala e totogi ai",
     "freeFeatures": [

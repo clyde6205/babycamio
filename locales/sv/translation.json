@@ -6,7 +6,6 @@
     "heroTitle": "Professionell babyövervakning",
     "heroTitleSub": "Byggd för alla anslutningar",
     "heroDesc": "Livevideo i proffskvalitet via Wi-Fi, mobildata eller lokalt nätverk. Optimerad för Android-enheter världen över — även med låg bandbredd.",
-    "startFree": "Börja övervaka gratis",
     "signIn": "Logga in",
     "multiNetwork": "Flera nätverk",
     "multiNetworkDesc": "Växlar smidigt mellan Wi-Fi, mobildata och lokal anslutning. Fungerar på 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Enkla, tydliga priser",
     "subtitle": "Välj rätt plan för din familj",
-    "free": "Gratis",
-    "adSupported": "Övervakning med annonser",
     "month": "/mån",
     "pro": "Pro",
     "noAdsEver": "Inga annonser, premiumfunktioner",
@@ -139,7 +136,6 @@
     "annual": "Årsvis",
     "mostPopular": "MEST POPULÄR",
     "currentPlan": "Nuvarande plan",
-    "getStartedFree": "Börja gratis",
     "activeProSub": "✓ Aktiv Pro-prenumeration",
     "choosePayment": "Välj betalningssätt",
     "freeFeatures": [

@@ -6,7 +6,6 @@
     "heroTitle": "Kulawar jariri ta ƙwararru",
     "heroTitleSub": "Don kowace haɗi",
     "heroDesc": "Bidiyo kai tsaye mai inganci ta Wi-Fi, bayanan wayar hannu ko hanyar sadarwa ta gida. An inganta shi don na'urorin Android a duk duniya — har ma da ƙaramin intanet.",
-    "startFree": "Fara kulawa kyauta",
     "signIn": "Shiga",
     "multiNetwork": "Hanyoyin sadarwa da yawa",
     "multiNetworkDesc": "Yana sauyawa ba tare da tsaiko ba tsakanin Wi-Fi, bayanan wayar hannu da haɗin gida. Yana aiki a 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Farashi masu sauƙi kuma bayyananne",
     "subtitle": "Zaɓi tsarin da ya dace da iyalinka",
-    "free": "Kyauta",
-    "adSupported": "Kulawa tare da tallace-tallace",
     "month": "/wata",
     "pro": "Pro",
     "noAdsEver": "Babu talla, fasaloli na musamman",
@@ -153,7 +150,6 @@
     "annual": "Kowace shekara",
     "mostPopular": "MAFI SHAHARA",
     "currentPlan": "Tsarin yanzu",
-    "getStartedFree": "Fara kyauta",
     "activeProSub": "✓ Rajistar Pro mai aiki",
     "choosePayment": "Zaɓi hanyar biya",
     "freeFeatures": [

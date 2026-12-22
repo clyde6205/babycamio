@@ -6,7 +6,6 @@
     "heroTitle": "Peşəkar körpə monitorinqi",
     "heroTitleSub": "Hər bağlantı üçün hazır",
     "heroDesc": "Wi-Fi, mobil internet və ya lokal şəbəkə üzərindən peşəkar keyfiyyətli canlı video. Bütün dünyada Android cihazları üçün optimallaşdırılıb — hətta zəif internetdə də.",
-    "startFree": "Pulsuz monitorinqə başla",
     "signIn": "Daxil ol",
     "multiNetwork": "Çoxlu şəbəkə",
     "multiNetworkDesc": "Wi-Fi, mobil internet və lokal bağlantı arasında fasiləsiz keçid edir. 2G/3G/4G/5G-də işləyir.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Sadə, şəffaf qiymətlər",
     "subtitle": "Ailəniz üçün uyğun planı seçin",
-    "free": "Pulsuz",
-    "adSupported": "Reklamlı monitorinq",
     "month": "/ay",
     "pro": "Pro",
     "noAdsEver": "Reklamsız, premium imkanlar",
@@ -153,7 +150,6 @@
     "annual": "İllik",
     "mostPopular": "ƏN POPULYAR",
     "currentPlan": "Cari plan",
-    "getStartedFree": "Pulsuz başla",
     "activeProSub": "✓ Aktiv Pro abunəliyi",
     "choosePayment": "Ödəniş üsulunu seçin",
     "freeFeatures": [

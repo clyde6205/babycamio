@@ -6,7 +6,6 @@
     "heroTitle": "Haurtxoaren zaintza profesionala",
     "heroTitleSub": "Edozein konexiotarako egina",
     "heroDesc": "Kalitate profesionaleko zuzeneko bideoa Wi-Fi, datu mugikor edo sare lokalaren bidez. Mundu osoko Android gailuetarako optimizatua — banda-zabalera txikiarekin ere.",
-    "startFree": "Hasi doan zaintzen",
     "signIn": "Hasi saioa",
     "multiNetwork": "Sare anitz",
     "multiNetworkDesc": "Etenik gabe aldatzen da Wi-Fi, datu mugikor eta konexio lokalaren artean. 2G/3G/4G/5G-n dabil.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Prezio sinple eta gardenak",
     "subtitle": "Aukeratu zure familiarentzako plan egokia",
-    "free": "Doan",
-    "adSupported": "Zaintza iragarkiekin",
     "month": "/hileko",
     "pro": "Pro",
     "noAdsEver": "Iragarkirik gabe, premium funtzioak",
@@ -153,7 +150,6 @@
     "annual": "Urterokoa",
     "mostPopular": "EZAGUNENA",
     "currentPlan": "Uneko plana",
-    "getStartedFree": "Hasi doan",
     "activeProSub": "✓ Pro harpidetza aktiboa",
     "choosePayment": "Aukeratu ordainketa-modua",
     "freeFeatures": [

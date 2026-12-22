@@ -6,7 +6,6 @@
     "heroTitle": "Monatóireacht ghairmiúil ar leanaí",
     "heroTitleSub": "Oiriúnach do gach nasc",
     "heroDesc": "Físeán beo ar ardchaighdeán thar Wi-Fi, sonraí soghluaiste nó líonra áitiúil. Optamaithe do ghléasanna Android ar fud an domhain — fiú ar leithead banda íseal.",
-    "startFree": "Tosaigh saor in aisce",
     "signIn": "Logáil isteach",
     "multiNetwork": "Il-líonra",
     "multiNetworkDesc": "Aistríonn go réidh idir Wi-Fi, sonraí soghluaiste agus nasc áitiúil. Oibríonn ar 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Praghsanna simplí, soiléire",
     "subtitle": "Roghnaigh an plean ceart do do theaghlach",
-    "free": "Saor in aisce",
-    "adSupported": "Monatóireacht le fógraí",
     "month": "/mí",
     "pro": "Pro",
     "noAdsEver": "Gan fógraí, gnéithe préimhe",
@@ -153,7 +150,6 @@
     "annual": "Bliantúil",
     "mostPopular": "IS COITIANTA",
     "currentPlan": "Plean reatha",
-    "getStartedFree": "Tosaigh saor in aisce",
     "activeProSub": "✓ Síntiús Pro gníomhach",
     "choosePayment": "Roghnaigh modh íocaíochta",
     "freeFeatures": [

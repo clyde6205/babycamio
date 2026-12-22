@@ -6,7 +6,6 @@
     "heroTitle": "Propesional a panangbantay iti ubing",
     "heroTitleSub": "Para iti aniaman a koneksion",
     "heroDesc": "Live a video a propesional ti kalidadna babaen ti Wi-Fi, mobile data wenno lokal a network. Naaramid para kadagiti Android a device iti intero a lubong — uray no nabannayat ti internet.",
-    "startFree": "Rugian ti panangbantay a libre",
     "signIn": "Sumrek",
     "multiNetwork": "Adu a network",
     "multiNetworkDesc": "Agbaliw nga awan ti isardeng iti nagbaetan ti Wi-Fi, mobile data ken lokal a koneksion. Agandar iti 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Simple ken nalawag a presio",
     "subtitle": "Pilien ti umno a plano para iti pamiliam",
-    "free": "Libre",
-    "adSupported": "Panangbantay nga addaan ti ads",
     "month": "/bulan",
     "pro": "Pro",
     "noAdsEver": "Awan ti ads, premium a features",
@@ -153,7 +150,6 @@
     "annual": "Tinawen",
     "mostPopular": "KAPAPOPULARAN",
     "currentPlan": "Agdama a plano",
-    "getStartedFree": "Rugian a libre",
     "activeProSub": "✓ Aktibo a Pro subscription",
     "choosePayment": "Pilien ti wagas ti panagbayad",
     "freeFeatures": [

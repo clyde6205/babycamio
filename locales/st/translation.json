@@ -6,7 +6,6 @@
     "heroTitle": "Tlhokomelo ya lesea ya setsebi",
     "heroTitleSub": "Bakeng sa kgokahano efe kapa efe",
     "heroDesc": "Video e phelang ya boleng ba setsebi ka Wi-Fi, data ya mohala kapa marang-rang a lehae. E lokiselitswe disebediswa tsa Android lefatsheng ka bophara — le ha inthanete e lieha.",
-    "startFree": "Qala mahala",
     "signIn": "Kena",
     "multiNetwork": "Marang-rang a mangata",
     "multiNetworkDesc": "E fetoha ntle le tshitiso pakeng tsa Wi-Fi, data ya mohala le kgokahano ya lehae. E sebetsa ho 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Ditheko tse bonolo le tse hlakileng",
     "subtitle": "Kgetha moralo o loketseng lelapa la hao",
-    "free": "Mahala",
-    "adSupported": "Tlhokomelo e nang le dipapatso",
     "month": "/kgwedi",
     "pro": "Pro",
     "noAdsEver": "Ha ho dipapatso, dikarolo tse ikgethang",
@@ -139,7 +136,6 @@
     "annual": "Ka selemo",
     "mostPopular": "E RATWANG HO FETISISA",
     "currentPlan": "Moralo wa hajwale",
-    "getStartedFree": "Qala mahala",
     "activeProSub": "✓ Ngoliso ya Pro e sebetsang",
     "choosePayment": "Kgetha mokgwa wa tefo",
     "freeFeatures": [

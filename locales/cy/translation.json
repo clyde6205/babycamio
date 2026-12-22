@@ -6,7 +6,6 @@
     "heroTitle": "Monitro babi proffesiynol",
     "heroTitleSub": "Ar gyfer pob cysylltiad",
     "heroDesc": "Fideo byw o ansawdd proffesiynol dros Wi-Fi, data symudol neu rwydwaith lleol. Wedi'i optimeiddio ar gyfer dyfeisiau Android ledled y byd — hyd yn oed ar led band isel.",
-    "startFree": "Dechrau monitro am ddim",
     "signIn": "Mewngofnodi",
     "multiNetwork": "Aml-rwydwaith",
     "multiNetworkDesc": "Newid yn ddi-dor rhwng Wi-Fi, data symudol a chysylltiad lleol. Yn gweithio ar 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Prisiau syml, clir",
     "subtitle": "Dewiswch y cynllun iawn i'ch teulu",
-    "free": "Am ddim",
-    "adSupported": "Monitro gyda hysbysebion",
     "month": "/mis",
     "pro": "Pro",
     "noAdsEver": "Dim hysbysebion, nodweddion premiwm",
@@ -153,7 +150,6 @@
     "annual": "Blynyddol",
     "mostPopular": "MWYAF POBLOGAIDD",
     "currentPlan": "Cynllun presennol",
-    "getStartedFree": "Dechrau am ddim",
     "activeProSub": "✓ Tanysgrifiad Pro gweithredol",
     "choosePayment": "Dewiswch ddull talu",
     "freeFeatures": [

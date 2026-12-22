@@ -6,7 +6,6 @@
     "heroTitle": "Çagany hünärmen gözegçiligi",
     "heroTitleSub": "Islendik baglanyşyk üçin",
     "heroDesc": "Wi-Fi, mobil internet ýa-da ýerli tor arkaly hünärmen hilli göni wideo. Dünýäniň ähli ýerindäki Android enjamlary üçin sazlanan — gowşak internetde hem.",
-    "startFree": "Mugt başla",
     "signIn": "Giriş",
     "multiNetwork": "Köp tor",
     "multiNetworkDesc": "Wi-Fi, mobil internet we ýerli baglanyşygyň arasynda kesilmän geçýär. 2G/3G/4G/5G-de işleýär.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Ýönekeý we aýdyň bahalar",
     "subtitle": "Maşgalaňyz üçin laýyk meýilnamany saýlaň",
-    "free": "Mugt",
-    "adSupported": "Mahabatly gözegçilik",
     "month": "/aý",
     "pro": "Pro",
     "noAdsEver": "Mahabatsyz, premium mümkinçilikler",
@@ -139,7 +136,6 @@
     "annual": "Ýyllyk",
     "mostPopular": "IŇ MEŞHUR",
     "currentPlan": "Häzirki meýilnama",
-    "getStartedFree": "Mugt başla",
     "activeProSub": "✓ Işjeň Pro abunalygy",
     "choosePayment": "Töleg usulyny saýlaň",
     "freeFeatures": [

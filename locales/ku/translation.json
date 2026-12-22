@@ -6,7 +6,6 @@
     "heroTitle": "Çavdêriya pispor a pitikan",
     "heroTitleSub": "Ji bo her girêdanê",
     "heroDesc": "Vîdyoya zindî bi kalîteya pispor bi Wi-Fi, daneyên mobîl an tora herêmî. Ji bo amûrên Android li seranserê cîhanê hatiye baştirkirin — heta bi înterneta hêdî jî.",
-    "startFree": "Bêpere dest pê bike",
     "signIn": "Têkeve",
     "multiNetwork": "Gelek tor",
     "multiNetworkDesc": "Bê navber di navbera Wi-Fi, daneyên mobîl û girêdana herêmî de diguhere. Li ser 2G/3G/4G/5G dixebite.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Bihayên hêsan û zelal",
     "subtitle": "Plana guncaw ji bo malbata xwe hilbijêre",
-    "free": "Bêpere",
-    "adSupported": "Çavdêrî bi reklaman",
     "month": "/meh",
     "pro": "Pro",
     "noAdsEver": "Bê reklam, taybetmendiyên premium",
@@ -153,7 +150,6 @@
     "annual": "Salane",
     "mostPopular": "HERÎ NAVDAR",
     "currentPlan": "Plana niha",
-    "getStartedFree": "Bêpere dest pê bike",
     "activeProSub": "✓ Abonetiya Pro ya çalak",
     "choosePayment": "Rêbaza dayînê hilbijêre",
     "freeFeatures": [

@@ -6,7 +6,6 @@
     "heroTitle": "Monitoraġġ professjonali tat-tarbija",
     "heroTitleSub": "Mibni għal kull konnessjoni",
     "heroDesc": "Vidjo dirett ta' kwalità professjonali fuq Wi-Fi, data mobbli jew netwerk lokali. Ottimizzat għal apparati Android madwar id-dinja — anki b'bandwidth baxx.",
-    "startFree": "Ibda l-monitoraġġ b'xejn",
     "signIn": "Idħol",
     "multiNetwork": "Diversi netwerks",
     "multiNetworkDesc": "Jaqleb bla waqfien bejn Wi-Fi, data mobbli u konnessjoni lokali. Jaħdem fuq 2G/3G/4G/5G.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Prezzijiet sempliċi u ċari",
     "subtitle": "Agħżel il-pjan it-tajjeb għall-familja tiegħek",
-    "free": "B'xejn",
-    "adSupported": "Monitoraġġ b'reklami",
     "month": "/xahar",
     "pro": "Pro",
     "noAdsEver": "Bla reklami, karatteristiċi premium",
@@ -139,7 +136,6 @@
     "annual": "Kull sena",
     "mostPopular": "L-AKTAR POPULARI",
     "currentPlan": "Pjan attwali",
-    "getStartedFree": "Ibda b'xejn",
     "activeProSub": "✓ Abbonament Pro attiv",
     "choosePayment": "Agħżel il-metodu tal-ħlas",
     "freeFeatures": [

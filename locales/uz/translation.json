@@ -6,7 +6,6 @@
     "heroTitle": "Chaqaloqni professional kuzatish",
     "heroTitleSub": "Har qanday aloqa uchun",
     "heroDesc": "Wi-Fi, mobil internet yoki mahalliy tarmoq orqali professional sifatdagi jonli video. Butun dunyodagi Android qurilmalari uchun optimallashtirilgan — sust internetda ham.",
-    "startFree": "Bepul boshlash",
     "signIn": "Kirish",
     "multiNetwork": "Ko‘p tarmoqli",
     "multiNetworkDesc": "Wi-Fi, mobil internet va mahalliy aloqa o‘rtasida uzluksiz almashadi. 2G/3G/4G/5G da ishlaydi.",
@@ -129,8 +128,6 @@
   "pricing": {
     "title": "Oddiy va shaffof narxlar",
     "subtitle": "Oilangiz uchun mos tarifni tanlang",
-    "free": "Bepul",
-    "adSupported": "Reklamali kuzatuv",
     "month": "/oy",
     "pro": "Pro",
     "noAdsEver": "Reklamasiz, premium imkoniyatlar",
@@ -139,7 +136,6 @@
     "annual": "Yillik",
     "mostPopular": "ENG MASHHUR",
     "currentPlan": "Joriy tarif",
-    "getStartedFree": "Bepul boshlash",
     "activeProSub": "✓ Faol Pro obuna",
     "choosePayment": "To‘lov usulini tanlang",
     "freeFeatures": [

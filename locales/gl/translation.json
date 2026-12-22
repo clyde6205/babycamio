@@ -6,7 +6,6 @@
     "heroTitle": "Vixilancia profesional do bebé",
     "heroTitleSub": "Feito para calquera conexión",
     "heroDesc": "Vídeo en directo de calidade profesional por Wi-Fi, datos móbiles ou rede local. Optimizado para dispositivos Android de todo o mundo, mesmo con pouca largura de banda.",
-    "startFree": "Comeza a vixiar de balde",
     "signIn": "Iniciar sesión",
     "multiNetwork": "Multirrede",
     "multiNetworkDesc": "Cambia sen cortes entre Wi-Fi, datos móbiles e conexión local. Funciona en 2G/3G/4G/5G.",
@@ -143,8 +142,6 @@
   "pricing": {
     "title": "Prezos simples e transparentes",
     "subtitle": "Escolle o plan axeitado para a túa familia",
-    "free": "De balde",
-    "adSupported": "Vixilancia con anuncios",
     "month": "/mes",
     "pro": "Pro",
     "noAdsEver": "Sen anuncios, funcións premium",
@@ -153,7 +150,6 @@
     "annual": "Anual",
     "mostPopular": "O MÁIS POPULAR",
     "currentPlan": "Plan actual",
-    "getStartedFree": "Comezar de balde",
     "activeProSub": "✓ Subscrición Pro activa",
     "choosePayment": "Escolle o método de pagamento",
     "freeFeatures": [
