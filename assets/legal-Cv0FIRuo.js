@@ -1,0 +1,1 @@
+var e=new Date(`2026-12-22T00:00:00Z`),t=t=>e.toLocaleDateString(t||`en`,{year:`numeric`,month:`long`,day:`numeric`,timeZone:`UTC`});export{t};
