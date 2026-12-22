@@ -528,7 +528,7 @@ const CameraView = () => {
               <Video className="h-12 w-12 text-[hsl(213,80%,70%)]" />
             </div>
             <div className="text-center">
-              <h2 className="mb-1 text-xl font-bold capitalize">{friendlyName}</h2>
+              <h2 className="mb-1 text-xl font-bold first-letter:uppercase">{friendlyName}</h2>
               <p className="text-sm text-white/50">
                 {networkQuality === "excellent" ? t("camera.ready4k") : networkQuality === "good" ? t("camera.readyHd") : networkQuality === "fair" ? t("camera.readyStandard") : t("camera.readyLowBandwidth")}
               </p>

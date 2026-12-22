@@ -246,6 +246,14 @@ const Auth = ({ mode }: AuthProps) => {
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {mode === "signup" ? t("auth.createBtn") : t("auth.signInBtn")}
             </Button>
+            {mode === "signup" && (
+              <p className="text-center text-xs leading-relaxed text-primary-foreground/60" data-testid="signup-consent">
+                {T("By creating an account, you confirm you are at least 18 (or the age of majority where you live) and agree to the")}{" "}
+                <button type="button" onClick={() => navigate("/terms")} className="underline">{T("Terms of Service")}</button>{" "}
+                {T("and")}{" "}
+                <button type="button" onClick={() => navigate("/privacy")} className="underline">{T("Privacy Policy")}</button>.
+              </p>
+            )}
           </form>}
 
           {!reset && <p className="mt-6 text-center text-sm text-primary-foreground/50">

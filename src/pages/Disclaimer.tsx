@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { legalDate } from "@/lib/legal";
 import { ArrowLeft, Video, AlertTriangle } from "lucide-react";
 
 const Disclaimer = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="min-h-screen bg-background">
@@ -29,7 +30,7 @@ const Disclaimer = () => {
         </div>
 
         <h1>{t("disclaimer.title")}</h1>
-        <p className="text-muted-foreground">{t("disclaimer.lastUpdated")} {new Date().toLocaleDateString()}</p>
+        <p className="text-muted-foreground">{t("disclaimer.lastUpdated")} {legalDate(i18n.language)}</p>
 
         <h2>{t("disclaimer.notSubstitute")}</h2>
         <p><strong>{t("disclaimer.notSubstituteText")}</strong></p>

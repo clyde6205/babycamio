@@ -13,6 +13,10 @@
       "destination": "/seo/:page.html"
     },
     {
+      "source": "/:kind(viewer|invite-camera)/:token",
+      "destination": "/seo/share.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

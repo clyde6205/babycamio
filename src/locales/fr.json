@@ -451,6 +451,22 @@
     "we_can_t_reach_the_babycam_io_servers_ri_13xturg": "Impossible de joindre les serveurs de BabyCam.io pour le moment. Vérifiez votre connexion internet et réessayez dans quelques minutes.",
     "this_email_is_already_registered_sign_in_7uj60p": "Cet e-mail est déjà inscrit. Connectez-vous avec votre mot de passe, ou touchez Mot de passe oublié pour recevoir un code par e-mail.",
     "this_sign_in_link_has_expired_or_was_alr_2i4ie4": "Ce lien de connexion a expiré ou a déjà été utilisé. Connectez-vous avec votre mot de passe, ou utilisez Mot de passe oublié.",
-    "you_already_have_an_account_180rlsk": "Vous avez déjà un compte"
+    "you_already_have_an_account_180rlsk": "Vous avez déjà un compte",
+    "paste_it_into_a_viber_chat_1aa8pzg": "Collez-le dans une discussion Viber.",
+    "11_eligibility_and_age_1q8per2": "11. Conditions et âge",
+    "12_cameras_consent_and_local_laws_1fqfma7": "12. Caméras, consentement et lois locales",
+    "13_trademarks_and_intellectual_property_286agp": "13. Marques et propriété intellectuelle",
+    "14_ending_your_account_19ak38x": "14. Fermeture de votre compte",
+    "15_support_and_suggestions_1hzef6c": "15. Assistance et suggestions",
+    "accounts_are_for_adults_aged_18_or_older_wcww7k": "Les comptes sont réservés aux adultes de 18 ans ou plus. Si vous pensez qu'un enfant a créé un compte, écrivez à ceo@babycam.io et nous le supprimerons.",
+    "and_375fym": "et",
+    "babycam_io_the_babycam_name_and_logo_and_ne6l5z": "BabyCam.io™, le nom et le logo BabyCam, ainsi que le design et le logiciel de l'application appartiennent à BabyCam.io et sont protégés par le droit des marques, le droit d'auteur et d'autres lois. Vous ne pouvez pas les copier, les revendre ni les réutiliser sans autorisation écrite. Les vidéos et photos que vous enregistrez restent les vôtres.",
+    "by_creating_an_account_you_confirm_you_a_19xn10f": "En créant un compte, vous confirmez avoir au moins 18 ans (ou l'âge de la majorité là où vous vivez) et acceptez les",
+    "for_help_feedback_or_ideas_email_ceo_bab_11h24bc": "Pour de l'aide, un avis ou une idée, écrivez à ceo@babycam.io. Nous répondons dès que possible.",
+    "only_place_cameras_where_you_have_the_ri_r9f5it": "Placez des caméras uniquement là où vous en avez le droit et respectez les lois sur l'enregistrement et la vie privée de votre pays. Lorsque la loi l'exige, prévenez les autres adultes présents, comme la nounou, la famille ou les invités, qu'une caméra est allumée. N'utilisez jamais BabyCam.io pour surveiller des adultes à leur insu, dans des salles de bain ou dans des lieux où l'on s'attend à de l'intimité.",
+    "privacy_policy_ot76bn": "Politique de confidentialité",
+    "terms_of_service_1nx66rw": "Conditions d'utilisation",
+    "you_can_ask_us_to_delete_your_account_an_6dezpn": "Vous pouvez nous demander de supprimer votre compte et ses données à tout moment en écrivant à ceo@babycam.io. Nous pouvons suspendre ou fermer les comptes qui enfreignent ces conditions ou la loi.",
+    "you_must_be_at_least_18_years_old_or_the_1v5u2ia": "Vous devez avoir au moins 18 ans, ou l'âge de la majorité légale là où vous vivez s'il est plus élevé, pour créer un compte ou souscrire un abonnement. BabyCam.io est conçu pour les parents, tuteurs et personnes qui gardent des enfants. Les enfants peuvent apparaître à l'image, mais ne peuvent pas avoir de compte."
   }
 }

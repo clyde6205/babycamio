@@ -88,7 +88,7 @@ const ShareSheet = ({ open, onOpenChange, url, title, message, roomName, roomId 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md max-h-[92dvh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 capitalize"><QrCode className="h-5 w-5 text-primary" /> {t("shareHub.title", { name: title })}</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><QrCode className="h-5 w-5 text-primary" /> {t("shareHub.title", { name: title })}</DialogTitle>
           <DialogDescription>{t("shareHub.subtitle")}</DialogDescription>
         </DialogHeader>
 

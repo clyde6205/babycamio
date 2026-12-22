@@ -182,10 +182,20 @@ const ShareHub = ({ open, onOpenChange, title, url: fixedUrl, owner, message, he
     openExternal(env.platform === "ios" ? messengerUrl(url) : facebookUrl(url));
   };
 
+  const viber = async () => {
+    if (!url) return;
+    // viber:// only opens on phones; on a computer nothing would happen, so copy the link instead.
+    if (env.platform === "desktop") {
+      if (await copyText(full)) toast({ title: t("shareHub.linkCopied"), description: T("Paste it into a Viber chat.") });
+      return;
+    }
+    openExternal(viberUrl(full));
+  };
+
   const channels: Record<ShareChannel, { label: string; icon: typeof MessageCircle; tone: string; go: () => void }> = {
     whatsapp: { label: T("WhatsApp"), icon: MessageCircle, tone: "bg-[#25D366]", go: () => openExternal(whatsappUrl(full, phone)) },
     messenger: { label: T("Messenger"), icon: MessageCircle, tone: "bg-[#0084FF]", go: () => void messenger() },
-    viber: { label: T("Viber"), icon: Phone, tone: "bg-[#7360F2]", go: () => openExternal(viberUrl(full)) },
+    viber: { label: T("Viber"), icon: Phone, tone: "bg-[#7360F2]", go: () => void viber() },
     telegram: { label: T("Telegram"), icon: Send, tone: "bg-[#229ED9]", go: () => url && openExternal(telegramUrl(url, text)) },
     line: { label: T("LINE"), icon: MessageSquare, tone: "bg-[#06C755]", go: () => openExternal(lineUrl(full)) },
     sms: { label: T("SMS"), icon: MessageSquare, tone: "bg-slate-500", go: () => openExternal(smsUrl(full, phone)) },
@@ -233,7 +243,7 @@ const ShareHub = ({ open, onOpenChange, title, url: fixedUrl, owner, message, he
           className="left-0 top-0 flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col items-center justify-center gap-5 rounded-none border-0 bg-white p-6 text-slate-900 sm:rounded-none"
           onClick={() => setBig(false)}
         >
-          <DialogTitle className="text-center text-2xl font-bold capitalize">{title}</DialogTitle>
+          <DialogTitle className="text-center text-2xl font-bold first-letter:uppercase">{title}</DialogTitle>
           <DialogDescription className="sr-only">{t("shareFlow.scanHint")}</DialogDescription>
           <div data-testid="qr-big" className="rounded-2xl bg-white p-3 shadow-[0_0_0_1px_rgba(0,0,0,0.08)]">
             <QRCodeCanvas value={url} size={Math.min(window.innerWidth, window.innerHeight) * 0.78} level="M" marginSize={2} />
@@ -252,7 +262,7 @@ const ShareHub = ({ open, onOpenChange, title, url: fixedUrl, owner, message, he
         className="max-h-[92dvh] w-[calc(100vw-1.5rem)] max-w-md grid-cols-[minmax(0,1fr)] gap-4 overflow-y-auto overflow-x-hidden rounded-2xl p-4 sm:p-5"
       >
         <DialogHeader className="text-left">
-          <DialogTitle className="capitalize">{heading || t("shareHub.title", { name: title })}</DialogTitle>
+          <DialogTitle className="first-letter:uppercase">{heading || t("shareHub.title", { name: title })}</DialogTitle>
           <DialogDescription>{subheading || t("shareHub.subtitle")}</DialogDescription>
         </DialogHeader>
 

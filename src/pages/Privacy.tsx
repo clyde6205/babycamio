@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { legalDate } from "@/lib/legal";
+import { T } from "@/lib/tx";
 import { ArrowLeft, Video } from "lucide-react";
 
 const Privacy = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="min-h-screen bg-background">
@@ -22,7 +24,7 @@ const Privacy = () => {
 
       <main className="mx-auto max-w-3xl px-5 py-8 prose prose-sm dark:prose-invert">
         <h1>{t("privacy.title")}</h1>
-        <p className="text-muted-foreground">{t("privacy.lastUpdated")} {new Date().toLocaleDateString()}</p>
+        <p className="text-muted-foreground">{t("privacy.lastUpdated")} {legalDate(i18n.language)}</p>
 
         <h2>{t("privacy.infoCollect")}</h2>
         <p>{t("privacy.infoCollectText")}</p>
@@ -54,6 +56,7 @@ const Privacy = () => {
 
         <h2>{t("privacy.childrensPrivacy")}</h2>
         <p>{t("privacy.childrensPrivacyText")}</p>
+        <p>{T("Accounts are for adults aged 18 or older. If you believe a child has created an account, email ceo@babycam.io and we will delete it.")}</p>
 
         <h2>{t("privacy.changes")}</h2>
         <p>{t("privacy.changesText")}</p>

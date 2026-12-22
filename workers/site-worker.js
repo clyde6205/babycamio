@@ -25,6 +25,8 @@ function target(pathname) {
   if (LANGS.has(seg)) return { file: `${seg}/index.html`, spa: false };
   if (SEO.has(seg)) return { file: `seo/${seg}.html`, spa: false };
   if (seg === "") return { file: "index.html", spa: false };
+  // Private shared camera links: invite preview for chat apps, never indexed.
+  if (/^(viewer|invite-camera)\/[^/]+$/.test(seg)) return { file: "seo/share.html", spa: false, fallback: "index.html" };
   const last = seg.split("/").pop();
   if (last.includes(".")) return { file: seg, spa: true };
   return { file: "index.html", spa: false };
@@ -48,9 +50,9 @@ export default {
     if (url.hostname === "www.babycam.io") return Response.redirect(`https://babycam.io${url.pathname}${url.search}`, 308);
     if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
     const ref = env.SITE_REF || "cf-dist";
-    let { file, spa } = target(url.pathname);
+    let { file, spa, fallback } = target(url.pathname);
     let res = await fromGithub(ref, file);
-    if (res.status === 404 && spa) { file = "index.html"; res = await fromGithub(ref, file); }
+    if (res.status === 404 && (spa || fallback)) { file = fallback || "index.html"; res = await fromGithub(ref, file); }
     if (!res.ok) return new Response("Not found", { status: 404, headers: SECURITY });
     const ext = file.split(".").pop().toLowerCase();
     const headers = new Headers(SECURITY);

@@ -1,10 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { T } from "@/lib/tx";
+import { legalDate } from "@/lib/legal";
 import { ArrowLeft, Video } from "lucide-react";
 
 const Terms = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="min-h-screen bg-background">
@@ -22,7 +24,7 @@ const Terms = () => {
 
       <main className="mx-auto max-w-3xl px-5 py-8 prose prose-sm dark:prose-invert">
         <h1>{t("terms.title")}</h1>
-        <p className="text-muted-foreground">{t("terms.lastUpdated")} {new Date().toLocaleDateString()}</p>
+        <p className="text-muted-foreground">{t("terms.lastUpdated")} {legalDate(i18n.language)}</p>
 
         <h2>{t("terms.acceptance")}</h2>
         <p>{t("terms.acceptanceText")}</p>
@@ -53,6 +55,21 @@ const Terms = () => {
 
         <h2>{t("terms.contact")}</h2>
         <p>{t("terms.contactText")} <strong>ceo@babycam.io</strong>.</p>
+
+        <h2>{T("11. Eligibility and Age")}</h2>
+        <p>{T("You must be at least 18 years old, or the age of legal majority where you live if that is higher, to create an account or buy a subscription. BabyCam.io is made for parents, guardians and caregivers. Children may appear on camera, but they may not hold an account.")}</p>
+
+        <h2>{T("12. Cameras, Consent and Local Laws")}</h2>
+        <p>{T("Only place cameras where you have the right to do so, and follow the recording and privacy laws where you live. Where the law requires it, tell other adults in the room, such as nannies, relatives or guests, that a camera is on. Never use BabyCam.io for hidden surveillance of adults, in bathrooms, or anywhere people expect privacy.")}</p>
+
+        <h2>{T("13. Trademarks and Intellectual Property")}</h2>
+        <p>{T("BabyCam.io™, the BabyCam name and logo, and the app's design and software belong to BabyCam.io and are protected by trademark, copyright and other laws. You may not copy, resell or reuse them without written permission. Videos and pictures you record remain yours.")}</p>
+
+        <h2>{T("14. Ending Your Account")}</h2>
+        <p>{T("You can ask us to delete your account and its data at any time by emailing ceo@babycam.io. We may suspend or close accounts that break these terms or the law.")}</p>
+
+        <h2>{T("15. Support and Suggestions")}</h2>
+        <p>{T("For help, feedback or ideas, email ceo@babycam.io. We reply as soon as we can.")}</p>
       </main>
 
       <footer className="border-t px-5 py-6 text-center text-xs text-muted-foreground">

@@ -50,3 +50,24 @@ export function routeShell(shell, { path, title, description }) {
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
   return html;
 }
+
+// Shared camera links (/viewer/<token>, /invite-camera/<token>) are pasted into WhatsApp, Messenger,
+// Viber, LINE, Telegram, SMS… and opened from QR codes. Their preview card should say what the link
+// is, and these private links must never be indexed by search engines.
+export const SHARE_META = {
+  title: "Watch my baby camera live — BabyCam.io",
+  description: "Tap to watch the live baby camera. Opens in your browser — no app or sign-up needed.",
+};
+
+/** App shell for private shared camera links: invite preview text and noindex. */
+export function shareShell(shell) {
+  let html = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(SHARE_META.title)}</title>`);
+  html = setAttr(html, /(<meta name="description" content=")([^"]*)(")/, SHARE_META.description, "description");
+  html = setAttr(html, /(<meta property="og:title" content=")([^"]*)(")/, SHARE_META.title, "og:title");
+  html = setAttr(html, /(<meta property="og:description" content=")([^"]*)(")/, SHARE_META.description, "og:description");
+  html = setAttr(html, /(<meta name="twitter:title" content=")([^"]*)(")/, SHARE_META.title, "twitter:title");
+  html = setAttr(html, /(<meta name="twitter:description" content=")([^"]*)(")/, SHARE_META.description, "twitter:description");
+  html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
+  html = html.replace(/\s*<meta name="robots" content="[^"]*"\s*\/?>/g, "");
+  return html.replace("</head>", '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
+}
