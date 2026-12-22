@@ -25,6 +25,9 @@ function target(pathname) {
   if (LANGS.has(seg)) return { file: `${seg}/index.html`, spa: false };
   if (SEO.has(seg)) return { file: `seo/${seg}.html`, spa: false };
   if (seg === "") return { file: "index.html", spa: false };
+  // How-to guides (static pages).
+  if (seg === "guides") return { file: "guides/index.html", spa: false, fallback: "index.html" };
+  if (/^guides\/[a-z0-9-]+$/.test(seg)) return { file: `${seg}.html`, spa: false, fallback: "index.html" };
   // Private shared camera links: invite preview for chat apps, never indexed.
   if (/^(viewer|invite-camera)\/[^/]+$/.test(seg)) return { file: "seo/share.html", spa: false, fallback: "index.html" };
   const last = seg.split("/").pop();

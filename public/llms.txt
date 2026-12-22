@@ -1,0 +1,29 @@
+# BabyCam.io
+
+> BabyCam.io turns any phone, tablet or computer into a live video baby monitor. Use a spare phone as the camera and watch from anywhere over Wi-Fi or mobile data — no special hardware and no app store needed (it installs from the browser). Available in 100+ languages.
+
+## What it does
+- Live HD video and sound from the baby's room, watched from any phone, tablet or computer
+- Cry detection (AI) and motion alerts
+- Two-way audio (talk to the baby)
+- Works on Wi-Fi and mobile data; falls back to sound only on a very weak connection
+- Private sharing with family by QR code, WhatsApp, Messenger, Viber, Telegram, LINE, SMS or email; access can be revoked at any time
+- Video is encrypted in transit (not end-to-end encrypted)
+
+## Plans
+- Free trial: 60 days from sign-up, with ads. After 60 days, Pro is required to keep using the app.
+- BabyCam Pro: US$10.97 per month or US$99 per year — no ads, more cameras and Pro features. Pay by card (Stripe) or PayPal.
+
+## Links
+- Home: https://babycam.io/
+- Sign up (60-day free trial): https://babycam.io/signup
+- Install from the browser: https://babycam.io/install
+- Pricing: https://babycam.io/pricing
+- Guides: https://babycam.io/guides
+  - Use an old phone as a baby monitor: https://babycam.io/guides/old-phone-baby-monitor
+  - Baby monitor without Wi-Fi (mobile data): https://babycam.io/guides/baby-monitor-without-wifi
+  - Let grandparents watch the baby live: https://babycam.io/guides/share-baby-monitor-with-grandparents
+- Terms: https://babycam.io/terms · Privacy: https://babycam.io/privacy
+- Support: ceo@babycam.io
+
+BabyCam.io is a monitoring aid and does not replace adult supervision or safe-sleep practices.

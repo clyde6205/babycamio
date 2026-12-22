@@ -67,6 +67,9 @@ const CopyrightFooter = ({ variant = "dark", showLinks = true }: CopyrightFooter
             <button onClick={() => navigate("/disclaimer")} className={`text-[11px] ${linkClass}`}>
               Disclaimer
             </button>
+            <a href="/guides" className={`text-[11px] ${linkClass}`}>
+              {T("Guides")}
+            </a>
           </div>
         )}
       </div>

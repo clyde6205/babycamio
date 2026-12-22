@@ -7,7 +7,7 @@ export const SITE = "https://babycam.io";
 export const ROUTES = [
   {
     path: "pricing",
-    title: "Pricing — Free & Pro Baby Monitor Plans | BabyCam.io",
+    title: "Pricing — 60-Day Free Trial & BabyCam Pro Plans | BabyCam.io",
     description:
       "Try BabyCam free for 60 days, then go Pro for unlimited rooms, no ads, AI cry detection and two-way audio. Pay by card or PayPal.",
   },

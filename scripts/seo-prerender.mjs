@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROUTES, routeShell, shareShell } from "./route-seo.mjs";
+import { GUIDES, guidePage, guidesIndex } from "./guides.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIST = path.join(ROOT, "dist");
@@ -64,10 +65,19 @@ const page = (lang) => {
       {
         "@type": "SoftwareApplication", name: "BabyCam.io", applicationCategory: "LifestyleApplication",
         operatingSystem: "Android, iOS, Windows, macOS, Web", url: urlFor(lang), description: desc, inLanguage: hreflangOf(lang),
-        offers: [{ "@type": "Offer", price: "0", priceCurrency: "USD", name: p("free") }],
+        offers: [
+          { "@type": "Offer", price: "0", priceCurrency: "USD", name: p("free"), description: "60-day free trial", eligibleDuration: { "@type": "QuantitativeValue", value: 60, unitCode: "DAY" } },
+          { "@type": "Offer", price: "10.97", priceCurrency: "USD", name: "BabyCam Pro (monthly)", url: `${SITE}/pricing` },
+          { "@type": "Offer", price: "99.00", priceCurrency: "USD", name: "BabyCam Pro (yearly)", url: `${SITE}/pricing` },
+        ],
         image: `${SITE}/og-image.jpg`,
+        publisher: { "@id": `${SITE}/#org` },
       },
-      { "@type": "Organization", name: "BabyCam.io", url: SITE, logo: `${SITE}/app-icon-512.png`, email: "ceo@babycam.io" },
+      {
+        "@type": "Organization", "@id": `${SITE}/#org`, name: "BabyCam.io", url: SITE, logo: `${SITE}/app-icon-512.png`, email: "ceo@babycam.io",
+        contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: "ceo@babycam.io", availableLanguage: ["English", "Filipino", "Spanish"] }],
+        sameAs: ["https://facebook.com/babycam.io", "https://instagram.com/babycam.io", "https://x.com/babycamio"],
+      },
     ],
   };
   return `<!doctype html>
@@ -138,7 +148,7 @@ const page = (lang) => {
       <p class="note">${esc(t("disclaimerBanner"))}</p>
       <footer>
         <div class="langs">🌐 ${langLinks}</div>
-        <p>${esc(String(t("copyright")).replace("{{year}}", String(new Date().getFullYear())))} · <a href="/terms">${esc(t("terms"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a> · <a href="mailto:ceo@babycam.io">ceo@babycam.io</a></p>
+        <p>${esc(String(t("copyright")).replace("{{year}}", String(new Date().getFullYear())))} · <a href="/terms">${esc(t("terms"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a> · <a href="/guides">Guides</a> · <a href="mailto:ceo@babycam.io">ceo@babycam.io</a></p>
       </footer>
     </div>
   </body>
@@ -173,6 +183,11 @@ if (fs.existsSync(shellPath)) {
   }
 }
 
+// How-to guides (English) at /guides and /guides/<slug>.
+fs.mkdirSync(path.join(DIST, "guides"), { recursive: true });
+fs.writeFileSync(path.join(DIST, "guides", "index.html"), guidesIndex());
+for (const g of GUIDES) fs.writeFileSync(path.join(DIST, "guides", `${g.slug}.html`), guidePage(g));
+
 // Sitemap with hreflang alternates for every language page plus key app pages.
 const today = new Date().toISOString().slice(0, 10);
 const altXml = langs.map((c) => `    <xhtml:link rel="alternate" hreflang="${hreflangOf(c)}" href="${urlFor(c)}"/>`).join("\n")
@@ -180,6 +195,8 @@ const altXml = langs.map((c) => `    <xhtml:link rel="alternate" hreflang="${hre
 const langUrls = langs.map((c) => `  <url>\n    <loc>${urlFor(c)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${c === "en" ? "1.0" : "0.9"}</priority>\n${altXml}\n  </url>`);
 const appUrls = [["pricing", "0.8"], ["signup", "0.7"], ["install", "0.7"], ["terms", "0.3"], ["privacy", "0.3"], ["disclaimer", "0.3"]]
   .map(([p, pr]) => `  <url>\n    <loc>${SITE}/${p}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${pr}</priority>\n  </url>`);
+appUrls.push(...["guides", ...GUIDES.map((g) => `guides/${g.slug}`)]
+  .map((p) => `  <url>\n    <loc>${SITE}/${p}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.7</priority>\n  </url>`));
 fs.writeFileSync(path.join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...langUrls, ...appUrls].join("\n")}\n</urlset>\n`);
 

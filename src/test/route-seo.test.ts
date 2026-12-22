@@ -57,13 +57,13 @@ describe("shared camera links (QR / chat apps)", () => {
     const realFetch = globalThis.fetch;
     globalThis.fetch = (async (u: string) => { requested.push(String(u).split("/").slice(-2).join("/")); return new Response("<html></html>", { status: 200 }); }) as typeof fetch;
     try {
-      for (const p of ["/viewer/abc-123", "/invite-camera/abc", "/dashboard"]) {
+      for (const p of ["/viewer/abc-123", "/invite-camera/abc", "/dashboard", "/guides", "/guides/old-phone-baby-monitor"]) {
         const res = await worker.fetch(new Request(`https://babycam.io${p}`), { SITE_REF: "test" });
         expect(res.status).toBe(200);
       }
     } finally {
       globalThis.fetch = realFetch;
     }
-    expect(requested).toEqual(["seo/share.html", "seo/share.html", "test/index.html"]);
+    expect(requested).toEqual(["seo/share.html", "seo/share.html", "test/index.html", "guides/index.html", "guides/old-phone-baby-monitor.html"]);
   });
 });
