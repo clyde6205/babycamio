@@ -7,6 +7,8 @@ const SITE = "https://babycam.io";
 const MODEL = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 const BATCH = 18; // phrases per AI call
 const CALLS = 6; // AI calls per minute
+export const BATCH_CHARS = 1200; // English characters per AI call, so long (legal) texts are not cut off
+export const MAX_TRIES = 4; // after this many failed tries a phrase is left for a person
 const KEEP = "BabyCam, BabyCam.io, BabyCam.io™, Pro, QR, Wi-Fi, PayPal, GCash, Maya, GrabPay, PayMongo, M-Pesa, Chrome, Safari, iPhone, Android, Messenger, WhatsApp, Telegram, Viber, LINE, Facebook, LiveKit, Stripe, SMS, HD, 4K";
 
 // Main languages first, then the Philippines, then the rest. Legal pages go last.
@@ -27,6 +29,27 @@ function valid(en, v) {
   if (typeof v !== "string" || !v.trim() || v.split("|").length !== String(en).split("|").length) return false;
   if (/^\s*[{[]/.test(v) && !/^\s*[{[]/.test(String(en))) return false;
   return (String(en).match(/{{\s*\w+\s*}}/g) || []).every((h) => v.includes(h));
+}
+
+// Plans this minute's AI calls: new phrases grouped up to BATCH keys / BATCH_CHARS characters,
+// then phrases that failed before, one per call. Phrases that failed MAX_TRIES times are skipped.
+export function planBatches(todo, en, tries) {
+  const order = (a, b) => (LEGAL.test(a) - LEGAL.test(b)) || a.localeCompare(b);
+  const live = todo.filter((k) => (tries[k] || 0) < MAX_TRIES);
+  const fresh = live.filter((k) => !tries[k]).sort(order);
+  const retry = live.filter((k) => tries[k]).sort(order);
+  const batches = [];
+  let cur = [], chars = 0;
+  for (const k of fresh) {
+    if (batches.length >= CALLS) break;
+    const size = JSON.stringify(en[k]).length;
+    if (cur.length && (cur.length >= BATCH || chars + size > BATCH_CHARS)) { batches.push(cur); cur = []; chars = 0; }
+    if (batches.length >= CALLS) break;
+    cur.push(k); chars += size;
+  }
+  if (cur.length && batches.length < CALLS) batches.push(cur);
+  for (const k of retry) { if (batches.length >= CALLS) break; batches.push([k]); }
+  return batches;
 }
 
 async function getJson(url) {
@@ -67,15 +90,13 @@ async function tick(env) {
   for (const lang of ORDER) {
     if (finished.has(lang)) continue;
     const done = new Set((await env.DB.prepare("SELECT k FROM tr WHERE lang=?1").bind(lang).all()).results.map((r) => r.k));
-    const dead = new Set((await env.DB.prepare("SELECT k FROM fails WHERE lang=?1 AND n>=2").bind(lang).all()).results.map((r) => r.k));
+    const tries = Object.fromEntries((await env.DB.prepare("SELECT k, n FROM fails WHERE lang=?1").bind(lang).all()).results.map((r) => [r.k, r.n]));
     let have;
     try { have = flat(await getJson(`${SITE}/locales/${lang}/translation.json`)); } catch { continue; }
-    const todo = Object.keys(en).filter((k) => !(k in have) && !done.has(k) && !dead.has(k))
-      .sort((a, b) => (LEGAL.test(a) - LEGAL.test(b)) || a.localeCompare(b));
+    const todo = Object.keys(en).filter((k) => !(k in have) && !done.has(k) && (tries[k] || 0) < MAX_TRIES);
     if (!todo.length) { await env.DB.prepare("INSERT OR REPLACE INTO meta VALUES (?1, ?2)").bind("done:" + lang, enCount).run(); continue; }
 
-    const batches = [];
-    for (let i = 0; i < todo.length && batches.length < CALLS; i += BATCH) batches.push(todo.slice(i, i + BATCH));
+    const batches = planBatches(todo, en, tries);
     let saved = 0, failed = 0;
     const results = await Promise.allSettled(batches.map(async (keys) => {
       const src = Object.fromEntries(keys.map((k) => [k, en[k]]));
@@ -83,7 +104,8 @@ async function tick(env) {
       return { keys, src, out };
     }));
     const writes = [];
-    for (const r of results) {
+    const fail = (k) => env.DB.prepare("INSERT INTO fails VALUES (?1, ?2, 1) ON CONFLICT(lang, k) DO UPDATE SET n = n + 1").bind(lang, k);
+    for (const [i, r] of results.entries()) {
       if (r.status === "rejected") {
         const msg = String(r.reason?.message || r.reason);
         if (/daily|allocation|4006|neurons/i.test(msg)) {
@@ -92,13 +114,15 @@ async function tick(env) {
           await env.DB.prepare("INSERT OR REPLACE INTO meta VALUES ('last_error', ?1)").bind(msg.slice(0, 300)).run();
           return { lang, paused: true, msg: msg.slice(0, 200) };
         }
-        await env.DB.prepare("INSERT OR REPLACE INTO meta VALUES ('last_error', ?1)").bind(msg.slice(0, 300)).run();
+        await env.DB.prepare("INSERT OR REPLACE INTO meta VALUES ('last_error', ?1)").bind(`${lang}: ${msg}`.slice(0, 300)).run();
+        // A broken or cut-off answer counts as a failed try, so the same call is not repeated forever.
+        for (const k of batches[i]) { writes.push(fail(k)); failed++; }
         continue;
       }
       const { keys, src, out } = r.value;
       for (const k of keys) {
         if (valid(src[k], out?.[k])) { writes.push(env.DB.prepare("INSERT OR REPLACE INTO tr VALUES (?1, ?2, ?3)").bind(lang, k, JSON.stringify(out[k]))); saved++; }
-        else { writes.push(env.DB.prepare("INSERT INTO fails VALUES (?1, ?2, 1) ON CONFLICT(lang, k) DO UPDATE SET n = n + 1").bind(lang, k)); failed++; }
+        else { writes.push(fail(k)); failed++; }
       }
     }
     if (writes.length) await env.DB.batch(writes);
@@ -123,7 +147,7 @@ export default {
     }
     if (url.pathname === "/status") {
       const per = (await env.DB.prepare("SELECT lang, count(*) n FROM tr GROUP BY lang").all()).results;
-      const fails = (await env.DB.prepare("SELECT lang, count(*) n FROM fails WHERE n>=2 GROUP BY lang").all()).results;
+      const fails = (await env.DB.prepare("SELECT lang, count(*) n FROM fails WHERE n>=4 GROUP BY lang").all()).results;
       const rowsMeta = (await env.DB.prepare("SELECT name, value FROM meta").all()).results;
       const meta = Object.fromEntries(rowsMeta.filter((r) => !r.name.startsWith("done:")).map((r) => [r.name, r.value]));
       meta.finished_languages = rowsMeta.filter((r) => r.name.startsWith("done:")).map((r) => r.name.slice(5)).join(",");
