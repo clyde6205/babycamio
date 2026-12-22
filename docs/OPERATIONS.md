@@ -35,7 +35,7 @@ Never commit or print a secret. Where each one lives:
 
 | Feature | Secret | Where | Status on 21 Dec 2026 |
 |---|---|---|---|
-| Live video | `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_URL` | Supabase → Edge Functions → Secrets | **Missing — owner must add** (LiveKit Cloud → Settings → Keys). Until then cameras show "LiveKit is not configured". |
+| Live video | `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `LIVEKIT_URL` | Supabase Vault (`livekit_api_key`, `livekit_api_secret`, `livekit_url`), read by `livekit-token` via `livekit_config()`; Edge Function secrets of the same names override | Set 22 Dec 2026 (Vault); LiveKit accepted the keys. |
 | Email (alerts, confirmations, password reset) | `resend_api_key`, `ops_email_from` | Supabase Vault | Set (send-only key limited to babycam.io). |
 | AI | `ai_api_key` (or function secret `AI_API_KEY`) and the `babycam-ai` worker secret `AI_KEY` — the same value | Supabase Vault + Cloudflare worker secret | Set. To rotate: change both to one new value. |
 | Translation job lock | `engine_job_key` | Supabase Vault | Set (generated inside the database). |

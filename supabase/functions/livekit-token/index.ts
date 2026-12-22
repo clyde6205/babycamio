@@ -165,9 +165,16 @@ serve(async (req) => {
       return json({ error: "Use a current viewer link from the camera owner" }, 403);
     }
 
-    const apiKey = Deno.env.get("LIVEKIT_API_KEY");
-    const apiSecret = Deno.env.get("LIVEKIT_API_SECRET");
-    const livekitUrl = Deno.env.get("LIVEKIT_URL");
+    // Function secrets first; otherwise the keys stored in Supabase Vault (read by the service role only).
+    let apiKey = Deno.env.get("LIVEKIT_API_KEY");
+    let apiSecret = Deno.env.get("LIVEKIT_API_SECRET");
+    let livekitUrl = Deno.env.get("LIVEKIT_URL");
+    if (!apiKey || !apiSecret || !livekitUrl) {
+      const { data: cfg } = await supabase.rpc("livekit_config");
+      apiKey = apiKey || (cfg as any)?.key || undefined;
+      apiSecret = apiSecret || (cfg as any)?.secret || undefined;
+      livekitUrl = livekitUrl || (cfg as any)?.url || undefined;
+    }
     if (!apiKey || !apiSecret || !livekitUrl) {
       return json({
         error: "LiveKit is not configured",
