@@ -8,6 +8,7 @@ import path from "node:path";
 import { ROUTES, routeShell, shareShell } from "./route-seo.mjs";
 import { GUIDES, guidePage, guidesIndex } from "./guides.mjs";
 import { installHowTo } from "./install-howto.mjs";
+import { appGraph, ldScript, withAppLd } from "./app-ld.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIST = path.join(ROOT, "dist");
@@ -60,29 +61,7 @@ const page = (lang) => {
   const app = (p2) => `/${p2}?lng=${encodeURIComponent(lang)}`;
   const howTo = installHowTo(lang === "en" ? en.install : dict[lang]?.install, hreflangOf(lang), urlFor(lang));
   const langLinks = langs.map((c) => `<a href="${c === "en" ? "/" : `/${c}/`}" hreflang="${hreflangOf(c)}" lang="${c}"${c === lang ? ' aria-current="page"' : ""}>${esc(names[c]?.name || c)}</a>`).join(" ");
-  const ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "WebPage", "@id": urlFor(lang), url: urlFor(lang), name: title, description: desc, inLanguage: hreflangOf(lang) },
-      {
-        "@type": "SoftwareApplication", name: "BabyCam.io", applicationCategory: "LifestyleApplication",
-        operatingSystem: "Android, iOS, Windows, macOS, Web", url: urlFor(lang), description: desc, inLanguage: hreflangOf(lang),
-        offers: [
-          { "@type": "Offer", price: "0", priceCurrency: "USD", name: p("free"), description: "60-day free trial", eligibleDuration: { "@type": "QuantitativeValue", value: 60, unitCode: "DAY" } },
-          { "@type": "Offer", price: "10.97", priceCurrency: "USD", name: "BabyCam Pro (monthly)", url: `${SITE}/pricing` },
-          { "@type": "Offer", price: "99.00", priceCurrency: "USD", name: "BabyCam Pro (yearly)", url: `${SITE}/pricing` },
-        ],
-        image: `${SITE}/og-image.jpg`,
-        publisher: { "@id": `${SITE}/#org` },
-      },
-      {
-        "@type": "Organization", "@id": `${SITE}/#org`, name: "BabyCam.io", url: SITE, logo: `${SITE}/app-icon-512.png`, email: "ceo@babycam.io",
-        contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: "ceo@babycam.io", availableLanguage: ["English", "Filipino", "Spanish"] }],
-        sameAs: ["https://facebook.com/babycam.io", "https://instagram.com/babycam.io", "https://x.com/babycamio"],
-      },
-      ...(howTo ? [howTo.ld] : []),
-    ],
-  };
+  const ld = appGraph({ inLanguage: hreflangOf(lang), pageUrl: urlFor(lang), title, desc, freeName: p("free"), howToLd: howTo?.ld });
   return `<!doctype html>
 <html lang="${esc(lang)}" dir="${dir}">
   <head>
@@ -108,7 +87,7 @@ const page = (lang) => {
     <meta name="twitter:title" content="${esc(title)}">
     <meta name="twitter:description" content="${esc(desc)}">
     <meta name="twitter:image" content="${SITE}/og-image.jpg">
-    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+    ${ldScript(ld)}
     <style>
       *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:#0a1628;color:#eef3ff;line-height:1.5}
       a{color:#8fc1ff}.wrap{max-width:960px;margin:0 auto;padding:20px}
@@ -180,8 +159,12 @@ if (fs.existsSync(shellPath)) {
   let shell = fs.readFileSync(shellPath, "utf8");
   // Public app pages get their own title, description and canonical (served via vercel.json rewrites).
   fs.mkdirSync(path.join(DIST, "seo"), { recursive: true });
-  for (const route of ROUTES) fs.writeFileSync(path.join(DIST, "seo", `${route.path}.html`), routeShell(shell, route));
+  const routeBase = withAppLd(shell, en, { webPage: false });
+  for (const route of ROUTES) fs.writeFileSync(path.join(DIST, "seo", `${route.path}.html`), routeShell(routeBase, route));
   fs.writeFileSync(path.join(DIST, "seo", "share.html"), shareShell(shell));
+  // Full app/offer/organization/HowTo structured data on the English home page.
+  shell = withAppLd(shell, en);
+  fs.writeFileSync(shellPath, shell);
   if (!shell.includes('hreflang="x-default"')) {
     shell = shell.replace('<link rel="canonical" href="https://babycam.io/" />', `<link rel="canonical" href="https://babycam.io/" />\n    ${alternates}`);
     fs.writeFileSync(shellPath, shell);
