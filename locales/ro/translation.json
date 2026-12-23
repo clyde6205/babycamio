@@ -788,12 +788,54 @@
     "contactText": "Dacă ai întrebări despre acest disclaimer, contactează-ne la",
     "importantBanner": "IMPORTANT: Citește cu atenție acest disclaimer înainte de a utiliza BabyCam.io.",
     "indemnification": "Indemnizare",
-    "indemnificationText": "Te angajezi să indemnizezi și să scuti BabyCam.io de orice cereri, daune sau cheltuieli rezultate din utilizarea Serviciului sau încalcarea acestor termeni."
+    "indemnificationText": "Te angajezi să indemnizezi și să scuti BabyCam.io de orice cereri, daune sau cheltuieli rezultate din utilizarea Serviciului sau încalcarea acestor termeni.",
+    "lastUpdated": "Ultima actualizare:",
+    "noMedical": "Nu există garanții medicale sau de siguranță",
+    "noMedicalText": "BabyCam.io nu oferă sfaturi medicale, diagnostice sau garanții de siguranță. Funcțiile precum \"detecția plângerilor\" și \"alerte de mișcare\" sunt asistate de AI și pot produce rezultate false pozitive sau negative. Nu vă bazați niciodată doar pe aceste funcții pentru siguranța copilului dumneavoastră.",
+    "notSubstitute": "Nu înlocuiește supravegherea",
+    "notSubstituteText": "BabyCam.io este un instrument de monitorizare și NU înlocuiește supravegherea adecvată în persoană a copiilor, sugari sau dependenților. Părinții și îngrijitorii trebuie să asigure întotdeauna o supraveghere fizică adecvată, indiferent de utilizarea acestui Serviciu.",
+    "serviceAvailability": "Disponibilitatea serviciului",
+    "serviceAvailabilityText": "Transmiterea în direct depinde de conectivitatea la internet, de capacitățile dispozitivelor și de infrastructura terților (LiveKit). Nu putem garanta 100% disponibilitate. Pot apărea întreruperi de serviciu din cauza problemelor de rețea, întreținerii sau circumstanțelor care nu depind de noi.",
+    "thirdParty": "Servicii de Terți",
+    "thirdPartyText": "BabyCam.io se integrează cu servicii terțe, inclusiv LiveKit (streaming), Stripe, PayPal, PayMongo și M-Pesa (plăți). Nu suntem responsabili pentru disponibilitatea, acuratețea sau securitatea acestor servicii terțe.",
+    "title": "Avertisment",
+    "userResponsibility": "Responsabilitatea utilizatorului",
+    "userResponsibilityList": [
+      "Asigurându-vă că utilizarea Serviciului respectă legile și reglementările locale",
+      "Obținerea consimțământului de la toate persoanele care pot fi înregistrate sau monitorizate",
+      "Menținerea securității contului dvs. și a codurilor de acces partajate",
+      "Siguranța fizică și bunăstarea oricărei persoane monitorizate"
+    ],
+    "userResponsibilityText": "Ești singur responsabil pentru:"
   },
   "privacy": {
     "yourRightsEmail": "ceo@babycam.io",
     "yourRightsSuffix": "pentru a exercita aceste drepturi.",
-    "yourRightsText": "Aveți dreptul să accesați, corectați sau ștergeți datele personale în orice moment. Contactați-ne la"
+    "yourRightsText": "Aveți dreptul să accesați, corectați sau ștergeți datele personale în orice moment. Contactați-ne la",
+    "changes": "10. Schimbări",
+    "changesText": "Este posibil să actualizăm această politică periodic. Vă vom notifica despre modificările semnificative prin email sau prin notificare în aplicație.",
+    "childrensPrivacy": "9. Confidențialitatea copiilor",
+    "cookies": "8. Biscuiți",
+    "cookiesText": "Folosim cookie-uri esențiale doar pentru autentificare și gestionarea sesiunilor. Nu folosim cookie-uri de urmărire sau publicitare pe planurile plătite.",
+    "dataSecurity": "6. Securitatea datelor",
+    "dataSecurityText": "Folosim criptare standard de industrie (TLS 1.3) și tokenuri de autentificare securizate. Cheile API sunt stocate criptate. Accesul la datele utilizatorilor este restricționat doar personalului autorizat.",
+    "dataSharing": "5. Partajarea datelor",
+    "dataSharingText": "Nu vânzăm, schimbăm sau închiriem informațiile personale. Putem împărți date doar atunci când este cerut de lege sau pentru a proteja drepturile noastre.",
+    "howWeUse": "2. Cum folosim informațiile dvs.",
+    "howWeUseList": [
+      "Pentru a oferi și a menține Serviciul",
+      "Pentru a gestiona contul și abonamentul dvs.",
+      "Pentru a trimite notificări importante ale serviciului",
+      "Pentru a îmbunătăți calitatea și performanța Serviciului"
+    ],
+    "infoCollect": "1. Informațiile pe care le colectăm",
+    "infoCollectText": "Culegem adresa dvs. de email, numele de afișare și informațiile despre dispozitiv atunci când creați un cont. Nu accesăm, stocăm sau procesăm conținutul fluxurilor dvs. video.",
+    "lastUpdated": "Ultima actualizare:",
+    "paymentInfo": "4. Informații de plată",
+    "paymentInfoText": "Procesarea plăților este gestionată de furnizori terți (Stripe, PayPal, PayMongo, M-Pesa). Nu stocăm numere de card de credit sau detalii bancare. Stocăm doar referințele de tranzacție și starea abonamentului.",
+    "title": "Politica de Confidențialitate",
+    "videoStreamData": "3. Datele fluxului video",
+    "videoStreamDataText": "Fluxurile video și audio sunt criptate în timpul transmiterii și sunt relayate prin intermediul serverelor noastre de streaming doar către vizitatori pe care îi permiteți. Fluxurile nu sunt înregistrate sau stocate decât dacă activați înregistrarea. Dacă activați detectarea plângerilor, scurte clipuri audio sunt trimise la serverele noastre pentru a detecta plânsul."
   },
   "terms": {
     "acceptableUse": "5. Utilizare acceptabilă",

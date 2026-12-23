@@ -837,7 +837,8 @@
     "videoStreamData": "3. Dữ liệu luồng video",
     "videoStreamDataText": "Luồng video và âm thanh được mã hóa trong quá trình truyền và được chuyển tiếp thông qua máy chủ luồng của chúng tôi chỉ đến người xem bạn cho phép. Luồng không được ghi lại hoặc lưu trữ trừ khi bạn bật chức năng ghi lại. Nếu bạn bật phát hiện khóc, các đoạn âm thanh ngắn sẽ được gửi đến máy chủ của chúng tôi để phát hiện tiếng khóc.",
     "yourRights": "7. Quyền của bạn",
-    "yourRightsEmail": "ceo@babycam.io"
+    "yourRightsEmail": "ceo@babycam.io",
+    "yourRightsSuffix": "để thực hiện các quyền này."
   },
   "terms": {
     "privacyDataSuffix": "để biết chi tiết.",
@@ -847,6 +848,17 @@
     "subscriptionPaymentsText": "Tài khoản miễn phí bao gồm các tính năng hạn chế với hỗ trợ quảng cáo. Đăng ký Pro được tính phí hàng tháng theo mức giá đã liệt kê. Bạn có thể hủy bất kỳ lúc nào; truy cập tiếp tục cho đến hết kỳ thanh toán.",
     "title": "Điều khoản Dịch vụ",
     "userAccounts": "3. Tài khoản người dùng",
-    "userAccountsText": "Bạn phải cung cấp thông tin chính xác khi tạo tài khoản. Bạn chịu trách nhiệm bảo mật thông tin đăng nhập của tài khoản. Bạn phải đủ 18 tuổi để sử dụng Dịch vụ này."
+    "userAccountsText": "Bạn phải cung cấp thông tin chính xác khi tạo tài khoản. Bạn chịu trách nhiệm bảo mật thông tin đăng nhập của tài khoản. Bạn phải đủ 18 tuổi để sử dụng Dịch vụ này.",
+    "acceptableUse": "5. Điều khoản sử dụng hợp lệ",
+    "acceptableUseText": "Bạn đồng ý sử dụng Dịch vụ chỉ để giám sát hợp pháp (ví dụ: giám sát trẻ em, an ninh nhà cửa). Bạn không được sử dụng Dịch vụ để theo dõi cá nhân mà không có sự đồng ý của họ khi bị cấm theo pháp luật.",
+    "acceptance": "1. Đồng ý với các Điều khoản",
+    "acceptanceText": "Bằng cách truy cập hoặc sử dụng BabyCam.io (\"Dịch vụ này\"), bạn đồng ý tuân theo các Điều khoản Dịch vụ này. Nếu bạn không đồng ý, vui lòng không sử dụng Dịch vụ.",
+    "changesToTerms": "9. Thay đổi điều khoản",
+    "contact": "10. Liên hệ",
+    "contactText": "Có câu hỏi về các điều khoản này? Liên hệ với chúng tôi tại",
+    "description": "2. Mô tả dịch vụ",
+    "descriptionText": "BabyCam.io cung cấp dịch vụ giám sát video trực tiếp bằng công nghệ phát trực tuyến cấp doanh nghiệp. Dịch vụ cho phép người dùng thiết lập camera và chia sẻ quyền truy cập với những người xem được ủy quyền.",
+    "disclaimerWarranties": "7. Từ chối bảo hành",
+    "privacyData": "4. Quyền riêng tư & Dữ liệu"
   }
 }

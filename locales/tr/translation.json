@@ -788,7 +788,25 @@
     "contactText": "Bu uyarı hakkında sorunuz varsa, bize şu adresden ulaşın",
     "importantBanner": "ÖNEMLİ: Lütfen BabyCam.io kullanmadan önce bu uyarıyı dikkatlice okuyun.",
     "indemnification": "Zimmet",
-    "indemnificationText": "Servisi kullanarak veya bu şartları ihlal ederek doğan herhangi bir iddianame, zarar veya masrafdan BabyCam.io'yu korumak ve zarar görmemeniz konusunda sizi zorunlu tutuyorsunuz."
+    "indemnificationText": "Servisi kullanarak veya bu şartları ihlal ederek doğan herhangi bir iddianame, zarar veya masrafdan BabyCam.io'yu korumak ve zarar görmemeniz konusunda sizi zorunlu tutuyorsunuz.",
+    "lastUpdated": "Son güncelleme:",
+    "noMedical": "Tıbbi veya Güvenlik Garantileri Yok",
+    "noMedicalText": "BabyCam.io, tıbbi tavsiye, teşhis veya güvenlik garantisi sunmaz. \"Ağlama algılama\" ve \"hareket uyarıları\" gibi özellikler AI desteklidir ve yanlış pozitif veya negatif sonuçlar verebilir. Çocuğunuzun güvenliğini bu özelliklere yalnızca dayanmayın.",
+    "notSubstitute": "Gözlem Yeri Değildir",
+    "notSubstituteText": "BabyCam.io, bir izleme aracıdır ve çocuklar, bebekler veya bağımlıların uygun kişisel gözetiminin yerine geçmez. Bu Hizmetin kullanılmasıyla birlikte, ebeveynler ve bakıcılar her zaman uygun fiziksel gözetimin sağlandığından emin olmalıdır.",
+    "serviceAvailability": "Hizmet Kullanılabilirliği",
+    "serviceAvailabilityText": "Canlı yayın internet bağlantısına, cihaz yeteneklerine ve üçüncü taraf altyapısına (LiveKit) bağlıdır. 100% çalışma süresini garanti edemeyiz. Ağ sorunları, bakım veya kontrolümüz dışındaki durumlar nedeniyle hizmet kesintileri meydana gelebilir.",
+    "thirdParty": "Üçüncü Taraf Hizmetleri",
+    "thirdPartyText": "BabyCam.io, LiveKit (yayın), Stripe, PayPal, PayMongo ve M-Pesa (ödeme) gibi üçüncü taraf hizmetlerle entegre edilir. Bu üçüncü taraf hizmetlerin mevcutluğu, doğruluğu veya güvenliği konusunda sorumluluk taşımamaktayız.",
+    "title": "Uyarı",
+    "userResponsibility": "Kullanıcı Sorumluluğu",
+    "userResponsibilityList": [
+      "Hizmetinizin yerel yasalar ve düzenlemelere uygun olduğundan emin olun",
+      "Kayıt edilebilecek veya izlenebilecek tüm kişilerin iznini alın",
+      "Hesabınızın ve paylaşılan erişim kodlarının güvenliğini sağlayın",
+      "İzlenen herhangi bir kişinin fiziksel güvenliği ve refahını sağlayın"
+    ],
+    "userResponsibilityText": "Sadece sen sorumlusun:"
   },
   "privacy": {
     "yourRightsEmail": "ceo@babycam.io",
@@ -816,7 +834,10 @@
     "title": "Gizlilik Politikası",
     "videoStreamData": "3. Video Akış Verileri",
     "videoStreamDataText": "Video ve ses akışları geçiş sırasında şifrelenir ve yalnızca izin verdiğiniz izleyicilere aktarılır. Akışlar kaydedilmez veya saklanmaz, kaydı açmadığınız sürece. Ağlama algılama açtığınız zaman, ağlama algılamak için kısa ses klipleri sunucularımıza gönderilir.",
-    "yourRights": "7. Hakkınız"
+    "yourRights": "7. Hakkınız",
+    "changes": "10. Değişiklikler",
+    "changesText": "Bu politikamızı zaman zaman güncelleyebiliriz. Email veya uygulama içi bildirimle önemli değişikliklerden size haberdar edeceğiz.",
+    "childrensPrivacy": "9. Çocukların Gizliliği"
   },
   "terms": {
     "acceptableUse": "5. Uygun Kullanım",

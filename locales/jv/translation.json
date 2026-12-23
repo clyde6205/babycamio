@@ -834,7 +834,8 @@
     "paymentInfo": "4. Informasi Pembayaran",
     "paymentInfoText": "Pengolahan pembayaran diurus oleh penyedia pihak ketiga (Stripe, PayPal, PayMongo, M-Pesa). Kami tidak menyimpan nomor kartu kredit atau detail bank. Kami hanya menyimpan referensi transaksi dan status langganan.",
     "title": "Kebijakan Privasi",
-    "videoStreamData": "3. Data Stream Video"
+    "videoStreamData": "3. Data Stream Video",
+    "videoStreamDataText": "Video lan audio stream digawet di transit lan diarahkan lewat server streaming kami cuma ke penonton yang dibenareng. Stream ora direkam lan disimpen kalo ora nyala rekaman. Kalo nyala deteksi nyengir, klip audio pendek dikirim ke server kami buat ngedeteksi nyengir."
   },
   "terms": {
     "limitationLiability": "8. Batasan Tanggung Jawab",
@@ -847,6 +848,15 @@
     "subscriptionPaymentsText": "Akun gratis termasuk fitur terbatas dengan dukungan iklan. Langganan Pro dibebankan bulanan pada tarif yang terdaftar. Anda dapat membatalkan kapan saja; akses berlanjut hingga akhir periode pembayaran.",
     "title": "Syarat dan Ketentuan",
     "userAccounts": "3. Akun Pengguna",
-    "userAccountsText": "Anda harus memberikan informasi yang akurat saat membuat akun. Anda bertanggung jawab atas keamanan kredensial akun Anda. Anda harus berusia minimal 18 tahun untuk menggunakan Layanan ini."
+    "userAccountsText": "Anda harus memberikan informasi yang akurat saat membuat akun. Anda bertanggung jawab atas keamanan kredensial akun Anda. Anda harus berusia minimal 18 tahun untuk menggunakan Layanan ini.",
+    "acceptableUse": "5. Penggunaan Yang Dapat Diterima",
+    "acceptableUseText": "Kowé setuju nganggo Sarana cuma nggunakake kanggo tujuan pemantauan yang sah (misalnya, pemantauan bayi, keamanan rumah). Kowé ora bisa nganggo Sarana kanggo mengawasi orang tanpa ketahuan atau persetujuan mereka, nglawarane di larang dening undang-undang.",
+    "acceptance": "1. Setuju Aturan",
+    "acceptanceText": "Dengan mengakses atau menggunakan BabyCam.io (\"Layanan ini\"), Anda setuju untuk terikat oleh Syarat dan Ketentuan Layanan ini. Jika Anda tidak setuju, jangan menggunakan Layanan ini.",
+    "changesToTerms": "9. Perubahan Syarat",
+    "contact": "10. Kontak",
+    "contactText": "Pertanyaan tentang syarat-syarat ini? Hubungi kami di",
+    "description": "2. Keterangan Layanan",
+    "descriptionText": "BabyCam.io ngedhas layanan pemantauan video langsung nganggo teknologi streaming kelas enterprise. Layanan iki ngelakoni pengguna ngatur kamera lan ngasih akses kanggo penglihatan yeng diizinkan."
   }
 }
