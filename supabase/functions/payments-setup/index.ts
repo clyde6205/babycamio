@@ -117,6 +117,41 @@ serve(async (req) => {
       return await status(supabase, {});
     }
 
+    // ── Every saved key: list (masked), reveal one in full, set or remove any of them.
+    if (action === "list_keys") {
+      const { data, error } = await supabase.rpc("payment_key_list");
+      if (error) return json({ error: error.message }, 500);
+      return json({ keys: (data || []).map((k: any) => ({ name: k.name, last4: k.last4, updated_at: k.updated_at })) });
+    }
+    if (action === "reveal_key") {
+      const name = String(body.name || "");
+      // Show a saved key only after the founder re-enters their password (when the account has one).
+      const hasPassword = (user.app_metadata?.providers || []).includes("email");
+      if (hasPassword) {
+        const probe = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false } });
+        const { error: pwErr } = await probe.auth.signInWithPassword({ email: user.email!, password: String(body.password || "") });
+        if (pwErr) return json({ error: "Wrong password" }, 403);
+      }
+      // Read through the allow-listed vault function only, never arbitrary function environment variables.
+      const { data: value } = await supabase.rpc("payment_key", { _name: name });
+      if (typeof value !== "string" || !value) return json({ error: "That key is not saved here" }, 404);
+      console.log(`[payments-setup] reveal ${name} by ${user.id}`);
+      return json({ value });
+    }
+    if (action === "set_key") {
+      const name = String(body.name || "");
+      const value = String(body.value || "").trim();
+      if (!value || value.length > 4096 || /[\r\n\0]/.test(value)) return json({ error: "Paste a single-line value." }, 400);
+      await save(name, value);
+      console.log(`[payments-setup] set ${name} by ${user.id}`);
+      return await status(supabase, {});
+    }
+    if (action === "remove_key") {
+      await save(String(body.name || ""), "");
+      console.log(`[payments-setup] remove ${String(body.name || "")} by ${user.id}`);
+      return await status(supabase, {});
+    }
+
     if (action === "disconnect") {
       const names: Record<string, string[]> = {
         stripe: ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"],
