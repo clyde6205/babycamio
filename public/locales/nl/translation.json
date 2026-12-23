@@ -788,7 +788,26 @@
     "contactText": "Als je vragen hebt over deze disclaimer, neem dan contact met ons op via",
     "importantBanner": "BELANGRIJK: Lees deze disclaimer zorgvuldig voordat je BabyCam.io gebruikt.",
     "indemnification": "Schadevergoeding",
-    "indemnificationText": "Je gaat ermee akkoord BabyCam.io te vrijwaren en te beschermen tegen eventuele aanspraken, schade of kosten die voortvloeien uit je gebruik van de Dienst of overtreding van deze voorwaarden."
+    "indemnificationText": "Je gaat ermee akkoord BabyCam.io te vrijwaren en te beschermen tegen eventuele aanspraken, schade of kosten die voortvloeien uit je gebruik van de Dienst of overtreding van deze voorwaarden.",
+    "lastUpdated": "Laatst bijgewerkt:",
+    "noMedical": "Geen medische of veiligheidsgaranties",
+    "noMedicalText": "BabyCam.io biedt geen medisch advies, diagnoses of veiligheidsgaranties. Functies zoals \"huilherkenning\" en \"bewegingalarm\" worden door AI ondersteund en kunnen vals-positieve of vals-negatieve resultaten opleveren. Verlaat je nooit alleen op deze functies voor de veiligheid van je kind.",
+    "notSubstitute": "Niet een vervanger voor toezicht",
+    "limitationLiability": "Beperking van de aansprakelijkheid",
+    "notSubstituteText": "BabyCam.io is een monitoringsinstrument en is GEEN vervanging voor de juiste persoonlijke supervisie van kinderen, baby's of afhankelijken. Ouders en verzorgers moeten altijd ervoor zorgen dat er voldoende fysieke supervisie is, ongeacht het gebruik van deze Dienst.",
+    "serviceAvailability": "Beschikbaarheid van de Dienst",
+    "serviceAvailabilityText": "Live streaming is afhankelijk van internetverbinding, apparaatcapaciteiten en derdeninfrastructuur (LiveKit). We kunnen geen 100% beschikbaarheid garanderen. Onderbrekingen in de dienst kunnen optreden door netwerkproblemen, onderhoud of omstandigheden die buiten onze controle liggen.",
+    "thirdParty": "Diensten van derden",
+    "thirdPartyText": "BabyCam.io werkt samen met derden zoals LiveKit (streaming), Stripe, PayPal, PayMongo en M-Pesa (betalingen). We zijn niet verantwoordelijk voor de beschikbaarheid, nauwkeurigheid of veiligheid van deze diensten van derden.",
+    "title": "Opschrift",
+    "userResponsibility": "Gebruikersverantwoordelijkheid",
+    "userResponsibilityList": [
+      "Zorg ervoor dat uw gebruik van de Dienst voldoet aan de lokale wetten en voorschriften",
+      "Verkregen toestemming van alle personen die mogelijk worden opgenomen of in de gaten gehouden",
+      "Het behoud van de veiligheid van uw account en gedeelde toegangscodes",
+      "De lichamelijke veiligheid en het welzijn van de personen die worden in de gaten gehouden"
+    ],
+    "userResponsibilityText": "Je bent alleen verantwoordelijk voor:"
   },
   "privacy": {
     "childrensPrivacyText": "Deze dienst is bedoeld voor ouders en voogden die hun eigen kinderen in de gaten houden. We verzamelen bewust geen gegevens van kinderen onder de 13.",
@@ -816,7 +835,10 @@
     "yourRights": "7. Je Rechten",
     "yourRightsEmail": "ceo@babycam.io",
     "yourRightsSuffix": "om deze rechten uit te oefenen.",
-    "yourRightsText": "Je hebt het recht om je persoonlijke gegevens te bekijken, te corrigeren of te verwijderen. Neem contact met ons op via"
+    "yourRightsText": "Je hebt het recht om je persoonlijke gegevens te bekijken, te corrigeren of te verwijderen. Neem contact met ons op via",
+    "changes": "10. Wijzigingen",
+    "changesText": "We kunnen deze beleid regelmatig bijwerken. We zullen je op de hoogte brengen van belangrijke wijzigingen via e-mail of een melding in de app.",
+    "childrensPrivacy": "9. Privacy van kinderen"
   },
   "terms": {
     "acceptableUse": "5. Aanvaardbaar gebruik",

@@ -837,7 +837,8 @@
     "videoStreamData": "3. Dane strumienia wideo",
     "videoStreamDataText": "Strumienie wideo i audio są szyfrowane w trakcie transmisji i przekazywane przez nasze serwery strumieniowe tylko do widzów, których zezwolisz. Strumienie nie są nagrywane ani przechowywane, chyba że włączysz nagrywanie. Jeśli włączysz wykrywanie płaczu, krótkie klipy audio są wysyłane na nasze serwery w celu wykrycia płaczu.",
     "yourRights": "7. Twoje prawa",
-    "yourRightsEmail": "ceo@babycam.io"
+    "yourRightsEmail": "ceo@babycam.io",
+    "yourRightsSuffix": "aby skorzystać z tych praw."
   },
   "terms": {
     "privacyDataSuffix": "dla szczegółów.",
@@ -847,6 +848,19 @@
     "subscriptionPaymentsText": "Konta bezpłatne zawierają ograniczone funkcje z reklamami. Subskrypcje Pro są rozliczane miesięcznie za podaną stawkę. Możesz anulować subskrypcję w dowolnym momencie; dostęp trwa do końca okresu rozliczeniowego.",
     "title": "Warunki użytkowania",
     "userAccounts": "3. Konta użytkowników",
-    "userAccountsText": "Musisz podać prawdziwe informacje podczas tworzenia konta. Jesteś odpowiedzialny za utrzymanie bezpieczeństwa swoich danych logowania. Musisz mieć co najmniej 18 lat, aby korzystać z tej usługi."
+    "userAccountsText": "Musisz podać prawdziwe informacje podczas tworzenia konta. Jesteś odpowiedzialny za utrzymanie bezpieczeństwa swoich danych logowania. Musisz mieć co najmniej 18 lat, aby korzystać z tej usługi.",
+    "acceptableUse": "5. Akceptowalne użycie",
+    "acceptableUseText": "Zgadzasz się używać Usługi wyłącznie do legalnego monitorowania (np. monitorowanie dziecka, bezpieczeństwo domu). Nie wolno używać Usługi do nadzorowania osób bez ich wiedzy lub zgody, gdzie jest to zabronione przez prawo.",
+    "acceptance": "1. Akceptacja regulaminu",
+    "acceptanceText": "Dostępując lub korzystając z BabyCam.io (\"Usługi\"), zgadzasz się być związany tymi Warunkami Użytkowania. Jeśli się nie zgadzasz, nie korzystaj z Usługi.",
+    "changesToTerms": "9. Zmiany w warunkach",
+    "contact": "10. Kontakt",
+    "description": "2. Opis usługi",
+    "contactText": "Pytania dotyczące tych warunków? Skontaktuj się z nami na",
+    "descriptionText": "BabyCam.io zapewnia usługi monitorowania wideo w czasie rzeczywistym za pomocą technologii strumieniowej klasy enterprise. Usługa pozwala użytkownikom ustawić kamery i udostępnić dostęp uprawnionym widzom.",
+    "disclaimerWarranties": "7. Zrzeczenie się gwarancji",
+    "limitationLiability": "8. Ograniczenie odpowiedzialności",
+    "limitationLiabilityText": "W ŻADNYM PRZYPADKU BABYCAM.IO NIE PONOSI ODPOWIEDZIALNOŚCI ZA JAKIEKOLWIEK POŚREDNIE, NIEPRZYMUSZONE, SZCZEGÓLNE LUB NIEPRZYMUSZONE SKUTKI POWSTAŁE W WYNIKU KORZYSTANIA Z USŁUGI.",
+    "privacyData": "4. Prywatność i dane"
   }
 }

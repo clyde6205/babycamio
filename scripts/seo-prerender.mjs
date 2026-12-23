@@ -9,6 +9,7 @@ import { ROUTES, routeShell, shareShell } from "./route-seo.mjs";
 import { GUIDES, guidePage, guidesIndex } from "./guides.mjs";
 import { installHowTo } from "./install-howto.mjs";
 import { appGraph, ldScript, withAppLd } from "./app-ld.mjs";
+import { seoDescription, seoTitle } from "./seo-text.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIST = path.join(ROOT, "dist");
@@ -54,8 +55,9 @@ const page = (lang) => {
   const p = (k) => get(lang, "pricing", k);
   const installLabel = get(lang, "install", "installNow");
   const dir = RTL.has(lang) ? "rtl" : "ltr";
-  const title = `${t("heroTitle")} — ${t("heroTitleSub")} | BabyCam.io`;
-  const desc = t("heroDesc");
+  const title = seoTitle(t("heroTitle"), t("heroTitleSub")); // fits search results; the page keeps both lines
+  const lead = t("heroDesc");
+  const desc = seoDescription(lead);
   const freeFeatures = (dict[lang]?.pricing?.freeFeatures || en.pricing.freeFeatures).slice(0, 5);
   const proFeatures = (dict[lang]?.pricing?.proFeatures || en.pricing.proFeatures).slice(0, 7);
   const app = (p2) => `/${p2}?lng=${encodeURIComponent(lang)}`;
@@ -113,7 +115,7 @@ const page = (lang) => {
       </header>
       <section class="hero">
         <h1>${esc(t("heroTitle"))}<small>${esc(t("heroTitleSub"))}</small></h1>
-        <p class="lead">${esc(desc)}</p>
+        <p class="lead">${esc(lead)}</p>
         <div class="cta">
           <a class="btn primary" href="${app("signup")}">${esc(t("startFree"))}</a>
           <a class="btn ghost" href="${app("install")}">📲 ${esc(installLabel)}</a>

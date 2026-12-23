@@ -847,6 +847,16 @@
     "subscriptionPaymentsText": "Akaun percuma termasuk ciri-ciri terhad dengan sokongan iklan. Langganan Pro dibayar bulanan pada kadar yang disenaraikan. Anda boleh membatalkan pada bila-bila masa; akses terus sehingga akhir tempoh pembayaran.",
     "title": "Terma Perkhidmatan",
     "userAccounts": "3. Akaun Pengguna",
-    "userAccountsText": "Anda mesti menyediakan maklumat yang tepat semasa membuat akaun. Anda bertanggungjawab untuk mengekalkan keselamatan kredential akaun anda. Anda mesti berumur sekurang-kurangnya 18 tahun untuk menggunakan Perkhidmatan ini."
+    "userAccountsText": "Anda mesti menyediakan maklumat yang tepat semasa membuat akaun. Anda bertanggungjawab untuk mengekalkan keselamatan kredential akaun anda. Anda mesti berumur sekurang-kurangnya 18 tahun untuk menggunakan Perkhidmatan ini.",
+    "acceptableUse": "5. Penggunaan yang Dibenarkan",
+    "acceptableUseText": "Anda bersetuju untuk menggunakan Perkhidmatan hanya untuk tujuan pemantauan yang sah (misalnya, pemantauan bayi, keselamatan rumah). Anda tidak boleh menggunakan Perkhidmatan untuk mengawasi individu tanpa pengetahuan atau persetujuan mereka di mana dilarang oleh undang-undang.",
+    "acceptance": "1. Pengakuan Terma",
+    "acceptanceText": "Dengan mengakses atau menggunakan BabyCam.io (\"Perkhidmatan ini\"), anda bersetuju untuk dipersoalkan oleh Syarat Perkhidmatan ini. Jika anda tidak bersetuju, jangan gunakan Perkhidmatan ini.",
+    "contact": "10. Hubungi Kami",
+    "contactText": "Ada soalan mengenai syarat-syarat ini? Hubungi kami di",
+    "description": "2. Penerangan Perkhidmatan",
+    "descriptionText": "BabyCam.io menyediakan perkhidmatan pemantauan video langsung menggunakan teknologi penstriman berkelas syarikat. Perkhidmatan ini membolehkan pengguna menyiapkan kamera dan berkongsi akses dengan penonton yang berkuasa.",
+    "limitationLiability": "8. Had Penghadangan Tanggungjawab",
+    "privacyData": "4. Privasi & Data"
   }
 }

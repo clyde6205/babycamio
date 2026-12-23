@@ -804,10 +804,57 @@
     "when_the_60_days_end_your_account_is_loc_9pec4f": "Kada ti 60 araw ti natapos, ti account ti nalukad kon walay ti upgrade ti Pro. Sa panahon ti nalukad, maikaw ti agsign-in, tingnan ti plan, upgrade ken basaan ti terms, pero ti cameras, live viewing ken sharing walay ti agtrabaho, diay ti aganit ti miyembro ti pamilya nga agtitingnan ti cameras.",
     "your_60_day_free_trial_of_babycam_io_is_1domzgi": "Nakapag-uman ti 60 araw ti free trial mo iti BabyCam.io. I-upgrade ti Pro para maki-uli iti paggamit iti kamera mo, live video, ken sharing. Nakapapanat ti account mo ken recordings, para maki-uli iti lugar ti nangipag-uman mo.",
     "your_free_trial_has_ended_22cfbq": "Nakapag-uman ti free trial mo",
-    "guides_16q9230": "Mangipagayat"
+    "guides_16q9230": "Mangipagayat",
+    "couldn_t_cancel_the_invitation_1t54asn": "Di makakansela ti agtangap",
+    "couldn_t_save_the_qr_code_9lhjmn": "Adi ti nakasave ti QR code",
+    "couldn_t_send_the_invitation_1knv7x9": "Awan ti makapadala ti agtangap.",
+    "couldn_t_share_the_qr_code_c5sjn7": "Adi ti maipakita ti QR code"
   },
   "privacy": {
     "changes": "10. Pagbabago",
-    "changesText": "Makapag-update kami ng policy na ito mula sa panahon sa panahon. Babalaan kami sa inyo ng mga mahahalagang pagbabago sa pamamagitan ng email o in-app notification."
+    "changesText": "Makapag-update kami ng policy na ito mula sa panahon sa panahon. Babalaan kami sa inyo ng mga mahahalagang pagbabago sa pamamagitan ng email o in-app notification.",
+    "childrensPrivacy": "9. Pribasyo ti mga Agtaan",
+    "cookies": "8. Cookies",
+    "cookiesText": "Agti ti cookies a met ti essential ti authentication ti session management ti agbiag. Di ti agti ti cookies a tracking ti advertising ti paid plans.",
+    "dataSecurityText": "Agmamaetmi ti encryption nga standard a ti industry (TLS 1.3) ken secure authentication tokens. Agtiagay ti API keys nga encrypted. Agtutulong ti access ti data ti user kada agtutulong ti authorized personnel laeng.",
+    "dataSharing": "5. Pagpamuno ti Datos",
+    "dataSharingText": "Adi ti nagbebenta, nagtatrade, o nag-uutang ti imo personal nga informasyon. Maipakita kami ti datos kadagiti panagtawag ti batas o para ti proteksyonan ti amon karapatan.",
+    "howWeUse": "2. Agkano ti Agamit iti Imformasyon Mo",
+    "howWeUseList": [
+      "Ti agserbi ken ti agpapaay ti serbisyo",
+      "Ti agmaneo ti imo account ken ti imo subscription",
+      "Ti agpadama ti mahalag ti notifikasyon ti serbisyo",
+      "Ti agimproba ti kalidad ken ti pagtawda ti serbisyo"
+    ],
+    "infoCollectText": "Nakakamamay nga agammamay ti email address mo, display name, ken device information ti panag-ipaturo ti account. Diak ti agkakaam ti, agsasapul ti, o agproses ti content ti video streams mo.",
+    "infoCollect": "1. Ti Informasyon Ami Ti Agamit",
+    "lastUpdated": "Nakapagpamati ti:",
+    "paymentInfo": "4. Impormasyon ti Pagbayad",
+    "paymentInfoText": "Ti agsasao ti pagproses ti pagbayad iti mga provider a maysa a parte (Stripe, PayPal, PayMongo, M-Pesa). Adu ti BabyCam.io a nagammang ti numero ti credit card o detalyado ti bangko. Adu ti BabyCam.io a nagammang iti referensia ti transaksyon ken estado ti subscripsyon.",
+    "title": "Pagtutulungan ti Privacy",
+    "videoStreamData": "3. Datos ti Stream ti Video",
+    "videoStreamDataText": "Nag-encrypt ti video ken audio streams ti panagilaw ken nagpapadala ti streaming servers amo ti viewers ti agpiliyamo. Di ti nagrerecord ken nagtatago iti streams kon di ti agtungpal ti recording. Kon agtungpal ti cry detection, nagpapadala ti mga short audio clips iti servers amo ti agdetect ti pag-iyak.",
+    "yourRightsEmail": "ceo@babycam.io",
+    "yourRightsSuffix": "ti agdama iti kararuaan."
+  },
+  "terms": {
+    "acceptableUse": "5. Agpapasamak ti paggamit",
+    "acceptableUseText": "Agrekam ti ag-ipakita ti serbisyo iti lawful monitoring purposes (e.g., baby monitoring, home security). Diak ti ag-ipakita ti serbisyo iti ag-surveil ti mga tawo iti di maaram iti kanila ti consent iti di maipakita ti batas.",
+    "acceptance": "1. Agpapasamak iti Termino",
+    "acceptanceText": "Nakikita ti BabyCam.io (\"ti Serbisyo\"), ag-ipag-ayat ka iti Terms of Service. Kon di ka ag-ipag-ayat, huwag gamitan ti Serbisyo.",
+    "changesToTerms": "9. Agpamulma ti Termino",
+    "contactText": "Maymanoy ti agmamaet ti agtudno ti agmamaet? I-contact us ti {{email}}.",
+    "contact": "10. Kontakto",
+    "description": "2. Deskripsyon ti Serbisyo",
+    "descriptionText": "Ti BabyCam.io a nagaproblema ti serbisyo ti live video monitoring ti panagpamuyo ti enterprise-grade streaming technology. Ti serbisyo a nagpapayad ti agsasetup ti kamera ken ti pagbabalig ti akses ti maysa a may-autoridad ti nagmamantala.",
+    "privacyData": "4. Privacy ti Data",
+    "privacyDataSuffix": "ti agtudno.",
+    "limitationLiability": "8. Paglimita ti Responsabilidad",
+    "privacyDataText": "Ang mga video streams ay inenkriptado sa paglalakbay. Hindi kami nagrerecord o nagstostore ng mga video streams mo maliban kung ikaw ay on ang recording. Tingnan ang aming",
+    "privacyLink": "Pagpapatayag ti Privacy",
+    "subscriptionPayments": "6. Pagsubscribi ti Pagbayad",
+    "title": "Pagpapatugpayan ti Serbisyo",
+    "userAccounts": "3. Mapanunong ti User",
+    "userAccountsText": "Agmukom ti agtanggo ti tinaad ti impormasyon ti panag-ipatay nga account. Ikaw ti responsable ti panagpapanatil ti seguridad ti imo account credentials. Agtanggo ti manurod ti 18 taon ti panag-ipatay iti Service."
   }
 }

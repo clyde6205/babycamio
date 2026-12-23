@@ -111,7 +111,16 @@
     "leave": "Gawas",
     "activityLevel": "Antas sa pag-aktibo:",
     "babyCrying": "Nag-iyak ang baby!",
-    "babyFussing": "Nag-utang ang baby"
+    "babyFussing": "Nag-utang ang baby",
+    "cameraBattery": "Mababa ang battery sa camera",
+    "cameraHealthy": "Makusog ang kamera",
+    "cameraOffline": "Nag-offline ang camera,  nakit-an sa uban",
+    "checkBaby": "Tingtan sa imong bata",
+    "connectToView": "Mosulod sa live camera feed",
+    "motionDetected": "Nakita ang kalibangon!",
+    "record": "I-record",
+    "tapForSound": "Tap para i-on ang sound",
+    "watchLive": "Tan-aw sa Live"
   },
   "measure": {
     "title": "Himan sa pagsukod",
@@ -189,10 +198,27 @@
     "available190": "Nahibalik sa 190+ mga Bansa",
     "adSupported": "60 ka adlaw libre, may ads — pagkadto, upgrade sa Pro",
     "free": "Libre nga Pagsubay",
-    "getStartedFree": "Simtang 60 ka adlaw nga libre nga pagsubay"
+    "getStartedFree": "Simtang 60 ka adlaw nga libre nga pagsubay",
+    "enterprise": "Pagmonitor sa enterprise-grade",
+    "philippines": "Pilipinas",
+    "save26": "Ibulig 26%",
+    "support247": "24/7 Support"
   },
   "settings": {
-    "title": "Settings"
+    "title": "Settings",
+    "active": "Aktibo",
+    "configured": "Gikonpyuto",
+    "desc": "I-setup nimo ang imong payment provider API keys. Ginapangita ug ginahimo ug encrypted ang keys.",
+    "keysSaved": "Gisave ang mga susi sa kalinawan.",
+    "livekitDesc": "Ang mga LiveKit keys ginapangutana sa backend. Kasamtangang status:",
+    "livekitTitle": "Pag-stream sa LiveKit",
+    "missingKeys": "Wala ang mga susi",
+    "notConfigured": "Wala pa ni configure",
+    "paymentProviders": "Mga Provider sa Pagbayad",
+    "providerRemoved": "Gina-remove ang provider",
+    "remove": "Tangtang",
+    "saveKeys": "I-save ang mga Key",
+    "updateKeys": "Pag-Update sa mga Key"
   },
   "share": {
     "shareRoom": "Ipaambit ang \"{{name}}\"",
@@ -801,6 +827,39 @@
     "privacyDataText": "Ang mga video streams ay na-encrypt sa transit. Hindi kami nagrerecord o nagssstore ng iyong mga video streams kung di mo itiniturn on ang recording. Tingnan ang aming",
     "privacyLink": "Privacy Policy",
     "subscriptionPayments": "6. Subscription & Payments",
-    "subscriptionPaymentsText": "Ang mga free accounts ay may limited na mga features na may ad support. Ang mga Pro subscriptions ay binibilhan tuwing buwan sa na-listang rate. Pwede kang mag-cancel sa anumang oras; ang access ay patuloy hanggang sa katapusan ng billing period."
+    "subscriptionPaymentsText": "Ang mga free accounts ay may limited na mga features na may ad support. Ang mga Pro subscriptions ay binibilhan tuwing buwan sa na-listang rate. Pwede kang mag-cancel sa anumang oras; ang access ay patuloy hanggang sa katapusan ng billing period.",
+    "acceptableUse": "5. Mga Pamaagi sa Pag-angkon",
+    "acceptableUseText": "Moaagsi ka nga gamiton ang Serbisyo lamang para sa mga legal nga pagmonitor (e.g., pagmonitor sa bata, kalinaw sa balay). Dili ka mabutang gamiton ang Serbisyo para sa pag-surveil sa mga tawo nga wala silay kaalam ug consent kung gihilabtan sa batas.",
+    "acceptance": "1. Pag-accept sa mga Termino",
+    "title": "Mga Tinuod nga Serbisyo",
+    "userAccounts": "3. Mga Akownt sa User",
+    "userAccountsText": "Dili mo ihatag og mga imformasyon nga di katuyoan sa pagbuhat og account. Ikaw ang responsable sa pagpangalagad sa imong mga credentials sa account. Dili ka moabot og 18 ka tuig aron makapag-uso sa serbisyo nga ini."
+  },
+  "privacy": {
+    "changes": "10. Pagbabago",
+    "changesText": "Mao ni ang amoa gipahibalo nga mabutang ang policy sa panahon panahon. Angayo kami nga ipahibalo kanimo ang mga importante nga pagbag-o sa email o sa notification sa app.",
+    "cookies": "8. Mga Cookies",
+    "cookiesText": "Ginagamit namon ang mga essential cookies para sa authentication ug session management lang. Dili namon gamiton ang mga tracking o advertising cookies sa mga paid plans.",
+    "dataSecurity": "6. Pagpanghugpong sa Data",
+    "dataSecurityText": "Gamit namo ang encryption nga standard sa industriya (TLS 1.3) ug secure authentication tokens. Ginastor ang API keys sa encrypted. Ang access sa data sa user ginahadlok sa authorized personnel lang.",
+    "childrensPrivacy": "9. Privacy sa mga bata",
+    "dataSharing": "5. Pagbahin-bahin sa Data",
+    "dataSharingText": "Dili mi mogbenta, mogpalit, o mogrentar ang imong personal information. Pwede mi magshare og data lamang kon kinahanglan sa batas o alang sa pagprotekta sa among mga karapatan.",
+    "howWeUse": "2. Unsaon nga Gamiton Namo ang Imong Impormasyon",
+    "howWeUseList": [
+      "Monggamit aron mopahibalo ug mosunod ang Serbisyo",
+      "Monggamit aron mosunod ang imong account ug subscription",
+      "Monggamit aron mosend og mga importante nga notifikasyon sa serbisyo",
+      "Monggamit aron mopaindang ang kalidad ug pagpasugos sa Serbisyo"
+    ],
+    "infoCollect": "1. Ang Impormasyon Namoabot",
+    "infoCollectText": "Nagkuha mi sa imong email address, display name ug device information kon sa imong pagbuhat og account. Dili mi mo-access, mo-store, ug mo-process ang content sa imong video streams.",
+    "lastUpdated": "Gihimo og update sa:",
+    "paymentInfo": "4. Impormasyon sa Pagbayad",
+    "paymentInfoText": "Ang pagprosesar sa pagbayad ginahatag sa mga provider sa labaw (Stripe, PayPal, PayMongo, M-Pesa). Wala mi nagastos sa mga numero sa credit card o mga detalye sa bangko. Wala mi lang nagastos sa mga referensya sa transaksyon ug subscription status.",
+    "title": "Pagpangandam sa Privacy",
+    "videoStreamData": "3. Datos sa Video Stream",
+    "videoStreamDataText": "Ang mga video ug audio streams gin-encrypt sa pagpadayon ug ginapadala sa mga servers sa streaming sa BabyCam.io lamang sa mga tawo nga mo-allow mo nga makit-an. Dili ma-record ug ma-store ang mga streams kon dili mo-on ang recording. Kon mo-on ang cry detection, ang mga maikli nga audio clips ginapadala sa mga servers sa BabyCam.io alang sa pagdetect sa pag-iyak.",
+    "yourRightsSuffix": "mong gamiton ani nga mga karapatan."
   }
 }
