@@ -469,7 +469,7 @@ const AdminConsole = () => {
                   </div>
                   <div className="flex gap-1">
                     {r.is_active && <Button size="sm" variant="outline" onClick={() => adminAction({ action: "set_room_active", roomId: r.id, active: false }, "Camera stopped")}>Stop</Button>}
-                    <Button size="icon" variant="destructive" onClick={() => confirm("Delete this camera?") && adminAction({ action: "delete_room", roomId: r.id }, "Camera deleted")}><Trash2 className="h-4 w-4" /></Button>
+                    <Button size="icon" variant="destructive" aria-label="Delete camera" onClick={() => confirm("Delete this camera?") && adminAction({ action: "delete_room", roomId: r.id }, "Camera deleted")}><Trash2 className="h-4 w-4" /></Button>
                   </div>
                 </Card>
               ))}

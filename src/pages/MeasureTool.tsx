@@ -118,7 +118,7 @@ const MeasureTool = () => {
             </div>
           </div>
           <div className="flex justify-center">
-            <Button variant="ghost" size="icon" onClick={swap} className="rounded-full"><ArrowRightLeft className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon" aria-label="Swap units" onClick={swap} className="rounded-full"><ArrowRightLeft className="h-4 w-4" /></Button>
           </div>
           <div className="space-y-2">
             <Label>{t("measure.to")}</Label>

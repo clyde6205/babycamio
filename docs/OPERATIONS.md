@@ -10,7 +10,7 @@ each feature needs. Lovable is no longer used for anything: not hosting, not the
 | Website / app (babycam.io) | Cloudflare Worker `babycam-site` | Serves the built site from GitHub branch `cf-dist`, pinned to one commit by the worker's `SITE_REF` binding. |
 | Second copy of the site | Vercel project `babycamio-staging` (`prj_G43ET76wQG91nqevjRFDHaOboCLM`) | Has babycam.io attached too. Its env vars `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `VITE_SUPABASE_PROJECT_ID` point at the project below and override the code defaults. |
 | Backend: sign-in, database, files, server functions, scheduled jobs | Owner's own Supabase project **babycamio**, ref `vuomcmimoufowgwgmsbb` | Free plan. Defaults for the URL and publishable key are in `vite.config.ts`. |
-| Keep-alive | Cloudflare Worker `babycam-supabase-monitor` (`workers/supabase-keepalive.js`) | Every 6 hours makes a real sign-in-server check and a database read, so the free plan never pauses the project for inactivity. Check: https://babycam-supabase-monitor.clydeusa.workers.dev/health should show `"ok":true`. |
+| Keep-alive | Cloudflare Worker `babycam-supabase-monitor` (`workers/supabase-keepalive.js`) | Every 6 hours (**to change to once a day** under the once-a-day rule: set the worker cron to `0 3 * * *`; the free plan pauses only after 7 days idle) makes a real sign-in-server check and a database read, so the free plan never pauses the project for inactivity. Check: https://babycam-supabase-monitor.clydeusa.workers.dev/health should show `"ok":true`. |
 | AI (chat, cry detection, error troubleshooter, translations) | Cloudflare Worker `babycam-ai` (`workers/ai-worker.js`) running Cloudflare Workers AI (free daily allowance) | OpenAI-style `/v1/chat/completions`, plain and streaming. Supabase functions call it through `supabase/functions/_shared/ai.ts`. Health: https://babycam-ai.clydeusa.workers.dev/health |
 | Missing-translation filler | Cloudflare Worker `babycam-i18n` (`workers/i18n-worker.js`) | Workers AI + D1. |
 | Email | Resend, domain babycam.io (verified) | Sender `BabyCam.io <support@babycam.io>` (Vault `ops_email_from`); app emails from `hello@babycam.io`. |
@@ -58,10 +58,10 @@ Signing up with `clydeusa@zohomail.com` or `admin@babycam.io` gives the admin ro
 
 | Job | Schedule (UTC) | What it does |
 |---|---|---|
-| `engine-tick` | every 5 min | AI Engine health checks and self-repair |
+| `engine-tick` | 00:30 daily | AI Engine health checks and self-repair (was every 5 min; Admin can run it any time from Admin → AI Engine) |
 | `engine-seo` | 02:17 daily | SEO ping |
 | `engine-daily-report` | 00:00 daily (08:00 Manila) | Engine report email |
-| `ops-alert-digest` | every 10 min | Emails new problem reports |
+| `ops-alert-digest` | 00:10 daily | Emails any problem reports not yet sent. New problems also email immediately through the `ops_alert_on_insert` trigger (max one per 10 min) |
 | `ops-daily-report` | 00:00 daily (08:00 Manila) | Admin numbers email |
 
 The AI engineer (a Claude scheduled task, 03:41 and 15:41 Manila) reads `engine_issues`, `engine_proposals`,
@@ -72,3 +72,7 @@ The AI engineer (a Claude scheduled task, 03:41 and 15:41 Manila) reads `engine_
 - `src/integrations/supabase/previewAuthStorage.ts` only activates inside Lovable's editor preview; on babycam.io it uses normal storage.
 - `supabase/functions/migration-export` / `migration-import` were the one-time copy tools; the copy was skipped (fresh start). `migration-import` is locked by a token.
 - Vercel env vars `VITE_NEON_*` come from an earlier, unfinished Neon attempt and are not used by the app.
+
+## Applying the daily-schedule migration
+
+`supabase/migrations/20261224000000_daily_schedules_only.sql` is in git but is **not applied** to the live project by the repo owner agent (no live changes allowed). Apply it with the Supabase CLI/dashboard when ready.
