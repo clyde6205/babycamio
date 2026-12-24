@@ -1,0 +1,84 @@
+apply plugin: 'com.android.application'
+
+// ---- Release configuration -------------------------------------------------
+// Nothing secret lives in git. Supply these as Gradle properties (-P...), in
+// ~/.gradle/gradle.properties, or as environment variables when building:
+//   BABYCAM_VERSION_CODE, BABYCAM_VERSION_NAME   (versionCode must increase every upload)
+//   BABYCAM_ADMOB_APP_ID                          (production AdMob App ID, ca-app-pub-XXXX~YYYY)
+//   BABYCAM_KEYSTORE_FILE, BABYCAM_KEYSTORE_PASSWORD, BABYCAM_KEY_ALIAS, BABYCAM_KEY_PASSWORD
+// Without the keystore variables, `assembleRelease` makes an UNSIGNED apk and `assembleDebug` works as usual.
+def cfg = { String name, String fallback = null ->
+    def v = project.findProperty(name) ?: System.getenv(name)
+    return (v != null && v.toString().trim()) ? v.toString().trim() : fallback
+}
+def GOOGLE_TEST_ADMOB_APP_ID = 'ca-app-pub-3940256099942544~3347511713'
+def releaseKeystore = cfg('BABYCAM_KEYSTORE_FILE')
+def isReleaseTask = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') || it.toLowerCase().contains('bundle') }
+if (isReleaseTask && !cfg('BABYCAM_ADMOB_APP_ID')) {
+    logger.warn('WARNING: BABYCAM_ADMOB_APP_ID is not set; this release build would ship Google\'s sample AdMob App ID. Set the production ID before uploading to Play.')
+}
+
+android {
+    namespace = "io.babycam.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "io.babycam.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode (cfg('BABYCAM_VERSION_CODE', '1') as int)
+        versionName cfg('BABYCAM_VERSION_NAME', '1.0')
+        manifestPlaceholders = [admobAppId: cfg('BABYCAM_ADMOB_APP_ID', GOOGLE_TEST_ADMOB_APP_ID)]
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword cfg('BABYCAM_KEYSTORE_PASSWORD')
+                keyAlias cfg('BABYCAM_KEY_ALIAS')
+                keyPassword cfg('BABYCAM_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (releaseKeystore) { signingConfig signingConfigs.release }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

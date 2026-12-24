@@ -13,8 +13,8 @@ const config: CapacitorConfig = {
   },
   plugins: {
     AdMob: {
-      // Replace with the production AdMob App ID through the release environment.
-      appId: 'ca-app-pub-3940256099942544~3347511713',
+      // Production AdMob App ID comes from BABYCAM_ADMOB_APP_ID at sync time; Google's sample ID is the safe default.
+      appId: process.env.BABYCAM_ADMOB_APP_ID || 'ca-app-pub-3940256099942544~3347511713',
     },
     SplashScreen: {
       launchAutoHide: true,

@@ -3,10 +3,10 @@
 ## Current release status
 This repository is a Vite/React web application with Capacitor dependencies. A successful Vercel deployment is a web deployment, not an Android APK or Android App Bundle (AAB).
 
-The checked-in `android/` directory currently contains only `android/app/src`; the Gradle wrapper and Android Gradle build files were not present when this checklist was prepared. Therefore no installable APK or Play Store AAB can be truthfully claimed as built from this repository yet.
+The Capacitor Android platform (Gradle wrapper, settings, app module, manifest with camera/microphone/notification permissions, branded icons) is now checked in under `android/`, with signing, version and AdMob ID injected from build-time properties (no keystores in git). See [ANDROID_RELEASE.md](ANDROID_RELEASE.md). No APK or AAB has been built from this repository yet: that needs the Android SDK and, for Play, the Admin's upload key.
 
 ## Required before Android release
-- [ ] Restore/generate a complete Capacitor Android platform (Gradle wrapper, root Gradle settings/build files, app Gradle config, manifest, resources).
+- [x] Complete Capacitor Android platform checked in (Gradle wrapper, settings, app config, manifest, resources).
 - [ ] Confirm application ID `io.babycam.app`, display name `BabyCam™`, version name and monotonically increasing version code.
 - [ ] Set production AdMob App ID and ad unit IDs; remove Google sample/test IDs from release configuration.
 - [ ] Verify camera, microphone, notifications, foreground-service/background behavior, privacy disclosures and Android 13+ permission flows.
