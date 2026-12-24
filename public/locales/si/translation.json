@@ -283,7 +283,7 @@
     "accessDenied": "ප්‍රවේශය නොමැත",
     "activeNow": "දැනටමත් ප්‍රවේශයක් ඇත",
     "backToDashboard": "පහල පන්තියට ආපසු",
-    "footerConsole": "ප්‍රධාන පන්තිය",
+    "footerConsole": "Admin",
     "legalPages": "නියම පිටුව",
     "legalPagesDesc": "ප්‍රතිබහ පත්‍රය, ගුප්තා නියමය, හා ප්‍රතිබහ පත්‍රය පිටුව පහලවෙනි",
     "live": "පහලව",
@@ -297,7 +297,7 @@
     "rooms": "කුම්මත්",
     "searchPlaceholder": "පරිශිල්ලක්, කුම්මත්... ගැනීමට පහසුවෙන්",
     "subscriptions": "පහලවන පත්‍රයන්",
-    "title": "ප්‍රධාන පන්තිය"
+    "title": "Admin"
   },
   "flow": {
     "createCamera": "කැමරා සාදන්න",

@@ -73,7 +73,7 @@ const Troubleshoot = () => {
         <Card className="space-y-3 p-4">
           <div className="flex items-center gap-2 font-medium"><LifeBuoy className="h-4 w-4 text-primary" />{T("Support & suggestions")}</div>
           <p className="text-sm text-muted-foreground">
-            Problems, questions and ideas go straight to the founder's inbox. Or email <a className="font-medium underline" href={`mailto:${supportEmail}?subject=BabyCam.io%20support`}>{supportEmail}</a>.
+            Problems, questions and ideas go straight to the Admin inbox. Or email <a className="font-medium underline" href={`mailto:${supportEmail}?subject=BabyCam.io%20support`}>{supportEmail}</a>.
           </p>
           <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={T("Message type")}>
             {([["user_report", "Problem / question"], ["suggestion", "Suggestion / idea"]] as const).map(([value, label]) => (

@@ -28,7 +28,7 @@ serve(async (req) => {
     const { data: { user } } = await supabase.auth.getUser(token);
     if (!user) return json({ error: "Sign in required" }, 401);
     const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", user.id);
-    if (!roles?.some((r: any) => r.role === "admin")) return json({ error: "Founder only" }, 403);
+    if (!roles?.some((r: any) => r.role === "admin")) return json({ error: "Admin only" }, 403);
 
     const body = await req.json().catch(() => ({}));
     const action = String(body.action || "status");

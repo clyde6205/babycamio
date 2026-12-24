@@ -234,7 +234,7 @@
     "viewerNote": "Kailangang mag-sign up ng viewers gamit ang invited email"
   },
   "admin": {
-    "title": "Console ng Founder",
+    "title": "Admin",
     "accessDenied": "Tinanggihan ang Access",
     "noPrivileges": "Wala kang admin privileges.",
     "backToDashboard": "Bumalik sa Dashboard",
@@ -255,7 +255,7 @@
     "user": "User",
     "legalPages": "Mga legal na pahina",
     "legalPagesDesc": "Mga tuntunin, patakaran sa privacy at disclaimer ay available sa",
-    "footerConsole": "Console ng Founder"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "Mga Tuntunin ng Serbisyo",

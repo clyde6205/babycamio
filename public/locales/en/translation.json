@@ -234,7 +234,7 @@
     "viewerNote": "Viewers must sign up with the invited email address and navigate to"
   },
   "admin": {
-    "title": "Founder's Console",
+    "title": "Admin",
     "accessDenied": "Access Denied",
     "noPrivileges": "You don't have admin privileges.",
     "backToDashboard": "Back to Dashboard",
@@ -255,7 +255,7 @@
     "user": "User",
     "legalPages": "Legal Pages",
     "legalPagesDesc": "Terms of Service, Privacy Policy, and Disclaimer pages are live at",
-    "footerConsole": "Founder's Console"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "Terms of Service",
@@ -335,7 +335,7 @@
       "The physical safety and welfare of any individuals being monitored"
     ],
     "limitationLiability": "Limitation of Liability",
-    "limitationLiabilityText": "TO THE MAXIMUM EXTENT PERMITTED BY LAW, BABYCAM.IO, ITS FOUNDERS, EMPLOYEES, AND AFFILIATES SHALL NOT BE LIABLE FOR ANY INJURY, LOSS, CLAIM, OR DAMAGE OF ANY KIND ARISING FROM OR RELATED TO YOUR USE OF THE SERVICE.",
+    "limitationLiabilityText": "TO THE MAXIMUM EXTENT PERMITTED BY LAW, BABYCAM.IO, ITS ADMINS, EMPLOYEES, AND AFFILIATES SHALL NOT BE LIABLE FOR ANY INJURY, LOSS, CLAIM, OR DAMAGE OF ANY KIND ARISING FROM OR RELATED TO YOUR USE OF THE SERVICE.",
     "indemnification": "Indemnification",
     "indemnificationText": "You agree to indemnify and hold harmless BabyCam.io from any claims, damages, or expenses arising from your use of the Service or violation of these terms.",
     "contact": "Contact",

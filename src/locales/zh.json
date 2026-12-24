@@ -219,7 +219,7 @@
     "viewerNote": "观看者需要使用被邀请的邮箱注册"
   },
   "admin": {
-    "title": "创始人控制台",
+    "title": "Admin",
     "accessDenied": "访问被拒绝",
     "noPrivileges": "您没有管理员权限。",
     "backToDashboard": "返回仪表板",
@@ -240,7 +240,7 @@
     "user": "用户",
     "legalPages": "法律页面",
     "legalPagesDesc": "服务条款、隐私政策和免责声明可在以下位置查看",
-    "footerConsole": "创始人控制台"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "服务条款",

@@ -49,7 +49,7 @@ Never commit or print a secret. Where each one lives:
 - **Authentication → Emails → SMTP** (recommended): Resend SMTP (`smtp.resend.com`, port 465, user `resend`,
   password = a Resend API key, sender `hello@babycam.io`). Supabase's built-in mailer has a very low hourly limit.
 
-## Founder admin
+## Admin
 
 Signing up with `clydeusa@zohomail.com` or `admin@babycam.io` gives the admin role automatically
 (trigger `assign_founder_admin`). Admin opens Admin → AI Engine, Payments, and the Command Center.
@@ -62,7 +62,7 @@ Signing up with `clydeusa@zohomail.com` or `admin@babycam.io` gives the admin ro
 | `engine-seo` | 02:17 daily | SEO ping |
 | `engine-daily-report` | 00:00 daily (08:00 Manila) | Engine report email |
 | `ops-alert-digest` | every 10 min | Emails new problem reports |
-| `ops-daily-report` | 00:00 daily (08:00 Manila) | Founder numbers email |
+| `ops-daily-report` | 00:00 daily (08:00 Manila) | Admin numbers email |
 
 The AI engineer (a Claude scheduled task, 03:41 and 15:41 Manila) reads `engine_issues`, `engine_proposals`,
 `engine_memory` and `ops_alerts`, ships tested fixes, and writes to `engine_reports`.

@@ -219,7 +219,7 @@
     "viewerNote": "Watazamaji lazima wasajiliwe na barua pepe iliyoalikwa"
   },
   "admin": {
-    "title": "Konsoli ya Mwanzilishi",
+    "title": "Admin",
     "accessDenied": "Ufikiaji Umekataliwa",
     "noPrivileges": "Huna mamlaka ya msimamizi.",
     "backToDashboard": "Rudi Dashibodi",
@@ -240,7 +240,7 @@
     "user": "Mtumiaji",
     "legalPages": "Kurasa za Kisheria",
     "legalPagesDesc": "Masharti, sera ya faragha na kanusho zinapatikana",
-    "footerConsole": "Konsoli ya Mwanzilishi"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "Masharti ya Huduma",

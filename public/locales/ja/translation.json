@@ -234,7 +234,7 @@
     "viewerNote": "視聴者は招待されたメールで登録する必要があります"
   },
   "admin": {
-    "title": "創設者コンソール",
+    "title": "Admin",
     "accessDenied": "アクセス拒否",
     "noPrivileges": "管理者権限がありません。",
     "backToDashboard": "ダッシュボードに戻る",
@@ -255,7 +255,7 @@
     "user": "ユーザー",
     "legalPages": "法的ページ",
     "legalPagesDesc": "利用規約、プライバシーポリシー、免責事項は以下で確認できます",
-    "footerConsole": "創設者コンソール"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "利用規約",

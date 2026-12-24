@@ -234,7 +234,7 @@
     "viewerNote": "Espectadores devem se registrar com o e-mail convidado"
   },
   "admin": {
-    "title": "Console do Fundador",
+    "title": "Admin",
     "accessDenied": "Acesso Negado",
     "noPrivileges": "Você não tem privilégios de administrador.",
     "backToDashboard": "Voltar ao Painel",
@@ -255,7 +255,7 @@
     "user": "Usuário",
     "legalPages": "Páginas Legais",
     "legalPagesDesc": "Termos de Serviço, Política de Privacidade e Aviso Legal disponíveis em",
-    "footerConsole": "Console do Fundador"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "Termos de Serviço",

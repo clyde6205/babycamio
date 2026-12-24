@@ -219,7 +219,7 @@
     "viewerNote": "Les spectateurs doivent s'inscrire avec l'e-mail invité"
   },
   "admin": {
-    "title": "Console Fondateur",
+    "title": "Admin",
     "accessDenied": "Accès Refusé",
     "noPrivileges": "Vous n'avez pas les privilèges administrateur.",
     "backToDashboard": "Retour au Tableau de Bord",
@@ -240,7 +240,7 @@
     "user": "Utilisateur",
     "legalPages": "Pages Légales",
     "legalPagesDesc": "Conditions d'utilisation, politique de confidentialité et avertissement disponibles à",
-    "footerConsole": "Console Fondateur"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "Conditions d'Utilisation",
