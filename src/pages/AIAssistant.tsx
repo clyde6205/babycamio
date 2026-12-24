@@ -116,7 +116,7 @@ const AIAssistant = () => {
             </span>
           </div>
         </div>
-        <Button variant="ghost" size="icon" onClick={() => setShowSettings(!showSettings)} className="touch-target">
+        <Button variant="ghost" size="icon" aria-label="Assistant settings" onClick={() => setShowSettings(!showSettings)} className="touch-target">
           <Settings2 className="h-4 w-4" />
         </Button>
       </header>

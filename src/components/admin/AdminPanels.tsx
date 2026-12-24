@@ -225,8 +225,8 @@ export const SponsorVideosPanel = () => {
             <p className="text-xs text-muted-foreground">{v.sponsor_name || "—"} · {v.resolution.toUpperCase()} · {v.placement} · {v.is_active ? "Live" : "Hidden"}</p>
           </div>
           <div className="flex gap-1">
-            <Button size="icon" variant="outline" onClick={() => toggle(v)} title={v.is_active ? "Hide" : "Show"}>{v.is_active ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</Button>
-            <Button size="icon" variant="destructive" onClick={() => remove(v)}><Trash2 className="h-4 w-4" /></Button>
+            <Button size="icon" variant="outline" onClick={() => toggle(v)} aria-label={v.is_active ? "Hide" : "Show"} title={v.is_active ? "Hide" : "Show"}>{v.is_active ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</Button>
+            <Button size="icon" variant="destructive" aria-label="Remove" title="Remove" onClick={() => remove(v)}><Trash2 className="h-4 w-4" /></Button>
           </div>
         </Card>
       ))}

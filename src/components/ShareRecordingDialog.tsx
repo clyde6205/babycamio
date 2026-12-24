@@ -107,7 +107,7 @@ const ShareRecordingDialog = ({ recordingId, recordingName, filePath }: ShareRec
   return (
     <Dialog open={open} onOpenChange={handleOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="icon" className="h-9 w-9">
+        <Button variant="outline" size="icon" className="h-9 w-9" aria-label="Share recording">
           <Share2 className="h-4 w-4" />
         </Button>
       </DialogTrigger>
@@ -136,7 +136,7 @@ const ShareRecordingDialog = ({ recordingId, recordingName, filePath }: ShareRec
                   readOnly
                   className="text-xs font-mono truncate"
                 />
-                <Button onClick={copyLink} size="icon" variant="outline" className="shrink-0">
+                <Button onClick={copyLink} aria-label="Copy link" size="icon" variant="outline" className="shrink-0">
                   {linkCopied ? (
                     <Check className="h-4 w-4 text-green-500" />
                   ) : (
