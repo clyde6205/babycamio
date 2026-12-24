@@ -119,7 +119,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Build and sign the Android app from Android Studio. Do not commit keystores, `local.properties`, or generated Android build output.
+Build steps, signing and AdMob configuration are in [docs/ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md). Do not commit keystores, `local.properties`, or generated Android build output.
 
 ## Security notes
 
