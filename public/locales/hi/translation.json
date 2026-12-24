@@ -234,7 +234,7 @@
     "viewerNote": "दर्शकों को आमंत्रित ईमेल से रजिस्टर करना होगा"
   },
   "admin": {
-    "title": "संस्थापक कंसोल",
+    "title": "Admin",
     "accessDenied": "पहुँच अस्वीकृत",
     "noPrivileges": "आपके पास व्यवस्थापक अधिकार नहीं हैं।",
     "backToDashboard": "डैशबोर्ड पर वापस",
@@ -255,7 +255,7 @@
     "user": "उपयोगकर्ता",
     "legalPages": "कानूनी पृष्ठ",
     "legalPagesDesc": "सेवा की शर्तें, गोपनीयता नीति और अस्वीकरण यहाँ उपलब्ध हैं",
-    "footerConsole": "संस्थापक कंसोल"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "सेवा की शर्तें",

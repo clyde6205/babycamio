@@ -219,7 +219,7 @@
     "viewerNote": "Los espectadores deben registrarse con el correo invitado y navegar a"
   },
   "admin": {
-    "title": "Consola del Fundador",
+    "title": "Admin",
     "accessDenied": "Acceso Denegado",
     "noPrivileges": "No tiene privilegios de administrador.",
     "backToDashboard": "Volver al Panel",
@@ -240,7 +240,7 @@
     "user": "Usuario",
     "legalPages": "Páginas Legales",
     "legalPagesDesc": "Términos, Privacidad y Aviso Legal disponibles en",
-    "footerConsole": "Consola del Fundador"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "Términos de Servicio",

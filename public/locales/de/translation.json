@@ -234,7 +234,7 @@
     "viewerNote": "Zuschauer müssen sich mit der eingeladenen E-Mail registrieren"
   },
   "admin": {
-    "title": "Gründer-Konsole",
+    "title": "Admin",
     "accessDenied": "Zugang Verweigert",
     "noPrivileges": "Sie haben keine Admin-Rechte.",
     "backToDashboard": "Zurück zum Dashboard",
@@ -255,7 +255,7 @@
     "user": "Benutzer",
     "legalPages": "Rechtliche Seiten",
     "legalPagesDesc": "Nutzungsbedingungen, Datenschutz und Haftungsausschluss verfügbar unter",
-    "footerConsole": "Gründer-Konsole"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "Nutzungsbedingungen",

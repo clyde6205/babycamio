@@ -219,7 +219,7 @@
     "viewerNote": "يجب على المشاهدين التسجيل بالبريد المدعو"
   },
   "admin": {
-    "title": "وحدة تحكم المؤسس",
+    "title": "Admin",
     "accessDenied": "تم رفض الوصول",
     "noPrivileges": "ليس لديك صلاحيات المسؤول.",
     "backToDashboard": "العودة إلى لوحة التحكم",
@@ -240,7 +240,7 @@
     "user": "مستخدم",
     "legalPages": "الصفحات القانونية",
     "legalPagesDesc": "شروط الخدمة وسياسة الخصوصية وإخلاء المسؤولية متاحة في",
-    "footerConsole": "وحدة تحكم المؤسس"
+    "footerConsole": "Admin"
   },
   "terms": {
     "title": "شروط الخدمة",

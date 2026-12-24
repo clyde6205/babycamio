@@ -226,7 +226,7 @@ const CommandCenter = ({ onOpenTab }: { onOpenTab?: (tab: AdminTab) => void } = 
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{u.email}</span>
                 {u.display_name && <span className="text-muted-foreground">({u.display_name})</span>}
-                {u.is_admin && <Badge>founder</Badge>}
+                {u.is_admin && <Badge>Admin</Badge>}
                 <Badge variant={u.plan === "pro" ? "default" : "secondary"}>{u.plan}{u.plan === "pro" && u.plan_provider ? ` · ${u.plan_provider}` : ""}</Badge>
                 {!u.confirmed && <Badge variant="outline" className="text-orange-500">unconfirmed</Badge>}
               </div>
